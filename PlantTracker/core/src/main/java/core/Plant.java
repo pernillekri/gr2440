@@ -13,7 +13,7 @@ public class Plant {
     public Plant(String name, String type){
 
     }
-
+    
     public boolean validWateringDay(String day){
         List<String> validDays = Arrays.asList("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday");
         return validDays.contains(day);
