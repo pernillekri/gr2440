@@ -18,9 +18,6 @@ public class Profile {
         if(!validateName){
             throw new IllegalargumentException("Invalid name");
         }
-        if(){
-            throw new IllegalargumentException("Invalid name");
-        }
     }
 
     public String getFirstName(){

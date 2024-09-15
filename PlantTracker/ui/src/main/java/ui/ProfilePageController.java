@@ -3,8 +3,6 @@ package ui;
 import core.PlantTracker;
 
 import java.util.List;
-import java.util.function.BinaryOperator;
-import java.util.function.UnaryOperator;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,6 +18,4 @@ public class ProfilePageController {
         plant = new PlantTracker();
     }
 
-    @FXML
-    private
 }
