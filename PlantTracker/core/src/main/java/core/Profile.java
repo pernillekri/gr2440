@@ -1,4 +1,4 @@
-package main.java.core;
+package core;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,7 +38,5 @@ public class Profile {
     public List<PlantProfile> getPlants(){
         return new Arraylist<>(plants);
     }
-
-
 
 }

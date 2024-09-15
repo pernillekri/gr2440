@@ -1,4 +1,7 @@
-package main.java.core;
+package core;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class Plant {
     
@@ -17,7 +20,7 @@ public class Plant {
     }
 
     public List<String> getWateringDays(){
-
+        return this.wateringDays;
     }
 
     public String getName() {
