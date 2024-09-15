@@ -32,57 +32,36 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
+<?import com.gluonhq.charm.glisten.control.Avatar?>
 <?import com.gluonhq.charm.glisten.control.BottomNavigation?>
 <?import com.gluonhq.charm.glisten.control.BottomNavigationButton?>
 <?import com.gluonhq.charm.glisten.control.Icon?>
 <?import com.gluonhq.charm.glisten.mvc.View?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.PerspectiveCamera?>
 <?import javafx.scene.layout.BorderPane?>
-
 
 <View maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.AppController">
    <bottom>
       <BottomNavigation BorderPane.alignment="CENTER">
           <actionItems>
-              <BottomNavigationButton selected="true" text="Recent">
+              <BottomNavigationButton selected="true" text="Calendar" titleText="Calendar">
                   <graphic>
                       <Icon content="RECENT_ACTORS" />
                   </graphic>
               </BottomNavigationButton>
-              <BottomNavigationButton text="Favourite">
+              <BottomNavigationButton text="Home">
                   <graphic>
                       <Icon content="FAVORITE" />
                   </graphic>
               </BottomNavigationButton>
-              <BottomNavigationButton text="Nearby">
+              <BottomNavigationButton text="Profile">
                   <graphic>
                       <Icon content="NEAR_ME" />
                   </graphic>
               </BottomNavigationButton>
+            <Avatar />
           </actionItems>
       </BottomNavigation>
    </bottom>
-   <top>
-      <MenuBar prefHeight="46.0" prefWidth="335.0" BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-   </top>
+  
 </View>
