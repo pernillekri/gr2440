@@ -39,6 +39,4 @@ public class Profile {
         return new Arraylist<>(plants);
     }
 
-
-
 }

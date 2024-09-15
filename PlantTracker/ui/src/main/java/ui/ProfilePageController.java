@@ -22,7 +22,4 @@ public class ProfilePageController {
 
     @FXML
     private
-
-
-    
 }
