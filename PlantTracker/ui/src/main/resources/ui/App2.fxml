@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.gluonhq.charm.glisten.control.Avatar?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+
+<ScrollPane hbarPolicy="NEVER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.AppController">
+  <content>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="531.0" prefWidth="280.0" style="-fx-background-color: #e6f0da;">
+         <children>
+            <Pane layoutX="24.0" layoutY="184.0" prefHeight="103.0" prefWidth="221.0" style="-fx-border-radius: 20px; -fx-background-color: #ffffff;">
+               <children>
+                  <Label layoutX="7.0" layoutY="14.0" text="Name" />
+                  <Label layoutX="8.0" layoutY="59.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
+                  <TextField fx:id="nameTextField" layoutX="66.0" layoutY="13.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="21.0" prefWidth="140.0" promptText="Name Nameson" />
+                  <DatePicker fx:id="birthdayPicker" layoutX="66.0" layoutY="55.0" prefHeight="17.0" prefWidth="137.0" promptText="Choose date" />
+               </children>
+            </Pane>
+            <Avatar fx:id="profilePicture" layoutX="100.0" layoutY="52.0" radius="40.0">
+               <image>
+                  <Image url="@../../../../../../../../../Downloads/last%20ned.jpg" />
+               </image>
+            </Avatar>
+            <Label fx:id="nameLabel" layoutX="87.0" layoutY="147.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
+         </children></AnchorPane>
+  </content>
+</ScrollPane>
