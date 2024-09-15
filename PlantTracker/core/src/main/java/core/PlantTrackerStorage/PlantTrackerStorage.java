@@ -1,6 +1,8 @@
 package core.PlantTrackerStorage;
 import java.io.IOException;
 
+import core.Profile;
+
 public interface PlantTrackerStorage {
   
    /**
