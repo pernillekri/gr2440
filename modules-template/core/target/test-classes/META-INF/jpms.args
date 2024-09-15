@@ -1,4 +1,0 @@
---patch-module
-calc.core=_
---add-reads
-calc.core=ALL-UNNAMED
