@@ -3,6 +3,11 @@ package main.java.ui;
 
 import core.PlantTracker;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
 
 
 public class RegisterController {
@@ -62,19 +67,19 @@ public class RegisterController {
         setDescription("Please Log in");
     }
 
-    public void handleRegister(){
-        tracker.handleReg(nameTextField.getText(), birthdayPicker.getValue());
-    }
+    // public void handleRegister(){
+    //     tracker.handleReg(nameTextField.getText(), birthdayPicker.getValue());
+    // }
 
-    public void handleLogin(){
-        tracker.handleLogin(nameTextField.getText());
-    }
+    // public void handleLogin(){
+    //     tracker.handleLogin(nameTextField.getText());
+    // }
 
     public void handleBack(){
         
     }
 
-    public setDescription(String text){
+    public void setDescription(String text){
         Description.setText(text);
     }
 
