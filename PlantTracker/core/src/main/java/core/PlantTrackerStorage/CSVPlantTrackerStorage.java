@@ -18,25 +18,36 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     this.path = Objects.requireNonNull(path);
   }
   
-  
   @Override
   public void saveProfile(Profile profile){
 
     String firstName = profile.getFirstName();
     String lastName = profile.getLastName();
+    int age = profile.getAge();
 
     List<Plant> plants = new ArrayList<>(profile.getPlants());
 
     //Todo: lagre til buffered writer
    
     try(BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.CREATE, StandardOpenOption.APPEND)){
-            
       
+      for(Plant plant :plants){
+
+        String plantName = plant.getName();
+        int plantAge = plant.getAge();
+        String wateringDays = String.join(";", plant.getWateringDays());
+
+        String line = String.format("%s %s, %s, %d, %s", firstName, lastName, plantName, plantAge, wateringDays);
+        
+        writer.write(line);
+        writer.newLine();
+      }
 
     }
 
   }
 
-
+  //TODO: lage load method:
+  
 
 }
