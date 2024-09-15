@@ -8,10 +8,10 @@ public class Profile {
 
     private String firstName;
     private String lastName;
-    private Integer age;
+    private int age;
     private List<PlantProfile> plants = new ArrayList<>();
 
-    public Profile(String name, Integrer age){
+    public Profile(String name, int age){
         if(!validWateringDay){
             throw new IllegalargumentException("Invalid watering day");
         }
@@ -32,7 +32,7 @@ public class Profile {
     }
 
     public String getAge(){
-        return age;
+        return this.age;
     }
 
     public List<PlantProfile> getPlants(){
