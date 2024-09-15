@@ -6,22 +6,39 @@ import java.util.List;
 
 public class Profile {
 
-    private String name;
+    private String firstName;
+    private String lastName;
     private Integer age;
-    private String wateringDay;
     private List<PlantProfile> plants = new ArrayList<>();
-    private SavePlantTracker saver;
 
-
-    public Profile(String name, Integrer age, String wateringDay){
-
+    public Profile(String name, Integrer age){
+        if(!validWateringDay){
+            throw new IllegalargumentException("Invalid watering day");
+        }
+        if(!validateName){
+            throw new IllegalargumentException("Invalid name");
+        }
+        if(){
+            throw new IllegalargumentException("Invalid name");
+        }
     }
 
-    public boolean validWateringDay(String day){
-        List<String> validDays = Arrays.asList("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday");
-        return validDays.contains(day);
+    public String getFirstName(){
+        return firstName;
     }
 
-    
+    public String getLastName(){
+        return lastName;
+    }
+
+    public String getAge(){
+        return age;
+    }
+
+    public List<PlantProfile> getPlants(){
+        return new Arraylist<>(plants);
+    }
+
+
 
 }
