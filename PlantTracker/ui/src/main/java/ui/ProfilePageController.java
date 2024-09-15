@@ -16,10 +16,10 @@ public class ProfilePageController {
 
     private PlantTracker plant;
 
-    public ProfileController() {
+    public ProfilePageController() {
         plant = new PlantTracker();
     }
 
-    @FXML
-    private
+    // @FXML
+    // private
 }

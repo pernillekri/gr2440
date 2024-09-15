@@ -1,6 +1,7 @@
 package core.PlantTrackerStorage;
 
 import java.io.BufferedWriter;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 import core.Profile;
-import main.java.core.Plant;
+
 
 public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
@@ -22,7 +23,7 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   }
   
   @Override
-  public void saveProfile(Profile profile){
+  public void saveProfile(Profile profile) throws IOException{
 
     String firstName = profile.getFirstName();
     String lastName = profile.getLastName();
