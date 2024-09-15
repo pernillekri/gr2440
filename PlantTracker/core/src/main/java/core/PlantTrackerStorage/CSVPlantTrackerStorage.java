@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import core.Profile;
+import main.java.core.Plant;
+
 public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
   //data will be saved in the format:

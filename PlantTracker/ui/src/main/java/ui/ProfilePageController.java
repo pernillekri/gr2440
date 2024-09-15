@@ -12,13 +12,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Labeled;
 import javafx.scene.control.ListView;
 
-public class AppController {
+public class ProfilePageController {
 
     private PlantTracker plant;
 
-    public AppController() {
+    public ProfileController() {
         plant = new PlantTracker();
     }
+
+    @FXML
+    private
+
 
     
 }
