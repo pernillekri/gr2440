@@ -1,5 +1,5 @@
-module calc.ui {
-    requires calc.core;
+module plant_tracker.ui {
+    requires plant_tracker.core;
     requires javafx.controls;
     requires javafx.fxml;
 
