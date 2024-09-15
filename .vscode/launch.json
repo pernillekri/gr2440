@@ -26,10 +26,10 @@
             "type": "java",
             "name": "PlantTracker App",
             "request": "launch",
-            "mainClass": "calc.ui/ui.App",
+            "mainClass": "plant_tracker.ui/ui.App",
             "vmArgs": [
                 "--add-opens",
-                "calc.ui/ui=ALL-UNNAMED",
+                "plant_tracker.ui/ui=ALL-UNNAMED",
                 "--add-exports",
                 "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
             ],
