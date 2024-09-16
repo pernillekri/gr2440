@@ -23,6 +23,14 @@ public class Plant {
         return this.wateringDays;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
     public String getName() {
         return name;
     }
