@@ -8,13 +8,13 @@
             "type": "java",
             "name": "App",
             "request": "launch",
-            "mainClass": "plant_tracker.core/ui.App"
+            "mainClass": "plant_tracker.ui/ui.App"
         },
         {
             "type": "java",
             "name": "App",
             "request": "launch",
-            "mainClass": "ui.App"
+            "mainClass": "plant_tracker.ui/ui.App"
         },
         {
             "type": "java",

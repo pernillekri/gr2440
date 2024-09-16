@@ -15,7 +15,7 @@
             "name": "Launch modules-template - multi-module, multi-package ",
             "request": "launch",
             "mainClass": "plant_tacker.ui/ui.App",
-            "projectName": "modules-ui",
+            "projectName": "PlantTracker",
             "vmArgs": ["--add-opens", "plant_tracker.ui/ui=ALL-UNNAMED", "--add-exports", "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"]
 
         }

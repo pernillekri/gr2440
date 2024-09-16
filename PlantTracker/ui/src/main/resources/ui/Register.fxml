@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="223.0" style="-fx-background-color: #e6f0da;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jessicsl.calc.CalcController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="223.0" style="-fx-background-color: #e6f0da;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.RegisterController">
    <children>
       <Label layoutY="33.0" prefHeight="68.0" prefWidth="223.0" text="Start your growing journey with PlantTracker" textAlignment="CENTER" wrapText="true">
          <font>
@@ -24,8 +24,8 @@
             <DatePicker id="datefield" fx:id="birthdayPicker" layoutX="62.0" layoutY="56.0" prefHeight="25.0" prefWidth="141.0" promptText="Choose date" />
          </children>
       </Pane>
-      <Button fx:id="RegisterButton2" layoutX="83.0" layoutY="263.0" mnemonicParsing="false" onAction="#handleRegister" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
-      <Button fx:id="LogInButton2" disable="true" layoutX="88.0" layoutY="263.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
+      <Button fx:id="RegisterButton2" layoutX="83.0" layoutY="263.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
+      <Button fx:id="LogInButton2" disable="true" layoutX="88.0" layoutY="263.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
       <Button fx:id="LogInButton1" layoutX="118.0" layoutY="76.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
       <Button fx:id="RegisterButton1" layoutX="53.0" layoutY="76.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
       <Button fx:id="Back" layoutX="92.0" layoutY="299.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
