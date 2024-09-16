@@ -33,7 +33,7 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
    
     try(BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.CREATE, StandardOpenOption.APPEND)){
       
-      String line = String.format("%s %s, %s, %d, %s", firstName, lastName, age);
+      String line = String.format("%s %s, %s", firstName, lastName, age);
     }
 
   }
