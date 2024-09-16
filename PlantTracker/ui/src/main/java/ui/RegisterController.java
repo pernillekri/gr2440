@@ -13,34 +13,40 @@ public class RegisterController {
     private PlantTracker tracker;
 
     @FXML
-    Label Description;
+    private Label description, nameLabel, ageLabel;
 
     @FXML
-    DatePicker birthdayPicker;
+    private DatePicker birthdayPicker;
 
     @FXML
-    TextField nameTextField;
+    private TextField nameTextField;
 
     @FXML
-    Button RegisterButton1, RegisterButton2, LogInButton1, LogInButton2, Back;
+    private Button RegisterButton1, RegisterButton2, LogInButton1, LogInButton2, Back;
 
     @FXML
     void initialize() {
         tracker = new PlantTracker();
 
+        nameLabel.setVisible(false);
+        ageLabel.setVisible(false);
+
         RegisterButton1.setVisible(true);
-        RegisterButton1.setLayoutX(53);
-        RegisterButton1.setLayoutY(150);
+        RegisterButton1.setLayoutX(169);
+        RegisterButton1.setLayoutY(200);
 
         LogInButton1.setVisible(true);
-        LogInButton1.setLayoutX(118);
-        LogInButton1.setLayoutY(150);
+        LogInButton1.setLayoutX(111);
+        LogInButton1.setLayoutY(200);
 
         RegisterButton2.setVisible(false);
         LogInButton2.setVisible(false);
+
         Back.setVisible(false);
         birthdayPicker.setVisible(false);
         nameTextField.setVisible(false);
+
+        description.setVisible(false);
     }
 
     public void handleRegisterOption(){
@@ -52,7 +58,11 @@ public class RegisterController {
         nameTextField.setVisible(true);
         Back.setVisible(true);
 
+        nameLabel.setVisible(true);
+        ageLabel.setVisible(true);
+
         setDescription("Please make your profile");
+        description.setVisible(true);
     }
 
     public void handleLoginOption(){
@@ -63,7 +73,10 @@ public class RegisterController {
         nameTextField.setVisible(true);
         Back.setVisible(true);
 
+        nameLabel.setVisible(true);
+
         setDescription("Please Log in");
+        description.setVisible(true);
     }
 
     // public void handleRegister(){
@@ -79,7 +92,7 @@ public class RegisterController {
     }
 
     public void setDescription(String text){
-        Description.setText(text);
+        description.setText(text);
     }
 
 }
