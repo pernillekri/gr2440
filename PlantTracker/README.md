@@ -12,13 +12,23 @@ The app also includes a dedicated page for managing the logged-in user's plants.
 
 ## UI: how the app looks like
 ### Log in/register
-![alt text](image.png)
+![alt text](\ui\src\main\resources\image.png)
 Figure 1: When an user opens the app, they are met with the screen above. The user can choose wither they want to register into the app, or log into an existing profile.
 
-![alt text](image-1.png)
+![alt text](\ui\src\main\resources\image-1.png)
 Figure 2: If the user chooses to register for the first time, they are met with the screen above. Here, the user must fill out their name and age.
 
-![alt text](image-2.png)
+![alt text](\ui\src\main\resources\image-2.png)
 Figure 3: If the uses chooses to log in instead of registering, they only need to fill out their name.
 
 ### Home screen
+
+### List of plants
+
+### Profile
+
+![alt text](\ui\src\main\resources\image-3.png)
+Picture: [#] by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
+
+
+
