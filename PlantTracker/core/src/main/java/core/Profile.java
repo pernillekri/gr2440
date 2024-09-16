@@ -9,7 +9,7 @@ public class Profile {
     private String firstName;
     private String lastName;
     private int age;
-    private List<PlantProfile> plants = new ArrayList<>();
+    private List<Plant> plants = new ArrayList<>();
 
     //dummy values.
     private boolean validWateringDay = false;
@@ -41,7 +41,7 @@ public class Profile {
         return this.age;
     }
 
-    public List<PlantProfile> getPlants(){
+    public List<Plant> getPlants(){
         return new ArrayList<>(plants);
     }
 
