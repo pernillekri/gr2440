@@ -1,6 +1,7 @@
 package core;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Profile {
@@ -10,23 +11,73 @@ public class Profile {
     private int age;
     private List<Plant> plants = new ArrayList<>();
 
-    //dummy values.
-    private boolean validWateringDay = false;
-    private boolean validName = true;
-
     public Profile(String name, int age){
-        this.age = age;
 
-        // if(!validWateringDay){
-        //     throw new IllegalArgumentException("Invalid watering day");
-        // }
+        setAge(age);
+        setFirstName(name);
+        setLastName(name);
+    }
 
-        if(!validName){
-            throw new IllegalArgumentException("Invalid name");
+    //Set first name
+    public void setFirstName(String name) {
+        if (validateName(name)) {
+            this.firstName = name.split(" ")[0];
         }
-        // if(){
-        //     throw new IllegalargumentException("Invalid name");
-        // }
+    }
+
+    //Set last name
+    public void setLastName(String name) {
+        List<String> splitName = Arrays.asList(name.split(" "));
+
+        if (validateName(name)) {
+            if (splitName.size() == 2) {
+                this.lastName = name.split(" ")[0]; 
+            }
+    
+            this.lastName = name.split(" ")[1];
+        }
+    }
+
+    //Validate name
+    //Name can only consist of two names: first name and last name
+    //Can only consist of letters, not numbers
+    public boolean validateName(String name) {
+
+        boolean isValid = true;
+        List<String> splitName = Arrays.asList(name.split(" "));
+
+        if (splitName.size() > 2) {
+            isValid = false;
+        }
+
+        for (char c: name.toCharArray()) {
+            if (Character.isDigit(c)) {
+                isValid = false;
+                break;
+            }
+        }
+
+        return isValid;
+    }
+
+    //Check if other profile is the same as this
+    public boolean checkProfiles(Profile otherProfile) {
+        boolean isTheSame = false;
+
+        if (this.firstName == otherProfile.getFirstName() || this.lastName == otherProfile.getLastName()) {
+            isTheSame = true;
+        }
+
+        if (this.age == otherProfile.getAge()) {
+            isTheSame = true;
+        }
+
+        return isTheSame;
+    }
+
+    //set age
+    public void setAge(int age) {
+        this.age = age;
     }
 
     public String getFirstName(){
