@@ -1,7 +1,6 @@
 package core;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Profile {
@@ -13,14 +12,15 @@ public class Profile {
 
     //dummy values.
     private boolean validWateringDay = false;
-    private boolean validName = false;
+    private boolean validName = true;
 
     public Profile(String name, int age){
         this.age = age;
 
-        if(!validWateringDay){
-            throw new IllegalArgumentException("Invalid watering day");
-        }
+        // if(!validWateringDay){
+        //     throw new IllegalArgumentException("Invalid watering day");
+        // }
+
         if(!validName){
             throw new IllegalArgumentException("Invalid name");
         }

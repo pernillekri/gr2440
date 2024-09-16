@@ -16,14 +16,13 @@ import core.Profile;
 
 public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
-  // data will be saved in the format:
-  // ProfileName, PlantName,PlantAge, WateringDays (watering days separert med
-  // komma;)
   private final Path path;
 
   public CSVPlantTrackerStorage(Path path) {
     this.path = Objects.requireNonNull(path);
   }
+
+  // Storing profiles:
 
   @Override
   public void saveProfile(Profile profile) throws IOException {
@@ -40,10 +39,12 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     }
   }
 
+  //Loading profiles;
+
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     try (BufferedReader reader = Files.newBufferedReader(this.path)) {
       return reader.lines().map(line -> {
-        
+
         String[] parts = line.split(",");
         String firstName = parts[0];
         String lastName = parts[1];
@@ -53,17 +54,52 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
         return new Profile(wholeName, age);
       }).collect(Collectors.toCollection(ArrayList::new)); // samler alle guesses i en ny liste. Denne listen er
-                                                           // spillets totalgame guesses.
+                                                       // spillets totalgame guesses.
     }
   }
 
+  @Override
   public void changeProfile(Profile profile, String newName) {
-    // TODO:
 
+    List<Profile> allProfiles = loadAllProfiles();
+
+    String[] nameParts = newName.split(" ");
+    String newFirstName = nameParts[0];
+    String newLastName = nameParts[1];
+
+    for(Profile p : allProfiles){
+      if(p.equalsProfile(profile)){
+        p.setFirstName(newFirstName);
+        p.setLastName(newLastName);
+      }
+    }
+    saveAllProfiles(allProfiles);
   }
 
+  @Override
   public void changeProfile(Profile profile, int newAge) {
-    // TODO:
+    
+    List<Profile> allProfiles = loadAllProfiles();
+
+    for(Profile p : allProfiles){
+      if(p.equalsProfile(profile)){
+        p.setAge(newAge);
+      }
+    }
+    saveAllProfiles(allProfiles);
+  }
+
+  //Helper method:
+  private void saveAllProfiles(List<Profile> profiles)throws IOException{
+
+    try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.CREATE,
+        StandardOpenOption.TRUNCATE_EXISTING)) {
+          for(Profile profile : profiles){
+            String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
+            writer.write(line);
+            writer.newLine();
+          }   
+    }
 
   }
 

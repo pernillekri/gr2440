@@ -8,12 +8,9 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-
-
 public class RegisterController {
     
     private PlantTracker tracker;
-
 
     @FXML
     Label Description;
@@ -29,6 +26,8 @@ public class RegisterController {
 
     @FXML
     void initialize() {
+        tracker = new PlantTracker();
+
         RegisterButton1.setVisible(true);
         RegisterButton1.setLayoutX(53);
         RegisterButton1.setLayoutY(150);
@@ -76,12 +75,11 @@ public class RegisterController {
     // }
 
     public void handleBack(){
-        
+        initialize();
     }
 
     public void setDescription(String text){
         Description.setText(text);
     }
-
 
 }
