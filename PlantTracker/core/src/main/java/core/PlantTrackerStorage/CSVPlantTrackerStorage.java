@@ -111,8 +111,9 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
   //Helper method:
   private void saveAllProfiles(List<Profile> profiles)throws IOException{
+    createFileIfNotExists();
 
-    try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.CREATE,
+    try (BufferedWriter writer = Files.newBufferedWriter(this.path,
         StandardOpenOption.TRUNCATE_EXISTING)) {
           for(Profile profile : profiles){
             String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
