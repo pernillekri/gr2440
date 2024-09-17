@@ -21,23 +21,22 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   private Path path;
 
   public CSVPlantTrackerStorage() {
-    // this.qpath = Objects.requireNonNull(path);
+    // this.path = Objects.requireNonNull(path);
     this.directoryPath = "/core/src/main/java/core/PlantTrackerStorage";
     this.filename = "Profiles.csv";
     this.path = getPath();
   }
 
-  public Path getPath(){
+  public Path getPath() {
     return Paths.get(directoryPath, filename);
   }
 
   public void createFileIfNotExists() throws IOException {
     Files.createDirectories(path.getParent());
-    if(!Files.exists(path)){
+    if (!Files.exists(path)) {
       Files.createFile(path);
     }
   }
-
 
   // Storing profiles:
 
@@ -57,7 +56,7 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     }
   }
 
-  //Loading profiles;
+  // Loading profiles;
 
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
@@ -80,18 +79,16 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
           return new Profile(wholeName, age);
         } catch (NumberFormatException e) {
-          return null; //for empty lines
+          return null;
         }
 
-        
       }).filter(profile -> profile != null)
-        .collect(Collectors.toCollection(ArrayList::new)); // samler alle guesses i en ny liste. Denne listen er
-                                                       // spillets totalgame guesses.
+          .collect(Collectors.toCollection(ArrayList::new));
     }
   }
 
   @Override
-  public void changeProfile(Profile profile, String newName) throws IOException{
+  public void changeProfile(Profile profile, String newName) throws IOException {
 
     List<Profile> allProfiles = loadAllProfiles();
 
@@ -99,8 +96,8 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     String newFirstName = nameParts[0];
     String newLastName = nameParts[1];
 
-    for(Profile p : allProfiles){
-      if(p.equalsProfile(profile)){
+    for (Profile p : allProfiles) {
+      if (p.equalsProfile(profile)) {
         p.setFirstName(newFirstName);
         p.setLastName(newLastName);
       }
@@ -110,38 +107,39 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
   @Override
   public void changeProfile(Profile profile, int newAge) throws IOException {
-    
+
     List<Profile> allProfiles = loadAllProfiles();
 
-    for(Profile p : allProfiles){
-      if(p.equalsProfile(profile)){
+    for (Profile p : allProfiles) {
+      if (p.equalsProfile(profile)) {
         p.setAge(newAge);
       }
     }
     saveAllProfiles(allProfiles);
   }
 
-  //Helper method:
-  private void saveAllProfiles(List<Profile> profiles)throws IOException{
+  // Helper method:
+  private void saveAllProfiles(List<Profile> profiles) throws IOException {
     createFileIfNotExists();
 
     try (BufferedWriter writer = Files.newBufferedWriter(this.path,
         StandardOpenOption.TRUNCATE_EXISTING)) {
-          for(Profile profile : profiles){
-            String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
-            writer.write(line);
-            writer.newLine();
-          }   
+      for (Profile profile : profiles) {
+        String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
+        writer.write(line);
+        writer.newLine();
+      }
     }
 
   }
-  //METHOD CREATED FOR TESTING!!
+  // METHOD CREATED FOR TESTING!!
   // public void clearFile() throws IOException{
-  //   createFileIfNotExists(); 
+  // createFileIfNotExists();
 
-  //   try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.TRUNCATE_EXISTING)) {
-        
-  //   }
+  // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
+  // StandardOpenOption.TRUNCATE_EXISTING)) {
+
+  // }
   // }
 
 }
