@@ -11,7 +11,9 @@ On the app's homepage, the user receives a weekly overview of which plants need 
 The app also includes a dedicated page for managing the logged-in user's plants. Here, a complete list of all registered plants is displayed. Users can click on each plant to modify information, including watering days, age, name, or to add notes about the plant.
 
 ## UI: how the app looks like
+
 ### Log in/register
+
 ![alt text](\ui\src\main\resources\image.png)
 Figure 1: When an user opens the app, they are met with the screen above. The user can choose wither they want to register into the app, or log into an existing profile.
 
@@ -30,5 +32,9 @@ Figure 3: If the uses chooses to log in instead of registering, they only need t
 ![alt text](\ui\src\main\resources\image-3.png)
 Picture: [#] by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
 
+## User Stories
 
+**User Story 1:**
+As a user, I want to log into the app and save information specific to my profile.
 
+Note: *Additional user stories will be created as the app's development progresses*
