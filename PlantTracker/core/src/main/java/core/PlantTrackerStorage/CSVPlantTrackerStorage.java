@@ -5,33 +5,51 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 import core.Profile;
 
 public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
-  private final Path path;
+  // private final Path path;
+  private String directoryPath;
+  private String filename;
+  private Path path;
 
-  public CSVPlantTrackerStorage(Path path) {
-    this.path = Objects.requireNonNull(path);
+  public CSVPlantTrackerStorage() {
+    // this.qpath = Objects.requireNonNull(path);
+    this.directoryPath = "/core/src/main/java/core/PlantTrackerStorage";
+    this.filename = "Profiles.csv";
+    this.path = getPath();
   }
+
+  public Path getPath(){
+    return Paths.get(directoryPath, filename);
+  }
+
+  public void createFileIfNotExists() throws IOException {
+    Files.createDirectories(path.getParent());
+    if(!Files.exists(path)){
+      Files.createFile(path);
+    }
+  }
+
 
   // Storing profiles:
 
   @Override
   public void saveProfile(Profile profile) throws IOException {
+    createFileIfNotExists();
 
     String firstName = profile.getFirstName();
     String lastName = profile.getLastName();
     int age = profile.getAge();
 
-    try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.CREATE,
+    try (BufferedWriter writer = Files.newBufferedWriter(this.path,
         StandardOpenOption.APPEND)) {
       String line = String.format("%s %s, %s", firstName, lastName, age);
       writer.write(line);
@@ -42,6 +60,8 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   //Loading profiles;
 
   public ArrayList<Profile> loadAllProfiles() throws IOException {
+    createFileIfNotExists();
+
     try (BufferedReader reader = Files.newBufferedReader(this.path)) {
       return reader.lines().map(line -> {
 
@@ -59,7 +79,7 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   }
 
   @Override
-  public void changeProfile(Profile profile, String newName) {
+  public void changeProfile(Profile profile, String newName) throws IOException{
 
     List<Profile> allProfiles = loadAllProfiles();
 
@@ -77,7 +97,7 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   }
 
   @Override
-  public void changeProfile(Profile profile, int newAge) {
+  public void changeProfile(Profile profile, int newAge) throws IOException {
     
     List<Profile> allProfiles = loadAllProfiles();
 

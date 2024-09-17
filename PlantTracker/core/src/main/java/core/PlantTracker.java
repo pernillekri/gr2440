@@ -15,14 +15,14 @@ public class PlantTracker {
 
     
     public PlantTracker(){
-        Path filePath = Path.of("PlantTrackerStorage/data.csv");
-        storageWorker = new CSVPlantTrackerStorage(filePath);
+        storageWorker = new CSVPlantTrackerStorage();
         
         try{
         profiles = storageWorker.loadAllProfiles();
         }
         catch (IOException e){
             e.getStackTrace();
+            System.out.println("Profiles not loaded");
         }
     }
 
@@ -40,14 +40,28 @@ public class PlantTracker {
     }
 
     public void changeProfileName(String name){
-        storageWorker.changeProfile(currentProfile, name);
-        //change name in Profile.java
+        try {
+            //change name in Profile.java
+            storageWorker.changeProfile(currentProfile, name);
+        } catch (IOException e) {
+            e.getStackTrace();
+            System.out.println("failed to change profileName.");
+        }
+        
+        
     }
 
     public void changeProfileAge(Integer age){
-        storageWorker.changeProfile(currentProfile, age);
         //TODO
         //change age in Profile object
+        try {
+            //change name in Profile.java
+            storageWorker.changeProfile(currentProfile, age);
+        } catch (Exception e) {
+            e.getStackTrace();
+            System.out.println("failed to change profile age");
+        }
+        
     }
 
     public void profileNameExists(){
