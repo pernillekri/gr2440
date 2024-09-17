@@ -61,7 +61,7 @@ public class Profile {
     }
 
     //Check if other profile is the same as this
-    public boolean checkProfiles(Profile otherProfile) {
+    public boolean equalsProfile(Profile otherProfile) {
         boolean isTheSame = false;
 
         if (this.firstName == otherProfile.getFirstName() || this.lastName == otherProfile.getLastName()) {
