@@ -47,11 +47,11 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
     String firstName = profile.getFirstName();
     String lastName = profile.getLastName();
-    int age = profile.getAge();
+    String age = Integer.toString(profile.getAge());
 
     try (BufferedWriter writer = Files.newBufferedWriter(this.path,
         StandardOpenOption.APPEND)) {
-      String line = String.format("%s %s, %s", firstName, lastName, age);
+      String line = firstName + "," + lastName + "," + age;
       writer.write(line);
       writer.newLine();
     }
@@ -64,16 +64,28 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
     try (BufferedReader reader = Files.newBufferedReader(this.path)) {
       return reader.lines().map(line -> {
-
         String[] parts = line.split(",");
-        String firstName = parts[0];
-        String lastName = parts[1];
-        int age = Integer.parseInt(parts[2].trim());
 
-        String wholeName = firstName + " " + lastName;
+        if (parts.length != 3) {
+          System.err.println("Invalid line format: " + line);
+          return null; // Return null for invalid lines
+        }
 
-        return new Profile(wholeName, age);
-      }).collect(Collectors.toCollection(ArrayList::new)); // samler alle guesses i en ny liste. Denne listen er
+        try {
+          String firstName = parts[0];
+          String lastName = parts[1];
+          int age = Integer.parseInt(parts[2].trim());
+
+          String wholeName = firstName + " " + lastName;
+
+          return new Profile(wholeName, age);
+        } catch (NumberFormatException e) {
+          return null; //for empty lines
+        }
+
+        
+      }).filter(profile -> profile != null)
+        .collect(Collectors.toCollection(ArrayList::new)); // samler alle guesses i en ny liste. Denne listen er
                                                        // spillets totalgame guesses.
     }
   }
@@ -123,5 +135,13 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     }
 
   }
+  //METHOD CREATED FOR TESTING!!
+  // public void clearFile() throws IOException{
+  //   createFileIfNotExists(); 
+
+  //   try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.TRUNCATE_EXISTING)) {
+        
+  //   }
+  // }
 
 }
