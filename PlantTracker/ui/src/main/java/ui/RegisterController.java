@@ -2,13 +2,14 @@ package ui;
 
 
 import core.PlantTracker;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class RegisterController {
+public class RegisterController extends SceneController{
     
     private PlantTracker tracker;
 
@@ -79,13 +80,20 @@ public class RegisterController {
         description.setVisible(true);
     }
 
-    // public void handleRegister(){
-    //     tracker.handleReg(nameTextField.getText(), birthdayPicker.getValue());
-    // }
+    public void handleRegister(ActionEvent event){
+        tracker.saveProfile(nameTextField.getText(), birthdayPicker.getValue());
+        try {
+            switchToScene(event, "HomePage.fxml");
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        
+    }
 
     // public void handleLogin(){
     //     tracker.handleLogin(nameTextField.getText());
     // }
+    
 
     public void handleBack(){
         initialize();
