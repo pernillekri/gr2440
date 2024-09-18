@@ -1,7 +1,6 @@
 package core;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,14 +14,14 @@ public class PlantTracker {
 
     
     public PlantTracker(){
-        Path filePath = Path.of("PlantTrackerStorage/data.csv");
-        storageWorker = new CSVPlantTrackerStorage(filePath);
+        storageWorker = new CSVPlantTrackerStorage();
         
         try{
         profiles = storageWorker.loadAllProfiles();
         }
         catch (IOException e){
             e.getStackTrace();
+            System.out.println("Profiles not loaded");
         }
     }
 
@@ -40,14 +39,28 @@ public class PlantTracker {
     }
 
     public void changeProfileName(String name){
-        storageWorker.changeProfile(currentProfile, name);
-        //change name in Profile.java
+        try {
+            //change name in Profile.java
+            storageWorker.changeProfile(currentProfile, name);
+        } catch (IOException e) {
+            e.getStackTrace();
+            System.out.println("failed to change profileName.");
+        }
+        
+        
     }
 
     public void changeProfileAge(Integer age){
-        storageWorker.changeProfile(currentProfile, age);
         //TODO
         //change age in Profile object
+        try {
+            //change name in Profile.java
+            storageWorker.changeProfile(currentProfile, age);
+        } catch (Exception e) {
+            e.getStackTrace();
+            System.out.println("failed to change profile age");
+        }
+        
     }
 
     public void profileNameExists(){
@@ -61,8 +74,25 @@ public class PlantTracker {
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
         
-        tracker.saveProfile("Jessica Liu",21);
+        // tracker.saveProfile("Jessica Liu",21);
+        // tracker.saveProfile("Emma Ruhcheva",20);
+        // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());
+
+        try {
+            System.out.println(tracker.storageWorker.loadAllProfiles());
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error");
+        }
+       
+        ///METHOD CREATED FOR TESTING!!
+        // try {
+        //     tracker.storageWorker.clearFile();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        //     System.out.println("Error");
+        // }
     }
 
 }

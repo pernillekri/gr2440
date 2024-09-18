@@ -14,11 +14,11 @@ public interface PlantTrackerStorage {
 
     
 
-    void changeProfile(Profile profile, String newName);
+    void changeProfile(Profile profile, String newName) throws IOException;
 
 
     
-    void changeProfile(Profile profile, int newAge);
+    void changeProfile(Profile profile, int newAge) throws IOException;
 
 
 }
