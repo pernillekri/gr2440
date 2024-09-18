@@ -54,7 +54,6 @@ public class RegisterController extends SceneController{
 
         description.setVisible(false);
 
-
     }
 
     public void handleRegisterOption(){

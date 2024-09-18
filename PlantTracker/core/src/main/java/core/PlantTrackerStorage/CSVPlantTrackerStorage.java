@@ -86,6 +86,8 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
     }
   }
 
+  //NOTE: the change profile methods have not been implemented in the ui yet.
+
   @Override
   public void changeProfile(Profile profile, String newName) throws IOException {
 

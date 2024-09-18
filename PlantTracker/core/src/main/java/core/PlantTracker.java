@@ -80,6 +80,7 @@ public class PlantTracker {
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());
 
+
         try {
             System.out.println(tracker.storageWorker.loadAllProfiles());
         } catch (IOException e) {

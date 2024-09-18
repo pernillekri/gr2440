@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PlantTracker",
+            "request": "launch",
+            "mainClass": "plant_tracker.core/core.PlantTracker",
+            "projectName": "core"
+        },
+        {
+            "type": "java",
             "name": "CSVPlantTrackerStorage",
             "request": "launch",
             "mainClass": "plant_tracker.core/core.PlantTrackerStorage.CSVPlantTrackerStorage",
