@@ -1,6 +1,6 @@
 # PlantTracker 
 
-This project is an application that helps the user keep track of plants and watering times, developed in Java, using JavaFX for the user interface.
+This project is an application that helps the user keep track of plants and watering times, developed in Java 17, using JavaFX for the user interface.
 
 ## Project Structure 
 The project is divided into two main modules: 
@@ -29,10 +29,13 @@ The resources folder ("resources") contains FXML files for the user interface:
 - "Register.fxml": The interface for the register page. 
 
 ### Build System 
-The project uses Maven as the build system, with a "pom.xml" file that defines dependencies and build steps. 
+The project uses Maven 3.9.9 as the build system, with a "pom.xml" file that defines dependencies and build steps. 
 
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
+
+## Open in eclipse che
+Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/dashboard/#/load-factory?policies.create=perclick&url=https%3A%2F%2Fgitlab.stud.idi.ntnu.no%2Fit1901%2Fgroups-2024%2Fgr2440%2Fgr2440
 
 ## Run the project
 All projects can be tried out by cd-ing into the corresponding folder and using `mvn`:
