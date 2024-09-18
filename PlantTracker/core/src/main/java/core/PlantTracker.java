@@ -63,8 +63,9 @@ public class PlantTracker {
         
     }
 
-    public void profileNameExists(){
-        
+    public boolean profileExists(String name, Integer age){
+        Profile potentialProfile = new Profile(name, age);
+        return this.profiles.stream().anyMatch(s -> potentialProfile.equalsProfile(s));
     }
 
     public List<Profile> getProfiles(){

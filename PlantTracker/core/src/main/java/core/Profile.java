@@ -12,7 +12,6 @@ public class Profile {
     private List<Plant> plants = new ArrayList<>();
 
     public Profile(String name, int age){
-
         setAge(age);
         setFirstName(name);
         setLastName(name);
