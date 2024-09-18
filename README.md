@@ -9,7 +9,7 @@ The project is divided into two main modules:
 
 ### "core" 
 This is the core of the project and contains the following files and classes: 
-- "PlantTrackerStorage": The storage system for plants. 
+- "PlantTrackerStorage": The storage system for user profiles. 
 - "PlantTracker": The main class for the plant tracker. 
 - "Plant": Plant class containing name, type, age, and watering days. 
 - "Profile": Profile class containing name, age, and a list of plants. 
