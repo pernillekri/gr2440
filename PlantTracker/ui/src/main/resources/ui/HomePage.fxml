@@ -30,7 +30,7 @@
                   </Pane>
                   <Pane layoutX="104.0" layoutY="42.0" prefHeight="39.0" prefWidth="127.0" style="-fx-background-radius: 50; -fx-background-color: #d4e3ca;">
                      <children>
-                        <Button layoutX="58.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Coming" />
+                        <Button layoutX="58.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Upcoming" />
                         <Button layoutX="8.0" layoutY="6.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #3c5c3a80;" text="Today" />
                      </children>
                   </Pane>
