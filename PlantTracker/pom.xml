@@ -58,6 +58,6 @@
 
     <modules>
         <module>core</module>
-        <module>plant_tracker.ui</module>
+        <module>ui</module>
     </modules>
 </project>
