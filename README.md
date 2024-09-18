@@ -4,7 +4,7 @@ This project is an application that helps the user keep track of plants and wate
 
 ## Project Structure 
 The project is divided into two main modules: 
-- **core**: Contains the core functionality and logic of the application. 
+- **core**: Contains the core functionality and logic of the application. Contains the code for the project. 
 - **ui**: Contains the user interface and controllers. 
 
 ### "core" 
