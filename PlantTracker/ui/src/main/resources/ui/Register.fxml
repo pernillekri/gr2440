@@ -15,7 +15,7 @@
          </font>
       </Label>
       <Label fx:id="description" layoutX="120.0" layoutY="139.0" text="Make your profile" />
-      <Button fx:id="RegisterButton2" layoutX="131.0" layoutY="263.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
+      <Button fx:id="RegisterButton2" layoutX="131.0" layoutY="263.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" onAction="#handleRegister"/>
       <Button fx:id="LogInButton2" disable="true" layoutX="135.0" layoutY="263.0" mnemonicParsing="false" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
       <Button fx:id="Back" layoutX="139.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
       <Label fx:id="nameLabel" layoutX="47.0" layoutY="180.0" text="Name" />
