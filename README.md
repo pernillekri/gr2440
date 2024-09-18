@@ -1,13 +1,40 @@
+# PlantTracker 
 
-Read me fil:
+This project is an application that helps the user keep track of plants and watering times, developed in Java, using JavaFX for the user interface.
 
-//TODO:
+## Project Structure 
+The project is divided into two main modules: 
+- **core**: Contains the core functionality and logic of the application. 
+- **ui**: Contains the user interface and controllers. 
 
+### "core" 
+This is the core of the project and contains the following files and classes: 
+- "PlantTrackerStorage": The storage system for plants. 
+- "PlantTracker": The main class for the plant tracker. 
+- "Plant": Plant class containing name, type, age, and watering days. 
+- "Profile": Profile class containing name, age, and a list of plants. 
+- "module-info.java": Module definition for the core component. 
 
+### "ui"
+This is the user interface for the project and includes: 
+- "App.java": The main entry point for the user interface. 
+- "ProfilePageController.java": Controller for profile viewing. 
+- "RegisterController.java": Controller for the registration function of the app. 
 
+### Resources 
+The resources folder ("resources") contains FXML files for the user interface: 
+- "ProfilePage.fxml": The interface for the profile page. 
+- "HomePage.fxml": The interface for the home page. 
+- "PlantPage.fxml": The interface for the plant page. 
+- "Register.fxml": The interface for the register page. 
 
+### Build System 
+The project uses Maven as the build system, with a "pom.xml" file that defines dependencies and build steps. 
 
+## Testing 
+The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
 
+## Run the project
 All projects can be tried out by cd-ing into the corresponding folder and using `mvn`:
 
 - compile with `mvn compile` (after `cd javafx-template` of course)
