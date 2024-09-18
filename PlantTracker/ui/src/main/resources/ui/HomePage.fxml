@@ -1,16 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
    <center>
       <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="548.0" prefWidth="335.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
+               <children>
+                  <Pane layoutX="24.0" layoutY="148.0" prefHeight="130.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
+                     <children>
+                        <Label layoutX="27.0" layoutY="19.0" text="Tasks of the day">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <Pane layoutX="27.0" layoutY="52.0" prefHeight="42.0" prefWidth="222.0">
+                           <children>
+                              <Label layoutY="12.0" text="Water Billy" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="104.0" layoutY="42.0" prefHeight="39.0" prefWidth="127.0" style="-fx-background-radius: 50; -fx-background-color: #d4e3ca;">
+                     <children>
+                        <Button layoutX="58.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Coming" />
+                        <Button layoutX="8.0" layoutY="6.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #3c5c3a80;" text="Today" />
+                     </children>
+                  </Pane>
+               </children></AnchorPane>
         </content>
       </ScrollPane>
    </center>
