@@ -25,16 +25,29 @@ Figure 3: If the uses chooses to log in instead of registering, they only need t
 
 ### Home screen
 
-### List of plants
+![alt text](\ui\src\main\resources\HomeScreen.png)
+Figure 4: The current appearance of the home screen is shown here. Each day, the user sees the tasks for that day, including which plants need watering.
 
 ### Profile
 
 ![alt text](\ui\src\main\resources\image-3.png)
-Picture: [#] by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
+Figure 5: by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
 
 ## User Stories
 
 **User Story 1:**
 As a user, I want to log into the app and save information specific to my profile.
 
-Note: *Additional user stories will be created as the app's development progresses*
+**User Story 2:**
+As a user, I want to add plants to my plant inventory, including details such as their name, age, and watering schedule.
+
+**User Story 3:**
+As a user, I want to have an overview of all my plants and see the specific days they need to be watered.
+
+**User Story 3:**
+As a user, I want to be able to change my profile's details, such as the profile name and my age.
+
+**User Story 4:**
+As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory.
+
+**Note:** *Additional user stories or pages (such as an overview of all owned plants) will be added as the app's development progresses*
