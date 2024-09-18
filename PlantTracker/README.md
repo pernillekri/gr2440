@@ -4,9 +4,9 @@
 
 ## Functionality
 
-PlantTracker offers registration and login for multiple users. Upon logging in, each user can create their own plant collection and set watering days for each plant. The login process is straightforward, requiring only the user's name for registration.
+PlantTracker offers registration and login for multiple users. Upon logging in, each user can create their own plant collection and set watering days for each plant. The login process is straightforward, requiring only the user's name and age for registration.
 
-On the app's homepage, the user receives a weekly overview of which plants need watering, day by day. The week is clearly labeled with a week number, and the overview updates automatically when a new week begins. Users also have the option to add new plants to their collection by clicking the "+" icon in the navigation bar on the page.
+On the app's homepage, the user receives a daily overview of which plants need watering, day by day. The week is clearly labeled with a week number, and the overview updates automatically when a new week begins. Users also have the option to add new plants to their collection by clicking a "+" icon in the navigation bar on the page.
 
 The app also includes a dedicated page for managing the logged-in user's plants. Here, a complete list of all registered plants is displayed. Users can click on each plant to modify information, including watering days, age, name, or to add notes about the plant.
 
@@ -50,4 +50,9 @@ As a user, I want to be able to change my profile's details, such as the profile
 **User Story 4:**
 As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory.
 
-**Note:** *Additional user stories or pages (such as an overview of all owned plants) will be added as the app's development progresses*
+**Notes:**
+*Link to Eclipse Che, Java version and build: Maven version is referred in the outermost READ.ME file*
+
+*Additional user stories or pages (such as an overview of all owned plants) will be added as the app's development progresses*
+
+*The "+" icon to add more plants to the users inventory is not yet implemented, hence no picture is attached*

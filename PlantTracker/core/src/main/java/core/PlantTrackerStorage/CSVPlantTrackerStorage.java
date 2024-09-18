@@ -39,7 +39,6 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   }
 
   // Storing profiles:
-
   @Override
   public void saveProfile(Profile profile) throws IOException {
     createFileIfNotExists();
@@ -66,8 +65,8 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
         String[] parts = line.split(",");
 
         if (parts.length != 3) {
-          System.err.println("Invalid line format: " + line);
-          return null; // Return null for invalid lines
+          System.err.println("Invalid line format: " + line); // for debugging
+          return null;
         }
 
         try {
@@ -136,7 +135,8 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
   // public void clearFile() throws IOException{
   // createFileIfNotExists();
 
-  // try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.TRUNCATE_EXISTING)) {
-  //    }
+  // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
+  // StandardOpenOption.TRUNCATE_EXISTING)) {
+  // }
   // }
 }
