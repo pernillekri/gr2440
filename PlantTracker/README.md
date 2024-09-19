@@ -36,7 +36,7 @@ Figure 5: by opening your own profile, the user is able to change their name and
 ## User Stories
 
 **User Story 1:**
-As a user, I want to log into the app and save information specific to my profile.
+As a user, I want to be able to log onto the app and view my homescreen. When I register a profile, my information (name and age) should be saved.
 
 **User Story 2:**
 As a user, I want to add plants to my plant inventory, including details such as their name, age, and watering schedule.

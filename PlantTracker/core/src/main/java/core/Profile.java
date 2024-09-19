@@ -30,10 +30,8 @@ public class Profile {
 
         if (validateName(name)) {
             if (splitName.size() == 2) {
-                this.lastName = name.split(" ")[0]; 
+                this.lastName = splitName.get(1);
             }
-    
-            this.lastName = name.split(" ")[1];
         }
     }
 
@@ -55,7 +53,6 @@ public class Profile {
                 break;
             }
         }
-
         return isValid;
     }
 
@@ -63,7 +60,7 @@ public class Profile {
     public boolean equalsProfile(Profile otherProfile) {
         boolean isTheSame = false;
 
-        if (this.firstName == otherProfile.getFirstName() || this.lastName == otherProfile.getLastName()) {
+        if (this.firstName == otherProfile.getFirstName() && this.lastName == otherProfile.getLastName()) {
             isTheSame = true;
         }
 
@@ -95,4 +92,15 @@ public class Profile {
         return new ArrayList<>(plants);
     }
 
+    public boolean nameIsEqual(String name){
+        String firstName = name.split(" ")[0];
+        String lastName = name.split(" ")[1];
+        return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
+    }
+
+    public boolean nameIsEqual(Profile p){
+        String firstName = p.getFirstName();
+        String lastName = p.getLastName();
+        return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
+    }
 }

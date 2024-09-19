@@ -1,6 +1,7 @@
 package core;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class PlantTracker {
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
         profiles.add(newP);
-        
+        currentProfile=newP;
         try{
             storageWorker.saveProfile(newP);
             }
@@ -37,6 +38,7 @@ public class PlantTracker {
                 System.out.println("failed to save profile");
             }
     }
+    
 
     public void changeProfileName(String name){
         try {
@@ -49,10 +51,44 @@ public class PlantTracker {
         
         
     }
+    
+     public int calculateAge(LocalDate dateOfBirth) {
+        LocalDate today = LocalDate.now();
+
+        int birthYear = dateOfBirth.getYear();
+        int birthMonth = dateOfBirth.getMonthValue();
+        int birthDay = dateOfBirth.getDayOfMonth();
+
+        int currentYear = today.getYear();
+        int currentMonth = today.getMonthValue();
+        int currentDay = today.getDayOfMonth();
+        
+        
+        if (currentYear - birthYear < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth == 0 && currentDay - birthDay < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        }
+
+        int age = currentYear - birthYear;
+
+        if (currentMonth < birthMonth) {
+            age--;
+        } else if (currentMonth == birthMonth) {
+            if (currentDay < birthDay) {
+                age--;
+            }
+        }
+
+        return age;
+    }
 
     public void changeProfileAge(Integer age){
         //TODO
         //change age in Profile object
+        currentProfile.setAge(age);
         try {
             //change name in Profile.java
             storageWorker.changeProfile(currentProfile, age);
@@ -60,16 +96,58 @@ public class PlantTracker {
             e.getStackTrace();
             System.out.println("failed to change profile age");
         }
-        
     }
 
     public boolean profileExists(String name, Integer age){
         Profile potentialProfile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> potentialProfile.equalsProfile(s));
+        return this.profiles.stream().anyMatch(s -> potentialProfile.nameIsEqual(s));
     }
+
 
     public List<Profile> getProfiles(){
         return profiles;
+    }
+
+    public void handleLogin(String string){
+        if(!nameIsValid(string)){
+            throw new IllegalArgumentException("invalid name");
+        }
+        boolean found = false;
+        for(Profile p : profiles){
+            if (p.nameIsEqual(string)){
+                found=true;
+                currentProfile=p;
+            }
+        }
+        if(!found){
+            throw new IllegalArgumentException("User not found");
+        }
+        System.out.println("hello" + currentProfile.getFirstName());
+    }
+
+    
+    public void handleRegister(String name, int age){
+        if(!nameIsValid(name)){
+            throw new IllegalArgumentException("invalid name");
+        }
+        if(profileExists(name, age)){
+            throw new IllegalArgumentException("name already exists");
+        }
+        saveProfile(name, age);
+        System.out.println(currentProfile.getFirstName());
+    }
+
+    public boolean nameIsValid(String name) {
+        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
+
+        if(!name.matches(regex)){
+            return false;
+        }
+        return true;
+    }
+
+    public Profile getCurrentProfile(){
+        return currentProfile;
     }
 
     public static void main(String[] args){

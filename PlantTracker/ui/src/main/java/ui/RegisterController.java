@@ -2,7 +2,6 @@ package ui;
 
 
 import java.io.IOException;
-import java.time.LocalDate;
 
 import core.PlantTracker;
 import javafx.event.ActionEvent;
@@ -87,18 +86,10 @@ public class RegisterController extends SceneController{
     }
 
     public void handleRegister(ActionEvent event){
-        int age;
-        String name;
-
         try {
-            age = calculateAge();
-            name = prosessName();
-
-            if (!tracker.profileExists(nameTextField.getText(), age)) {
-                tracker.saveProfile(name, age);
-            }
+            int age = tracker.calculateAge(birthdayPicker.getValue());
+            tracker.handleRegister(nameTextField.getText(), age);
             switchToScene(event, "HomePage.fxml");
-
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
@@ -106,57 +97,20 @@ public class RegisterController extends SceneController{
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-        
     }
 
-    public void handleLogin(){
-        //tracker.handleLogin(nameTextField.getText());
-    }
-
-    public String prosessName() {
-        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
-
-        if (!nameTextField.getText().matches(regex)) {
-            throw new IllegalArgumentException("Invalid name");
+    public void handleLogin(ActionEvent event){
+        try{
+            tracker.handleLogin(nameTextField.getText());
+            switchToScene(event, "HomePage.fxml");
         }
-
-        return nameTextField.getText();
-    }
-
-    
-    
-    public int calculateAge() {
-        LocalDate dateOfBirth = birthdayPicker.getValue();
-        LocalDate today = LocalDate.now();        
-
-        int birthYear = dateOfBirth.getYear();
-        int birthMonth = dateOfBirth.getMonthValue();
-        int birthDay = dateOfBirth.getDayOfMonth();
-
-        int currentYear = today.getYear();
-        int currentMonth = today.getMonthValue();
-        int currentDay = today.getDayOfMonth();
-        
-        
-        if (currentYear - birthYear < 0) {
-            throw new IllegalArgumentException("Invalid date");
-        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
-            throw new IllegalArgumentException("Invalid date");
-        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth == 0 && currentDay - birthDay < 0) {
-            throw new IllegalArgumentException("Invalid date");
+        catch (IllegalArgumentException iae) {
+            errorMessageLabel.setText(iae.getLocalizedMessage());
+            errorMessageLabel.setVisible(true);
         }
-
-        int age = currentYear - birthYear;
-
-        if (currentMonth < birthMonth) {
-            age--;
-        } else if (currentMonth == birthMonth) {
-            if (currentDay < birthDay) {
-                age--;
-            }
+        catch (IOException ioe) {
+            ioe.printStackTrace();
         }
-
-        return age;
     }
 
     public void handleBack(){
