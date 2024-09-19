@@ -53,6 +53,9 @@ public class PlantTracker {
     }
     
      public int calculateAge(LocalDate dateOfBirth) {
+        if(dateOfBirth==null){
+            throw new IllegalArgumentException("please choose a date");
+        }
         LocalDate today = LocalDate.now();
 
         int birthYear = dateOfBirth.getYear();
