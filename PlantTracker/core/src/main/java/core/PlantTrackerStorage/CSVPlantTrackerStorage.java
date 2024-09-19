@@ -134,11 +134,11 @@ public class CSVPlantTrackerStorage implements PlantTrackerStorage {
 
   }
   // METHOD CREATED FOR TESTING!!
-  // public void clearFile() throws IOException{
-  // createFileIfNotExists();
+  public void clearFile() throws IOException{
+  createFileIfNotExists();
 
-  // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
-  // StandardOpenOption.TRUNCATE_EXISTING)) {
-  // }
-  // }
+  try (BufferedWriter writer = Files.newBufferedWriter(this.path,
+  StandardOpenOption.TRUNCATE_EXISTING)) {
+  }
+  }
 }
