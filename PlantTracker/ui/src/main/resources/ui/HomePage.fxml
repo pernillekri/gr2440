@@ -8,13 +8,23 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.HomePageController">
    <center>
       <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
                <children>
-                  <Pane layoutX="24.0" layoutY="148.0" prefHeight="130.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
+                  <Label fx:id="greetingLabel" alignment="CENTER" layoutX="6.0" layoutY="23.0" maxHeight="200.0" prefHeight="35.0" prefWidth="323.0" style="-fx-text-alignment: center;" text="Hello Name!" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="greetingLabel1" alignment="CENTER" layoutX="6.0" layoutY="58.0" maxHeight="200.0" prefHeight="35.0" prefWidth="323.0" style="-fx-text-alignment: center;" text="how are you today?" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Label>
+                  <Pane layoutX="30.0" layoutY="171.0" prefHeight="130.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
                      <children>
                         <Label layoutX="27.0" layoutY="19.0" text="Tasks of the day">
                            <font>
@@ -28,7 +38,7 @@
                         </Pane>
                      </children>
                   </Pane>
-                  <Pane layoutX="104.0" layoutY="42.0" prefHeight="39.0" prefWidth="127.0" style="-fx-background-radius: 50; -fx-background-color: #d4e3ca;">
+                  <Pane layoutX="104.0" layoutY="112.0" prefHeight="39.0" prefWidth="127.0" style="-fx-background-radius: 50; -fx-background-color: #d4e3ca;">
                      <children>
                         <Button layoutX="58.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Upcoming" />
                         <Button layoutX="8.0" layoutY="6.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #3c5c3a80;" text="Today" />
@@ -41,7 +51,7 @@
    <bottom>
       <Pane prefHeight="50.0" prefWidth="335.0" style="-fx-background-color: #a0ad89;" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" />
+            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" />
             <Button layoutX="245.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Profile" />
             <Button layoutX="40.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Home" />
          </children>
