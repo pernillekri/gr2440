@@ -30,6 +30,8 @@ public class PlantTracker {
         Profile newP = new Profile(name, age);
         profiles.add(newP);
         currentProfile=newP;
+        CurrentProfileInfo.setProfile(newP);
+
         try{
             storageWorker.saveProfile(newP);
             }
@@ -120,6 +122,7 @@ public class PlantTracker {
             if (p.nameIsEqual(string)){
                 found=true;
                 currentProfile=p;
+                CurrentProfileInfo.setProfile(p);
             }
         }
         if(!found){
