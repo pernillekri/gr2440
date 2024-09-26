@@ -24,7 +24,7 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   public JSONPlantTrackerStorage() {
 
     this.directoryPath = "/core/src/main/java/core/PlantTrackerStorage";
-    this.filename = "Profiles.csv";
+    this.filename = "Profiles.json";
     this.path = getPath();
     this.ObjectMapper = new ObjectMapper();
   }
@@ -45,16 +45,18 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   public void saveProfile(Profile profile) throws IOException {
     createFileIfNotExists();
 
-    String firstName = profile.getFirstName();
-    String lastName = profile.getLastName();
-    String age = Integer.toString(profile.getAge());
+    objectMapper.writeValue(getPath().toFile(), profile);
 
-    try (BufferedWriter writer = Files.newBufferedWriter(this.path,
-        StandardOpenOption.APPEND)) {
-      String line = firstName + "," + lastName + "," + age;
-      writer.write(line);
-      writer.newLine();
-    }
+    // String firstName = profile.getFirstName();
+    // String lastName = profile.getLastName();
+    // String age = Integer.toString(profile.getAge());
+
+    // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
+    //     StandardOpenOption.APPEND)) {
+    //   String line = firstName + "," + lastName + "," + age;
+    //   writer.write(line);
+    //   writer.newLine();
+    // }
   }
 
   // Loading profiles;
@@ -62,30 +64,36 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
 
-    try (BufferedReader reader = Files.newBufferedReader(this.path)) {
-      return reader.lines().map(line -> {
-        String[] parts = line.split(",");
-
-        if (parts.length != 3) {
-          System.err.println("Invalid line format: " + line); // for debugging
-          return null;
-        }
-
-        try {
-          String firstName = parts[0];
-          String lastName = parts[1];
-          int age = Integer.parseInt(parts[2].trim());
-
-          String wholeName = firstName + " " + lastName;
-
-          return new Profile(wholeName, age);
-        } catch (NumberFormatException e) {
-          return null;
-        }
-
-      }).filter(profile -> profile != null)
-          .collect(Collectors.toCollection(ArrayList::new));
+    if(Files.size(this.getPath()) == 0){
+      return new ArrayList<>();
     }
+    
+    
+
+    // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
+    //   return reader.lines().map(line -> {
+    //     String[] parts = line.split(",");
+
+    //     if (parts.length != 3) {
+    //       System.err.println("Invalid line format: " + line); // for debugging
+    //       return null;
+    //     }
+
+    //     try {
+    //       String firstName = parts[0];
+    //       String lastName = parts[1];
+    //       int age = Integer.parseInt(parts[2].trim());
+
+    //       String wholeName = firstName + " " + lastName;
+
+    //       return new Profile(wholeName, age);
+    //     } catch (NumberFormatException e) {
+    //       return null;
+    //     }
+
+    //   }).filter(profile -> profile != null)
+    //       .collect(Collectors.toCollection(ArrayList::new));
+    // }
   }
 
   //NOTE: the change profile methods have not been implemented in the ui yet.
@@ -125,14 +133,18 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   private void saveAllProfiles(List<Profile> profiles) throws IOException {
     createFileIfNotExists();
 
-    try (BufferedWriter writer = Files.newBufferedWriter(this.path,
-        StandardOpenOption.TRUNCATE_EXISTING)) {
-      for (Profile profile : profiles) {
-        String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
-        writer.write(line);
-        writer.newLine();
-      }
+    try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.TRUNCATE_EXISTING)) {
+      objectMapper.writeValue(writer, profiles); 
     }
+    
+    // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
+    //     StandardOpenOption.TRUNCATE_EXISTING)) {
+    //   for (Profile profile : profiles) {
+    //     String line = String.format("%s %s, %s", profile.getFirstName(), profile.getLastName(), profile.getAge());
+    //     writer.write(line);
+    //     writer.newLine();
+    //   }
+    // }
 
   }
   // METHOD CREATED FOR TESTING!!
