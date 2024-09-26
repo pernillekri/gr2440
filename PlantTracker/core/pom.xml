@@ -38,6 +38,27 @@
                 <groupId>org.apache.maven.plugins</groupId>
         		<artifactId>maven-surefire-plugin</artifactId>
 	        </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.10</version>
+                <executions>
+                  <execution>
+                    <goals>
+                      <goal>prepare-agent</goal> <!-- Instruments classes during tests -->
+                    </goals>
+                  </execution>
+                  <execution>
+                    <id>report</id>
+                    <phase>verify</phase>
+                    <goals>
+                      <goal>report</goal> <!-- Generates report after tests -->
+                    </goals>
+                  </execution>
+                </executions>
+              </plugin>
+              
         </plugins>
     </build>
 </project>

@@ -110,7 +110,7 @@ public class PlantTracker {
 
 
     public List<Profile> getProfiles(){
-        return profiles;
+        return new ArrayList<>(profiles);
     }
 
     public void handleLogin(String string){
@@ -154,6 +154,10 @@ public class PlantTracker {
 
     public Profile getCurrentProfile(){
         return currentProfile;
+    }
+
+    public CSVPlantTrackerStorage getStorageWorker(){
+        return storageWorker;
     }
 
     public static void main(String[] args){
