@@ -59,44 +59,6 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
     // }
   }
 
-  // Loading profiles;
-
-  public ArrayList<Profile> loadAllProfiles() throws IOException {
-    createFileIfNotExists();
-
-    if(Files.size(this.getPath()) == 0){
-      return new ArrayList<>();
-    }
-    
-    
-
-    // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
-    //   return reader.lines().map(line -> {
-    //     String[] parts = line.split(",");
-
-    //     if (parts.length != 3) {
-    //       System.err.println("Invalid line format: " + line); // for debugging
-    //       return null;
-    //     }
-
-    //     try {
-    //       String firstName = parts[0];
-    //       String lastName = parts[1];
-    //       int age = Integer.parseInt(parts[2].trim());
-
-    //       String wholeName = firstName + " " + lastName;
-
-    //       return new Profile(wholeName, age);
-    //     } catch (NumberFormatException e) {
-    //       return null;
-    //     }
-
-    //   }).filter(profile -> profile != null)
-    //       .collect(Collectors.toCollection(ArrayList::new));
-    // }
-  }
-
-  //NOTE: the change profile methods have not been implemented in the ui yet.
 
   @Override
   public void changeProfile(Profile profile, String newName) throws IOException {
@@ -136,7 +98,7 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
     try (BufferedWriter writer = Files.newBufferedWriter(this.path, StandardOpenOption.TRUNCATE_EXISTING)) {
       objectMapper.writeValue(writer, profiles); 
     }
-    
+
     // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
     //     StandardOpenOption.TRUNCATE_EXISTING)) {
     //   for (Profile profile : profiles) {
@@ -147,6 +109,46 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
     // }
 
   }
+
+  // Loading profiles;
+
+  public ArrayList<Profile> loadAllProfiles() throws IOException {
+    createFileIfNotExists();
+
+    if(Files.size(this.getPath()) == 0){
+      return new ArrayList<>();
+    }
+    
+    
+
+    // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
+    //   return reader.lines().map(line -> {
+    //     String[] parts = line.split(",");
+
+    //     if (parts.length != 3) {
+    //       System.err.println("Invalid line format: " + line); // for debugging
+    //       return null;
+    //     }
+
+    //     try {
+    //       String firstName = parts[0];
+    //       String lastName = parts[1];
+    //       int age = Integer.parseInt(parts[2].trim());
+
+    //       String wholeName = firstName + " " + lastName;
+
+    //       return new Profile(wholeName, age);
+    //     } catch (NumberFormatException e) {
+    //       return null;
+    //     }
+
+    //   }).filter(profile -> profile != null)
+    //       .collect(Collectors.toCollection(ArrayList::new));
+    // }
+  }
+
+  //NOTE: the change profile methods have not been implemented in the ui yet.
+  
   // METHOD CREATED FOR TESTING!!
   public void clearFile() throws IOException{
   createFileIfNotExists();
