@@ -9,7 +9,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
@@ -124,9 +124,12 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
       return new ArrayList<>();
     }
     
+    
+    
     try (BufferedReader reader = Files.newBufferedReader(this.getPath())) {
       
     }
+    return new ArrayList<>();
 
     // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
     //   return reader.lines().map(line -> {
