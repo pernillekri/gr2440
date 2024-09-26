@@ -159,7 +159,7 @@ public class PlantTracker {
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
         
-        // tracker.saveProfile("Jessica Liu",21);
+        tracker.saveProfile("Jessica Liu",21);
         // tracker.saveProfile("Emma Ruhcheva",20);
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());

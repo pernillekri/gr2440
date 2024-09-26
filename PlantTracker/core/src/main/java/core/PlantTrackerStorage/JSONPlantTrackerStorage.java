@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import core.Profile;
 
@@ -45,11 +46,16 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   public void saveProfile(Profile profile) throws IOException {
     createFileIfNotExists();
 
-    objectMapper.writeValue(getPath().toFile(), profile);
+    ObjectNode node = objectMapper.createObjectNode();
 
-    // String firstName = profile.getFirstName();
-    // String lastName = profile.getLastName();
-    // String age = Integer.toString(profile.getAge());
+    String firstName = profile.getFirstName();
+    String lastName = profile.getLastName();
+    String age = Integer.toString(profile.getAge());
+
+
+    node.put("name", firstName + " " + lastName);
+    node.put("age", age);
+
 
     // try (BufferedWriter writer = Files.newBufferedWriter(this.path,
     //     StandardOpenOption.APPEND)) {
@@ -118,11 +124,9 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
       return new ArrayList<>();
     }
     
-    try (BufferedReader reader = Files.newBufferedReader(this.path)) {
-      Profile[] profilesArray = objectMapper.readValue(reader, Profile[].class);
-    
-      return new ArrayList<>(List.of(profilesArray));
-  }
+    try (BufferedReader reader = Files.newBufferedReader(this.getPath())) {
+      
+    }
 
     // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
     //   return reader.lines().map(line -> {
