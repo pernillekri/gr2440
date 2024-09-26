@@ -40,4 +40,14 @@ public class HomePageController extends SceneController{
     }
   }
 
+  @FXML
+  public void switchToProfile(ActionEvent event){
+    try {
+      switchToScene(event, "ProfilePage.fxml");
+
+    } catch (IOException ioe) {
+      ioe.printStackTrace();
+    }
+  }
+
 }
