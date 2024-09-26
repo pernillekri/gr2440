@@ -26,7 +26,7 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
     this.directoryPath = "/core/src/main/java/core/PlantTrackerStorage";
     this.filename = "Profiles.json";
     this.path = getPath();
-    this.ObjectMapper = new ObjectMapper();
+    this.objectMapper = new ObjectMapper();
   }
 
   public Path getPath() {
@@ -109,7 +109,6 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
     // }
 
   }
-
   // Loading profiles;
 
   public ArrayList<Profile> loadAllProfiles() throws IOException {
@@ -119,7 +118,11 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
       return new ArrayList<>();
     }
     
+    try (BufferedReader reader = Files.newBufferedReader(this.path)) {
+      Profile[] profilesArray = objectMapper.readValue(reader, Profile[].class);
     
+      return new ArrayList<>(List.of(profilesArray));
+  }
 
     // try (BufferedReader reader = Files.newBufferedReader(this.path)) {
     //   return reader.lines().map(line -> {
@@ -148,7 +151,7 @@ public class JSONPlantTrackerStorage implements PlantTrackerStorage {
   }
 
   //NOTE: the change profile methods have not been implemented in the ui yet.
-  
+
   // METHOD CREATED FOR TESTING!!
   public void clearFile() throws IOException{
   createFileIfNotExists();
