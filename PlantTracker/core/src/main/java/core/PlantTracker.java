@@ -5,17 +5,17 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.PlantTrackerStorage.CSVPlantTrackerStorage;
+import core.PlantTrackerStorage.JSONPlantTrackerStorage;
 
 public class PlantTracker {
     
-    private CSVPlantTrackerStorage storageWorker;
+    private JSONPlantTrackerStorage storageWorker;
     private List<Profile> profiles = new ArrayList<>();
     private Profile currentProfile;
 
     
     public PlantTracker(){
-        storageWorker = new CSVPlantTrackerStorage();
+        storageWorker = new JSONPlantTrackerStorage();
         
         try{
         profiles = storageWorker.loadAllProfiles();

@@ -10,21 +10,23 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import core.Profile;
 
-public class CSVPlantTrackerStorage implements PlantTrackerStorage {
+public class JSONPlantTrackerStorage implements PlantTrackerStorage {
 
-  // private final Path path;
   private String directoryPath;
   private String filename;
   private Path path;
+  private ObjectMapper objectMapper;
 
-  public CSVPlantTrackerStorage() {
-    // this.path = Objects.requireNonNull(path);
+  public JSONPlantTrackerStorage() {
+
     this.directoryPath = "/core/src/main/java/core/PlantTrackerStorage";
     this.filename = "Profiles.csv";
     this.path = getPath();
+    this.ObjectMapper = new ObjectMapper();
   }
 
   public Path getPath() {
