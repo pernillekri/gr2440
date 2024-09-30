@@ -5,17 +5,17 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.PlantTrackerStorage.CSVPlantTrackerStorage;
+import core.PlantTrackerStorage.JSONPlantTrackerStorage;
 
 public class PlantTracker {
     
-    private CSVPlantTrackerStorage storageWorker;
+    private JSONPlantTrackerStorage storageWorker;
     private List<Profile> profiles = new ArrayList<>();
     private Profile currentProfile;
 
     
     public PlantTracker(){
-        storageWorker = new CSVPlantTrackerStorage();
+        storageWorker = new JSONPlantTrackerStorage();
         
         try{
         profiles = storageWorker.loadAllProfiles();
@@ -159,7 +159,7 @@ public class PlantTracker {
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
         
-        // tracker.saveProfile("Jessica Liu",21);
+        tracker.saveProfile("Jessica Liu",21);
         // tracker.saveProfile("Emma Ruhcheva",20);
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());

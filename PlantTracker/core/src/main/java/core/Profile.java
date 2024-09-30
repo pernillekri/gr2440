@@ -8,13 +8,16 @@ public class Profile {
 
     private String firstName;
     private String lastName;
+    private String fullName;
     private int age;
-    private List<Plant> plants = new ArrayList<>();
+    private List<Plant> plants;
 
     public Profile(String name, int age){
         setAge(age);
         setFirstName(name);
         setLastName(name);
+        setFullName(this.getFirstName(), this.getLastName());
+        this.plants = new ArrayList<>();
     }
 
     //Set first name
@@ -33,6 +36,14 @@ public class Profile {
                 this.lastName = splitName.get(1);
             }
         }
+    }
+
+    public void setFullName(String firstName, String lastName){
+        this.fullName = firstName + " " + lastName;
+    }
+
+    public String getFullName(){
+        return this.fullName;
     }
 
     //Validate name
@@ -88,8 +99,16 @@ public class Profile {
         return this.age;
     }
 
+    public void addPlant(Plant plant){
+        this.plants.add(plant);
+    }
+
     public List<Plant> getPlants(){
         return new ArrayList<>(plants);
+    }
+
+    public int getNumberOfPlants(){
+        return this.getPlants().size();
     }
 
     public boolean nameIsEqual(String name){
