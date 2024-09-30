@@ -1,4 +1,4 @@
-package json.internal;
+package file.internal;
 
 import com.fasterxml.jackson.databind.module.SimpleModule;
 

@@ -1,4 +1,4 @@
-package json;
+package file;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
 import core.Profile;
-import json.internal.PlantTrackerModule;
+import file.internal.PlantTrackerModule;
 
 public class PlantTrackerPersistance {
 

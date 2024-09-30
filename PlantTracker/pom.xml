@@ -60,6 +60,7 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>file</module>
 
     </modules>
 </project>
