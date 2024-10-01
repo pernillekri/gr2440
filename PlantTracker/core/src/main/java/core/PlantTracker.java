@@ -159,10 +159,10 @@ public class PlantTracker {
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
         
-        tracker.saveProfile("Jessica Liu",21);
-        // tracker.saveProfile("Emma Ruhcheva",20);
-        // tracker.saveProfile("Pernille Kristensen",20);
-        System.out.println(tracker.getProfiles().size());
+        // tracker.saveProfile("Jessica Liu",21);
+        tracker.saveProfile("Emma Ruhcheva",20);
+        // // tracker.saveProfile("Pernille Kristensen",20);
+        // System.out.println(tracker.getProfiles().size());
 
 
         try {
@@ -172,7 +172,7 @@ public class PlantTracker {
             System.out.println("Error");
         }
        
-        ///METHOD CREATED FOR TESTING!!
+        // /METHOD CREATED FOR TESTING!!
         // try {
         //     tracker.storageWorker.clearFile();
         // } catch (Exception e) {
