@@ -1,0 +1,27 @@
+:root {
+  --primary-backgroud-color: #E7EDDE;
+  --secondary-text-color: #234823;
+  --text-color: #333333;
+  --background-color: #C5DFAA;
+
+  --font-size-default: 14px;
+  --font-size-large: 18px;
+}
+
+.root {
+  -fx-background-color: var(--background-color);
+  -fx-padding: 10px;
+}
+
+.navigationButton {
+  -fx-background-radius: 30px;
+  -fx-background-color: #ffffff00;
+}
+
+.navigationButton:pressed {
+  -fx-background-color: var(--primary-backgroud-color);
+}
+
+#navigationBar {
+  -fx-background-color: var(--background-color);
+}
