@@ -20,13 +20,13 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 import core.Profile;
 import file.internal.PlantTrackerModule;
 
-public class PlantTrackerPersistance {
+public class PlantTrackerPersistence {
 
   private ObjectMapper mapper;
   private Path saveFilePath;
   private String filename;
 
-  public PlantTrackerPersistance() {
+  public PlantTrackerPersistence() {
     this.mapper = createObjectMapper();
     this.filename = "PlantTracker.json";
     this.saveFilePath = setSaveFile(filename);
