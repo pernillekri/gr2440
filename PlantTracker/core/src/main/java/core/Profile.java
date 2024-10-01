@@ -16,7 +16,7 @@ public class Profile {
         setAge(age);
         setFirstName(name);
         setLastName(name);
-        setFullName(this.getFirstName(), this.getLastName());
+        setFullName(name);
         this.plants = new ArrayList<>();
     }
 
@@ -38,8 +38,15 @@ public class Profile {
         }
     }
 
-    public void setFullName(String firstName, String lastName){
-        this.fullName = firstName + " " + lastName;
+    public void setFullName(String fullName){
+        if(!validateName(fullName)){
+            throw new IllegalArgumentException("Invalid name");
+        }
+        this.fullName = fullName;
+
+        String[] nameParts = fullName.split(" ");
+        setFirstName(nameParts[0]);
+        setLastName(nameParts[1]);
     }
 
     public String getFullName(){
@@ -111,6 +118,16 @@ public class Profile {
         return this.getPlants().size();
     }
 
+    public boolean hasPlant(Plant plant){
+        return this.getPlants().contains(plant);
+    }
+
+    public void removePlant(Plant plant){
+        if(!hasPlant(plant)){
+            throw new IllegalArgumentException("The plant is not contained in this Profile.");
+        }
+    }
+
     public boolean nameIsEqual(String name){
         String firstName = name.split(" ")[0];
         String lastName = name.split(" ")[1];
@@ -122,4 +139,11 @@ public class Profile {
         String lastName = p.getLastName();
         return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
     }
+
+    @Override
+    public String toString() {
+        return "Profile [" + firstName + " " + lastName + ", age=" + age
+                + ", plants=" + plants + "]";
+    }
+    
 }

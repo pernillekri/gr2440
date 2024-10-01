@@ -22,10 +22,21 @@ public class Plant {
         return validDays.contains(day);
     }
 
-    //TODO:
-    public void setWateringDay(String day){
-        if(validWateringDay(day) && !wateringDays.contains(day)){
+    public void addWateringDay(String day){
+        if(!validWateringDay(day)){
+            throw new IllegalArgumentException("Watering day is invalid");
+        }
+        if(!wateringDays.contains(day)){
             wateringDays.add(day);
+        }
+    }
+
+    public void removeWateringDay(String day){
+        if(!validWateringDay(day)){
+            throw new IllegalArgumentException("Watering day is invalid");
+        }
+        if(wateringDays.contains(day)){
+            wateringDays.remove(day);
         }
     }
 
@@ -39,6 +50,12 @@ public class Plant {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public void setAge(int age){
+        if(age < 0){
+            throw new IllegalArgumentException("Invalid age");
+        }
     }
 
     public List<String> getWateringDays(){

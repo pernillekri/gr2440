@@ -25,7 +25,7 @@ public class PlantDeserializer extends JsonDeserializer<Plant>{
     if(node.has("watering_days")){
       for (JsonNode day : node.get("watering_days")) {
         String wateringDay = day.asText();
-        plant.setWateringDay(wateringDay);
+        plant.addWateringDay(wateringDay);
       }
 
     }
