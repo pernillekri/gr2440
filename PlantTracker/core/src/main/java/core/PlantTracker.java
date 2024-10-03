@@ -10,12 +10,13 @@ import json.PlantTrackerPersistence;
 public class PlantTracker {
     
     private PlantTrackerPersistence storageWorker;
-    private List<Profile> profiles = new ArrayList<>();
+    private List<Profile> profiles;
     private Profile currentProfile;
 
     
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
+        profiles  = new ArrayList<>();
         
         try{
         profiles = storageWorker.loadAllProfiles();
@@ -27,32 +28,57 @@ public class PlantTracker {
         System.out.println(profiles);
     }
 
+
+    public void loadAllProfiles(){
+        try {
+            this.profiles=storageWorker.loadAllProfiles();
+        } catch (Exception e) {
+        }
+    }
+
+
+    public void clearAllProfiles(){
+        profiles.clear();
+    }
+
+
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
-        profiles.add(newP);
-        currentProfile=newP;
-        CurrentProfileInfo.setProfile(newP);
 
         try{
             storageWorker.saveProfile(newP);
+            localSaveProfile(newP);
             }
             catch (IOException e){
                 e.getStackTrace();
                 System.out.println("failed to save profile");
             }
     }
+
+    public void localSaveProfile(Profile profile){
+        this.profiles.add(profile);
+    }
+
+    public void setCurrentProfile(Profile profile){
+        if(profileExists(profile)){
+            currentProfile = profile;
+        }
+        else{
+            Profile newP = new Profile(profile.getFullName(), profile.getAge());
+            currentProfile = newP;
+        }
+    }
+    
     
 
     public void changeProfileName(String name){
         try {
-            //change name in Profile.java
+            currentProfile.setFullName(name);
             storageWorker.changeProfile(currentProfile, name);
         } catch (IOException e) {
             e.getStackTrace();
             System.out.println("failed to change profileName.");
         }
-        
-        
     }
     
      public int calculateAge(LocalDate dateOfBirth) {
@@ -92,31 +118,38 @@ public class PlantTracker {
     }
 
     public void changeProfileAge(Integer age){
-        //TODO
-        //change age in Profile object
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
         }
-        currentProfile.setAge(age);
-        
         try {
             //change name in Profile.java
             storageWorker.changeProfile(currentProfile, age);
+            currentProfile.setAge(age);
         } catch (Exception e) {
             e.getStackTrace();
             System.out.println("failed to change profile age");
         }
     }
 
-    public boolean profileExists(String name, Integer age){
-        Profile potentialProfile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> potentialProfile.nameIsEqual(s));
+    public boolean profileExists(Profile profile){
+        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
     }
 
+    public boolean profileExists(String name, int age){
+        Profile profile = new Profile(name, age);
+        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+    }
+    
 
     public List<Profile> getProfiles(){
         return new ArrayList<>(profiles);
     }
+
+
+    public void setStorageWorker(PlantTrackerPersistence worker){
+        this.storageWorker=worker;
+    }
+
 
     public void handleLogin(String string){
         if(!nameIsValid(string)){
@@ -126,7 +159,7 @@ public class PlantTracker {
         for(Profile p : profiles){
             if (p.nameIsEqual(string)){
                 found=true;
-                currentProfile=p;
+                setCurrentProfile(p);
                 CurrentProfileInfo.setProfile(p);
             }
         }
@@ -144,9 +177,9 @@ public class PlantTracker {
         if(profileExists(name, age)){
             throw new IllegalArgumentException("name already exists");
         }
-        saveProfile(name, age);
-        System.out.println(currentProfile.getFirstName());
+        setCurrentProfile(new Profile(name,age));
     }
+
 
     public boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
@@ -157,9 +190,34 @@ public class PlantTracker {
         return true;
     }
 
+
     public Profile getCurrentProfile(){
         return currentProfile;
     }
+
+
+    public void cleanStorage(){
+        try {
+            storageWorker.clearFile();
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error");
+        }
+    }
+
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("PlantTracker{");
+        sb.append("storageWorker=").append(storageWorker);
+        sb.append(", profiles=").append(profiles);
+        sb.append(", currentProfile=").append(currentProfile);
+        sb.append('}');
+        return sb.toString();
+    }
+
 
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
@@ -186,58 +244,4 @@ public class PlantTracker {
         // }
     }
 
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("PlantTracker{");
-        sb.append("storageWorker=").append(storageWorker);
-        sb.append(", profiles=").append(profiles);
-        sb.append(", currentProfile=").append(currentProfile);
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public void cleanStorage(){
-        try {
-            storageWorker.clearFile();
-            } catch (Exception e) {
-                e.printStackTrace();
-                System.out.println("Error");
-            }
-    }
-
-    // public static void main(String[] args){
-    //     PlantTracker tracker = new PlantTracker();
-    //     tracker.cleanStorage();
-    //     System.out.println(tracker.getProfiles());
-    // }
-    
-    
-    // public static void main(String[] args){
-    //     PlantTracker tracker = new PlantTracker();
-        
-    //     // tracker.saveProfile("Jessica Liu",21);
-    //     // tracker.saveProfile("Emma Ruhcheva",20);
-    //     // tracker.saveProfile("Pernille Kristensen",20);
-    //     System.out.println(tracker.getProfiles().size());
-
-
-    //     try {
-    //         System.out.println(tracker.storageWorker.loadAllProfiles());
-    //     } catch (IOException e) {
-    //         e.printStackTrace();
-    //         System.out.println("Error");
-    //     }
-       
-    //     //METHOD CREATED FOR TESTING!!
-    //     // try {
-    //     //     tracker.storageWorker.clearFile();
-    //     // } catch (Exception e) {
-    //     //     e.printStackTrace();
-    //     //     System.out.println("Error");
-    //     // }
-    // }
-
-
-	
 }
