@@ -8,13 +8,16 @@ public class Profile {
 
     private String firstName;
     private String lastName;
+    private String fullName;
     private int age;
-    private List<Plant> plants = new ArrayList<>();
+    private List<Plant> plants;
 
     public Profile(String name, int age){
         setAge(age);
         setFirstName(name);
         setLastName(name);
+        setFullName(name);
+        this.plants = new ArrayList<>();
     }
 
     //Set first name
@@ -33,6 +36,21 @@ public class Profile {
                 this.lastName = splitName.get(1);
             }
         }
+    }
+
+    public void setFullName(String fullName){
+        if(!validateName(fullName)){
+            throw new IllegalArgumentException("Invalid name");
+        }
+        this.fullName = fullName;
+
+        String[] nameParts = fullName.split(" ");
+        setFirstName(nameParts[0]);
+        setLastName(nameParts[1]);
+    }
+
+    public String getFullName(){
+        return this.fullName;
     }
 
     //Validate name
@@ -88,8 +106,26 @@ public class Profile {
         return this.age;
     }
 
+    public void addPlant(Plant plant){
+        this.plants.add(plant);
+    }
+
     public List<Plant> getPlants(){
         return new ArrayList<>(plants);
+    }
+
+    public int getNumberOfPlants(){
+        return this.getPlants().size();
+    }
+
+    public boolean hasPlant(Plant plant){
+        return this.getPlants().contains(plant);
+    }
+
+    public void removePlant(Plant plant){
+        if(!hasPlant(plant)){
+            throw new IllegalArgumentException("The plant is not contained in this Profile.");
+        }
     }
 
     public boolean nameIsEqual(String name){
@@ -106,15 +142,8 @@ public class Profile {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Profile{");
-        sb.append("firstName=").append(firstName);
-        sb.append(", lastName=").append(lastName);
-        sb.append(", age=").append(age);
-        sb.append(", plants=").append(plants);
-        sb.append('}');
-        return sb.toString();
+        return "Profile [" + firstName + " " + lastName + ", age=" + age
+                + ", plants=" + plants + "]";
     }
-
-
+    
 }

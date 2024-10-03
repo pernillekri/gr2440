@@ -5,17 +5,17 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.PlantTrackerStorage.CSVPlantTrackerStorage;
+import json.PlantTrackerPersistence;
 
 public class PlantTracker {
     
-    private CSVPlantTrackerStorage storageWorker;
+    private PlantTrackerPersistence storageWorker;
     private List<Profile> profiles = new ArrayList<>();
     private Profile currentProfile;
 
     
     public PlantTracker(){
-        storageWorker = new CSVPlantTrackerStorage();
+        storageWorker = new PlantTrackerPersistence();
         
         try{
         profiles = storageWorker.loadAllProfiles();
@@ -161,8 +161,29 @@ public class PlantTracker {
         return currentProfile;
     }
 
-    public CSVPlantTrackerStorage getStorageWorker() {
-        return this.storageWorker;
+    public static void main(String[] args){
+        PlantTracker tracker = new PlantTracker();
+        
+        // tracker.saveProfile("Jessica Liu",21);
+        tracker.saveProfile("Emma Ruhcheva",20);
+        // // tracker.saveProfile("Pernille Kristensen",20);
+        // System.out.println(tracker.getProfiles().size());
+
+
+        try {
+            System.out.println(tracker.storageWorker.loadAllProfiles());
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error");
+        }
+       
+        // /METHOD CREATED FOR TESTING!!
+        // try {
+        //     tracker.storageWorker.clearFile();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        //     System.out.println("Error");
+        // }
     }
 
     @Override
@@ -185,11 +206,11 @@ public class PlantTracker {
             }
     }
 
-    public static void main(String[] args){
-        PlantTracker tracker = new PlantTracker();
-        tracker.cleanStorage();
-        System.out.println(tracker.getProfiles());
-    }
+    // public static void main(String[] args){
+    //     PlantTracker tracker = new PlantTracker();
+    //     tracker.cleanStorage();
+    //     System.out.println(tracker.getProfiles());
+    // }
     
     
     // public static void main(String[] args){
