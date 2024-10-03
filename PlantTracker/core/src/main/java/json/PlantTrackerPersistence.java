@@ -31,6 +31,12 @@ public class PlantTrackerPersistence {
     this.saveFilePath = setSaveFile(filename);
   }
 
+  public PlantTrackerPersistence(String testFilename) {
+    this.mapper = createObjectMapper();
+    this.filename = testFilename;
+    this.saveFilePath = setSaveFile(filename);
+  }
+
   public static SimpleModule createJacksonModule() {
     return new PlantTrackerModule();
   }
@@ -63,6 +69,11 @@ public class PlantTrackerPersistence {
     allProfiles.add(profile);
     saveAllProfiles(allProfiles);
 
+  }
+
+  public void deleteTestFile() throws IOException{
+    Files.createDirectories(this.getSaveFilePath().getParent());
+    Files.deleteIfExists(this.getSaveFilePath());
   }
 
   public ArrayList<Profile> loadAllProfiles() throws IOException{
