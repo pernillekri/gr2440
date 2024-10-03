@@ -86,6 +86,7 @@ public class PlantTrackerPersistence {
     System.out.println("File size: " + Files.size(saveFilePath));
 
     try (Reader reader  = new FileReader(saveFilePath.toFile(),  StandardCharsets.UTF_8)) {
+      
       Profile[] profilesArray = mapper.readValue(reader, Profile[].class);
       return new ArrayList<>(List.of(profilesArray));
     }catch (Exception e) {
@@ -96,6 +97,7 @@ public class PlantTrackerPersistence {
 
   private void saveAllProfiles(List<Profile> profiles) throws IOException {
     createFileIfNotExists();
+    clearFile();
     try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
           mapper.writerWithDefaultPrettyPrinter().writeValue(writer, profiles);
     }
@@ -255,11 +257,11 @@ public class PlantTrackerPersistence {
   }
 
   //METHOD FOR TESTING:
-  public void clearFile() throws IOException{
-    createFileIfNotExists();
+  public void clearFile(){
     try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
       writer.write(""); 
+    }catch(IOException ioe){
+      System.out.println("File was not found");
     }
   }
-
 }
