@@ -18,15 +18,15 @@ public class PlantSerializer extends JsonSerializer<Plant> {
       gen.writeStringField("type", plant.getType());
       gen.writeNumberField("age", plant.getAge());
 
+      gen.writeFieldName("watering_days");
+      gen.writeStartArray();
+
       if(plant.hasWateringDays()){
-        gen.writeFieldName("watering_days");
-        gen.writeStartArray();
         for(String day : plant.getWateringDays()){
           gen.writeString(day);
        } 
         gen.writeEndArray();
-      }
-      
+      }  
       gen.writeEndObject();
   }
   

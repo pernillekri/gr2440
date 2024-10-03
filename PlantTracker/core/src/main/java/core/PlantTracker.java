@@ -1,5 +1,4 @@
 package core;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -223,10 +222,15 @@ public class PlantTracker {
         PlantTracker tracker = new PlantTracker();
         
         // tracker.saveProfile("Jessica Liu",21);
-        tracker.saveProfile("Emma Ruhcheva",20);
-        // // tracker.saveProfile("Pernille Kristensen",20);
-        // System.out.println(tracker.getProfiles().size());
+        // tracker.saveProfile("Emma Ruhcheva",20);
+        // tracker.saveProfile("Pernille Kristensen",20);
+        System.out.println(tracker.getProfiles().size());
 
+        Profile emma = new Profile("Blob Ruhcheva", 20);
+        tracker.setCurrentProfile(emma);
+
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
         try {
             System.out.println(tracker.storageWorker.loadAllProfiles());

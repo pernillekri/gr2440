@@ -68,7 +68,6 @@ public class PlantTrackerPersistence {
     List<Profile> allProfiles = loadAllProfiles();
     allProfiles.add(profile);
     saveAllProfiles(allProfiles);
-
   }
 
   public void deleteTestFile() throws IOException{
