@@ -24,6 +24,7 @@ public class PlantTracker {
             e.getStackTrace();
             System.out.println("Profiles not loaded");
         }
+        System.out.println(profiles);
     }
 
     public void saveProfile(String name, Integer age){
@@ -93,7 +94,11 @@ public class PlantTracker {
     public void changeProfileAge(Integer age){
         //TODO
         //change age in Profile object
+        if(age==null || age<0){
+            throw new IllegalArgumentException("Invalid age.");
+        }
         currentProfile.setAge(age);
+        
         try {
             //change name in Profile.java
             storageWorker.changeProfile(currentProfile, age);
@@ -110,7 +115,7 @@ public class PlantTracker {
 
 
     public List<Profile> getProfiles(){
-        return profiles;
+        return new ArrayList<>(profiles);
     }
 
     public void handleLogin(String string){
@@ -181,4 +186,58 @@ public class PlantTracker {
         // }
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("PlantTracker{");
+        sb.append("storageWorker=").append(storageWorker);
+        sb.append(", profiles=").append(profiles);
+        sb.append(", currentProfile=").append(currentProfile);
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public void cleanStorage(){
+        try {
+            storageWorker.clearFile();
+            } catch (Exception e) {
+                e.printStackTrace();
+                System.out.println("Error");
+            }
+    }
+
+    // public static void main(String[] args){
+    //     PlantTracker tracker = new PlantTracker();
+    //     tracker.cleanStorage();
+    //     System.out.println(tracker.getProfiles());
+    // }
+    
+    
+    // public static void main(String[] args){
+    //     PlantTracker tracker = new PlantTracker();
+        
+    //     // tracker.saveProfile("Jessica Liu",21);
+    //     // tracker.saveProfile("Emma Ruhcheva",20);
+    //     // tracker.saveProfile("Pernille Kristensen",20);
+    //     System.out.println(tracker.getProfiles().size());
+
+
+    //     try {
+    //         System.out.println(tracker.storageWorker.loadAllProfiles());
+    //     } catch (IOException e) {
+    //         e.printStackTrace();
+    //         System.out.println("Error");
+    //     }
+       
+    //     //METHOD CREATED FOR TESTING!!
+    //     // try {
+    //     //     tracker.storageWorker.clearFile();
+    //     // } catch (Exception e) {
+    //     //     e.printStackTrace();
+    //     //     System.out.println("Error");
+    //     // }
+    // }
+
+
+	
 }
