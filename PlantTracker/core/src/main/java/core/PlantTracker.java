@@ -1,5 +1,6 @@
 package core;
 
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -7,17 +8,19 @@ import java.util.List;
 
 import json.PlantTrackerPersistence;
 
+
 public class PlantTracker {
-    
+   
     private PlantTrackerPersistence storageWorker;
     private List<Profile> profiles;
     private Profile currentProfile;
 
-    
+
+   
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
-        
+       
         try{
         profiles = storageWorker.loadAllProfiles();
         }
@@ -29,6 +32,8 @@ public class PlantTracker {
     }
 
 
+
+
     public void loadAllProfiles(){
         try {
             this.profiles=storageWorker.loadAllProfiles();
@@ -37,13 +42,18 @@ public class PlantTracker {
     }
 
 
+
+
     public void clearAllProfiles(){
         profiles.clear();
     }
 
 
+
+
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
+
 
         try{
             storageWorker.saveProfile(newP);
@@ -55,9 +65,11 @@ public class PlantTracker {
             }
     }
 
+
     public void localSaveProfile(Profile profile){
         this.profiles.add(profile);
     }
+
 
     public void setCurrentProfile(Profile profile){
         if(profileExists(profile)){
@@ -68,8 +80,9 @@ public class PlantTracker {
             currentProfile = newP;
         }
     }
-    
-    
+   
+   
+
 
     public void changeProfileName(String name){
         try {
@@ -80,22 +93,24 @@ public class PlantTracker {
             System.out.println("failed to change profileName.");
         }
     }
-    
+   
      public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
         }
         LocalDate today = LocalDate.now();
 
+
         int birthYear = dateOfBirth.getYear();
         int birthMonth = dateOfBirth.getMonthValue();
         int birthDay = dateOfBirth.getDayOfMonth();
 
+
         int currentYear = today.getYear();
         int currentMonth = today.getMonthValue();
         int currentDay = today.getDayOfMonth();
-        
-        
+       
+       
         if (currentYear - birthYear < 0) {
             throw new IllegalArgumentException("Invalid date");
         } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
@@ -104,7 +119,9 @@ public class PlantTracker {
             throw new IllegalArgumentException("Invalid date");
         }
 
+
         int age = currentYear - birthYear;
+
 
         if (currentMonth < birthMonth) {
             age--;
@@ -114,8 +131,10 @@ public class PlantTracker {
             }
         }
 
+
         return age;
     }
+
 
     public void changeProfileAge(Integer age){
         if(age==null || age<0){
@@ -131,24 +150,31 @@ public class PlantTracker {
         }
     }
 
+
     public boolean profileExists(Profile profile){
         return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
     }
+
 
     public boolean profileExists(String name, int age){
         Profile profile = new Profile(name, age);
         return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
     }
-    
+   
+
 
     public List<Profile> getProfiles(){
         return new ArrayList<>(profiles);
     }
 
 
+
+
     public void setStorageWorker(PlantTrackerPersistence worker){
         this.storageWorker=worker;
     }
+
+
 
 
     public void handleLogin(String string){
@@ -169,7 +195,8 @@ public class PlantTracker {
         System.out.println("hello" + currentProfile.getFirstName());
     }
 
-    
+
+   
     public void handleRegister(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
@@ -181,8 +208,11 @@ public class PlantTracker {
     }
 
 
+
+
     public boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
+
 
         if(!name.matches(regex)){
             return false;
@@ -191,9 +221,13 @@ public class PlantTracker {
     }
 
 
+
+
     public Profile getCurrentProfile(){
         return currentProfile;
     }
+
+
 
 
     public void cleanStorage(){
@@ -205,6 +239,8 @@ public class PlantTracker {
             System.out.println("Error");
         }
     }
+
+
 
 
     @Override
@@ -219,13 +255,17 @@ public class PlantTracker {
     }
 
 
+
+
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
-        
+       
         // tracker.saveProfile("Jessica Liu",21);
         tracker.saveProfile("Emma Ruhcheva",20);
         // // tracker.saveProfile("Pernille Kristensen",20);
         // System.out.println(tracker.getProfiles().size());
+
+
 
 
         try {
@@ -243,5 +283,6 @@ public class PlantTracker {
         //     System.out.println("Error");
         // }
     }
+
 
 }

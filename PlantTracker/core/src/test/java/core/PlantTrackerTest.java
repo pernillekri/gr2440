@@ -1,5 +1,6 @@
 package core;
 
+
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Assertions;
@@ -8,14 +9,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 public class PlantTrackerTest {
 
+
     private PlantTracker tracker;
-    
+   
     @BeforeEach
     public void setUp() {
     tracker = new PlantTracker();
   }
+
 
     // @Test
     // public void testSaveProfile() {
@@ -23,6 +27,7 @@ public class PlantTrackerTest {
     //     tracker.saveProfile("John Doe", 25);
     //     Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
     // }
+
 
     @Test
     public void testLocalSaveProfile() {
@@ -32,6 +37,7 @@ public class PlantTrackerTest {
         Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
     }
 
+
     @Test
     public void testHandleLogin() {
         Profile profileA = tracker.getProfiles().get(0);
@@ -40,6 +46,8 @@ public class PlantTrackerTest {
         System.out.println("currentProfile: " + tracker.getCurrentProfile().getFirstName() + " " + tracker.getCurrentProfile().getLastName());
         assertEquals(profileA, tracker.getCurrentProfile());
     }
+
+
 
 
     @Test
@@ -52,10 +60,12 @@ public class PlantTrackerTest {
         assertEquals("please choose a date", e.getLocalizedMessage());
     }
 
+
     @Test
     public void changeProfileAge(){
         tracker.changeProfileAge(30);
         assertEquals(30, tracker.getCurrentProfile().getAge());
+
 
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             tracker.changeProfileAge(null);
@@ -63,4 +73,8 @@ public class PlantTrackerTest {
         assertEquals("Invalid age", e.getLocalizedMessage());
     }
 
+
 }
+
+
+
