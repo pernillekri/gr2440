@@ -103,4 +103,18 @@ public class Profile {
         String lastName = p.getLastName();
         return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Profile{");
+        sb.append("firstName=").append(firstName);
+        sb.append(", lastName=").append(lastName);
+        sb.append(", age=").append(age);
+        sb.append(", plants=").append(plants);
+        sb.append('}');
+        return sb.toString();
+    }
+
+
 }

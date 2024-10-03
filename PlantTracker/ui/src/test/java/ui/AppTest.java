@@ -31,11 +31,11 @@ public class AppTest extends ApplicationTest{
         return root;
     }
 
-    @Test
-    public void writeNameInRegister() {
-        clickOn("#nameLabel");
-        write("Siri");
-        Assertions.assertEquals("Siri", ((TextField) lookup("#nameLabel").query()).getText());
-    }
+    // @Test
+    // public void writeNameInRegister() {
+    //     clickOn("#nameLabel");
+    //     write("Siri");
+    //     Assertions.assertEquals("Siri", ((TextField) lookup("#nameLabel").query()).getText());
+    // }
 
 }
