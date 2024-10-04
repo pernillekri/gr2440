@@ -10,7 +10,5 @@ public class CurrentProfileInfo {
     public static Profile getProfile() {
       return profile;
     }
-
-
   
 }

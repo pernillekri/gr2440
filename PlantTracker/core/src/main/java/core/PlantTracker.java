@@ -43,7 +43,6 @@ public class PlantTracker {
 
 
 
-
     public void clearAllProfiles(){
         profiles.clear();
     }
@@ -53,8 +52,6 @@ public class PlantTracker {
 
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
-
-
         try{
             storageWorker.saveProfile(newP);
             localSaveProfile(newP);
@@ -72,19 +69,23 @@ public class PlantTracker {
 
 
     public void setCurrentProfile(Profile profile){
-        if(profileExists(profile)){
+        if(profiles.stream().anyMatch(p -> p==profile)){
             currentProfile = profile;
         }
         else{
             Profile newP = new Profile(profile.getFullName(), profile.getAge());
             currentProfile = newP;
         }
+        CurrentProfileInfo.setProfile(profile);
     }
    
    
 
 
     public void changeProfileName(String name){
+        if(name==null || !nameIsValid(name)){
+            throw new IllegalArgumentException("Invalid name.");
+        }
         try {
             currentProfile.setFullName(name);
             storageWorker.changeProfile(currentProfile, name);
@@ -119,9 +120,7 @@ public class PlantTracker {
             throw new IllegalArgumentException("Invalid date");
         }
 
-
         int age = currentYear - birthYear;
-
 
         if (currentMonth < birthMonth) {
             age--;
@@ -130,7 +129,6 @@ public class PlantTracker {
                 age--;
             }
         }
-
 
         return age;
     }
@@ -186,7 +184,6 @@ public class PlantTracker {
             if (p.nameIsEqual(string)){
                 found=true;
                 setCurrentProfile(p);
-                CurrentProfileInfo.setProfile(p);
             }
         }
         if(!found){
@@ -283,6 +280,7 @@ public class PlantTracker {
         //     System.out.println("Error");
         // }
     }
+
 
 
 }

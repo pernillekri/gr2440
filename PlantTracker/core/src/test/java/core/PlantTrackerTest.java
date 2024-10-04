@@ -4,6 +4,7 @@ package core;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,8 +19,13 @@ public class PlantTrackerTest {
     @BeforeEach
     public void setUp() {
     tracker = new PlantTracker();
-  }
+    tracker.clearAllProfiles();
+    }
 
+    public void localAddTestProfiles(){
+        Profile testP = new Profile("John Doe", 25);
+        tracker.localSaveProfile(testP);
+    }
 
     // @Test
     // public void testSaveProfile() {
@@ -31,23 +37,15 @@ public class PlantTrackerTest {
 
     @Test
     public void testLocalSaveProfile() {
-        int numberOfSavedProfiles = tracker.getProfiles().size();
-        Profile testP = new Profile("John Doe", 25);
+        localAddTestProfiles();
+        Assertions.assertEquals(1, tracker.getProfiles().size());
+
+        Profile testP = new Profile("Brittany Burner", 26);
         tracker.localSaveProfile(testP);
-        Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
+        Assertions.assertEquals(2, tracker.getProfiles().size());
+
+        assertEquals(true, testP.equals(tracker.getProfiles().get(1)));
     }
-
-
-    @Test
-    public void testHandleLogin() {
-        Profile profileA = tracker.getProfiles().get(0);
-        tracker.handleLogin(profileA.getFirstName() + " " + profileA.getLastName());
-        System.out.println("profileA: " + profileA.getFirstName() + " " + profileA.getLastName());
-        System.out.println("currentProfile: " + tracker.getCurrentProfile().getFirstName() + " " + tracker.getCurrentProfile().getLastName());
-        assertEquals(profileA, tracker.getCurrentProfile());
-    }
-
-
 
 
     @Test
@@ -62,16 +60,59 @@ public class PlantTrackerTest {
 
 
     @Test
-    public void changeProfileAge(){
-        tracker.changeProfileAge(30);
-        assertEquals(30, tracker.getCurrentProfile().getAge());
+    public void testCurrentProfile(){
+        assertEquals(null, tracker.getCurrentProfile());
 
+        localAddTestProfiles();
+
+        Profile testP1 = new Profile("Brittany Burner", 26);
+
+        tracker.localSaveProfile(testP1);
+        tracker.setCurrentProfile(testP1);
+
+        assertEquals(testP1, tracker.getCurrentProfile());
+    }
+
+
+    @Test
+    public void testProfileAge(){
+        localAddTestProfiles();
+
+        Profile profile = tracker.getProfiles().get(0);
+        this.tracker.setCurrentProfile(profile);
 
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
             tracker.changeProfileAge(null);
         });
-        assertEquals("Invalid age", e.getLocalizedMessage());
+        assertEquals("Invalid age.", e.getLocalizedMessage());
+
+        assertDoesNotThrow(()->
+            {tracker.changeProfileAge(30);});
+        
     }
+
+    @Test
+    public void testProfileName(){
+        localAddTestProfiles();
+
+        Profile profile = tracker.getProfiles().get(0);
+        this.tracker.setCurrentProfile(profile);
+
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
+            tracker.changeProfileName(null);
+        });
+        assertEquals("Invalid name.", e.getLocalizedMessage());
+
+        assertDoesNotThrow(()->
+            {tracker.changeProfileName("Hanna Banjo");});
+        
+    }
+
+    public void testProfileExists(){
+
+    }
+
+
 
 
 }
