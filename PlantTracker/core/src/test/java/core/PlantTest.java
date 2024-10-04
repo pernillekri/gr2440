@@ -10,7 +10,7 @@ public class PlantTest {
 
   @BeforeEach
   public void setup() {
-    plant = new Plant("Siri", "Monstera");
+    plant = new Plant("Siri", "Monstera", 0);
   }
 
   @Test

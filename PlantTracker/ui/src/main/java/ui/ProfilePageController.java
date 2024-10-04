@@ -5,11 +5,15 @@ import java.io.IOException;
 import core.PlantTracker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 
-public class ProfilePageController extends SceneController{
+public class ProfilePageController extends SceneController {
+
+    @FXML
+    private Button myPlantsButton, profileButton, homeButton;
 
     @FXML
     private Circle profilePictureCircle;
@@ -28,6 +32,12 @@ public class ProfilePageController extends SceneController{
     public void initialize() {
         profilePicture.setImage(new Image("last ned (1).jpg"));      
         profilePicture.setClip(profilePictureCircle);
+
+        activateButton();
+    }
+
+    public void activateButton() {
+        profileButton.setId("activeNavigationButton");
     }
 
     @FXML
