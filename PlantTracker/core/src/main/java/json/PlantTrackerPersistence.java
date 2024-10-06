@@ -61,6 +61,17 @@ public class PlantTrackerPersistence {
     }
   }
 
+  public PlantTracker loadTracker() throws IOException{
+    Files.createDirectories(this.getSaveFilePath().getParent());
+    if (!Files.exists(this.getSaveFilePath())) {
+      return new PlantTracker();
+    }
+    else {
+      Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
+      return mapper.readValue(reader, PlantTracker.class);
+    }
+  }
+
   public void saveProfile(Profile profile) throws IOException {
     if (profile == null) {
       throw new IllegalArgumentException("Profile can not be null");
@@ -125,7 +136,7 @@ public class PlantTrackerPersistence {
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile)) {
         p.setAge(newAge);
-      }
+        }
     }
     saveAllProfiles(allProfiles);
   }
@@ -273,31 +284,30 @@ public class PlantTrackerPersistence {
   }
 
   public static void main(String[] args) {
-    // PlantTrackerPersistence storage = new PlantTrackerPersistence();
+    PlantTrackerPersistence storage = new PlantTrackerPersistence();
 
-    // Profile pernille = new Profile("Pernille Kristensen", 20);
-    // Profile emma = new Profile("Emma Ruhcheva", 21);
-    // Profile siri = new Profile("Siri Skjørestad", 21);
-    // Profile jessica = new Profile("Jessica Liu", 21);
+    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
 
-    // Profile bella = new Profile("Bella Swan", 17);
+    Profile bella = new Profile("Bella Swan", 17, "bel", "b");
+    
+    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
 
-    // ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
+    try {
+      storage.saveAllProfiles(oss);
+      System.out.println(storage.loadAllProfiles());
 
-    // try {
-    //   storage.saveAllProfiles(oss);
-    //   System.out.println(storage.loadAllProfiles());
+      System.out.println(storage.loadTracker());
 
-    //   storage.saveProfile(bella);
-    //   System.out.println(storage.loadAllProfiles());
+      // storage.changeProfile(pernille, "Valborg Hansen");
+      // storage.changeProfile(emma, 100);
+      // System.out.println(storage.loadAllProfiles());
 
-    //   storage.changeProfile(pernille, "Valborg Hansen");
-    //   storage.changeProfile(emma, 100);
-    //   System.out.println(storage.loadAllProfiles());
-
-    // } catch (IOException ioe) {
-    //   System.out.println("feil");
-    // }
+    } catch (IOException ioe) {
+      System.out.println("feil");
+    }
 
   }
 }

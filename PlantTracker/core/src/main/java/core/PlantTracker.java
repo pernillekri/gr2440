@@ -51,6 +51,16 @@ public class PlantTracker {
         profiles.clear();
     }
 
+    public void saveProfile(Profile profile) {
+        try{
+            storageWorker.saveProfile(profile);
+            localSaveProfile(profile);
+            }
+            catch (IOException e){
+                e.getStackTrace();
+                System.out.println("failed to save profile");
+            }
+    }
 
 
 
@@ -100,8 +110,8 @@ public class PlantTracker {
             System.out.println("failed to change profileName.");
         }
     }
-   
-     public int calculateAge(LocalDate dateOfBirth) {
+    
+    public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
         }
@@ -141,6 +151,7 @@ public class PlantTracker {
 
 
     public void changeProfileAge(Integer age){
+        // TODO: move logic to profile
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
         }
@@ -206,7 +217,7 @@ public class PlantTracker {
         currentProfile.setAge(age);
         currentProfile.setFullName(name);
 
-        // setCurrentProfile(new Profile(name,age));
+        
     }
 
     public void handleRegister(String username, String password) throws IllegalArgumentException {
@@ -216,6 +227,10 @@ public class PlantTracker {
 
         currentProfile.setUsername(username);
         currentProfile.setPassword(password);
+
+        saveProfile(currentProfile); 
+        CurrentProfileInfo.setProfile(currentProfile);
+
         
     }
 
@@ -224,7 +239,7 @@ public class PlantTracker {
     public boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
-        if (!name.matches(regex)){
+        if(!name.matches(regex)){
             return false;
         }
         return true;

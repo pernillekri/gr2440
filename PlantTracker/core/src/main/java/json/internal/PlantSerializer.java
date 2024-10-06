@@ -37,8 +37,8 @@ public class PlantSerializer extends JsonSerializer<Plant> {
         for(String day : plant.getWateringDays()){
           gen.writeString(day);
        } 
-        gen.writeEndArray();
       }  
+      gen.writeEndArray();
       gen.writeEndObject();
   }
   
