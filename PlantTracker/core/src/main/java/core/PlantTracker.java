@@ -17,14 +17,14 @@ public class PlantTracker {
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
         
-        try{
-        profiles = storageWorker.loadAllProfiles();
-        }
-        catch (IOException e){
-            e.getStackTrace();
-            System.out.println("Profiles not loaded");
-        }
-        System.out.println(profiles);
+        // try{
+        // profiles = storageWorker.loadAllProfiles();
+        // }
+        // catch (IOException e){
+        //     e.getStackTrace();
+        //     System.out.println("Profiles not loaded");
+        // }
+        // System.out.println(profiles);
     }
 
 
@@ -63,7 +63,7 @@ public class PlantTracker {
             currentProfile = profile;
         }
         else{
-            Profile newP = new Profile(profile.getFullName(), profile.getAge());
+            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge());
             currentProfile = newP;
         }
     }

@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
 import core.Plant;
+import core.PlantTracker;
 import core.Profile;
 import json.internal.PlantTrackerModule;
 
@@ -66,6 +67,7 @@ public class PlantTrackerPersistence {
     }
     createFileIfNotExists();
     List<Profile> allProfiles = loadAllProfiles();
+
     allProfiles.add(profile);
     saveAllProfiles(allProfiles);
   }
@@ -86,8 +88,13 @@ public class PlantTrackerPersistence {
 
     try (Reader reader  = new FileReader(saveFilePath.toFile(),  StandardCharsets.UTF_8)) {
       
-      Profile[] profilesArray = mapper.readValue(reader, Profile[].class);
-      return new ArrayList<>(List.of(profilesArray));
+      PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
+
+      
+      // Profile[] profilesArray = mapper.readValue(reader, Profile[].class);
+      // return new ArrayList<>(List.of(profilesArray));
+
+      return new ArrayList<>(plantTracker.getProfiles());
     }catch (Exception e) {
       e.printStackTrace();
       throw new IOException("Error loading profiles", e);
@@ -95,10 +102,14 @@ public class PlantTrackerPersistence {
   }
 
   private void saveAllProfiles(List<Profile> profiles) throws IOException {
+    PlantTracker plantTracker = new PlantTracker();
+
     createFileIfNotExists();
     clearFile();
+    profiles.stream().forEach(p -> plantTracker.localSaveProfile(p));
+
     try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
-          mapper.writerWithDefaultPrettyPrinter().writeValue(writer, profiles);
+      mapper.writerWithDefaultPrettyPrinter().writeValue(writer, plantTracker);
     }
   }
 
@@ -257,10 +268,42 @@ public class PlantTrackerPersistence {
 
   //METHOD FOR TESTING:
   public void clearFile(){
+
     try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
       writer.write(""); 
     }catch(IOException ioe){
       System.out.println("File was not found");
     }
   }
+
+  public static void main(String[] args) {
+    PlantTrackerPersistence storage = new PlantTrackerPersistence();
+
+    Profile pernille = new Profile("Pernille Kristensen", 20);
+    Profile emma = new Profile("Emma Ruhcheva", 21);
+    Profile siri = new Profile("Siri Skjørestad", 21);
+    Profile jessica = new Profile("Jessica Liu", 21);
+
+    Profile bella = new Profile("Bella Swan", 17);
+
+
+    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
+    
+    try {
+      storage.saveAllProfiles(oss);
+      System.out.println(storage.loadAllProfiles());
+
+      storage.saveProfile(bella);
+      System.out.println(storage.loadAllProfiles());
+
+      storage.changeProfile(pernille, "Valborg Hansen");
+      storage.changeProfile(emma, 100);
+      System.out.println(storage.loadAllProfiles());
+
+    } catch (IOException ioe) {
+      System.out.println("feil");
+    }
+    
+  }
 }
+
