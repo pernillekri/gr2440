@@ -12,10 +12,21 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import core.Plant;
-import core.Profile;
 
+/**
+ * Custom deserializer for the {@link Plant} class.
+ * Converts a JSON object into a Plant object.
+ */
 public class PlantDeserializer extends JsonDeserializer<Plant> {
 
+  /**
+    * Deserializes JSON into a {@link Plant} object.
+    *
+    * @param parser the parser used to parse the JSON
+    * @param ctxt   the deserialization context
+    * @return the deserialized Plant object
+    * @throws IOException if an I/O error occurs during deserialization
+    */
   @Override
   public Plant deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
     TreeNode treeNode = parser.getCodec().readTree(parser);
@@ -37,6 +48,12 @@ public class PlantDeserializer extends JsonDeserializer<Plant> {
     // return plant;
   }
 
+  /**
+    * Helper method to deserialize a {@link JsonNode} into a {@link Plant}.
+    *
+    * @param treeNode    the JSON node representing the Plant
+    * @return thedeserialized Plant object, or null if the node is invalid.
+    */
   Plant deserialize(JsonNode treeNode) {
     if (treeNode instanceof ObjectNode objectNode) {
 

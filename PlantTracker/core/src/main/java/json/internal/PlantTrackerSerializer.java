@@ -9,19 +9,33 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import core.PlantTracker;
 import core.Profile;
 
-public class PlantTrackerSerializer extends JsonSerializer<PlantTracker>{
+/**
+ * Custom serializer for the {@link PlantTracker} class.
+ * Converts a PlantTracker object into its JSON representation.
+ */
+public class PlantTrackerSerializer extends JsonSerializer<PlantTracker> {
 
+  /**
+   * Serializes a {@link PlantTracker} object into JSON format.
+   * The {@link PlantTracker} contains a list of {@link Profile} objects,
+   * which are also serialized as part of the process.
+   *
+   * @param tracker     the {@link PlantTracker} object to serialize
+   * @param gen         the JSON generator used to write the JSON
+   * @param serializers the serializer provider
+   * @throws IOException if an I/O error occurs during serialization
+   */
   @Override
   public void serialize(PlantTracker tracker, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-      gen.writeStartObject();
+    gen.writeStartObject();
 
-      gen.writeArrayFieldStart("profiles");
-      for (Profile p : tracker.getProfiles()) {
-        gen.writeObject(p);
-      }
-      gen.writeEndArray();
+    gen.writeArrayFieldStart("profiles");
+    for (Profile p : tracker.getProfiles()) {
+      gen.writeObject(p);
+    }
+    gen.writeEndArray();
 
-      gen.writeEndObject();
+    gen.writeEndObject();
   }
-  
+
 }

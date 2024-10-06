@@ -9,8 +9,20 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import core.Plant;
 import core.Profile;
 
+/**
+  * Custom serializer for the {@link Profile} class.
+  * Converts a Profile object into its JSON representation.
+  */
 class ProfileSerializer extends JsonSerializer<Profile> {
 
+  /**
+   * Serializes a {@link Profile} object into JSON format.
+   *
+   * @param profile     the Profile object to serialize
+   * @param gen         the JSON generator used to write the JSON
+   * @param serializers the serializer provider
+   * @throws IOException if an I/O error occurs during serialization
+   */
   @Override
   public void serialize(Profile profile, JsonGenerator gen, SerializerProvider serializerProvider) throws IOException {
     gen.writeStartObject();
