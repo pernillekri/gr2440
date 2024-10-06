@@ -47,7 +47,7 @@ public class Plant implements Comparable<Plant>{
     }
 
     public void setName(String name) {
-        if(!nameIsValid(name)){
+        if(!PlantTracker.nameIsValid(name)){
             throw new IllegalArgumentException("Invalid name.");
         }
         this.name = name;
@@ -80,17 +80,6 @@ public class Plant implements Comparable<Plant>{
         return age;
     }
 
-<<<<<<< HEAD
-    public boolean nameIsValid(String name) {
-        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+$";
-        
-        if (!name.matches(regex)) {
-            return false;
-        }
-        return true;
-    }
-
-=======
     @Override
     public int compareTo(Plant otherPlant) {
         return this.getName().compareTo(otherPlant.getName());
@@ -102,5 +91,4 @@ public class Plant implements Comparable<Plant>{
     }
 
 
->>>>>>> 16-json-persistance-2
 }

@@ -1,9 +1,4 @@
 package core;
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 16-json-persistance-2
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -22,17 +17,6 @@ public class PlantTracker {
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
-<<<<<<< HEAD
-       
-        try{
-            profiles = storageWorker.loadAllProfiles();
-        }
-        catch (IOException e){
-            e.getStackTrace();
-            System.out.println("Profiles not loaded");
-        }
-        System.out.println(profiles);
-=======
 
         // try{
         // profiles = storageWorker.loadAllProfiles();
@@ -42,7 +26,6 @@ public class PlantTracker {
         //     System.out.println("Profiles not loaded");
         // }
         // System.out.println(profiles);
->>>>>>> 16-json-persistance-2
     }
 
 
@@ -60,15 +43,10 @@ public class PlantTracker {
         profiles.clear();
     }
 
-<<<<<<< HEAD
-    public void saveProfile(String name, Integer age){
-        Profile newP = new Profile(name, age);
-=======
 
     public void saveProfile(String name, Integer age, String username, String password){
         Profile newP = new Profile(name, age, username, password);
 
->>>>>>> 16-json-persistance-2
         try{
             storageWorker.saveProfile(newP);
             localSaveProfile(newP);
@@ -219,7 +197,7 @@ public class PlantTracker {
     }
 
 
-    public boolean nameIsValid(String name) {
+    public static boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
 
