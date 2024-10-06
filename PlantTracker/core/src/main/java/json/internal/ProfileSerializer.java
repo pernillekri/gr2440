@@ -37,7 +37,7 @@ class ProfileSerializer extends JsonSerializer<Profile> {
     gen.writeStartArray();
     if(profile.getNumberOfPlants() > 0){
       for(Plant plant : profile.getPlants()){
-        gen.writeObject(plant); // Dette betyr at vi også trenger en serializer til Plant
+        gen.writeObject(plant); 
       }
     }
     gen.writeEndArray();
