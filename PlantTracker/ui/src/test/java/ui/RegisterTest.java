@@ -28,7 +28,7 @@ import java.time.LocalDate;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
-public class AppTest extends ApplicationTest{
+public class RegisterTest extends ApplicationTest{
 
     private SceneController controller;
     private Parent root;
@@ -131,21 +131,22 @@ public class AppTest extends ApplicationTest{
         
         //Remains: test if switchToScene works
 
+        //Test if profile gets created
         verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
     }
     
-    // @Test
-    // public void testHandleRegisterFailiure() {
-    //     clickOn("#RegisterButton1");
+    @Test
+    public void testHandleRegisterFailiure() {
+        clickOn("#RegisterButton1");
         
-    //     clickOn("#nameTextField").write("");
-    //     clickOn("#birthdayPicker").type(KeyCode.ENTER);
+        clickOn("#nameTextField").write("Siri123");
+        clickOn("#birthdayPicker").type(KeyCode.ENTER);
         
-    //     clickOn("#RegisterButton2");
+        clickOn("#RegisterButton2");
         
-    //     verifyThat("#errorMessageLabel", (label) -> label.isVisible());
-    //     //Test if different error messages show up
-    // }
+        verifyThat("#errorMessageLabel", (label) -> label.isVisible());
+        //Test if different error messages show up
+    }
     
     @Test
     public void testHandleBack() {
