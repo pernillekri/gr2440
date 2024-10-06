@@ -6,14 +6,24 @@ import core.PlantTracker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import json.PlantTrackerPersistence;
+
 
 public class ProfilePageController extends SceneController {
 
+
+    private PlantTrackerPersistence storageWorker;
+
+
     @FXML
-    private Button myPlantsButton, profileButton, homeButton;
+    private Button myPlantsButton, profileButton, homeButton, saveButton;
+
+    @FXML
+    private Label nameLabel;
 
     @FXML
     private Circle profilePictureCircle;
@@ -21,23 +31,30 @@ public class ProfilePageController extends SceneController {
     @FXML
     private ImageView profilePicture;
 
-    private PlantTracker plant;
+    private PlantTracker tracker;
 
     public ProfilePageController() {
-        plant = new PlantTracker();
         
     }
 
     @FXML
     public void initialize() {
-        profilePicture.setImage(new Image("last ned (1).jpg"));      
+        profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
 
         activateButton();
+
+
     }
 
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
+    }
+
+    @FXML
+    public void handleSave(){
+        updateNameLabel();
+        
     }
 
     @FXML
@@ -59,6 +76,7 @@ public class ProfilePageController extends SceneController {
         ioe.printStackTrace();
         }
     }
+
 
     // @FXML
     // private

@@ -19,6 +19,7 @@ public class PlantTracker {
    
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
+
         profiles  = new ArrayList<>();
        
         try{
