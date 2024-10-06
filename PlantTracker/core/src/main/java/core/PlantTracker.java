@@ -1,6 +1,9 @@
 package core;
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 16-json-persistance-2
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -19,6 +22,7 @@ public class PlantTracker {
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
+<<<<<<< HEAD
        
         try{
             profiles = storageWorker.loadAllProfiles();
@@ -28,6 +32,17 @@ public class PlantTracker {
             System.out.println("Profiles not loaded");
         }
         System.out.println(profiles);
+=======
+
+        // try{
+        // profiles = storageWorker.loadAllProfiles();
+        // }
+        // catch (IOException e){
+        //     e.getStackTrace();
+        //     System.out.println("Profiles not loaded");
+        // }
+        // System.out.println(profiles);
+>>>>>>> 16-json-persistance-2
     }
 
 
@@ -35,6 +50,8 @@ public class PlantTracker {
         try {
             this.profiles=storageWorker.loadAllProfiles();
         } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error loading all profiles");
         }
     }
 
@@ -43,8 +60,15 @@ public class PlantTracker {
         profiles.clear();
     }
 
+<<<<<<< HEAD
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
+=======
+
+    public void saveProfile(String name, Integer age, String username, String password){
+        Profile newP = new Profile(name, age, username, password);
+
+>>>>>>> 16-json-persistance-2
         try{
             storageWorker.saveProfile(newP);
             localSaveProfile(newP);
@@ -66,7 +90,8 @@ public class PlantTracker {
             currentProfile = profile;
         }
         else{
-            Profile newP = new Profile(profile.getFullName(), profile.getAge());
+            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge()
+            , profile.getUsername(), profile.getPassword());
             currentProfile = newP;
         }
         CurrentProfileInfo.setProfile(profile);
@@ -145,14 +170,11 @@ public class PlantTracker {
 
 
     public boolean profileExists(Profile profile){
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
 
-
-    
-    public boolean profileExists(String name, int age){
-        Profile profile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+    public boolean profileExists(String username){
+        return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
     }
    
 
@@ -243,10 +265,15 @@ public class PlantTracker {
         PlantTracker tracker = new PlantTracker();
        
         // tracker.saveProfile("Jessica Liu",21);
-        tracker.saveProfile("Emma Ruhcheva",20);
-        // // tracker.saveProfile("Pernille Kristensen",20);
-        // System.out.println(tracker.getProfiles().size());
+        // tracker.saveProfile("Emma Ruhcheva",20);
+        // tracker.saveProfile("Pernille Kristensen",20);
+        System.out.println(tracker.getProfiles().size());
 
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
+
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
 
 
