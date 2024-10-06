@@ -4,54 +4,53 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Profile {
+public class Profile implements Comparable<Profile>{
+
+    private String username;
+    private String password;
+
 
     private String firstName;
     private String lastName;
-    private String fullName;
     private int age;
     private List<Plant> plants;
 
-    public Profile(String name, int age){
+    public Profile(String name, int age, String username, String password){
         setAge(age);
         setFirstName(name);
         setLastName(name);
-        setFullName(name);
+        setUsername(username);
+        setPassword(password);
         this.plants = new ArrayList<>();
     }
 
     //Set first name
-    public void setFirstName(String name) {
-        if (validateName(name)) {
-            this.firstName = name.split(" ")[0];
+    public void setFirstName(String fullName) {
+        if(!validateName(fullName)){
+            throw new IllegalArgumentException("Invalid name");
         }
+
+        String f = fullName.split(" ")[0];
+        this.firstName = f;
     }
 
     //Set last name
-    public void setLastName(String name) {
-        List<String> splitName = Arrays.asList(name.split(" "));
-
-        if (validateName(name)) {
-            if (splitName.size() == 2) {
-                this.lastName = splitName.get(1);
-            }
+    public void setLastName(String fullName) {
+        if(!validateName(fullName)){
+            throw new IllegalArgumentException("Invalid name");
         }
+        String f = fullName.split(" ")[1];
+        this.lastName = f;
     }
 
     public void setFullName(String fullName){
         if(!validateName(fullName)){
             throw new IllegalArgumentException("Invalid name");
         }
-        this.fullName = fullName;
-
-        String[] nameParts = fullName.split(" ");
-        setFirstName(nameParts[0]);
-        setLastName(nameParts[1]);
+        setFirstName(fullName);
+        setLastName(fullName);
     }
 
-    public String getFullName(){
-        return this.fullName;
-    }
 
     //Validate name
     //Name can only consist of two names: first name and last name
@@ -74,24 +73,32 @@ public class Profile {
         return isValid;
     }
 
-    //Check if other profile is the same as this
-    public boolean equalsProfile(Profile otherProfile) {
-        boolean isTheSame = false;
-
-        if (this.firstName == otherProfile.getFirstName() && this.lastName == otherProfile.getLastName()) {
-            isTheSame = true;
-        }
-
-        if (this.age == otherProfile.getAge()) {
-            isTheSame = true;
-        }
-
-        return isTheSame;
-    }
-
     //set age
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public void setUsername(String username) throws IllegalArgumentException {
+        if (!username.matches("^[a-zA-Z0-9_-]+$")) {
+            throw new IllegalArgumentException("Username can only contain letters, numbers, '-' and '_'");
+        }
+
+        this.username = username;
+    }
+
+    public void setPassword(String password) throws IllegalArgumentException {
+        if (!password.contains(" ")) {
+            throw new IllegalArgumentException("Password cannot contain spaces");
+        }
+        this.password = password;
+    }
+
+    public String getUsername() {
+        return this.username;
+    }
+
+    public String getPassword() {
+        return this.password;
     }
 
     public String getFirstName(){
@@ -144,6 +151,26 @@ public class Profile {
     public String toString() {
         return "Profile [" + firstName + " " + lastName + ", age=" + age
                 + ", plants=" + plants + "]";
+    }
+        //Check if other profile is the same as this
+        public boolean equalsProfile(Profile otherProfile) {
+            boolean isTheSame = false;
+    
+            if (this.firstName.equals(otherProfile.getFirstName()) && this.lastName.equals(otherProfile.getLastName())) {
+                isTheSame = true;
+            }
+    
+            if (this.age == otherProfile.getAge()) {
+                isTheSame = true;
+            }
+    
+            return isTheSame;
+        }
+
+
+    @Override
+    public int compareTo(Profile otherProfile) {
+        return this.username.compareTo(otherProfile.getUsername());
     }
     
 }

@@ -21,15 +21,16 @@ public class PlantTracker {
         storageWorker = new PlantTrackerPersistence();
 
         profiles  = new ArrayList<>();
-       
-        try{
-        profiles = storageWorker.loadAllProfiles();
-        }
-        catch (IOException e){
-            e.getStackTrace();
-            System.out.println("Profiles not loaded");
-        }
-        System.out.println(profiles);
+        currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
+
+        // try{
+        // profiles = storageWorker.loadAllProfiles();
+        // }
+        // catch (IOException e){
+        //     e.getStackTrace();
+        //     System.out.println("Profiles not loaded");
+        // }
+        // System.out.println(profiles);
     }
 
 
@@ -39,6 +40,8 @@ public class PlantTracker {
         try {
             this.profiles=storageWorker.loadAllProfiles();
         } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error loading all profiles");
         }
     }
 
@@ -51,8 +54,9 @@ public class PlantTracker {
 
 
 
-    public void saveProfile(String name, Integer age){
-        Profile newP = new Profile(name, age);
+    public void saveProfile(String name, Integer age, String username, String password){
+        Profile newP = new Profile(name, age, username, password);
+
         try{
             storageWorker.saveProfile(newP);
             localSaveProfile(newP);
@@ -74,7 +78,8 @@ public class PlantTracker {
             currentProfile = profile;
         }
         else{
-            Profile newP = new Profile(profile.getFullName(), profile.getAge());
+            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge()
+            , profile.getUsername(), profile.getPassword());
             currentProfile = newP;
         }
         CurrentProfileInfo.setProfile(profile);
@@ -151,13 +156,12 @@ public class PlantTracker {
 
 
     public boolean profileExists(Profile profile){
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
 
 
-    public boolean profileExists(String name, int age){
-        Profile profile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+    public boolean profileExists(String username){
+        return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
     }
    
 
@@ -193,26 +197,34 @@ public class PlantTracker {
         System.out.println("hello" + currentProfile.getFirstName());
     }
 
-
-   
-    public void handleRegister(String name, int age){
+    
+    public void handleNext(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
         }
-        if(profileExists(name, age)){
-            throw new IllegalArgumentException("name already exists");
-        }
-        setCurrentProfile(new Profile(name,age));
+
+        currentProfile.setAge(age);
+        currentProfile.setFullName(name);
+
+        // setCurrentProfile(new Profile(name,age));
     }
 
+    public void handleRegister(String username, String password) throws IllegalArgumentException {
+        if (profileExists(username)) {
+            throw new IllegalArgumentException("Profile with this username already exists");
+        }
+
+        currentProfile.setUsername(username);
+        currentProfile.setPassword(password);
+        
+    }
 
 
 
     public boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
-
-        if(!name.matches(regex)){
+        if (!name.matches(regex)){
             return false;
         }
         return true;
@@ -259,12 +271,15 @@ public class PlantTracker {
         PlantTracker tracker = new PlantTracker();
        
         // tracker.saveProfile("Jessica Liu",21);
-        tracker.saveProfile("Emma Ruhcheva",20);
-        // // tracker.saveProfile("Pernille Kristensen",20);
-        // System.out.println(tracker.getProfiles().size());
+        // tracker.saveProfile("Emma Ruhcheva",20);
+        // tracker.saveProfile("Pernille Kristensen",20);
+        System.out.println(tracker.getProfiles().size());
 
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
 
-
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
         try {
             System.out.println(tracker.storageWorker.loadAllProfiles());
