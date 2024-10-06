@@ -16,6 +16,7 @@ public class PlantTracker {
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
+        currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
 
         // try{
         // profiles = storageWorker.loadAllProfiles();
@@ -171,21 +172,33 @@ public class PlantTracker {
     }
 
     
-    public void handleRegister(String name, int age){
+    public void handleNext(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
         }
-        if(profileExists(name, age)){
-            throw new IllegalArgumentException("name already exists");
-        }
-        setCurrentProfile(new Profile(name,age));
+
+        currentProfile.setAge(age);
+        currentProfile.setFullName(name);
+
+        // setCurrentProfile(new Profile(name,age));
     }
+
+    public void handleRegister(String username, String password) throws IllegalArgumentException {
+        if (profileExists(username)) {
+            throw new IllegalArgumentException("Profile with this username already exists");
+        }
+
+        currentProfile.setUsername(username);
+        currentProfile.setPassword(password);
+        
+    }
+
 
 
     public boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
-        if(!name.matches(regex)){
+        if (!name.matches(regex)){
             return false;
         }
         return true;
