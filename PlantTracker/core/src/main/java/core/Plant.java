@@ -18,25 +18,27 @@ public class Plant {
     }
     
     public boolean validWateringDay(String day){
-        List<String> validDays = Arrays.asList("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday");
+        List<String> validDays = Arrays.asList("monday","tuesday","wednesday","thursday","friday","saturday","sunday");
         return validDays.contains(day);
     }
 
     public void addWateringDay(String day){
-        if(!validWateringDay(day)){
+        String dayLowerCase = day.toLowerCase();
+        if(!validWateringDay(dayLowerCase)){
             throw new IllegalArgumentException("Watering day is invalid");
         }
-        if(!wateringDays.contains(day)){
-            wateringDays.add(day);
+        if(!wateringDays.contains(dayLowerCase)){
+            wateringDays.add(dayLowerCase);
         }
     }
 
     public void removeWateringDay(String day){
-        if(!validWateringDay(day)){
+        String dayLowerCase = day.toLowerCase();
+        if(!validWateringDay(dayLowerCase)){
             throw new IllegalArgumentException("Watering day is invalid");
         }
-        if(wateringDays.contains(day)){
-            wateringDays.remove(day);
+        if(wateringDays.contains(dayLowerCase)){
+            wateringDays.remove(dayLowerCase);
         }
     }
 
@@ -45,6 +47,9 @@ public class Plant {
     }
 
     public void setName(String name) {
+        if(!nameIsValid(name)){
+            throw new IllegalArgumentException("Invalid name.");
+        }
         this.name = name;
     }
 
@@ -54,8 +59,9 @@ public class Plant {
 
     public void setAge(int age){
         if(age < 0){
-            throw new IllegalArgumentException("Invalid age");
+            throw new IllegalArgumentException("Invalid age.");
         }
+        this.age=age;
     }
 
     public List<String> getWateringDays(){
@@ -72,6 +78,15 @@ public class Plant {
 
     public Integer getAge() {
         return age;
+    }
+
+    public boolean nameIsValid(String name) {
+        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+$";
+        
+        if (!name.matches(regex)) {
+            return false;
+        }
+        return true;
     }
 
 }

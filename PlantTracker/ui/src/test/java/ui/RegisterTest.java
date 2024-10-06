@@ -1,30 +1,16 @@
 package ui;
 
 import java.io.IOException;
-import ui.RegisterController;
-import core.PlantTracker;
 
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.*;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
-import static org.testfx.api.FxAssert.verifyThat;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.DatePicker;
-import java.time.LocalDate;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
@@ -167,6 +153,7 @@ public class RegisterTest extends ApplicationTest{
         
         verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
     }
+    
     
     @Test
     public void testLogInFailiure() {

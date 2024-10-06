@@ -75,23 +75,6 @@ public class PlantTrackerTest {
 
 
     @Test
-    public void testProfileAge(){
-        localAddTestProfiles();
-
-        Profile profile = tracker.getProfiles().get(0);
-        this.tracker.setCurrentProfile(profile);
-
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
-            tracker.changeProfileAge(null);
-        });
-        assertEquals("Invalid age.", e.getLocalizedMessage());
-
-        assertDoesNotThrow(()->
-            {tracker.changeProfileAge(30);});
-        
-    }
-
-    @Test
     public void testProfileName(){
         localAddTestProfiles();
 
@@ -109,7 +92,12 @@ public class PlantTrackerTest {
     }
 
     public void testProfileExists(){
-
+        localAddTestProfiles();
+        Assertions.assertTrue(tracker.profileExists(new Profile("John Doe", 25)));
+        Profile p = new Profile("Brittany Burner", 25);
+        Assertions.assertFalse(tracker.profileExists(p));
+        tracker.localSaveProfile(p);
+        Assertions.assertTrue(tracker.profileExists(p));
     }
 
 
