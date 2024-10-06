@@ -136,7 +136,10 @@ public class PlantTrackerPersistence {
     if (profile == null || plant == null || allProfiles.isEmpty()) {
       throw new IllegalArgumentException("Invalid input");
     }
-    // TODO: sjekke om profilen eksisterer i fila.
+    boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
+    if (!profileExists) {
+      throw new IllegalArgumentException("The provided profile does not exist.");
+    }
 
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
@@ -158,17 +161,14 @@ public class PlantTrackerPersistence {
       throw new IllegalArgumentException("The provided profile does not exist.");
     }
 
-    if (!profile.hasPlant(plant)) {
-      throw new IllegalArgumentException("The provided profile does not have the provided plant.");
-    }
-
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile)) {
 
         p.getPlants().stream()
             .filter(s -> s.compareTo(plant) == 0)
             .findFirst()
-            .ifPresent(s -> s.setName(newName));
+            .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
+            .setName(newName);
         break;
       }
     }
@@ -194,7 +194,8 @@ public class PlantTrackerPersistence {
           profile2.getPlants().stream()
               .filter(p -> p.compareTo(plant) == 0)
               .findFirst()
-              .ifPresent(p -> p.setAge(newAge));
+              .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
+              .setAge(newAge);;
           break;
         } else {
           throw new IllegalArgumentException("The provived profile does not contain the provided plant");
@@ -211,35 +212,39 @@ public class PlantTrackerPersistence {
       throw new IllegalArgumentException("Invalid input");
     }
 
-    if (!profile.hasPlant(plant)) {
-      throw new IllegalArgumentException("The provided profile does not contain the provided plant");
-    }
+    Profile matchedProfile = allProfiles.stream()
+          .filter(p -> p.equalsProfile(profile))
+          .findFirst()
+          .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
 
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile)) {
-        p.removePlant(plant);
-      }
-    }
+    Plant plantToRemove = matchedProfile.getPlants().stream()
+          .filter(p -> p.compareTo(plant) == 0)
+          .findFirst()
+          .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the given profile"));
+    
+    matchedProfile.removePlant(plantToRemove);
+
     saveAllProfiles(allProfiles);
-
   }
 
   public void removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
-    if (profile == null || plant == null) {
-      throw new IllegalArgumentException("Can not alter plant or profile");
-    }
-    if (allProfiles.isEmpty() || !profile.hasPlant(plant)) {
-      throw new IllegalArgumentException("Non existent Profile or Profile does not contain Plant");
-    }
 
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile)) {
-        p.removePlant(plant);
-        plant.removeWateringDay(day);
-        p.addPlant(plant);
-      }
+    if (profile == null || plant == null || allProfiles.isEmpty()) {
+      throw new IllegalArgumentException("Invalid input");
     }
+    
+    Profile matchingProfile = allProfiles.stream()
+            .filter(p -> p.equalsProfile(profile))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+
+    Plant neededPlant = matchingProfile.getPlants().stream()
+          .filter(p -> p.compareTo(plant) == 0)
+          .findFirst()
+          .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+
+    neededPlant.removeWateringDay(day);
     saveAllProfiles(allProfiles);
 
   }
@@ -247,20 +252,21 @@ public class PlantTrackerPersistence {
   public void addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
 
-    if (profile == null || plant == null) {
-      throw new IllegalArgumentException("Can not alter plant or profile");
+    if (profile == null || plant == null || allProfiles.isEmpty()) {
+      throw new IllegalArgumentException("Invalid input");
     }
-    if (allProfiles.isEmpty() || !profile.hasPlant(plant)) {
-      throw new IllegalArgumentException("Non existent Profile or Profile does not contain Plant");
-    }
+    
+    Profile matchingProfile = allProfiles.stream()
+            .filter(p -> p.equalsProfile(profile))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
 
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile)) {
-        p.removePlant(plant);
-        plant.addWateringDay(day);
-        p.addPlant(plant);
-      }
-    }
+    Plant neededPlant = matchingProfile.getPlants().stream()
+          .filter(p -> p.compareTo(plant) == 0)
+          .findFirst()
+          .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+
+    neededPlant.addWateringDay(day);
     saveAllProfiles(allProfiles);
   }
 
@@ -293,8 +299,11 @@ public class PlantTrackerPersistence {
       System.out.println(storage.loadAllProfiles());
 
       storage.savePlantToProfile(p1, emma);
-      storage.changePlantAge(emma, p1, 4);
-      storage.changePlantName(emma, p1, "Veronika");
+      storage.addDayToPlant(emma, p1, "Monday");
+      storage.addDayToPlant(emma, p1, "Tuesday");
+      storage.removeDayFromPlant(emma, p1, "Monday");
+      // storage.deletePlantFromProfile(emma, p1);
+      // storage.changePlantName(emma, p1, "Veronika");
 
     } catch (IOException ioe) {
       System.out.println("feil");
