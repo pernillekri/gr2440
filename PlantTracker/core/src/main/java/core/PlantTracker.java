@@ -15,14 +15,13 @@ public class PlantTracker {
     private List<Profile> profiles;
     private Profile currentProfile;
 
-
    
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
        
         try{
-        profiles = storageWorker.loadAllProfiles();
+            profiles = storageWorker.loadAllProfiles();
         }
         catch (IOException e){
             e.getStackTrace();
@@ -30,8 +29,6 @@ public class PlantTracker {
         }
         System.out.println(profiles);
     }
-
-
 
 
     public void loadAllProfiles(){
@@ -42,13 +39,9 @@ public class PlantTracker {
     }
 
 
-
     public void clearAllProfiles(){
         profiles.clear();
     }
-
-
-
 
     public void saveProfile(String name, Integer age){
         Profile newP = new Profile(name, age);
@@ -81,7 +74,6 @@ public class PlantTracker {
    
    
 
-
     public void changeProfileName(String name){
         if(name==null || !nameIsValid(name)){
             throw new IllegalArgumentException("Invalid name.");
@@ -95,6 +87,7 @@ public class PlantTracker {
         }
     }
    
+
      public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
@@ -134,6 +127,7 @@ public class PlantTracker {
     }
 
 
+
     public void changeProfileAge(Integer age){
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
@@ -149,11 +143,13 @@ public class PlantTracker {
     }
 
 
+
     public boolean profileExists(Profile profile){
         return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
     }
 
 
+    
     public boolean profileExists(String name, int age){
         Profile profile = new Profile(name, age);
         return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
@@ -167,12 +163,9 @@ public class PlantTracker {
 
 
 
-
     public void setStorageWorker(PlantTrackerPersistence worker){
         this.storageWorker=worker;
     }
-
-
 
 
     public void handleLogin(String string){
@@ -192,7 +185,6 @@ public class PlantTracker {
         System.out.println("hello" + currentProfile.getFirstName());
     }
 
-
    
     public void handleRegister(String name, int age){
         if(!nameIsValid(name)){
@@ -203,8 +195,6 @@ public class PlantTracker {
         }
         setCurrentProfile(new Profile(name,age));
     }
-
-
 
 
     public boolean nameIsValid(String name) {
@@ -218,13 +208,9 @@ public class PlantTracker {
     }
 
 
-
-
     public Profile getCurrentProfile(){
         return currentProfile;
     }
-
-
 
 
     public void cleanStorage(){
@@ -236,7 +222,6 @@ public class PlantTracker {
             System.out.println("Error");
         }
     }
-
 
 
 
