@@ -29,11 +29,12 @@ class ProfileSerializer extends JsonSerializer<Profile> {
 
     gen.writeStringField("first_name", profile.getFirstName());
     gen.writeStringField("last_name", profile.getLastName());
+    gen.writeStringField("username", profile.getUsername());
+    gen.writeStringField("password", profile.getPassword());
     gen.writeNumberField("age", profile.getAge());
 
     gen.writeFieldName("plants");
     gen.writeStartArray();
-    
     if(profile.getNumberOfPlants() > 0){
       for(Plant plant : profile.getPlants()){
         gen.writeObject(plant); // Dette betyr at vi også trenger en serializer til Plant

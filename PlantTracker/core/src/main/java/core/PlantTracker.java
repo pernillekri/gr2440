@@ -16,7 +16,7 @@ public class PlantTracker {
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
-        
+
         // try{
         // profiles = storageWorker.loadAllProfiles();
         // }
@@ -32,6 +32,8 @@ public class PlantTracker {
         try {
             this.profiles=storageWorker.loadAllProfiles();
         } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error loading all profiles");
         }
     }
 
@@ -41,8 +43,8 @@ public class PlantTracker {
     }
 
 
-    public void saveProfile(String name, Integer age){
-        Profile newP = new Profile(name, age);
+    public void saveProfile(String name, Integer age, String username, String password){
+        Profile newP = new Profile(name, age, username, password);
 
         try{
             storageWorker.saveProfile(newP);
@@ -63,7 +65,8 @@ public class PlantTracker {
             currentProfile = profile;
         }
         else{
-            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge());
+            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge()
+            , profile.getUsername(), profile.getPassword());
             currentProfile = newP;
         }
     }
@@ -131,12 +134,11 @@ public class PlantTracker {
     }
 
     public boolean profileExists(Profile profile){
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
 
-    public boolean profileExists(String name, int age){
-        Profile profile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+    public boolean profileExists(String username){
+        return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
     }
     
 
@@ -226,8 +228,8 @@ public class PlantTracker {
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());
 
-        Profile emma = new Profile("Blob Ruhcheva", 20);
-        tracker.setCurrentProfile(emma);
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
 
         tracker.changeProfileName("Per Kristensen");
         tracker.changeProfileAge(21);

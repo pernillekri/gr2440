@@ -47,9 +47,11 @@ public class ProfileDeserializer extends JsonDeserializer<Profile> {
 
       String firstName = treeNode.get("first_name").asText();
       String lastName = treeNode.get("last_name").asText();
+      String username = treeNode.get("username").asText();
+      String password = treeNode.get("password").asText();
       int age = treeNode.get("age").asInt();
 
-      Profile profile = new Profile(firstName + " " + lastName, age);
+      Profile profile = new Profile(firstName + " " + lastName, age, username, password);
 
       JsonNode plantsNode = objectNode.get("plants");
 
