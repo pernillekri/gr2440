@@ -87,7 +87,10 @@ public class Profile implements Comparable<Profile>{
     }
 
     public void setPassword(String password) throws IllegalArgumentException {
-        if (!password.contains(" ")) {
+        if (password.length() == 0) {
+            throw new IllegalArgumentException("Please enter password");
+        }
+        if (password.contains(" ")) {
             throw new IllegalArgumentException("Password cannot contain spaces");
         }
         this.password = password;
