@@ -379,7 +379,7 @@ public class PlantTrackerPersistence {
   }
 
   public static void main(String[] args) {
-    // PlantTrackerPersistence storage = new PlantTrackerPersistence();
+    PlantTrackerPersistence storage = new PlantTrackerPersistence();
 
     // Instansiering og lagring av profiler:
     Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");

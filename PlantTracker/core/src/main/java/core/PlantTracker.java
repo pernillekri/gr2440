@@ -84,9 +84,11 @@ public class PlantTracker {
         }
     }
     
-    
 
     public void changeProfileName(String name){
+        if(name == null){
+            throw new IllegalArgumentException("Invalid name.");
+        }
         try {
             currentProfile.setFullName(name);
             storageWorker.changeProfile(currentProfile, name);
