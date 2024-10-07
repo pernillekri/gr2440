@@ -15,11 +15,16 @@ public class PlantTrackerTest {
 
 
     private PlantTracker tracker;
+    private Profile testP1;
+    private Profile testP2;
    
     @BeforeEach
     public void setUp() {
     tracker = new PlantTracker();
     tracker.clearAllProfiles();
+
+    testP1 = new Profile("John Doe", 25,"JD","jj");
+    testP2 =  new Profile("Brittany Burner", 26,"BB","bb");
     }
 
     public void localAddTestProfiles(){
@@ -27,12 +32,6 @@ public class PlantTrackerTest {
         tracker.localSaveProfile(testP);
     }
 
-    // @Test
-    // public void testSaveProfile() {
-    //     int numberOfSavedProfiles = tracker.getProfiles().size();
-    //     tracker.saveProfile("John Doe", 25);
-    //     Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
-    // }
 
 
     @Test
@@ -43,8 +42,7 @@ public class PlantTrackerTest {
         Profile testP = new Profile("Brittany Burner", 26, "brittanyb", "123");
         tracker.localSaveProfile(testP);
         Assertions.assertEquals(2, tracker.getProfiles().size());
-
-        assertEquals(true, testP.equals(tracker.getProfiles().get(1)));
+        assertEquals(true, testP2.equals(tracker.getProfiles().get(1)));
     }
 
 
@@ -62,7 +60,6 @@ public class PlantTrackerTest {
     @Test
     public void testCurrentProfile(){
         assertEquals(null, tracker.getCurrentProfile());
-
         localAddTestProfiles();
 
         Profile testP1 = new Profile("Brittany Burner", 26, "brittanyb", "123");
@@ -99,8 +96,6 @@ public class PlantTrackerTest {
         tracker.localSaveProfile(p);
         Assertions.assertTrue(tracker.profileExists(p));
     }
-
-
 
 
 }

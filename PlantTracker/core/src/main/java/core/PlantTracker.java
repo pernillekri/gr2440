@@ -1,4 +1,6 @@
 package core;
+
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -153,7 +155,8 @@ public class PlantTracker {
     public boolean profileExists(String username){
         return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
     }
-    
+   
+
 
     public List<Profile> getProfiles(){
         return new ArrayList<>(profiles);
@@ -186,6 +189,21 @@ public class PlantTracker {
             setCurrentProfile(profile);
             CurrentProfileInfo.setProfile(profile);
         }
+        
+
+        // for(Profile p : profiles){
+        //     if (p.compareTo(currentProfile)){
+        //         found=true;
+        //         setCurrentProfile(p);
+        //         CurrentProfileInfo.setProfile(p);
+        //     }
+        // }
+
+        // if(!found){
+        //     setCurrentProfile(profile);
+        //     CurrentProfileInfo.setProfile(profile);
+        // }
+        // System.out.println("hello" + currentProfile.getFirstName());
     }
         
 
@@ -289,6 +307,12 @@ public class PlantTracker {
         // tracker.saveProfile("Emma Ruhcheva",20);
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());
+
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
+
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
         // Profile emma = new Profile("Blob Ruhcheva", 20);
         // tracker.setCurrentProfile(emma);

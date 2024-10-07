@@ -133,6 +133,12 @@ public class RegisterController extends SceneController{
         usernameTextField.setVisible(true);
         passwordTextField.setVisible(true);
         
+
+        UsernameLabel.setVisible(true);
+        PasswordLabel.setVisible(true);
+        usernameTextField.setVisible(true);
+        passwordTextField.setVisible(true);
+        
         Back.setVisible(true);
 
         setDescription("Please log in");
@@ -158,6 +164,7 @@ public class RegisterController extends SceneController{
 
     public void handleLogin(ActionEvent event){
         try{
+            tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
             tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
             switchToScene(event, "HomePage.fxml");
         }

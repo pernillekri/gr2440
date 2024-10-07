@@ -45,6 +45,9 @@ public class Plant implements Comparable<Plant>{
     }
 
     public void setName(String name) {
+        if(!PlantTracker.nameIsValid(name)){
+            throw new IllegalArgumentException("Invalid name.");
+        }
         this.name = name;
     }
 
@@ -56,6 +59,7 @@ public class Plant implements Comparable<Plant>{
         if(age < 0){
             throw new IllegalArgumentException("Invalid age");
         }
+        this.age = age;
         this.age = age;
     }
 
@@ -83,7 +87,16 @@ public class Plant implements Comparable<Plant>{
     @Override
     public String toString() {
         return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+    @Override
+    public int compareTo(Plant otherPlant) {
+        return this.getName().compareTo(otherPlant.getName());
     }
+
+    @Override
+    public String toString() {
+        return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+    }
+
 
 
 }
