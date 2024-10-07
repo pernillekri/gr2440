@@ -15,36 +15,31 @@ public class PlantTrackerTest {
 
 
     private PlantTracker tracker;
+    private Profile testP1;
+    private Profile testP2;
    
     @BeforeEach
     public void setUp() {
     tracker = new PlantTracker();
     tracker.clearAllProfiles();
+
+    testP1 = new Profile("John Doe", 25,"JD","jj");
+    testP2 =  new Profile("Brittany Burner", 26,"BB","bb");
     }
 
     public void localAddTestProfiles(){
-        Profile testP = new Profile("John Doe", 25);
-        tracker.localSaveProfile(testP);
+        tracker.localSaveProfile(testP1);
     }
 
-    // @Test
-    // public void testSaveProfile() {
-    //     int numberOfSavedProfiles = tracker.getProfiles().size();
-    //     tracker.saveProfile("John Doe", 25);
-    //     Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
-    // }
 
 
     @Test
     public void testLocalSaveProfile() {
         localAddTestProfiles();
         Assertions.assertEquals(1, tracker.getProfiles().size());
-
-        Profile testP = new Profile("Brittany Burner", 26);
-        tracker.localSaveProfile(testP);
+        tracker.localSaveProfile(testP2);
         Assertions.assertEquals(2, tracker.getProfiles().size());
-
-        assertEquals(true, testP.equals(tracker.getProfiles().get(1)));
+        assertEquals(true, testP2.equals(tracker.getProfiles().get(1)));
     }
 
 
@@ -62,15 +57,10 @@ public class PlantTrackerTest {
     @Test
     public void testCurrentProfile(){
         assertEquals(null, tracker.getCurrentProfile());
-
         localAddTestProfiles();
-
-        Profile testP1 = new Profile("Brittany Burner", 26);
-
-        tracker.localSaveProfile(testP1);
-        tracker.setCurrentProfile(testP1);
-
-        assertEquals(testP1, tracker.getCurrentProfile());
+        tracker.localSaveProfile(testP2);
+        tracker.setCurrentProfile(testP2);
+        assertEquals(testP2, tracker.getCurrentProfile());
     }
 
 
@@ -93,14 +83,11 @@ public class PlantTrackerTest {
 
     public void testProfileExists(){
         localAddTestProfiles();
-        Assertions.assertTrue(tracker.profileExists(new Profile("John Doe", 25)));
-        Profile p = new Profile("Brittany Burner", 25);
-        Assertions.assertFalse(tracker.profileExists(p));
-        tracker.localSaveProfile(p);
-        Assertions.assertTrue(tracker.profileExists(p));
+        Assertions.assertTrue(tracker.profileExists(testP1));
+        Assertions.assertFalse(tracker.profileExists(testP2));
+        tracker.localSaveProfile(testP2);
+        Assertions.assertTrue(tracker.profileExists(testP2));
     }
-
-
 
 
 }

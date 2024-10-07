@@ -12,7 +12,7 @@ public class ProfileTest {
 
     @BeforeEach
     public void setUp(){
-        profile = new Profile("Johnny Johnson", 0);
+        profile = new Profile("Johnny Johnson", 0,"JJ","jj");
     }
 
     @Test
@@ -49,8 +49,8 @@ public class ProfileTest {
 
     @Test
     void testNameIsEqual(){
-        Profile p1 = new Profile("Johnny Johnson", 0);
-        Profile p2 = new Profile("Johanna Johnson", 15);
+        Profile p1 = new Profile("Johnny Johnson", 0,"JJ","jj");
+        Profile p2 = new Profile("Johanna Johnson", 15,"JJ","jj");
 
         assertTrue(profile.nameIsEqual(p1));
         assertTrue(profile.nameIsEqual("Johnny Johnson"));
