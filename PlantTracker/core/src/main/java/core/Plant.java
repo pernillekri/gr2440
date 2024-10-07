@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Plant {
+public class Plant implements Comparable<Plant>{
     
     private List<String> wateringDays = new ArrayList<>();
     private String name;
@@ -18,27 +18,25 @@ public class Plant {
     }
     
     public boolean validWateringDay(String day){
-        List<String> validDays = Arrays.asList("monday","tuesday","wednesday","thursday","friday","saturday","sunday");
+        List<String> validDays = Arrays.asList("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday");
         return validDays.contains(day);
     }
 
     public void addWateringDay(String day){
-        String dayLowerCase = day.toLowerCase();
-        if(!validWateringDay(dayLowerCase)){
+        if(!validWateringDay(day)){
             throw new IllegalArgumentException("Watering day is invalid");
         }
-        if(!wateringDays.contains(dayLowerCase)){
-            wateringDays.add(dayLowerCase);
+        if(!wateringDays.contains(day)){
+            wateringDays.add(day);
         }
     }
 
     public void removeWateringDay(String day){
-        String dayLowerCase = day.toLowerCase();
-        if(!validWateringDay(dayLowerCase)){
+        if(!validWateringDay(day)){
             throw new IllegalArgumentException("Watering day is invalid");
         }
-        if(wateringDays.contains(dayLowerCase)){
-            wateringDays.remove(dayLowerCase);
+        if(wateringDays.contains(day)){
+            wateringDays.remove(day);
         }
     }
 
@@ -47,9 +45,6 @@ public class Plant {
     }
 
     public void setName(String name) {
-        if(!nameIsValid(name)){
-            throw new IllegalArgumentException("Invalid name.");
-        }
         this.name = name;
     }
 
@@ -59,9 +54,9 @@ public class Plant {
 
     public void setAge(int age){
         if(age < 0){
-            throw new IllegalArgumentException("Invalid age.");
+            throw new IllegalArgumentException("Invalid age");
         }
-        this.age=age;
+        this.age = age;
     }
 
     public List<String> getWateringDays(){
@@ -80,13 +75,16 @@ public class Plant {
         return age;
     }
 
-    public boolean nameIsValid(String name) {
-        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+$";
-        
-        if (!name.matches(regex)) {
-            return false;
-        }
-        return true;
+    @Override
+    public int compareTo(Plant otherPlant) {
+        return this.getName().compareTo(otherPlant.getName());
     }
 
+    @Override
+    public String toString() {
+        return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+    }
+
+
 }
+

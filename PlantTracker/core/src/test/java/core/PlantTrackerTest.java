@@ -23,7 +23,7 @@ public class PlantTrackerTest {
     }
 
     public void localAddTestProfiles(){
-        Profile testP = new Profile("John Doe", 25);
+        Profile testP = new Profile("John Doe", 25, "johndoe", "pass123");
         tracker.localSaveProfile(testP);
     }
 
@@ -40,7 +40,7 @@ public class PlantTrackerTest {
         localAddTestProfiles();
         Assertions.assertEquals(1, tracker.getProfiles().size());
 
-        Profile testP = new Profile("Brittany Burner", 26);
+        Profile testP = new Profile("Brittany Burner", 26, "brittanyb", "123");
         tracker.localSaveProfile(testP);
         Assertions.assertEquals(2, tracker.getProfiles().size());
 
@@ -65,7 +65,7 @@ public class PlantTrackerTest {
 
         localAddTestProfiles();
 
-        Profile testP1 = new Profile("Brittany Burner", 26);
+        Profile testP1 = new Profile("Brittany Burner", 26, "brittanyb", "123");
 
         tracker.localSaveProfile(testP1);
         tracker.setCurrentProfile(testP1);
@@ -93,8 +93,8 @@ public class PlantTrackerTest {
 
     public void testProfileExists(){
         localAddTestProfiles();
-        Assertions.assertTrue(tracker.profileExists(new Profile("John Doe", 25)));
-        Profile p = new Profile("Brittany Burner", 25);
+        Assertions.assertTrue(tracker.profileExists(new Profile("John Doe", 25, "johndoe", "pass123")));
+        Profile p = new Profile("Brittany Burner", 25, "brittanyb", "123");
         Assertions.assertFalse(tracker.profileExists(p));
         tracker.localSaveProfile(p);
         Assertions.assertTrue(tracker.profileExists(p));

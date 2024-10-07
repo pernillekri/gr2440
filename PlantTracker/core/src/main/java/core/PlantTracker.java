@@ -1,6 +1,4 @@
 package core;
-
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,26 +6,26 @@ import java.util.List;
 
 import json.PlantTrackerPersistence;
 
-
 public class PlantTracker {
-   
+    
     private PlantTrackerPersistence storageWorker;
     private List<Profile> profiles;
     private Profile currentProfile;
 
-   
+    
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
-       
-        try{
-            profiles = storageWorker.loadAllProfiles();
-        }
-        catch (IOException e){
-            e.getStackTrace();
-            System.out.println("Profiles not loaded");
-        }
-        System.out.println(profiles);
+        currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
+
+        // try{
+        // profiles = storageWorker.loadAllProfiles();
+        // }
+        // catch (IOException e){
+        //     e.getStackTrace();
+        //     System.out.println("Profiles not loaded");
+        // }
+        // System.out.println(profiles);
     }
 
 
@@ -35,6 +33,8 @@ public class PlantTracker {
         try {
             this.profiles=storageWorker.loadAllProfiles();
         } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error loading all profiles");
         }
     }
 
@@ -43,8 +43,20 @@ public class PlantTracker {
         profiles.clear();
     }
 
-    public void saveProfile(String name, Integer age){
-        Profile newP = new Profile(name, age);
+    public void saveProfile(Profile profile) {
+        try{
+            storageWorker.saveProfile(profile);
+            localSaveProfile(profile);
+            }
+            catch (IOException e){
+                e.getStackTrace();
+                System.out.println("failed to save profile");
+            }
+    }
+
+    public void saveProfile(String name, Integer age, String username, String password){
+        Profile newP = new Profile(name, age, username, password);
+
         try{
             storageWorker.saveProfile(newP);
             localSaveProfile(newP);
@@ -55,29 +67,24 @@ public class PlantTracker {
             }
     }
 
-
     public void localSaveProfile(Profile profile){
         this.profiles.add(profile);
     }
 
-
     public void setCurrentProfile(Profile profile){
-        if(profiles.stream().anyMatch(p -> p==profile)){
+        if(profileExists(profile)){
             currentProfile = profile;
         }
         else{
-            Profile newP = new Profile(profile.getFullName(), profile.getAge());
+            Profile newP = new Profile(profile.getFirstName() + " " + profile.getLastName(), profile.getAge()
+            , profile.getUsername(), profile.getPassword());
             currentProfile = newP;
         }
-        CurrentProfileInfo.setProfile(profile);
     }
-   
-   
+    
+    
 
     public void changeProfileName(String name){
-        if(name==null || !nameIsValid(name)){
-            throw new IllegalArgumentException("Invalid name.");
-        }
         try {
             currentProfile.setFullName(name);
             storageWorker.changeProfile(currentProfile, name);
@@ -94,17 +101,15 @@ public class PlantTracker {
         }
         LocalDate today = LocalDate.now();
 
-
         int birthYear = dateOfBirth.getYear();
         int birthMonth = dateOfBirth.getMonthValue();
         int birthDay = dateOfBirth.getDayOfMonth();
 
-
         int currentYear = today.getYear();
         int currentMonth = today.getMonthValue();
         int currentDay = today.getDayOfMonth();
-       
-       
+        
+        
         if (currentYear - birthYear < 0) {
             throw new IllegalArgumentException("Invalid date");
         } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
@@ -126,9 +131,8 @@ public class PlantTracker {
         return age;
     }
 
-
-
     public void changeProfileAge(Integer age){
+        // TODO: move logic to profile
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
         }
@@ -142,25 +146,18 @@ public class PlantTracker {
         }
     }
 
-
-
     public boolean profileExists(Profile profile){
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
+        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
 
-
+    public boolean profileExists(String username){
+        return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
+    }
     
-    public boolean profileExists(String name, int age){
-        Profile profile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> profile.nameIsEqual(s));
-    }
-   
-
 
     public List<Profile> getProfiles(){
         return new ArrayList<>(profiles);
     }
-
 
 
     public void setStorageWorker(PlantTrackerPersistence worker){
@@ -168,38 +165,87 @@ public class PlantTracker {
     }
 
 
-    public void handleLogin(String string){
-        if(!nameIsValid(string)){
+    public void handleLogin(String username, String password){
+        if(!nameIsValid(username)){
             throw new IllegalArgumentException("invalid name");
         }
-        boolean found = false;
-        for(Profile p : profiles){
-            if (p.nameIsEqual(string)){
-                found=true;
-                setCurrentProfile(p);
-            }
-        }
-        if(!found){
+
+        System.out.println(profiles);
+        Profile profile = profiles.stream()
+                    .filter(p -> p.getUsername().equals(username))
+                    .findAny()
+                    .orElse(null);
+
+        if (profile == null) {
             throw new IllegalArgumentException("User not found");
+        } 
+        else if (!password.equals(profile.getPassword())) {
+            throw new IllegalArgumentException("Username and password does not match");
         }
-        System.out.println("hello" + currentProfile.getFirstName());
+        else {
+            setCurrentProfile(profile);
+            CurrentProfileInfo.setProfile(profile);
+        }
     }
+        
+
+    public void handleNext(String name, int age){
+        if(!nameIsValid(name)){
+                throw new IllegalArgumentException("invalid name");
+            }
+    
+            currentProfile.setAge(age);
+            currentProfile.setFullName(name);
+    
+            
+        }
+    
+
+        // for(Profile p : profiles){
+        //     if (p.compareTo(currentProfile)){
+        //         found=true;
+        //         setCurrentProfile(p);
+        //         CurrentProfileInfo.setProfile(p);
+        //     }
+        // }
+
+        // if(!found){
+        //     setCurrentProfile(profile);
+        //     CurrentProfileInfo.setProfile(profile);
+        // }
+        // System.out.println("hello" + currentProfile.getFirstName());
+    
 
    
     public void handleRegister(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
         }
-        if(profileExists(name, age)){
-            throw new IllegalArgumentException("name already exists");
+
+        currentProfile.setAge(age);
+        currentProfile.setFullName(name);
+
+        
+    }
+
+    public void handleRegister(String username, String password) throws IllegalArgumentException {
+        if (profileExists(username)) {
+            throw new IllegalArgumentException("Profile with this username already exists");
         }
-        setCurrentProfile(new Profile(name,age));
+
+        currentProfile.setUsername(username);
+        currentProfile.setPassword(password);
+
+        saveProfile(currentProfile);
+        CurrentProfileInfo.setProfile(currentProfile);
+
+        
     }
 
 
-    public boolean nameIsValid(String name) {
-        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
+    public static boolean nameIsValid(String name) {
+        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
         if(!name.matches(regex)){
             return false;
@@ -224,7 +270,6 @@ public class PlantTracker {
     }
 
 
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -237,18 +282,19 @@ public class PlantTracker {
     }
 
 
-
-
     public static void main(String[] args){
         PlantTracker tracker = new PlantTracker();
-       
+        
         // tracker.saveProfile("Jessica Liu",21);
-        tracker.saveProfile("Emma Ruhcheva",20);
-        // // tracker.saveProfile("Pernille Kristensen",20);
-        // System.out.println(tracker.getProfiles().size());
+        // tracker.saveProfile("Emma Ruhcheva",20);
+        // tracker.saveProfile("Pernille Kristensen",20);
+        System.out.println(tracker.getProfiles().size());
 
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
 
-
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
         try {
             System.out.println(tracker.storageWorker.loadAllProfiles());
@@ -265,7 +311,5 @@ public class PlantTracker {
         //     System.out.println("Error");
         // }
     }
-
-
 
 }
