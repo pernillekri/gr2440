@@ -1,5 +1,6 @@
 package core;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -20,6 +21,13 @@ public class Profile implements Comparable<Profile> {
         setLastName(name);
         setUsername(username);
         setPassword(password);
+        this.plants = new ArrayList<>();
+    }
+
+    public Profile(String name, LocalDate dateOfBirth) {
+        setAge(dateOfBirth);
+        setFirstName(name);
+        setLastName(name);
         this.plants = new ArrayList<>();
     }
 
@@ -74,6 +82,49 @@ public class Profile implements Comparable<Profile> {
     // set age
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public void setAge(LocalDate dateOfBirth) throws IllegalArgumentException{
+        if(dateOfBirth == null){
+            throw new IllegalArgumentException("please choose a date");
+        }
+
+        this.age = calculateAge(dateOfBirth);
+
+    }
+
+    public int calculateAge(LocalDate dateOfBirth) {
+    
+        LocalDate today = LocalDate.now();
+
+        int birthYear = dateOfBirth.getYear();
+        int birthMonth = dateOfBirth.getMonthValue();
+        int birthDay = dateOfBirth.getDayOfMonth();
+
+        int currentYear = today.getYear();
+        int currentMonth = today.getMonthValue();
+        int currentDay = today.getDayOfMonth();
+        
+        
+        if (currentYear - birthYear < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth == 0 && currentDay - birthDay < 0) {
+            throw new IllegalArgumentException("Invalid date");
+        }
+
+        int age = currentYear - birthYear;
+
+        if (currentMonth < birthMonth) {
+            age--;
+        } else if (currentMonth == birthMonth) {
+            if (currentDay < birthDay) {
+                age--;
+            }
+        }
+
+        return age;
     }
 
     public void setUsername(String username) throws IllegalArgumentException {

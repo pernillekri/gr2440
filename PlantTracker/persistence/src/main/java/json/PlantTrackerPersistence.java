@@ -86,12 +86,15 @@ public class PlantTrackerPersistence {
 
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
+        System.out.println("ny");
         return new PlantTracker();
       } else {
+        System.out.println("funnet");
         return mapper.readValue(reader, PlantTracker.class);
       }
     }
     catch(Exception e){
+      System.out.println(e.getCause());
       e.getStackTrace();
       return null;
     }

@@ -11,7 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import persistence.json.PlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 public class RegisterController extends SceneController {
 
@@ -34,6 +34,7 @@ public class RegisterController extends SceneController {
     void initialize() {
         storageWorker = new PlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
+        //System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -110,16 +111,10 @@ public class RegisterController extends SceneController {
         boolean next = true;
 
         try {
-            int age = tracker.calculateAge(birthdayPicker.getValue());
-            tracker.handleNext(nameTextField.getText(), age);
-               
-            tracker.currentProfile.setAge(age);
-            tracker.currentProfile.setFullName(name);
-
-            storageWorker.saveProfile()
+            Profile profile = new Profile(nameTextField.getText(), birthdayPicker.getValue());
     
-            
-        }
+            CurrentProfileInfo.setProfile(profile);
+    
         } catch (IllegalArgumentException iae) {
             next = false;
             errorMessageLabel.setText(iae.getLocalizedMessage());
@@ -154,8 +149,15 @@ public class RegisterController extends SceneController {
    
     public void handleRegister(ActionEvent event) {
         try {
-            tracker.handleRegister(usernameTextField.getText(), passwordTextField.getText());
+            //System.out.println(tracker);
+            
+            CurrentProfileInfo.getProfile().setUsername(usernameTextField.getText());CurrentProfileInfo.getProfile().setPassword(passwordTextField.getText());
+
+            tracker.localSaveProfile(CurrentProfileInfo.getProfile());
+            storageWorker.saveProfile(CurrentProfileInfo.getProfile());
+
             switchToScene(event, "HomePage.fxml");
+
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
@@ -164,6 +166,7 @@ public class RegisterController extends SceneController {
             ioe.printStackTrace();
 
         } catch (NullPointerException npe) {
+            System.out.println(npe.getMessage());
             errorMessageLabel.setText("Please enter username and password");
             errorMessageLabel.setVisible(true);
         }
@@ -188,7 +191,6 @@ public class RegisterController extends SceneController {
                 profile.setUsername(username);
                 profile.setPassword(password);
 
-                tracker.setCurrentProfile(profile);
                 CurrentProfileInfo.setProfile(profile);
             }
             
