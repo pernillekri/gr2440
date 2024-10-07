@@ -11,11 +11,22 @@ import org.junit.jupiter.api.Test;
 public class PlantTrackerTest {
 
     private PlantTracker tracker;
-    
+    private Profile testP1;
+    private Profile testP2;
+   
     @BeforeEach
     public void setUp() {
     tracker = new PlantTracker();
-  }
+    tracker.clearAllProfiles();
+
+    testP1 = new Profile("John Doe", 25,"JD","jj");
+    testP2 =  new Profile("Brittany Burner", 26,"BB","bb");
+    }
+
+    public void localAddTestProfiles(){
+        tracker.localSaveProfile(testP1);
+    }
+
 
     // @Test
     // public void testSaveProfile() {
