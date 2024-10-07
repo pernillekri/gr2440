@@ -17,16 +17,16 @@ public class RegisterController extends SceneController{
 
 
     @FXML
-    private Label description, nameLabel, ageLabel, errorMessageLabel;
+    private Label description, nameLabel, ageLabel, PasswordLabel, UsernameLabel, errorMessageLabel;
 
     @FXML
     private DatePicker birthdayPicker;
 
     @FXML
-    private TextField nameTextField;
+    private TextField nameTextField, usernameTextField, passwordTextField;
 
     @FXML
-    private Button RegisterButton1, RegisterButton2, LogInButton1, LogInButton2, Back;
+    private Button RegisterButton1, RegisterButton2, LogInButton1, LogInButton2, NextButton, Back, Back2;
 
     @FXML
     void initialize() {
@@ -35,6 +35,12 @@ public class RegisterController extends SceneController{
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
         errorMessageLabel.setVisible(false);
+        usernameTextField.setVisible(false);
+        passwordTextField.setVisible(false);
+
+        UsernameLabel.setVisible(false);
+        PasswordLabel.setVisible(false);
+        NextButton.setVisible(false);
 
         RegisterButton1.setVisible(true);
         RegisterButton1.setLayoutX(169);
@@ -59,7 +65,7 @@ public class RegisterController extends SceneController{
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
-        RegisterButton2.setVisible(true);
+        RegisterButton2.setVisible(false);
         birthdayPicker.setVisible(true);
         nameTextField.setVisible(true);
         Back.setVisible(true);
@@ -67,28 +73,75 @@ public class RegisterController extends SceneController{
         nameLabel.setVisible(true);
         ageLabel.setVisible(true);
 
+        NextButton.setVisible(true);
+
         setDescription("Please make your profile");
         description.setVisible(true);
     }
 
+    public void handleNextButton() {
+        boolean next = true;
+
+        try {
+            int age = tracker.calculateAge(birthdayPicker.getValue());
+            tracker.handleNext(nameTextField.getText(), age);
+        } catch (IllegalArgumentException iae) {
+            next = false;
+            errorMessageLabel.setText(iae.getLocalizedMessage());
+            errorMessageLabel.setVisible(true); 
+        }
+        if (next) {
+
+            birthdayPicker.setVisible(false);
+            nameTextField.setVisible(false);
+
+            nameLabel.setVisible(false);
+            ageLabel.setVisible(false);
+            birthdayPicker.setVisible(false);
+            nameTextField.setVisible(false);
+
+            UsernameLabel.setVisible(true);
+            PasswordLabel.setVisible(true);
+            usernameTextField.setVisible(true);
+            passwordTextField.setVisible(true);
+
+            Back.setVisible(false);
+            Back2.setVisible(true);
+
+            NextButton.setVisible(false);
+
+            RegisterButton2.setVisible(true);
+            
+
+        }
+
+        
+        
+
+    }
+
     public void handleLoginOption(){
+
+        errorMessageLabel.setVisible(false);
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
         LogInButton2.setVisible(true);
-        nameTextField.setVisible(true);
+
+        UsernameLabel.setVisible(true);
+        PasswordLabel.setVisible(true);
+        usernameTextField.setVisible(true);
+        passwordTextField.setVisible(true);
+        
         Back.setVisible(true);
 
-        nameLabel.setVisible(true);
-
-        setDescription("Please Log in");
+        setDescription("Please log in");
         description.setVisible(true);
     }
 
     public void handleRegister(ActionEvent event){
         try {
-            int age = tracker.calculateAge(birthdayPicker.getValue());
-            tracker.handleRegister(nameTextField.getText(), age);
+            tracker.handleRegister(usernameTextField.getText(), passwordTextField.getText());
             switchToScene(event, "HomePage.fxml");
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
@@ -96,12 +149,16 @@ public class RegisterController extends SceneController{
             
         } catch (IOException ioe) {
             ioe.printStackTrace();
+
+        } catch (NullPointerException npe) {
+            errorMessageLabel.setText("Please enter username and password");
+            errorMessageLabel.setVisible(true);
         }
     }
 
     public void handleLogin(ActionEvent event){
         try{
-            tracker.handleLogin(nameTextField.getText());
+            tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
             switchToScene(event, "HomePage.fxml");
         }
         catch (IllegalArgumentException iae) {
@@ -115,6 +172,34 @@ public class RegisterController extends SceneController{
 
     public void handleBack(){
         initialize();
+    }
+
+    public void handleBack2() {
+
+        RegisterButton2.setVisible(false);
+        birthdayPicker.setVisible(true);
+        nameTextField.setVisible(true);
+
+        Back2.setVisible(false);
+        Back.setVisible(true);
+
+        nameLabel.setVisible(true);
+        ageLabel.setVisible(true);
+
+        NextButton.setVisible(true);
+
+        setDescription("Please make your profile");
+
+        description.setVisible(true);
+
+        UsernameLabel.setVisible(false);
+        PasswordLabel.setVisible(false);
+        usernameTextField.setVisible(false);
+        passwordTextField.setVisible(false);
+
+        NextButton.setVisible(true);
+
+        RegisterButton2.setVisible(false);
     }
 
     public void setDescription(String text){
