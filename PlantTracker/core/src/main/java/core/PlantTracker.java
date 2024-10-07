@@ -110,8 +110,9 @@ public class PlantTracker {
             System.out.println("failed to change profileName.");
         }
     }
-    
-    public int calculateAge(LocalDate dateOfBirth) {
+   
+
+     public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
         }
@@ -190,27 +191,46 @@ public class PlantTracker {
     }
 
 
-
-
-    public void handleLogin(String string){
-        if(!nameIsValid(string)){
+    public void handleLogin(String username, String password){
+        if(!nameIsValid(username)){
             throw new IllegalArgumentException("invalid name");
         }
-        boolean found = false;
-        for(Profile p : profiles){
-            if (p.nameIsEqual(string)){
-                found=true;
-                setCurrentProfile(p);
-            }
-        }
-        if(!found){
+
+        System.out.println(profiles);
+        Profile profile = profiles.stream()
+                    .filter(p -> p.getUsername().equals(username))
+                    .findAny()
+                    .orElse(null);
+
+        if (profile == null) {
             throw new IllegalArgumentException("User not found");
+        } 
+        else if (!password.equals(profile.getPassword())) {
+            throw new IllegalArgumentException("Username and password does not match");
         }
-        System.out.println("hello" + currentProfile.getFirstName());
+        else {
+            setCurrentProfile(profile);
+            CurrentProfileInfo.setProfile(profile);
+        }
+        
+
+        // for(Profile p : profiles){
+        //     if (p.compareTo(currentProfile)){
+        //         found=true;
+        //         setCurrentProfile(p);
+        //         CurrentProfileInfo.setProfile(p);
+        //     }
+        // }
+
+        // if(!found){
+        //     setCurrentProfile(profile);
+        //     CurrentProfileInfo.setProfile(profile);
+        // }
+        // System.out.println("hello" + currentProfile.getFirstName());
     }
 
-    
-    public void handleNext(String name, int age){
+   
+    public void handleRegister(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
         }
@@ -237,7 +257,7 @@ public class PlantTracker {
 
 
 
-    public boolean nameIsValid(String name) {
+    public static boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
         if(!name.matches(regex)){

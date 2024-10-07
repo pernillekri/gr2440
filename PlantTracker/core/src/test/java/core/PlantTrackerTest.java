@@ -12,26 +12,30 @@
 
 // public class PlantTrackerTest {
 
-
-//     private PlantTracker tracker;
+    private PlantTracker tracker;
+    private Profile testP1;
+    private Profile testP2;
    
-//     @BeforeEach
-//     public void setUp() {
-//     tracker = new PlantTracker();
-//     tracker.clearAllProfiles();
-//     }
+    @BeforeEach
+    public void setUp() {
+    tracker = new PlantTracker();
+    tracker.clearAllProfiles();
 
-//     public void localAddTestProfiles(){
-//         // Profile testP = new Profile("John Doe", 25, "sdas", "asds");
-//         // tracker.localSaveProfile(testP);
-//     }
+    testP1 = new Profile("John Doe", 25,"JD","jj");
+    testP2 =  new Profile("Brittany Burner", 26,"BB","bb");
+    }
 
-//     // @Test
-//     // public void testSaveProfile() {
-//     //     int numberOfSavedProfiles = tracker.getProfiles().size();
-//     //     tracker.saveProfile("John Doe", 25);
-//     //     Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
-//     // }
+    public void localAddTestProfiles(){
+        tracker.localSaveProfile(testP1);
+    }
+
+
+    // @Test
+    // public void testSaveProfile() {
+    //     int numberOfSavedProfiles = tracker.getProfiles().size();
+    //     tracker.saveProfile("John Doe", 25);
+    //     Assertions.assertEquals(numberOfSavedProfiles+1,tracker.getProfiles().size());
+    // }
 
 
 //     @Test
