@@ -16,7 +16,6 @@ public class RegisterController extends SceneController{
     
     private PlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
-    private PlantTrackerPersistence storageWorker;
 
 
     @FXML
