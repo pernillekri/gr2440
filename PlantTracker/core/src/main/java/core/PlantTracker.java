@@ -265,10 +265,8 @@ public class PlantTracker {
     public static boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
-        if(!name.matches(regex)){
-            return false;
-        }
-        return true;
+        return name.matches(regex);
+        
     }
 
 

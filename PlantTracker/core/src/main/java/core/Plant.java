@@ -79,14 +79,7 @@ public class Plant implements Comparable<Plant>{
         return age;
     }
 
-    @Override
-    public int compareTo(Plant otherPlant) {
-        return this.getName().compareTo(otherPlant.getName());
-    }
-
-    @Override
-    public String toString() {
-        return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+   
     @Override
     public int compareTo(Plant otherPlant) {
         return this.getName().compareTo(otherPlant.getName());

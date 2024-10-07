@@ -165,7 +165,6 @@ public class RegisterController extends SceneController{
     public void handleLogin(ActionEvent event){
         try{
             tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
-            tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
             switchToScene(event, "HomePage.fxml");
         }
         catch (IllegalArgumentException iae) {
