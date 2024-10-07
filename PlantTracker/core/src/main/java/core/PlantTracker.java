@@ -139,7 +139,6 @@ public class PlantTracker {
     }
 
     public void changeProfileAge(Integer age){
-        // TODO: move logic to profile
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
         }
@@ -152,6 +151,14 @@ public class PlantTracker {
             System.out.println("failed to change profile age");
         }
     }
+
+
+    public void changeUsername(String username){
+        
+    }
+
+
+
 
     public boolean profileExists(Profile profile){
         return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);

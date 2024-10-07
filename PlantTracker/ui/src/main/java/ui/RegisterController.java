@@ -114,7 +114,6 @@ public class RegisterController extends SceneController{
             NextButton.setVisible(false);
 
             RegisterButton2.setVisible(true);
-            
 
         }
 

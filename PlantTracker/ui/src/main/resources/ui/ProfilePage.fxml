@@ -18,37 +18,38 @@
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                <children>
-                  <Circle fx:id="ProfilePictureCircle" fill="WHITE" layoutX="163.0" layoutY="130.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
+                  <Circle fx:id="ProfilePictureCircle" fill="WHITE" layoutX="163.0" layoutY="120.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
                   <Label layoutX="52.0" layoutY="44.0" text="Profile" textAlignment="CENTER">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Pane layoutX="34.0" layoutY="255.0" prefHeight="215.0" prefWidth="269.0" style="-fx-background-radius: 25; -fx-background-color: #ffffff;">
+                  <Pane layoutX="34.0" layoutY="233.0" prefHeight="237.0" prefWidth="269.0" style="-fx-background-radius: 25; -fx-background-color: #ffffff;">
                      <children>
-                        <Label layoutX="28.0" layoutY="17.0" text="Name" />
-                        <Label layoutX="28.0" layoutY="53.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
-                        <TextField fx:id="nameTextField" layoutX="87.0" layoutY="16.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
-                        <DatePicker fx:id="birthdayPicker" layoutX="87.0" layoutY="52.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Choose date" />
-                        <Label layoutX="20.0" layoutY="92.0" prefHeight="17.0" prefWidth="61.0" text="Username" />
-                        <TextField fx:id="usernameField" layoutX="87.0" layoutY="91.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
-                        <Label layoutX="21.0" layoutY="130.0" prefHeight="17.0" prefWidth="61.0" text="Password" />
-                        <TextField fx:id="passwordField" layoutX="88.0" layoutY="129.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
-                        <Button fx:id="ChangesButton" layoutX="75.0" layoutY="166.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="112.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Save Changes" textAlignment="CENTER" textFill="WHITE">
+                        <Label layoutX="28.0" layoutY="28.0" text="Name" />
+                        <Label layoutX="28.0" layoutY="64.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
+                        <TextField fx:id="nameTextField" layoutX="87.0" layoutY="27.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <DatePicker fx:id="birthdayPicker" layoutX="87.0" layoutY="63.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Choose date" />
+                        <Label layoutX="20.0" layoutY="101.0" prefHeight="17.0" prefWidth="61.0" text="Username" />
+                        <TextField fx:id="usernameField" layoutX="87.0" layoutY="100.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <Label layoutX="21.0" layoutY="137.0" prefHeight="17.0" prefWidth="61.0" text="Password" />
+                        <TextField fx:id="passwordField" layoutX="88.0" layoutY="136.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <Button fx:id="ChangesButton" layoutX="81.0" layoutY="174.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="108.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Save Changes" textAlignment="CENTER" textFill="WHITE">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Button>
+                        <Label fx:id="errorLabel" layoutX="74.0" layoutY="212.0" prefHeight="17.0" prefWidth="128.0" text="Error message" textFill="RED" />
                      </children>
                   </Pane>
-                  <Label fx:id="nameLabel" layoutX="114.0" layoutY="182.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
+                  <Label fx:id="nameLabel" layoutX="114.0" layoutY="173.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
                   <Button fx:id="LogOutButton" layoutX="121.0" layoutY="491.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="94.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Log out" textAlignment="CENTER" textFill="WHITE">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="120.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label layoutX="80.0" layoutY="231.0" text="Make changes to your account:" />
+                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="118.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label layoutX="80.0" layoutY="209.0" text="Make changes to your account:" />
                </children>
             </AnchorPane>
          </content>

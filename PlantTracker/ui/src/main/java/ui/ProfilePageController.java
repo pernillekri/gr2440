@@ -2,11 +2,14 @@ package ui;
 
 import java.io.IOException;
 
+import core.CurrentProfileInfo;
 import core.PlantTracker;
+import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
@@ -17,13 +20,17 @@ public class ProfilePageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
+    private Profile currentProfile;
 
 
     @FXML
     private Button myPlantsButton, profileButton, homeButton, saveButton;
 
     @FXML
-    private Label nameLabel;
+    private TextField nameTextField, usernameField, passwordField;
+
+    @FXML
+    private Label nameLabel, errorLabel;
 
     @FXML
     private Circle profilePictureCircle;
@@ -42,8 +49,14 @@ public class ProfilePageController extends SceneController {
         activateButton();
 
         storageWorker = new PlantTrackerPersistence();
-        
         tracker = storageWorker.loadTracker();
+        currentProfile = CurrentProfileInfo.getProfile();
+
+        errorLabel.setVisible(false);
+        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+        nameTextField.setText(currentProfile.getFullName());
+        usernameField.setText(currentProfile.getUsername());
+        passwordField.setText(currentProfile.getPassword());
     }
 
     public void activateButton() {
@@ -52,12 +65,26 @@ public class ProfilePageController extends SceneController {
 
     @FXML
     public void handleSave(){
+        if(nameTextField.getText()!=currentProfile.getFullName()){
+            try{currentProfile.setFullName(nameTextField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+            }
+            //TODO
+            //change fullname
+        }
+        if(usernameField.getText()!=currentProfile.getUsername()){
+            //TODO
+            //change username
+        }
+        
         updateNameLabel();
         
     }
 
     public void updateNameLabel(){
-
+        
     }
 
     @FXML
