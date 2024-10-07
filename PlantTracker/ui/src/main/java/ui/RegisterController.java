@@ -16,6 +16,8 @@ public class RegisterController extends SceneController{
     
     private PlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
+
 
     @FXML
     private Label description, nameLabel, ageLabel, PasswordLabel, UsernameLabel, errorMessageLabel;
@@ -31,24 +33,8 @@ public class RegisterController extends SceneController{
 
     @FXML
     void initialize() {
-<<<<<<< HEAD
         storageWorker = new PlantTrackerPersistence();
-
         tracker = storageWorker.loadTracker();
-=======
-
-        PlantTrackerPersistence storage = new PlantTrackerPersistence();
-
-
-
-        
-        try {
-            tracker = storage.loadTracker();
-        } catch (Exception e) {
-            System.out.println("feil");
-        }
->>>>>>> 21-add-username-and-password
-        System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -145,6 +131,12 @@ public class RegisterController extends SceneController{
         LogInButton1.setVisible(false);
 
         LogInButton2.setVisible(true);
+
+        UsernameLabel.setVisible(true);
+        PasswordLabel.setVisible(true);
+        usernameTextField.setVisible(true);
+        passwordTextField.setVisible(true);
+        
 
         UsernameLabel.setVisible(true);
         PasswordLabel.setVisible(true);

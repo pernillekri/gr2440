@@ -12,7 +12,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import json.PlantTrackerPersistence;
 
-
 public class ProfilePageController extends SceneController {
 
 
