@@ -24,7 +24,7 @@ public class Profile implements Comparable<Profile> {
     }
 
     // Set first name
-    public void setFirstName(String fullName) {
+    public void setFirstName(String fullName) throws IllegalArgumentException {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
