@@ -1,4 +1,6 @@
 package core;
+
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -82,9 +84,11 @@ public class PlantTracker {
         }
     }
     
-    
 
     public void changeProfileName(String name){
+        if(name == null){
+            throw new IllegalArgumentException("Invalid name.");
+        }
         try {
             currentProfile.setFullName(name);
             storageWorker.changeProfile(currentProfile, name);
@@ -153,7 +157,8 @@ public class PlantTracker {
     public boolean profileExists(String username){
         return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
     }
-    
+   
+
 
     public List<Profile> getProfiles(){
         return new ArrayList<>(profiles);
@@ -202,6 +207,34 @@ public class PlantTracker {
         // }
         // System.out.println("hello" + currentProfile.getFirstName());
     }
+        
+
+    public void handleNext(String name, int age){
+        if(!nameIsValid(name)){
+                throw new IllegalArgumentException("invalid name");
+            }
+    
+            currentProfile.setAge(age);
+            currentProfile.setFullName(name);
+    
+            
+        }
+    
+
+        // for(Profile p : profiles){
+        //     if (p.compareTo(currentProfile)){
+        //         found=true;
+        //         setCurrentProfile(p);
+        //         CurrentProfileInfo.setProfile(p);
+        //     }
+        // }
+
+        // if(!found){
+        //     setCurrentProfile(profile);
+        //     CurrentProfileInfo.setProfile(profile);
+        // }
+        // System.out.println("hello" + currentProfile.getFirstName());
+    
 
    
     public void handleRegister(String name, int age){
@@ -223,7 +256,7 @@ public class PlantTracker {
         currentProfile.setUsername(username);
         currentProfile.setPassword(password);
 
-        saveProfile(currentProfile); 
+        saveProfile(currentProfile);
         CurrentProfileInfo.setProfile(currentProfile);
 
         
@@ -234,10 +267,8 @@ public class PlantTracker {
     public static boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
-        if(!name.matches(regex)){
-            return false;
-        }
-        return true;
+        return name.matches(regex);
+        
     }
 
 
@@ -276,6 +307,12 @@ public class PlantTracker {
         // tracker.saveProfile("Emma Ruhcheva",20);
         // tracker.saveProfile("Pernille Kristensen",20);
         System.out.println(tracker.getProfiles().size());
+
+        // Profile emma = new Profile("Blob Ruhcheva", 20);
+        // tracker.setCurrentProfile(emma);
+
+        tracker.changeProfileName("Per Kristensen");
+        tracker.changeProfileAge(21);
 
         // Profile emma = new Profile("Blob Ruhcheva", 20);
         // tracker.setCurrentProfile(emma);

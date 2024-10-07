@@ -15,6 +15,7 @@ import json.PlantTrackerPersistence;
 public class RegisterController extends SceneController{
     
     private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
 
 
     @FXML
@@ -31,18 +32,10 @@ public class RegisterController extends SceneController{
 
     @FXML
     void initialize() {
+        storageWorker = new PlantTrackerPersistence();
 
-        PlantTrackerPersistence storage = new PlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
 
-
-
-        
-        try {
-            tracker = storage.loadTracker();
-        } catch (Exception e) {
-            System.out.println("feil");
-        }
-        System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -139,6 +132,12 @@ public class RegisterController extends SceneController{
         LogInButton1.setVisible(false);
 
         LogInButton2.setVisible(true);
+
+        UsernameLabel.setVisible(true);
+        PasswordLabel.setVisible(true);
+        usernameTextField.setVisible(true);
+        passwordTextField.setVisible(true);
+        
 
         UsernameLabel.setVisible(true);
         PasswordLabel.setVisible(true);
