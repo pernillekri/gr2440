@@ -76,10 +76,13 @@ public class RegisterController extends SceneController{
         LogInButton1.setVisible(false);
 
         LogInButton2.setVisible(true);
-        nameTextField.setVisible(true);
-        Back.setVisible(true);
 
-        nameLabel.setVisible(true);
+        UsernameLabel.setVisible(true);
+        PasswordLabel.setVisible(true);
+        usernameTextField.setVisible(true);
+        passwordTextField.setVisible(true);
+        
+        Back.setVisible(true);
 
         setDescription("Please Log in");
         description.setVisible(true);
@@ -101,7 +104,7 @@ public class RegisterController extends SceneController{
 
     public void handleLogin(ActionEvent event){
         try{
-            tracker.handleLogin(nameTextField.getText());
+            tracker.handleLogin(usernameTextField.getText(), passwordTextField.getText());
             switchToScene(event, "HomePage.fxml");
         }
         catch (IllegalArgumentException iae) {
