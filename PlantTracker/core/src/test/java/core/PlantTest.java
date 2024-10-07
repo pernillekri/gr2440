@@ -43,7 +43,7 @@ public class PlantTest {
     assertEquals(12, plant.getAge());
 
     IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {plant.setAge(-3);});
-    assertEquals("Invalid age.", e.getLocalizedMessage());
+    assertEquals("Invalid age", e.getLocalizedMessage());
   }
 
 
@@ -51,8 +51,8 @@ public class PlantTest {
   void testAddRemoveWateringDay() {
     assertTrue(plant.getWateringDays().isEmpty());
 
-    assertDoesNotThrow(() -> {plant.addWateringDay("tuesday");});
-    assertTrue(plant.getWateringDays().contains("tuesday"));
+    assertDoesNotThrow(() -> {plant.addWateringDay("Tuesday");});
+    assertTrue(plant.getWateringDays().contains("Tuesday"));
 
 
     IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
@@ -61,7 +61,7 @@ public class PlantTest {
         assertEquals("Watering day is invalid", e.getLocalizedMessage());
 
 
-    assertDoesNotThrow(() -> {plant.removeWateringDay("monday");});
+    assertDoesNotThrow(() -> {plant.removeWateringDay("Monday");});
     e = assertThrows(IllegalArgumentException.class, () -> {
             plant.removeWateringDay("everyday");
         });
