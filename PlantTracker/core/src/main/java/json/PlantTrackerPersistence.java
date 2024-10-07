@@ -81,16 +81,26 @@ public class PlantTrackerPersistence {
     }
   }
 
-  public PlantTracker loadTracker() throws IOException{
-    Files.createDirectories(this.getSaveFilePath().getParent());
-    if (!Files.exists(this.getSaveFilePath())) {
+  public PlantTracker loadTracker(){
+    try{
+      Files.createDirectories(this.getSaveFilePath().getParent());
+      if (!Files.exists(this.getSaveFilePath())) {
+        System.out.println("Save file not found, creating new PlantTracker instance.");
+        return new PlantTracker();
+      } else {
+          Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
+          System.out.println("Loading PlantTracker from file.");
+          System.out.println(mapper.readValue(reader, PlantTracker.class));
+          return mapper.readValue(reader, PlantTracker.class);
+      }
+    }
+    catch(Exception e){
+      e.getStackTrace();
+      System.out.println("Exception occurred, returning new PlantTracker instance.");
       return new PlantTracker();
     }
-    else {
-      Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
-      return mapper.readValue(reader, PlantTracker.class);
-    }
   }
+
 
   /**
    * Saves the specified profile to the JSON file.
