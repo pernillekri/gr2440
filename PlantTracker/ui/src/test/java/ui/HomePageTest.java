@@ -14,14 +14,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class HomePageTest extends ApplicationTest{
+public class HomePageTest extends ApplicationTest {
   
   private SceneController controller;
   private Parent root;
 
   // @Override
   // public void start(Stage stage) throws IOException {
-  //   FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("\\gr2440\\PlantTracker\\ui\\src\\main\\resources\\ui\\HomePage.fxml"));
+  //   FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("HomePage.fxml"));
   //   root = fxmlLoader.load();
   //   controller = fxmlLoader.getController();
   //   stage.setScene(new Scene(root));
