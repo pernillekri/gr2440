@@ -164,22 +164,42 @@ public class PlantTracker {
     }
 
 
-    public void handleLogin(String string){
-        if(!nameIsValid(string)){
+    public void handleLogin(String username, String password){
+        if(!nameIsValid(username)){
             throw new IllegalArgumentException("invalid name");
         }
-        boolean found = false;
-        for(Profile p : profiles){
-            if (p.nameIsEqual(string)){
-                found=true;
-                setCurrentProfile(p);
-                CurrentProfileInfo.setProfile(p);
-            }
-        }
-        if(!found){
+
+        System.out.println(profiles);
+        Profile profile = profiles.stream()
+                    .filter(p -> p.getUsername().equals(username))
+                    .findAny()
+                    .orElse(null);
+
+        if (profile == null) {
             throw new IllegalArgumentException("User not found");
+        } 
+        else if (!password.equals(profile.getPassword())) {
+            throw new IllegalArgumentException("Username and password does not match");
         }
-        System.out.println("hello" + currentProfile.getFirstName());
+        else {
+            setCurrentProfile(profile);
+            CurrentProfileInfo.setProfile(profile);
+        }
+        
+
+        // for(Profile p : profiles){
+        //     if (p.compareTo(currentProfile)){
+        //         found=true;
+        //         setCurrentProfile(p);
+        //         CurrentProfileInfo.setProfile(p);
+        //     }
+        // }
+
+        // if(!found){
+        //     setCurrentProfile(profile);
+        //     CurrentProfileInfo.setProfile(profile);
+        // }
+        // System.out.println("hello" + currentProfile.getFirstName());
     }
 
     

@@ -284,30 +284,30 @@ public class PlantTrackerPersistence {
   }
 
   public static void main(String[] args) {
-    PlantTrackerPersistence storage = new PlantTrackerPersistence();
+    // PlantTrackerPersistence storage = new PlantTrackerPersistence();
 
-    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+    // Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+    // Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+    // Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+    // Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
 
-    Profile bella = new Profile("Bella Swan", 17, "bel", "b");
+    // Profile bella = new Profile("Bella Swan", 17, "bel", "b");
     
-    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
+    // ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
 
-    try {
-      storage.saveAllProfiles(oss);
-      System.out.println(storage.loadAllProfiles());
+    // try {
+    //   storage.saveAllProfiles(oss);
+    //   System.out.println(storage.loadAllProfiles());
 
-      System.out.println(storage.loadTracker());
+    //   System.out.println(storage.loadTracker());
 
-      // storage.changeProfile(pernille, "Valborg Hansen");
-      // storage.changeProfile(emma, 100);
-      // System.out.println(storage.loadAllProfiles());
+    //   // storage.changeProfile(pernille, "Valborg Hansen");
+    //   // storage.changeProfile(emma, 100);
+    //   // System.out.println(storage.loadAllProfiles());
 
-    } catch (IOException ioe) {
-      System.out.println("feil");
-    }
+    // } catch (IOException ioe) {
+    //   System.out.println("feil");
+    // }
 
   }
 }
