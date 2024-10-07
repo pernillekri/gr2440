@@ -3,6 +3,7 @@ package core;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Profile implements Comparable<Profile> {
 
@@ -161,6 +162,25 @@ public class Profile implements Comparable<Profile> {
     @Override
     public int compareTo(Profile otherProfile) {
         return this.username.compareTo(otherProfile.getUsername());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Profile profile = (Profile) o;
+        return age == profile.age &&
+               Objects.equals(username, profile.username) &&
+               Objects.equals(password, profile.password) &&
+               Objects.equals(firstName, profile.firstName) &&
+               Objects.equals(lastName, profile.lastName) &&
+               Objects.equals(plants, profile.plants);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(username, password, firstName, lastName, age, plants);
     }
 
     @Override

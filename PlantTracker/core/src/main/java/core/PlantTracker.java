@@ -30,7 +30,6 @@ public class PlantTracker {
         // System.out.println(profiles);
     }
 
-
     public void loadAllProfiles(){
         try {
             this.profiles=storageWorker.loadAllProfiles();

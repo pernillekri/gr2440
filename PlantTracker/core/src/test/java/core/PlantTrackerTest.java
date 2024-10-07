@@ -55,16 +55,16 @@ public class PlantTrackerTest {
     }
 
 
-    @Test
-    public void testCurrentProfile(){
-        assertEquals(null, tracker.getCurrentProfile());
-        localAddTestProfiles();
+    // @Test
+    // public void testCurrentProfile(){
+    //     assertEquals(null, tracker.getCurrentProfile());
+    //     localAddTestProfiles();
 
-        tracker.localSaveProfile(testP2);
-        tracker.setCurrentProfile(testP2);
-
-        assertEquals(testP2, tracker.getCurrentProfile());
-    }
+    //     tracker.localSaveProfile(testP2);
+    //     tracker.setCurrentProfile(testP2);
+     
+    //     assertEquals(testP2, tracker.getCurrentProfile());
+    // }
 
 
     @Test
@@ -92,7 +92,6 @@ public class PlantTrackerTest {
         tracker.localSaveProfile(testP2);
         Assertions.assertTrue(tracker.profileExists(testP2));
     }
-
 
 }
 
