@@ -138,7 +138,7 @@ public class Profile implements Comparable<Profile> {
         if (!hasPlant(plant)) {
             throw new IllegalArgumentException("The plant is not contained in this Profile.");
         }
-        this.getPlants().remove(plant);
+        this.plants.remove(plant);
     }
 
     public boolean nameIsEqual(String name) {
