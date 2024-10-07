@@ -17,6 +17,7 @@ public class PlantTracker {
     public PlantTracker(){
         storageWorker = new PlantTrackerPersistence();
         profiles  = new ArrayList<>();
+        currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
 
         // try{
         // profiles = storageWorker.loadAllProfiles();
@@ -43,6 +44,16 @@ public class PlantTracker {
         profiles.clear();
     }
 
+    public void saveProfile(Profile profile) {
+        try{
+            storageWorker.saveProfile(profile);
+            localSaveProfile(profile);
+            }
+            catch (IOException e){
+                e.getStackTrace();
+                System.out.println("failed to save profile");
+            }
+    }
 
     public void saveProfile(String name, Integer age, String username, String password){
         Profile newP = new Profile(name, age, username, password);
@@ -89,9 +100,8 @@ public class PlantTracker {
             System.out.println("failed to change profileName.");
         }
     }
-   
-
-     public int calculateAge(LocalDate dateOfBirth) {
+    
+    public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
         }
@@ -132,6 +142,7 @@ public class PlantTracker {
 
 
     public void changeProfileAge(Integer age){
+        // TODO: move logic to profile
         if(age==null || age<0){
             throw new IllegalArgumentException("Invalid age.");
         }
@@ -185,16 +196,32 @@ public class PlantTracker {
         System.out.println("hello" + currentProfile.getFirstName());
     }
 
-   
-    public void handleRegister(String name, int age){
+    
+    public void handleNext(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
         }
-        if(profileExists(name, age)){
-            throw new IllegalArgumentException("name already exists");
-        }
-        setCurrentProfile(new Profile(name,age));
+
+        currentProfile.setAge(age);
+        currentProfile.setFullName(name);
+
+        
     }
+
+    public void handleRegister(String username, String password) throws IllegalArgumentException {
+        if (profileExists(username)) {
+            throw new IllegalArgumentException("Profile with this username already exists");
+        }
+
+        currentProfile.setUsername(username);
+        currentProfile.setPassword(password);
+
+        saveProfile(currentProfile); 
+        CurrentProfileInfo.setProfile(currentProfile);
+
+        
+    }
+
 
 
     public static boolean nameIsValid(String name) {

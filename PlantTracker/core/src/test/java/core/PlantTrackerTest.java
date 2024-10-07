@@ -17,6 +17,7 @@ public class PlantTrackerTest {
     private PlantTracker tracker;
     private Profile testP1;
     private Profile testP2;
+    private Profile testP3;
    
     @BeforeEach
     public void setUp() {
@@ -25,6 +26,7 @@ public class PlantTrackerTest {
 
     testP1 = new Profile("John Doe", 25,"JD","jj");
     testP2 =  new Profile("Brittany Burner", 26,"BB","bb");
+    testP3 = new Profile("", 27,"BB","bb");
     }
 
     public void localAddTestProfiles(){
