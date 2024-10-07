@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import json.PlantTrackerPersistence;
 
 public class RegisterController extends SceneController{
     
@@ -30,7 +31,18 @@ public class RegisterController extends SceneController{
 
     @FXML
     void initialize() {
-        tracker = new PlantTracker();
+
+        PlantTrackerPersistence storage = new PlantTrackerPersistence();
+
+
+
+        
+        try {
+            tracker = storage.loadTracker();
+        } catch (Exception e) {
+            System.out.println("feil");
+        }
+        System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
