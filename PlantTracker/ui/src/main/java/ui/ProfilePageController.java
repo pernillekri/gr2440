@@ -3,7 +3,6 @@ package ui;
 import java.io.IOException;
 
 import core.CurrentProfileInfo;
-import core.PlantTracker;
 import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,7 +18,6 @@ public class ProfilePageController extends SceneController {
 
 
     private PlantTrackerPersistence storageWorker;
-    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -49,7 +47,6 @@ public class ProfilePageController extends SceneController {
         activateButton();
 
         storageWorker = new PlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
         currentProfile = CurrentProfileInfo.getProfile();
 
         errorLabel.setVisible(false);
@@ -72,19 +69,29 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setText(e.getLocalizedMessage());
             }
             //TODO
-            //change fullname
+            //change fullname in json file
         }
         if(usernameField.getText()!=currentProfile.getUsername()){
+            try{currentProfile.setUsername(usernameField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+            }
             //TODO
-            //change username
+            //change fullname in json file
         }
-        
+        if(passwordField.getText()!=currentProfile.getPassword()){
+            try{currentProfile.setPassword(passwordField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+            }
+        }
         updateNameLabel();
-        
     }
 
     public void updateNameLabel(){
-        
+        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
     }
 
     @FXML
