@@ -33,9 +33,7 @@ public class RegisterController extends SceneController{
     @FXML
     void initialize() {
         storageWorker = new PlantTrackerPersistence();
-
         tracker = storageWorker.loadTracker();
-
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);

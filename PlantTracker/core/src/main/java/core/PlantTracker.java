@@ -20,14 +20,16 @@ public class PlantTracker {
         profiles  = new ArrayList<>();
         currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
 
-        // try{
-        // profiles = storageWorker.loadAllProfiles();
-        // }
-        // catch (IOException e){
-        //     e.getStackTrace();
-        //     System.out.println("Profiles not loaded");
-        // }
-        // System.out.println(profiles);
+    }
+
+    public PlantTracker(boolean defaultProfile){
+        storageWorker = new PlantTrackerPersistence();
+        profiles  = new ArrayList<>();
+        if(defaultProfile){
+            currentProfile = new Profile("default name", 0, "defaultUsername", "defaultPassword");
+        }
+
+    
     }
 
 
@@ -160,7 +162,7 @@ public class PlantTracker {
    
 
 
-    public List<Profile> getProfiles(){
+    public ArrayList<Profile> getProfiles(){
         return new ArrayList<>(profiles);
     }
 

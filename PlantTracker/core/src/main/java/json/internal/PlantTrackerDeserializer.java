@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import core.PlantTracker;
 import core.Profile;
 
@@ -45,7 +46,7 @@ public class PlantTrackerDeserializer extends JsonDeserializer<PlantTracker> {
    */
   PlantTracker deserialize(JsonNode treeNode) {
     if (treeNode instanceof ObjectNode objectNode) {
-      PlantTracker plantTracker = new PlantTracker();
+      PlantTracker plantTracker = new PlantTracker(false);
       JsonNode profilesNode = objectNode.get("profiles");
       if (profilesNode instanceof ArrayNode arrayNode) {
         for (JsonNode profileNode : arrayNode) {
@@ -55,6 +56,7 @@ public class PlantTrackerDeserializer extends JsonDeserializer<PlantTracker> {
           }
         }
       }
+      System.out.println(plantTracker.getClass());
       return plantTracker;
     }
     return null;
