@@ -61,14 +61,23 @@ public class PlantTrackerPersistence {
     }
   }
 
-  public PlantTracker loadTracker() throws IOException{
-    Files.createDirectories(this.getSaveFilePath().getParent());
-    if (!Files.exists(this.getSaveFilePath())) {
-      return new PlantTracker();
+  public PlantTracker loadTracker(){
+    try{
+      Files.createDirectories(this.getSaveFilePath().getParent());
+      if (!Files.exists(this.getSaveFilePath())) {
+        System.out.println("Save file not found, creating new PlantTracker instance.");
+        return new PlantTracker();
+      } else {
+          Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
+          System.out.println("Loading PlantTracker from file.");
+          System.out.println(mapper.readValue(reader, PlantTracker.class));
+          return mapper.readValue(reader, PlantTracker.class);
+      }
     }
-    else {
-      Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
-      return mapper.readValue(reader, PlantTracker.class);
+    catch(Exception e){
+      e.getStackTrace();
+      System.out.println("Exception occurred, returning new PlantTracker instance.");
+      return new PlantTracker();
     }
   }
 
@@ -89,7 +98,7 @@ public class PlantTrackerPersistence {
   }
 
   public ArrayList<Profile> loadAllProfiles() throws IOException {
-    createFileIfNotExists();
+    // createFileIfNotExists();
 
     if (Files.size(saveFilePath) == 0) {
       return new ArrayList<>();
@@ -100,6 +109,7 @@ public class PlantTrackerPersistence {
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
       PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
+      System.out.println(plantTracker);
       
       return new ArrayList<>(plantTracker.getProfiles());
     } catch (Exception e) {

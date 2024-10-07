@@ -13,11 +13,11 @@ import javafx.scene.shape.Circle;
 import json.PlantTrackerPersistence;
 
 
-
 public class ProfilePageController extends SceneController {
 
 
     private PlantTrackerPersistence storageWorker;
+    private PlantTracker tracker;
 
 
     @FXML
@@ -32,8 +32,6 @@ public class ProfilePageController extends SceneController {
     @FXML
     private ImageView profilePicture;
 
-    private PlantTracker tracker;
-
     public ProfilePageController() {
         
     }
@@ -42,10 +40,11 @@ public class ProfilePageController extends SceneController {
     public void initialize() {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
-
         activateButton();
 
-
+        storageWorker = new PlantTrackerPersistence();
+        
+        tracker = storageWorker.loadTracker();
     }
 
     public void activateButton() {
@@ -56,6 +55,10 @@ public class ProfilePageController extends SceneController {
     public void handleSave(){
         updateNameLabel();
         
+    }
+
+    public void updateNameLabel(){
+
     }
 
     @FXML

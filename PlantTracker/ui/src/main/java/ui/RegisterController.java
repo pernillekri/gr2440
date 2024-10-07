@@ -32,7 +32,9 @@ public class RegisterController extends SceneController{
     @FXML
     void initialize() {
         storageWorker = new PlantTrackerPersistence();
-        // tracker = storageWorker.
+
+        tracker = storageWorker.loadTracker();
+        System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -90,7 +92,7 @@ public class RegisterController extends SceneController{
         } catch (IllegalArgumentException iae) {
             next = false;
             errorMessageLabel.setText(iae.getLocalizedMessage());
-            errorMessageLabel.setVisible(true); 
+            errorMessageLabel.setVisible(true);
         }
         if (next) {
 
