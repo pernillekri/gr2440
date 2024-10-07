@@ -36,18 +36,18 @@ Figure 5: by opening your own profile, the user is able to change their name and
 ## User Stories
 
 **User Story 1:**
-As a user, I want to be able to log onto the app and view my homescreen. When I register a profile, my information (name and age) should be saved.
+As a user, I want to be able to log onto the app and view my homescreen. When I register a profile, my information (name and age) should be saved. This is because i want to be able to log into the plantTracker at later times, and not have to register every time i enter the app.
 
 **User Story 2:**
-As a user, I want to add plants to my plant inventory, including details such as their name, age, and watering schedule.
+As a user, I want to add plants to my plant inventory, including details such as their name, age, and watering schedule. This is because i want to have an overview over all my plants, which will make it easier to take care of the plants. I also want to be able to change my user information in the app, in case i want to make a change to my personal information.
 
 **User Story 3:**
-As a user, I want to have an overview of all my plants and see the specific days they need to be watered.
-
-**User Story 3:**
-As a user, I want to be able to change my profile's details, such as the profile name and my age.
+As a user, I want to have an overview of all my plants and see the specific days they need to be watered. This will make it easier for me to manage the care of my plants and be reminded when i need to water them in case i forget.
 
 **User Story 4:**
+As a user, I want to be able to change my profile's details, such as the profile name and my age.
+
+**User Story 5:**
 As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory.
 
 **Notes:**
