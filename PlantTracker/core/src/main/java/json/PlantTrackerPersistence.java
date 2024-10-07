@@ -82,22 +82,18 @@ public class PlantTrackerPersistence {
   }
 
   public PlantTracker loadTracker(){
-    try{
+    try(Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
+
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        System.out.println("Save file not found, creating new PlantTracker instance.");
         return new PlantTracker();
       } else {
-          Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
-          System.out.println("Loading PlantTracker from file.");
-          System.out.println(mapper.readValue(reader, PlantTracker.class));
-          return mapper.readValue(reader, PlantTracker.class);
+        return mapper.readValue(reader, PlantTracker.class);
       }
     }
     catch(Exception e){
       e.getStackTrace();
-      System.out.println("Exception occurred, returning new PlantTracker instance.");
-      return new PlantTracker();
+      return null;
     }
   }
 
@@ -138,6 +134,7 @@ public class PlantTrackerPersistence {
    */
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
+    System.out.println("ny");
 
     if (Files.size(saveFilePath) == 0) {
       return new ArrayList<>();
@@ -147,9 +144,10 @@ public class PlantTrackerPersistence {
 
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
-      PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
 
-      return new ArrayList<>(plantTracker.getProfiles());
+      PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
+      return plantTracker.getProfiles();
+      
     } catch (Exception e) {
       e.printStackTrace();
       throw new IOException("Error loading profiles", e);
@@ -399,18 +397,18 @@ public class PlantTrackerPersistence {
     ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
 
     // Instansiering av planter:
-    Plant p1 = new Plant("Sussy", "orkide", 1);
-    Plant p2 = new Plant("Ingebord", "kantarell", 2);
-    Plant p3 = new Plant("Askeladden", "kantarell", 3);
+    // Plant p1 = new Plant("Sussy", "orkide", 1);
+    // Plant p2 = new Plant("Ingebord", "kantarell", 2);
+    // Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
     try {
       storage.saveAllProfiles(oss);
       System.out.println(storage.loadAllProfiles());
 
-      storage.savePlantToProfile(p1, emma);
-      storage.addDayToPlant(emma, p1, "Monday");
-      storage.addDayToPlant(emma, p1, "Tuesday");
-      storage.removeDayFromPlant(emma, p1, "Monday");
+      // storage.savePlantToProfile(p1, emma);
+      // storage.addDayToPlant(emma, p1, "Monday");
+      // storage.addDayToPlant(emma, p1, "Tuesday");
+      // storage.removeDayFromPlant(emma, p1, "Monday");
       // storage.deletePlantFromProfile(emma, p1);
       // storage.changePlantName(emma, p1, "Veronika");
 
