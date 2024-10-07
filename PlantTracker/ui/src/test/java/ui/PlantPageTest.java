@@ -14,7 +14,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class PlantPageTest extends ApplicationTest{
+public class PlantPageTest extends ApplicationTest {
   
   private SceneController controller;
   private Parent root;
@@ -28,12 +28,14 @@ public class PlantPageTest extends ApplicationTest{
       stage.show();
   }
 
+  //Test initial view
   @Test
   public void testInitialize() {
     verifyThat("#profileButton", NodeMatchers.isVisible());
     verifyThat("#homeButton", NodeMatchers.isVisible());
   }
 
+  //Test switch to home
   @Test
   public void switchToHomeTest() throws IOException{
     clickOn("#homeButton");
@@ -43,6 +45,7 @@ public class PlantPageTest extends ApplicationTest{
     // verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
 
+  //Test switch to home fail
   // @Test
   // public void switchToHomeTestFail() throws IOException{
   //   clickOn("#homeButton");
@@ -52,6 +55,7 @@ public class PlantPageTest extends ApplicationTest{
   //   // verifyThat("#greetingLabel", NodeMatchers.isVisible());
   // }
   
+  //Test switch to profile
   @Test
   public void switchToProfile() throws IOException{
     clickOn("#profileButton");

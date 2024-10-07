@@ -1,11 +1,10 @@
 package ui;
 
 import java.io.IOException;
-
 import org.junit.jupiter.api.Test;
-import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
+import static org.testfx.api.FxAssert.verifyThat;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,16 +13,10 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
-public class RegisterTest extends ApplicationTest{
+public class RegisterTest extends ApplicationTest {
 
     private SceneController controller;
     private Parent root;
-
-    // @Mock
-    // private PlantTracker mockPlantTracker;
-
-    // @InjectMocks
-    // private RegisterController registerController;
     
     @Override
     public void start(Stage stage) throws IOException {
@@ -33,14 +26,6 @@ public class RegisterTest extends ApplicationTest{
         stage.setScene(new Scene(root));
         stage.show();
     }
-
-    // @BeforeEach
-    // public void setUp() {
-    //     PlantTracker plantTracker = new PlantTracker();
-
-    //     RegisterController registerController = new RegisterController();
-    //     registerController.initialize();
-    // }
 
     public Parent getRootNode() {
         return root;
@@ -106,6 +91,7 @@ public class RegisterTest extends ApplicationTest{
         verifyThat("#description", NodeMatchers.isVisible());
     }
 
+    //Test register success
     @Test
     public void testHandleRegisterSuccess() {
         clickOn("#RegisterButton1");
@@ -121,6 +107,7 @@ public class RegisterTest extends ApplicationTest{
         verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
     }
     
+    //Test register success
     @Test
     public void testHandleRegisterFailiure() {
         clickOn("#RegisterButton1");
@@ -134,6 +121,7 @@ public class RegisterTest extends ApplicationTest{
         //Test if different error messages show up
     }
     
+    //Test register failiure
     @Test
     public void testHandleBack() {
         clickOn("#RegisterButton1");
@@ -143,6 +131,7 @@ public class RegisterTest extends ApplicationTest{
         testInitialView();
     }
     
+    //Test login success
     @Test
     public void testLogInSuccess() {
         clickOn("#LogInButton1");
@@ -154,7 +143,7 @@ public class RegisterTest extends ApplicationTest{
         verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
     }
     
-    
+    //Test login failiure
     @Test
     public void testLogInFailiure() {
         clickOn("#LogInButton1");
