@@ -83,63 +83,98 @@ public class PlantTrackerPersistenceTest {
   @Test
   public void testDeleteTestFile() throws IOException {
     Files.createFile(storage.getSaveFilePath());
-    //Check if file exists:
+    // Check if file exists:
     assertTrue(Files.exists(storage.getSaveFilePath()), "The test file should exist before deletion");
     storage.deleteTestFile();
-    //Check that file does not exists.
+    // Check that file does not exists.
     assertFalse(Files.exists(storage.getSaveFilePath()), "The test file should be deleted");
   }
 
   @Test
-  public void testLoadAllProfiles(){
-    //TODO:
+  public void testLoadAllProfiles() {
+    // TODO:
   }
 
-
   @Test
-  public void testChangeProfileName() throws IOException{
-    
+  public void testChangeProfileName() throws IOException {
+
     storage.saveProfile(testP1);
 
     storage.changeProfile(testP1, "Bob Bobsen");
     Profile bob = new Profile("Bob Bobsen", 20, "per", "p");
-    assertEquals(true,storage.loadAllProfiles().contains(bob));
+    assertEquals(true, storage.loadAllProfiles().contains(bob));
 
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(nullProfile, null);
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfile(nullProfile, "Berit Beritsen");
     });
-      assertEquals("Inputs can not be null.", exception.getMessage());
+    assertEquals("Inputs can not be null.", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfile(testP4, null);
+    });
+    assertEquals("Inputs can not be null.", e2.getMessage());
   }
 
   @Test
-  public void testChangeProfileAge() throws IOException{
-    //TODO:
+  public void testChangeProfileAge() throws IOException {
+    // TODO:
     storage.saveProfile(testP1);
 
     storage.changeProfile(testP1, 10);
-    Profile newAgeP =  new Profile("Pernille Kristensen", 10, "per", "p");
-    assertEquals(true,storage.loadAllProfiles().contains(newAgeP));
+    Profile newAgeP = new Profile("Pernille Kristensen", 10, "per", "p");
+    assertEquals(true, storage.loadAllProfiles().contains(newAgeP));
 
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(nullProfile, -1);
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfile(nullProfile, 1);
     });
-      assertEquals("Invalid inputs.", exception.getMessage());
+    assertEquals("Invalid inputs.", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfile(testP1, -1);
+    });
+    assertEquals("Invalid inputs.", e2.getMessage());
   }
 
   @Test
-  public void testSavePlantToProfile() throws IOException{
+  public void testSavePlantToProfile() throws IOException {
     storage.saveProfile(testP3);
     storage.savePlantToProfile(p1, testP3);
-    
+
     List<Profile> loadedProfiles = storage.loadAllProfiles();
-    
+
     Profile updatedProfile = loadedProfiles.stream()
-                                            .filter(p -> p.equalsProfile(testP3))
-                                            .findFirst()
-                                            .orElse(null);
-    assertNotNull(updatedProfile,"Profile should exist after loading.");
+        .filter(p -> p.equalsProfile(testP3))
+        .findFirst()
+        .orElse(null);
+    assertNotNull(updatedProfile, "Profile should exist after loading.");
     assertTrue(updatedProfile.hasPlant(p1));
+
+    // Test profile does not exist:
+    Profile nonExistentP = new Profile("nonExistent non", 30, "non", "existent");
+    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+      storage.savePlantToProfile(p1, nonExistentP);
+    });
+    assertEquals("The provided profile does not exist.", exception.getMessage());
+
+    // Test invalid inputs:
+    IllegalArgumentException nullProfileException = assertThrows(IllegalArgumentException.class, () -> {
+      storage.savePlantToProfile(p1, nullProfile);
+    });
+    assertEquals("Invalid input", nullProfileException.getMessage());
+
+    IllegalArgumentException nullPlantException = assertThrows(IllegalArgumentException.class, () -> {
+      storage.savePlantToProfile(null, testP1);
+    });
+    assertEquals("Invalid input", nullPlantException.getMessage());
   }
 
-  
+  @Test
+  public void testSavePlantWhenNoProfilesExist(){
+   
+    IllegalArgumentException nullProfileException = assertThrows(IllegalArgumentException.class, () -> {
+       storage.savePlantToProfile(p1, testP3);
+    });
+    assertEquals("Invalid input", nullProfileException.getMessage());
+  }
+
 }
