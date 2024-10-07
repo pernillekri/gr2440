@@ -82,7 +82,8 @@ public class PlantTracker {
             System.out.println("failed to change profileName.");
         }
     }
-    
+   
+
      public int calculateAge(LocalDate dateOfBirth) {
         if(dateOfBirth==null){
             throw new IllegalArgumentException("please choose a date");
@@ -170,7 +171,7 @@ public class PlantTracker {
         System.out.println("hello" + currentProfile.getFirstName());
     }
 
-    
+   
     public void handleRegister(String name, int age){
         if(!nameIsValid(name)){
             throw new IllegalArgumentException("invalid name");
@@ -182,7 +183,7 @@ public class PlantTracker {
     }
 
 
-    public boolean nameIsValid(String name) {
+    public static boolean nameIsValid(String name) {
         String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
 
         if(!name.matches(regex)){
