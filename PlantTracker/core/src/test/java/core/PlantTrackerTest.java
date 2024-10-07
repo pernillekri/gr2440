@@ -55,10 +55,10 @@ public class PlantTrackerTest {
     }
 
 
-    // @Test
-    // public void testCurrentProfile(){
-    //     assertEquals(null, tracker.getCurrentProfile());
-    //     localAddTestProfiles();
+    @Test
+    public void testCurrentProfile(){
+        assertEquals("name default", tracker.getCurrentProfile().getFullName());
+        localAddTestProfiles();
 
     //     tracker.localSaveProfile(testP2);
     //     tracker.setCurrentProfile(testP2);

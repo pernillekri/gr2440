@@ -111,6 +111,10 @@ public class Profile implements Comparable<Profile> {
         return lastName;
     }
 
+    public String getFullName(){
+        return lastName + " " + firstName;
+    }
+
     public int getAge() {
         return this.age;
     }
