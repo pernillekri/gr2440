@@ -31,23 +31,9 @@ public class RegisterController extends SceneController{
 
     @FXML
     void initialize() {
-<<<<<<< HEAD
         storageWorker = new PlantTrackerPersistence();
 
         tracker = storageWorker.loadTracker();
-=======
-
-        PlantTrackerPersistence storage = new PlantTrackerPersistence();
-
-
-
-        
-        try {
-            tracker = storage.loadTracker();
-        } catch (Exception e) {
-            System.out.println("feil");
-        }
->>>>>>> 21-add-username-and-password
         System.out.println(tracker);
 
         nameLabel.setVisible(false);

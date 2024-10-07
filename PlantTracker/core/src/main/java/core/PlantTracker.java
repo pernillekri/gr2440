@@ -204,7 +204,7 @@ public class PlantTracker {
 
         if (profile == null) {
             throw new IllegalArgumentException("User not found");
-        } 
+        }
         else if (!password.equals(profile.getPassword())) {
             throw new IllegalArgumentException("Username and password does not match");
         }
