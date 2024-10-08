@@ -64,7 +64,7 @@ public class PlantTrackerTest {
     //     tracker.setCurrentProfile(testP2);
      
     //     assertEquals(testP2, tracker.getCurrentProfile());
-    // }
+    }
 
 
     @Test

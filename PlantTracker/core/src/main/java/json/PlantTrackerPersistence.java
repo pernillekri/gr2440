@@ -143,17 +143,12 @@ public class PlantTrackerPersistence {
       return new ArrayList<>();
     }
 
-    System.out.println("File size: " + Files.size(saveFilePath));
-
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
       PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
 
       return new ArrayList<>(plantTracker.getProfiles());
-    } catch (Exception e) {
-      e.printStackTrace();
-      throw new IOException("Error loading profiles", e);
-    }
+    } 
   }
 
   /**
@@ -238,6 +233,8 @@ public class PlantTrackerPersistence {
       for (Profile p : allProfiles) {
         if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
           p.addPlant(plant);
+        }else{
+          throw new IllegalArgumentException("Plant already contained to profile.");
         }
       }
       saveAllProfiles(allProfiles);
@@ -310,7 +307,6 @@ public class PlantTrackerPersistence {
               .findFirst()
               .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
               .setAge(newAge);
-          ;
           break;
         } else {
           throw new IllegalArgumentException("The provived profile does not contain the provided plant");
@@ -349,6 +345,10 @@ public class PlantTrackerPersistence {
       throw new IllegalArgumentException("Invalid input");
     }
 
+    if(day == null){
+      throw new IllegalArgumentException("Invalid input");
+    }
+
     Profile matchingProfile = allProfiles.stream()
         .filter(p -> p.equalsProfile(profile))
         .findFirst()
@@ -367,7 +367,10 @@ public class PlantTrackerPersistence {
   public void addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
 
-    if (profile == null || plant == null || allProfiles.isEmpty()) {
+    if (profile == null || plant == null) {
+      throw new IllegalArgumentException("Invalid input");
+    }
+    if( allProfiles.isEmpty()){
       throw new IllegalArgumentException("Invalid input");
     }
 
@@ -379,7 +382,7 @@ public class PlantTrackerPersistence {
     Plant neededPlant = matchingProfile.getPlants().stream()
         .filter(p -> p.compareTo(plant) == 0)
         .findFirst()
-        .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+        .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."));
 
     neededPlant.addWateringDay(day);
     saveAllProfiles(allProfiles);
