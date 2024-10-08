@@ -1,9 +1,14 @@
 package core;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDate;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,6 +17,7 @@ public class ProfileTest {
     private Profile testP1;
     private Profile testP2;
     private Profile testP3;
+    private Profile testP4;
 
     private Plant p1;
     private Plant p2;
@@ -22,10 +28,21 @@ public class ProfileTest {
         this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
         this.testP2 = new Profile("Emma Ruhcheva", 21, "emm", "e");
         this.testP3 = new Profile("Siri Skjørestad", 21, "sir", "s");
+        this.testP4 = new Profile("Bob Dylan", 24, "bobbyD", "b");
 
         this.p1 = new Plant("Sussy", "orkide", 1);
         this.p2 = new Plant("Ingebord", "kantarell", 2);
         this.p3 = new Plant("Askeladden", "kantarell", 3);
+    }
+
+    @Test
+    public void testValidateName() {
+        assertTrue(testP1.validateName("Emma Stone"));
+        assertTrue(testP1.validateName("Bella Pearl"));
+
+        assertFalse(testP1.validateName("E123 White"));
+        assertFalse(testP1.validateName("Baker"));
+        assertFalse(testP1.validateName("Bella Baker Olsen"));
     }
 
     @Test
@@ -36,20 +53,18 @@ public class ProfileTest {
         testP1.setFirstName("Pernille Kristensen");
         assertEquals("Pernille", testP1.getFirstName());
 
-        testP1.setFirstName("Per");
-        assertEquals("Per", testP1.getFirstName());
-
-        //Edge cases:
-        //Test firstName contains number:
+        // Edge cases:
+        // Test firstName contains number:
         IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-            testP1.setFirstName("Pernille123 Kristensen");
+            testP1.setFirstName("Per123 Kristensen");
         });
-        assertEquals("Invalid name", e1.getMessage());
 
-        //Name contains more than two words:
+        // Name contains more than two words:
         IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-            testP1.setFirstName("Pernille Kristensen Andersen");
+            testP1.setFirstName("Pernille Kristensen Kris");
         });
+
+        assertEquals("Invalid name", e1.getMessage());
         assertEquals("Invalid name", e2.getMessage());
 
         testP2.setFirstName("Janette Johnson");
@@ -57,58 +72,247 @@ public class ProfileTest {
     }
 
     @Test
-    public void testSetLastName(){
+    public void testSetLastName() {
         testP1.setLastName("Jhonny Jhonson");
         assertEquals("Jhonson", testP1.getLastName());
 
-        testP1.setLastName("Kristensen");
-        assertEquals("Kristensen", testP1.getLastName());
+        // Test Edge cases:
+        // Test name contains a number
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.setLastName("Pernille Krist123");
+        });
 
-    //Test Edge cases:
-    // Test name contains a number
-    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-        testP1.setLastName("Pernille Kristensen123");
-    });
-    assertEquals("Invalid name", e1.getMessage());
+        // Test name contains more than two words
+        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.setLastName("Pernille Kristensen Pernillesen");
+        });
 
-    // Test name contains more than two words
-    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-        testP1.setLastName("Pernille Kristensen Andersen");
-    });
-    assertEquals("Invalid name", e2.getMessage());
+        // Test name with only one word;
+        IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.setLastName("Olsen");
+        });
 
-    // Test valid name with two parts
-    testP2.setLastName("Emma Ruhcheva");
-    assertEquals("Ruhcheva", testP2.getLastName());
+        assertEquals("Invalid name", e1.getMessage());
+        assertEquals("Invalid name", e2.getMessage());
+        assertEquals("Invalid name", e3.getMessage());
+
+        // Test valid name with two parts
+        testP2.setLastName("Jessica Olsen");
+        assertEquals("Olsen", testP2.getLastName());
     }
 
     @Test
-    public void testSetFullName(){
+    public void testSetFullName() {
         String validfullName = "Veronica Stone";
         testP3.setFullName(validfullName);
         assertEquals("Veronica", testP3.getFirstName());
         assertEquals("Stone", testP3.getLastName());
 
-        String singlePartName = "Veronica";
-        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(singlePartName));
-        
-        String nameWithNumbers = "Emma 123";
-        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(nameWithNumbers));
+        String s1 = "Veronica";
+        String s2 = "Veronica 123";
+        String s3 = "Veronica Olsen White";
+        String s4 = "";
 
-        String tooManyPartsName = "Emma Jane Smith";
-        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(tooManyPartsName));
-
-        String emptyName = "";
-        assertThrows(IllegalArgumentException.class, () -> testP2.setFullName(emptyName));
+        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s1));
+        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s2));
+        assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s3));
+        assertThrows(IllegalArgumentException.class, () -> testP2.setFullName(s4));
     }
 
     @Test
-    public void testPlants() {
+    public void testSetAge() {
+        int validAge = 10;
+        testP1.setAge(validAge);
+        assertEquals(validAge, testP1.getAge());
+
+        int validAge2 = 15;
+        testP3.setAge(validAge2);
+        assertEquals(validAge2, testP3.getAge());
+    }
+
+    @Test
+    public void testSetAgeLocalDate() {
+        LocalDate bithDate = LocalDate.of(2003, 10, 3);
+        testP2.setAge(bithDate);
+        assertEquals(21, testP2.getAge());
+        assertThrows(IllegalArgumentException.class, () -> testP2.setAge(null));
+    }
+
+    @Test
+    public void testCalculateAge() {
+        Profile testPerson = testP4;
+
+        LocalDate testDate1 = LocalDate.of(2000, 6, 8);
+        LocalDate testDate2 = LocalDate.of(2000, 11, 2);
+
+        assertEquals(24, testPerson.calculateAge(testDate1));
+        assertEquals(23, testPerson.calculateAge(testDate2));
+        assertEquals(0, testPerson.calculateAge(LocalDate.now()));
+
+        // Edge cases:
+        // Birth in current year, before today:
+        assertEquals(0, testPerson.calculateAge(LocalDate.of(LocalDate.now().getYear(), 1, 1)));
+
+        // Future bithdate:
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.calculateAge(LocalDate.now().plusDays(1));
+        });
+
+        // Birth in the current year, after today
+        LocalDate birthDateAfterToday = LocalDate.of(LocalDate.now().getYear(), 12, 31);
+        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.calculateAge(birthDateAfterToday);
+        });
+        assertEquals("Invalid date", e1.getMessage());
+        assertEquals("Invalid date", e2.getMessage());
+    }
+
+    @Test
+    public void testSetUsername() {
+        testP4.setUsername("valid_username123");
+        assertEquals("valid_username123", testP4.getUsername());
+
+        testP4.setUsername("user-name");
+        assertEquals("user-name", testP4.getUsername());
+
+        testP4.setUsername("user123");
+        assertEquals("user123", testP4.getUsername());
+
+        testP4.setUsername("username_");
+        assertEquals("username_", testP4.getUsername());
+
+        // Edge cases:
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP4.setUsername("wrong username");
+        });
+        assertEquals("Username can only contain letters, numbers, '-' and '_'", e1.getMessage());
+
+        IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+            testP4.setUsername("invalid#username");
+        });
+        assertEquals("Username can only contain letters, numbers, '-' and '_'", e3.getMessage());
+
+        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+            testP4.setUsername("invalid@username");
+        });
+        assertEquals("Username can only contain letters, numbers, '-' and '_'", e2.getMessage());
+
+        IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+            testP4.setUsername("");
+        });
+        assertEquals("Username can only contain letters, numbers, '-' and '_'", e4.getMessage());
+
+        IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
+            testP4.setUsername(null);
+        });
+        assertEquals("Username can not be null.", e5.getMessage());
+    }
+
+    @Test
+    public void testSetPassword() {
+        Profile testPerson = testP4;
+
+        testPerson.setPassword("valid123");
+        assertEquals("valid123", testPerson.getPassword());
+
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.setPassword("");
+            ;
+        });
+        assertEquals("Please enter password", e1.getMessage());
+
+        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.setPassword("unvalid password");
+            ;
+        });
+        assertEquals("Password cannot contain spaces", e2.getMessage());
+
+        IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.setPassword(null);
+        });
+        assertEquals("Password can not be null.", e3.getMessage());
+
+    }
+
+    @Test
+    public void testGetFullName() {
+        assertEquals("Pernille Kristensen", testP1.getFullName());
+        assertEquals("Emma Ruhcheva", testP2.getFullName());
+    }
+
+    @Test
+    public void testGetFirstName() {
+        assertEquals("Pernille", testP1.getFirstName());
+        assertEquals("Emma", testP2.getFirstName());
+    }
+
+    @Test
+    public void testGetLastName() {
+        assertEquals("Kristensen", testP1.getLastName());
+        assertEquals("Ruhcheva", testP2.getLastName());
+    }
+
+    @Test
+    public void testGetAge() {
+        assertEquals(20, testP1.getAge());
+        assertEquals(21, testP2.getAge());
+    }
+
+    @Test
+    public void testAddPlant() {
         assertTrue(testP1.getPlants().isEmpty());
+        assertTrue(testP2.getPlants().isEmpty());
+
         testP1.addPlant(p1);
-        assertEquals(1, testP1.getNumberOfPlants());
-        assertTrue(() -> testP1.hasPlant(p1));
-        assertFalse(() -> testP1.hasPlant(p2));
+        testP2.addPlant(p2);
+
+        assertEquals(true, testP1.getPlants().contains(p1));
+        assertEquals(true, testP2.getPlants().contains(p2));
+        assertFalse(testP2.getPlants().contains(p3));
+
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.addPlant(null);
+        });
+        assertEquals("Plant can not be null.", e1.getMessage());
+    }
+
+    @Test
+    public void testGetPlants() {
+        testP2.addPlant(p1);
+        testP2.addPlant(p2);
+        testP2.addPlant(p3);
+
+        List<Plant> plants = testP2.getPlants();
+        assertTrue(plants.contains(p1));
+        assertTrue(plants.contains(p2));
+        assertTrue(plants.contains(p3));
+    }
+
+    @Test 
+    public void hasPlantObject(){
+        assertFalse(testP4.hasPlant(p1));
+        testP4.addPlant(p1);
+        assertTrue(testP4.hasPlant(p1));
+    }
+
+    @Test 
+    public void hasPlantString(){
+        assertFalse(testP4.hasPlant("Sussy"));
+        testP4.addPlant(p1);
+        assertTrue(testP4.hasPlant("Sussy"));
+    }
+
+    @Test
+    public void testRemovePlant(){
+        testP4.addPlant(p1);
+        assertTrue(testP4.hasPlant(p1));
+        testP4.removePlant(p1);
+        assertFalse(testP4.hasPlant(p1));
+
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.removePlant(p1);
+        });
+        assertEquals("The plant is not contained in this Profile.", e1.getMessage());
     }
 
     @Test
@@ -122,7 +326,4 @@ public class ProfileTest {
         assertFalse(testP1.nameIsEqual(pro2));
         assertFalse(testP1.nameIsEqual("Bla Bla"));
     }
-
-
-
 }

@@ -42,7 +42,7 @@ public class PlantTrackerPersistenceTest {
 
     this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
     this.testP2 = new Profile("Emma Ruhcheva", 21, "emm", "e");
-    this.testP3 = new Profile("Siri Skjørestad", 21, "sir", "s");
+    this.testP3 = new Profile("Siri Skjorestad", 21, "sir", "s");
     this.testP4 = new Profile("Jessica Liu", 21, "jes", "j");
     this.nullProfile = null;
 
@@ -60,7 +60,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   @AfterEach
-  public void tearDown() throws IOException {
+  public void restart() throws IOException {
     if (Files.exists(TEST_FILE_PATH)) {
       Files.delete(TEST_FILE_PATH);
     }
@@ -69,10 +69,10 @@ public class PlantTrackerPersistenceTest {
   @Test
   public void testSaveProfile() throws IOException {
     // Test for profile being null:
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.saveProfile(nullProfile);
     });
-    assertEquals("Profile can not be null", exception.getMessage());
+    assertEquals("Profile can not be null", e1.getMessage());
 
     // Save a valid profile and check the result:
     storage.saveProfile(testP1);
@@ -84,10 +84,10 @@ public class PlantTrackerPersistenceTest {
   public void testDeleteTestFile() throws IOException {
     Files.createFile(storage.getSaveFilePath());
     // Check if file exists:
-    assertTrue(Files.exists(storage.getSaveFilePath()), "The test file should exist before deletion");
+    assertTrue(Files.exists(storage.getSaveFilePath()));
     storage.deleteTestFile();
     // Check that file does not exists.
-    assertFalse(Files.exists(storage.getSaveFilePath()), "The test file should be deleted");
+    assertFalse(Files.exists(storage.getSaveFilePath()));
   }
 
   @Test
@@ -102,11 +102,10 @@ public class PlantTrackerPersistenceTest {
     storage.saveProfile(testP3);
 
     loadedProfiles = storage.loadAllProfiles();
-
-    assertEquals(3, loadedProfiles.size());
     assertTrue(loadedProfiles.contains(testP1));
     assertTrue(loadedProfiles.contains(testP2));
     assertTrue(loadedProfiles.contains(testP2));
+    assertEquals(3, loadedProfiles.size());
   }
 
   @Test
@@ -130,11 +129,10 @@ public class PlantTrackerPersistenceTest {
 
   @Test
   public void testChangeProfileAge() throws IOException {
-    // TODO:
     storage.saveProfile(testP1);
 
-    storage.changeProfile(testP1, 10);
-    Profile newAgeP = new Profile("Pernille Kristensen", 10, "per", "p");
+    storage.changeProfile(testP1, 1);
+    Profile newAgeP = new Profile("Pernille Kristensen", 1, "per", "p");
     assertEquals(true, storage.loadAllProfiles().contains(newAgeP));
 
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
@@ -143,7 +141,7 @@ public class PlantTrackerPersistenceTest {
     assertEquals("Invalid inputs.", e1.getMessage());
 
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(testP1, -1);
+      storage.changeProfile(testP1, -1000);
     });
     assertEquals("Invalid inputs.", e2.getMessage());
   }
@@ -155,72 +153,72 @@ public class PlantTrackerPersistenceTest {
 
     List<Profile> loadedProfiles = storage.loadAllProfiles();
 
-    Profile updatedProfile = loadedProfiles.stream()
+    Profile newProfile = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP3))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedProfile, "Profile should exist after loading.");
-    assertTrue(updatedProfile.hasPlant(p1));
+    assertNotNull(newProfile);
+    assertTrue(newProfile.hasPlant(p1));
 
-    // Test profile does not exist:
-    Profile nonExistentP = new Profile("nonExistent non", 30, "non", "existent");
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+    // profile does not exist:
+    Profile nonExistentP = new Profile("nonExistent non", 1, "non", "existent");
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, nonExistentP);
     });
-    assertEquals("The provided profile does not exist.", exception.getMessage());
+    assertEquals("The provided profile does not exist.", e1.getMessage());
 
-    // Test invalid inputs:
-    IllegalArgumentException nullProfileException = assertThrows(IllegalArgumentException.class, () -> {
+    //invalid inputs:
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, nullProfile);
     });
-    assertEquals("Invalid input", nullProfileException.getMessage());
+    assertEquals("Invalid input", e2.getMessage());
 
-    IllegalArgumentException nullPlantException = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(null, testP1);
     });
-    assertEquals("Invalid input", nullPlantException.getMessage());
+    assertEquals("Invalid input", e3.getMessage());
 
     // Test when profile does not have plant:
-    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, testP3);
     });
-    assertEquals("Plant already contained to profile.", e1.getMessage());
+    assertEquals("Plant already contained to profile.", e4.getMessage());
 
   }
 
   @Test
   public void testSavePlantWhenNoProfilesExist() {
 
-    IllegalArgumentException nullProfileException = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, testP3);
     });
-    assertEquals("Invalid input", nullProfileException.getMessage());
+    assertEquals("Invalid input", e1.getMessage());
   }
 
   @Test
   public void testChangePlantName() throws IOException {
-    Plant newPlant = new Plant("Slay", "orkide", 1);
+    Plant newPlant = new Plant("Peter", "orkide", 1);
 
     storage.saveProfile(testP1);
     storage.savePlantToProfile(p1, testP1);
-    storage.changePlantName(testP1, p1, "Slay");
+    storage.changePlantName(testP1, p1, "Peter");
 
     List<Profile> loadedProfiles = storage.loadAllProfiles();
 
     assertEquals(false, loadedProfiles.isEmpty());
 
-    Profile updatedProfile = loadedProfiles.stream()
+    Profile newProfile = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP1))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedProfile);
+    assertNotNull(newProfile);
 
-    Plant updatedPlant = updatedProfile.getPlants().stream()
+    Plant newPlant2 = newProfile.getPlants().stream()
         .filter(p -> p.equals(newPlant))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedPlant);
-    assertEquals("Slay", updatedPlant.getName());
+    assertNotNull(newPlant2);
+    assertEquals("Peter", newPlant2.getName());
 
     // Test invalid input:
     // Null Profile:
@@ -267,20 +265,20 @@ public class PlantTrackerPersistenceTest {
 
     assertEquals(false, loadedProfiles.isEmpty());
 
-    Profile updatedProfile = loadedProfiles.stream()
+    Profile newProfile = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP1))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedProfile);
+    assertNotNull(newProfile);
 
-    Plant updatedPlant = updatedProfile.getPlants().stream()
+    Plant newPlant2 = newProfile.getPlants().stream()
         .filter(p -> p.equals(newPlant))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedPlant);
+    assertNotNull(newPlant2);
 
     // Test that changing works:
-    assertEquals(5, updatedPlant.getAge());
+    assertEquals(5, newPlant2.getAge());
 
     // Test edge cases:
     // Profile is null:
@@ -401,17 +399,17 @@ public class PlantTrackerPersistenceTest {
     assertNotNull(loadedProfiles);
     assertEquals(false, loadedProfiles.isEmpty());
 
-    Profile updatedProfile = loadedProfiles.stream()
+    Profile newP = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP3))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedProfile);
+    assertNotNull(newP);
 
-    Plant updatedPlant = updatedProfile.getPlants().stream()
+    Plant up = newP.getPlants().stream()
         .filter(p -> p.equals(newPlant))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedPlant);
+    assertNotNull(up);
 
     //Test Edge cases:
         // Profile is null:
@@ -471,17 +469,17 @@ public class PlantTrackerPersistenceTest {
     assertNotNull(loadedProfiles);
     assertEquals(false, loadedProfiles.isEmpty());
 
-    Profile updatedProfile = loadedProfiles.stream()
+    Profile newProfile = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP3))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedProfile);
+    assertNotNull(newProfile);
 
-    Plant updatedPlant = updatedProfile.getPlants().stream()
+    Plant newP = newProfile.getPlants().stream()
         .filter(p -> p.equals(newPlant))
         .findFirst()
         .orElse(null);
-    assertNotNull(updatedPlant);
+    assertNotNull(newP);
 
     //Test Edge cases:
     //Null profile:

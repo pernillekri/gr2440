@@ -94,15 +94,16 @@ public class Plant implements Comparable<Plant>{
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+    public boolean equals(Object object) {
+        if (this == object){
+             return true;
+        }
+        if (getClass() != object.getClass() || object == null){
+             return false;
+        }
 
-        Plant plant = (Plant) o;
-        return age == plant.age &&
-               Objects.equals(name, plant.name) &&
-               Objects.equals(type, plant.type) &&
-               Objects.equals(wateringDays, plant.wateringDays);
+        Plant p = (Plant) object;
+        return (age == p.age && Objects.equals(type, p.type) && Objects.equals(name, p.name) && Objects.equals(wateringDays, p.wateringDays));
     }
 
     @Override

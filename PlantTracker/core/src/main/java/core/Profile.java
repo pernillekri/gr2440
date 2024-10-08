@@ -18,8 +18,7 @@ public class Profile implements Comparable<Profile> {
 
     public Profile(String name, int age, String username, String password) {
         setAge(age);
-        setFirstName(name);
-        setLastName(name);
+        setFullName(name);
         setUsername(username);
         setPassword(password);
         this.plants = new ArrayList<>();
@@ -27,8 +26,7 @@ public class Profile implements Comparable<Profile> {
 
     public Profile(String name, LocalDate dateOfBirth) {
         setAge(dateOfBirth);
-        setFirstName(name);
-        setLastName(name);
+        setFullName(name);
         this.plants = new ArrayList<>();
     }
 
@@ -37,9 +35,8 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
-
-        String f = fullName.split(" ")[0];
-        this.firstName = f;
+        String[] splitName = fullName.split(" ");
+        this.firstName = splitName[0];
     }
 
     // Set last name
@@ -47,13 +44,8 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
-        String[] f = fullName.split(" ");
-
-        if(f.length == 1){
-            this.lastName = f[0];
-        }else{
-            this.lastName = f[1];
-        }  
+        String[] splitName = fullName.split(" ");
+        this.lastName = splitName[1];
     }
 
     public void setFullName(String fullName) {
@@ -61,32 +53,26 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("Invalid name");
         }
 
-        if(fullName.split(" ").length < 2){
-            throw new IllegalArgumentException("Name must consist of two parts");
-        }
-        setFirstName(fullName);
-        setLastName(fullName);
+        String[] splitName = fullName.split(" ");
+
+        this.firstName = splitName[0];
+        this.lastName = splitName[1];
     }
 
     // Validate name
     // Name can only consist of two names: first name and last name
     // Can only consist of letters, not numbers
     public boolean validateName(String name) {
-
-        boolean isValid = true;
-        List<String> splitName = Arrays.asList(name.split(" "));
-
-        if (splitName.size() > 2) {
-            isValid = false;
+        List<String> nameArray = Arrays.asList(name.trim().split(" "));
+        if (nameArray.size() != 2) {
+            return false;
         }
-
-        for (char c : name.toCharArray()) {
-            if (Character.isDigit(c)) {
-                isValid = false;
-                break;
+        for (String p : nameArray) {
+            if (!p.matches("[a-zA-ZæøåÆØÅ]+")) {
+                return false;
             }
         }
-        return isValid;
+        return true;
     }
 
     // set age
@@ -94,8 +80,8 @@ public class Profile implements Comparable<Profile> {
         this.age = age;
     }
 
-    public void setAge(LocalDate dateOfBirth) throws IllegalArgumentException{
-        if(dateOfBirth == null){
+    public void setAge(LocalDate dateOfBirth) throws IllegalArgumentException {
+        if (dateOfBirth == null) {
             throw new IllegalArgumentException("please choose a date");
         }
 
@@ -104,7 +90,6 @@ public class Profile implements Comparable<Profile> {
     }
 
     public int calculateAge(LocalDate dateOfBirth) {
-    
         LocalDate today = LocalDate.now();
 
         int birthYear = dateOfBirth.getYear();
@@ -114,8 +99,7 @@ public class Profile implements Comparable<Profile> {
         int currentYear = today.getYear();
         int currentMonth = today.getMonthValue();
         int currentDay = today.getDayOfMonth();
-        
-        
+
         if (currentYear - birthYear < 0) {
             throw new IllegalArgumentException("Invalid date");
         } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
@@ -138,6 +122,10 @@ public class Profile implements Comparable<Profile> {
     }
 
     public void setUsername(String username) throws IllegalArgumentException {
+        if(username == null){
+            throw new IllegalArgumentException("Username can not be null.");
+        }
+
         if (!username.matches("^[a-zA-Z0-9_-]+$")) {
             throw new IllegalArgumentException("Username can only contain letters, numbers, '-' and '_'");
         }
@@ -146,6 +134,9 @@ public class Profile implements Comparable<Profile> {
     }
 
     public void setPassword(String password) throws IllegalArgumentException {
+        if(password == null){
+            throw new IllegalArgumentException("Password can not be null.");
+        }
         if (password.length() == 0) {
             throw new IllegalArgumentException("Please enter password");
         }
@@ -171,7 +162,7 @@ public class Profile implements Comparable<Profile> {
         return lastName;
     }
 
-    public String getFullName(){
+    public String getFullName() {
         return firstName + " " + lastName;
     }
 
@@ -180,6 +171,9 @@ public class Profile implements Comparable<Profile> {
     }
 
     public void addPlant(Plant plant) {
+        if(plant == null){
+            throw new IllegalArgumentException("Plant can not be null.");
+        }
         this.plants.add(plant);
     }
 
@@ -230,16 +224,18 @@ public class Profile implements Comparable<Profile> {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
 
         Profile profile = (Profile) o;
         return age == profile.age &&
-               Objects.equals(username, profile.username) &&
-               Objects.equals(password, profile.password) &&
-               Objects.equals(firstName, profile.firstName) &&
-               Objects.equals(lastName, profile.lastName) &&
-               Objects.equals(plants, profile.plants);
+                Objects.equals(username, profile.username) &&
+                Objects.equals(password, profile.password) &&
+                Objects.equals(firstName, profile.firstName) &&
+                Objects.equals(lastName, profile.lastName) &&
+                Objects.equals(plants, profile.plants);
     }
 
     @Override
@@ -253,6 +249,4 @@ public class Profile implements Comparable<Profile> {
                 + lastName + ", age:" + age + ", plants=" + plants + "]";
     }
 
-
 }
-
