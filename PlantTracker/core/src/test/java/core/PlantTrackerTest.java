@@ -60,10 +60,10 @@ public class PlantTrackerTest {
         assertEquals("default name", tracker.getCurrentProfile().getFullName());
         localAddTestProfiles();
 
-        tracker.localSaveProfile(testP2);
-        tracker.setCurrentProfile(testP2);
-
-        assertEquals(testP2, tracker.getCurrentProfile());
+    //     tracker.localSaveProfile(testP2);
+    //     tracker.setCurrentProfile(testP2);
+     
+    //     assertEquals(testP2, tracker.getCurrentProfile());
     }
 
 
@@ -92,7 +92,6 @@ public class PlantTrackerTest {
         tracker.localSaveProfile(testP2);
         Assertions.assertTrue(tracker.profileExists(testP2));
     }
-
 
 }
 

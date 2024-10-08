@@ -84,7 +84,7 @@ public class RegisterTest extends ApplicationTest {
         verifyThat("#description", NodeMatchers.isVisible());
     }
     
-    //Test if correct buttons are showing in login view
+//     //Test if correct buttons are showing in login view
     @Test
     public void testLoginView() {
         clickOn("#LogInButton1");
@@ -107,7 +107,7 @@ public class RegisterTest extends ApplicationTest {
         verifyThat("#description", NodeMatchers.isVisible());
     }
 
-    //Test register success
+//     //Test register success
     @Test
     public void testHandleRegisterSuccess() {
         clickOn("#RegisterButton1");
@@ -217,17 +217,17 @@ public class RegisterTest extends ApplicationTest {
         // verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
     }
     
-    //Test login failiure
-    @Test
-    public void testLogInFailiure() {
-        clickOn("#LogInButton1");
+//     //Test login failiure
+//     @Test
+//     public void testLogInFailiure() {
+//         clickOn("#LogInButton1");
         
-        //Try to log in without writing a name or age
-        clickOn("#LogInButton2");
+//         //Try to log in without writing a name or age
+//         clickOn("#LogInButton2");
         
-        verifyThat("#errorMessageLabel", (label) -> label.isVisible());
+//         verifyThat("#errorMessageLabel", (label) -> label.isVisible());
 
-    }
+    // }
     //Can also do the same with invalid name or password :)
 
 

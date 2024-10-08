@@ -3,6 +3,7 @@ package core;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Plant implements Comparable<Plant>{
     
@@ -83,6 +84,23 @@ public class Plant implements Comparable<Plant>{
     @Override
     public int compareTo(Plant otherPlant) {
         return this.getName().compareTo(otherPlant.getName());
+    }
+
+      @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Plant plant = (Plant) o;
+        return age == plant.age &&
+               Objects.equals(name, plant.name) &&
+               Objects.equals(type, plant.type) &&
+               Objects.equals(wateringDays, plant.wateringDays);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, type, age, wateringDays);
     }
 
     @Override
