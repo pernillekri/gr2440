@@ -46,7 +46,7 @@ public class Plant implements Comparable<Plant>{
     }
 
     public void setName(String name) {
-        if(!PlantTracker.nameIsValid(name)){
+        if(!nameIsValid(name)){
             throw new IllegalArgumentException("Invalid name.");
         }
         this.name = name;
@@ -78,6 +78,13 @@ public class Plant implements Comparable<Plant>{
 
     public Integer getAge() {
         return age;
+    }
+
+    public static boolean nameIsValid(String name) {
+        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
+    
+        return name.matches(regex);
+            
     }
 
    
