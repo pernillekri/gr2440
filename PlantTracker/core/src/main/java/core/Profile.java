@@ -47,13 +47,22 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
-        String f = fullName.split(" ")[1];
-        this.lastName = f;
+        String[] f = fullName.split(" ");
+
+        if(f.length == 1){
+            this.lastName = f[0];
+        }else{
+            this.lastName = f[1];
+        }  
     }
 
     public void setFullName(String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
+        }
+
+        if(fullName.split(" ").length < 2){
+            throw new IllegalArgumentException("Name must consist of two parts");
         }
         setFirstName(fullName);
         setLastName(fullName);

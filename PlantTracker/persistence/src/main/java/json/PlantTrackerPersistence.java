@@ -82,21 +82,22 @@ public class PlantTrackerPersistence {
   }
 
   public PlantTracker loadTracker(){
-    try(Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
-
+    try{
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        System.out.println("ny");
+        System.out.println("Save file not found, creating new PlantTracker instance.");
         return new PlantTracker();
       } else {
-        System.out.println("funnet");
-        return mapper.readValue(reader, PlantTracker.class);
+          Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
+          System.out.println("Loading PlantTracker from file.");
+          System.out.println(mapper.readValue(reader, PlantTracker.class));
+          return mapper.readValue(reader, PlantTracker.class);
       }
     }
     catch(Exception e){
-      System.out.println(e.getCause());
       e.getStackTrace();
-      return null;
+      System.out.println("Exception occurred, returning new PlantTracker instance.");
+      return new PlantTracker();
     }
   }
 
@@ -137,24 +138,17 @@ public class PlantTrackerPersistence {
    */
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
-    System.out.println("ny");
 
     if (Files.size(saveFilePath) == 0) {
       return new ArrayList<>();
     }
 
-    System.out.println("File size: " + Files.size(saveFilePath));
-
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
-
       PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
-      return plantTracker.getProfiles();
-      
-    } catch (Exception e) {
-      e.printStackTrace();
-      throw new IOException("Error loading profiles", e);
-    }
+
+      return new ArrayList<>(plantTracker.getProfiles());
+    } 
   }
 
   /**
@@ -163,7 +157,7 @@ public class PlantTrackerPersistence {
    * @param profiles the list of Profile objects to save.
    * @throws IOException if an I/O error occurs.
    */
-  private void saveAllProfiles(List<Profile> profiles) throws IOException {
+  public void saveAllProfiles(List<Profile> profiles) throws IOException {
     PlantTracker plantTracker = new PlantTracker();
 
     createFileIfNotExists();
@@ -183,6 +177,9 @@ public class PlantTrackerPersistence {
    * @throws IOException if an I/O error occurs.
    */
   public void changeProfile(Profile profile, String newName) throws IOException {
+    if(profile == null || newName == null){
+      throw new IllegalArgumentException("Inputs can not be null.");
+    }
     List<Profile> allProfiles = loadAllProfiles();
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile)) {
@@ -200,6 +197,9 @@ public class PlantTrackerPersistence {
    * @throws IOException if an I/O error occurs.
    */
   public void changeProfile(Profile profile, int newAge) throws IOException {
+    if(profile == null || newAge < 0){
+      throw new IllegalArgumentException("Invalid inputs.");
+    }
     List<Profile> allProfiles = loadAllProfiles();
 
     for (Profile p : allProfiles) {
@@ -211,32 +211,34 @@ public class PlantTrackerPersistence {
   }
 
   /**
-   * Saves a plant to the specified profile.
-   * 
-   * @param plant   the Plant object to save.
-   * @param profile the Profile object to which the plant is to be added.
-   * @throws IOException              if an I/O error occurs.
-   * @throws IllegalArgumentException if any input is invalid or if the profile
-   *                                  does not exist.
-   */
-  public void savePlantToProfile(Plant plant, Profile profile) throws IOException {
-    List<Profile> allProfiles = loadAllProfiles();
+     * Saves a plant to the specified profile.
+     * 
+     * @param plant   the Plant object to save.
+     * @param profile the Profile object to which the plant is to be added.
+     * @throws IOException              if an I/O error occurs.
+     * @throws IllegalArgumentException if any input is invalid or if the profile
+     *                                  does not exist.
+     */
+    public void savePlantToProfile(Plant plant, Profile profile) throws IOException {
+      List<Profile> allProfiles = loadAllProfiles();
 
-    if (profile == null || plant == null || allProfiles.isEmpty()) {
-      throw new IllegalArgumentException("Invalid input");
-    }
-    boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
-    if (!profileExists) {
-      throw new IllegalArgumentException("The provided profile does not exist.");
-    }
-
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
+      if (profile == null || plant == null || allProfiles.isEmpty()) {
+        throw new IllegalArgumentException("Invalid input");
       }
+      boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
+      if (!profileExists) {
+        throw new IllegalArgumentException("The provided profile does not exist.");
+      }
+
+      for (Profile p : allProfiles) {
+        if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
+          p.addPlant(plant);
+        }else{
+          throw new IllegalArgumentException("Plant already contained to profile.");
+        }
+      }
+      saveAllProfiles(allProfiles);
     }
-    saveAllProfiles(allProfiles);
-  }
 
   /**
    * Changes the name of a plant in the specified profile to a new name.
@@ -305,7 +307,6 @@ public class PlantTrackerPersistence {
               .findFirst()
               .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
               .setAge(newAge);
-          ;
           break;
         } else {
           throw new IllegalArgumentException("The provived profile does not contain the provided plant");
@@ -344,6 +345,10 @@ public class PlantTrackerPersistence {
       throw new IllegalArgumentException("Invalid input");
     }
 
+    if(day == null){
+      throw new IllegalArgumentException("Invalid input");
+    }
+
     Profile matchingProfile = allProfiles.stream()
         .filter(p -> p.equalsProfile(profile))
         .findFirst()
@@ -362,7 +367,10 @@ public class PlantTrackerPersistence {
   public void addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
 
-    if (profile == null || plant == null || allProfiles.isEmpty()) {
+    if (profile == null || plant == null) {
+      throw new IllegalArgumentException("Invalid input");
+    }
+    if( allProfiles.isEmpty()){
       throw new IllegalArgumentException("Invalid input");
     }
 
@@ -374,7 +382,7 @@ public class PlantTrackerPersistence {
     Plant neededPlant = matchingProfile.getPlants().stream()
         .filter(p -> p.compareTo(plant) == 0)
         .findFirst()
-        .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+        .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."));
 
     neededPlant.addWateringDay(day);
     saveAllProfiles(allProfiles);
@@ -389,35 +397,35 @@ public class PlantTrackerPersistence {
     }
   }
 
-  public static void main(String[] args) {
-    PlantTrackerPersistence storage = new PlantTrackerPersistence();
+  // public static void main(String[] args) {
+  //   PlantTrackerPersistence storage = new PlantTrackerPersistence();
 
-    // Instansiering og lagring av profiler:
-    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
+  //   // Instansiering og lagring av profiler:
+  //   Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+  //   Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+  //   Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+  //   Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+  //   ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri, jessica));
 
-    // Instansiering av planter:
-    // Plant p1 = new Plant("Sussy", "orkide", 1);
-    // Plant p2 = new Plant("Ingebord", "kantarell", 2);
-    // Plant p3 = new Plant("Askeladden", "kantarell", 3);
+  //   // Instansiering av planter:
+  //   Plant p1 = new Plant("Sussy", "orkide", 1);
+  //   Plant p2 = new Plant("Ingebord", "kantarell", 2);
+  //   Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-    try {
-      storage.saveAllProfiles(oss);
-      System.out.println(storage.loadAllProfiles());
+  //   try {
+  //     storage.saveAllProfiles(oss);
+  //     System.out.println(storage.loadAllProfiles());
 
-      // storage.savePlantToProfile(p1, emma);
-      // storage.addDayToPlant(emma, p1, "Monday");
-      // storage.addDayToPlant(emma, p1, "Tuesday");
-      // storage.removeDayFromPlant(emma, p1, "Monday");
-      // storage.deletePlantFromProfile(emma, p1);
-      // storage.changePlantName(emma, p1, "Veronika");
+  //     storage.savePlantToProfile(p1, emma);
+  //     // storage.addDayToPlant(emma, p1, "Monday");
+  //     // storage.addDayToPlant(emma, p1, "Tuesday");
+  //     // storage.removeDayFromPlant(emma, p1, "Monday");
+  //     // storage.deletePlantFromProfile(emma, p1);
+  //     // storage.changePlantName(emma, p1, "Veronika");
 
-    } catch (IOException ioe) {
-      System.out.println("feil");
-    }
+  //   } catch (IOException ioe) {
+  //     System.out.println("feil");
+  //   }
 
-  }
+  // }
 }
