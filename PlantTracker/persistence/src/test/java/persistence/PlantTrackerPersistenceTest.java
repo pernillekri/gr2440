@@ -20,6 +20,12 @@ import core.Plant;
 import core.Profile;
 import json.PlantTrackerPersistence;
 
+/**
+ * Test class for the {@see PlantTrackerPersistence} class.
+ * This class has junit tests for methods in the PlantTrackerPersistence class.
+ * Its purpose is to verify their correct functionality.
+ * {@see PlantTrackerPersistence}
+ */
 public class PlantTrackerPersistenceTest {
 
   private PlantTrackerPersistence storage;
@@ -66,6 +72,12 @@ public class PlantTrackerPersistenceTest {
     }
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#saveProfile()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testSaveProfile() throws IOException {
     // Test for profile being null:
@@ -80,6 +92,12 @@ public class PlantTrackerPersistenceTest {
     assertTrue(loadedProfiles.contains(testP1));
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#deleteTestFile()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testDeleteTestFile() throws IOException {
     Files.createFile(storage.getSaveFilePath());
@@ -90,12 +108,17 @@ public class PlantTrackerPersistenceTest {
     assertFalse(Files.exists(storage.getSaveFilePath()));
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#loadAllProfiles()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testLoadAllProfiles() throws IOException {
     List<Profile> loadedProfiles = storage.loadAllProfiles();
-
-    assertNotNull(loadedProfiles);
     assertTrue(loadedProfiles.isEmpty());
+    assertNotNull(loadedProfiles);
 
     storage.saveProfile(testP1);
     storage.saveProfile(testP2);
@@ -108,6 +131,12 @@ public class PlantTrackerPersistenceTest {
     assertEquals(3, loadedProfiles.size());
   }
 
+  /**
+   * One of the tests for the {@link PlantTrackerPersistence#changeProfile()}
+   * method for the {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testChangeProfileName() throws IOException {
     storage.saveProfile(testP1);
@@ -127,6 +156,13 @@ public class PlantTrackerPersistenceTest {
     assertEquals("Inputs can not be null.", e2.getMessage());
   }
 
+  /**
+   * The second of the tests for the
+   * {@link PlantTrackerPersistence#changeProfile()}
+   * method for the {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testChangeProfileAge() throws IOException {
     storage.saveProfile(testP1);
@@ -146,6 +182,12 @@ public class PlantTrackerPersistenceTest {
     assertEquals("Invalid inputs.", e2.getMessage());
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#savePlantToProfile()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testSavePlantToProfile() throws IOException {
     storage.saveProfile(testP3);
@@ -161,13 +203,12 @@ public class PlantTrackerPersistenceTest {
     assertTrue(newProfile.hasPlant(p1));
 
     // profile does not exist:
-    Profile nonExistentP = new Profile("nonExistent non", 1, "non", "existent");
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.savePlantToProfile(p1, nonExistentP);
+      storage.savePlantToProfile(p1, testP1);
     });
     assertEquals("The provided profile does not exist.", e1.getMessage());
 
-    //invalid inputs:
+    // invalid inputs:
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, nullProfile);
     });
@@ -186,6 +227,15 @@ public class PlantTrackerPersistenceTest {
 
   }
 
+  /**
+   * Another test for the {@link PlantTrackerPersistence#savePlantToProfile()}
+   * method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * Tests for the instance when the file contains no profiles.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testSavePlantWhenNoProfilesExist() {
 
@@ -195,6 +245,12 @@ public class PlantTrackerPersistenceTest {
     assertEquals("Invalid input", e1.getMessage());
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#changePlantName()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testChangePlantName() throws IOException {
     Plant newPlant = new Plant("Peter", "orkide", 1);
@@ -204,8 +260,7 @@ public class PlantTrackerPersistenceTest {
     storage.changePlantName(testP1, p1, "Peter");
 
     List<Profile> loadedProfiles = storage.loadAllProfiles();
-
-    assertEquals(false, loadedProfiles.isEmpty());
+    assertFalse(loadedProfiles.isEmpty());
 
     Profile newProfile = loadedProfiles.stream()
         .filter(p -> p.equalsProfile(testP1))
@@ -220,7 +275,7 @@ public class PlantTrackerPersistenceTest {
     assertNotNull(newPlant2);
     assertEquals("Peter", newPlant2.getName());
 
-    // Test invalid input:
+    // Edge cases:
     // Null Profile:
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantName(nullProfile, p1, "NewName");
@@ -253,6 +308,12 @@ public class PlantTrackerPersistenceTest {
 
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#changePlantAge()} method for the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testChangePlantAge() throws IOException {
     Plant newPlant = new Plant("Sussy", "orkide", 5);
@@ -312,6 +373,13 @@ public class PlantTrackerPersistenceTest {
     assertEquals("The provived profile does not contain the provided plant", e5.getMessage());
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#deletePlantFromProfile()} method for
+   * the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testDeletePlantFromProfile() throws IOException {
     storage.saveProfile(testP1);
@@ -346,6 +414,15 @@ public class PlantTrackerPersistenceTest {
     assertEquals(false, updatedProfile.hasPlant(p1));
   }
 
+  /**
+   * Another test the {@link PlantTrackerPersistence#deletePlantFromProfile()} method in
+   * the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * This method tests the edge cases where the method is given an invalid input.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void testDeletePlantEdgeCase() throws IOException {
     storage.saveProfile(testP3);
@@ -386,6 +463,13 @@ public class PlantTrackerPersistenceTest {
     assertEquals("Invalid input", e6.getMessage());
   }
 
+  /**
+   * Tests the {@link PlantTrackerPersistence#addDayToPlant()} method for
+   * the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
   public void addDayToPlant() throws IOException {
     Plant newPlant = p3;
@@ -411,40 +495,50 @@ public class PlantTrackerPersistenceTest {
         .orElse(null);
     assertNotNull(up);
 
-    //Test Edge cases:
-        // Profile is null:
-        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-          storage.addDayToPlant(null, p2, "Monday");
-        });
-        assertEquals("Invalid input", e1.getMessage());
-    
-        // Plant is null:
-        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-          storage.addDayToPlant(testP3, null, "Tuesday");
-        });
-        assertEquals("Invalid input", e2.getMessage());
-    
-        // The profile does not exist:
-        IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
-          storage.addDayToPlant(testP1, p3, "Friday");
-        });
-        assertEquals("The provided profile does not exist.", e3.getMessage());
+    // Test Edge cases:
+    // Profile is null:
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(null, p2, "Monday");
+    });
+    assertEquals("Invalid input", e1.getMessage());
 
-         // Profile and plant is null:
-         IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
-          storage.addDayToPlant(null, null, "Monday");
-        });
-        assertEquals("Invalid input", e4.getMessage());
-    
-        //the provided plant does not exist in the profile
-        IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
-          storage.addDayToPlant(testP3, p2, "Tuesday");
-        });
-        assertEquals("The provided plant does not exist in the profile.", e5.getMessage());
+    // Plant is null:
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(testP3, null, "Tuesday");
+    });
+    assertEquals("Invalid input", e2.getMessage());
+
+    // The profile does not exist:
+    IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(testP1, p3, "Friday");
+    });
+    assertEquals("The provided profile does not exist.", e3.getMessage());
+
+    // Profile and plant is null:
+    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(null, null, "Monday");
+    });
+    assertEquals("Invalid input", e4.getMessage());
+
+    // the provided plant does not exist in the profile
+    IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(testP3, p2, "Tuesday");
+    });
+    assertEquals("The provided plant does not exist in the profile.", e5.getMessage());
   }
 
+  /**
+   * Another test for the {@link PlantTrackerPersistence#addDayToPlant()} method in
+   * the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * This method tests the edge case where a wateringDay is to be added
+   * to a user, when there are no users present in the file.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
-  public void testAddDayToPlantEmptyList() throws IOException{
+  public void testAddDayToPlantEmptyList() throws IOException {
 
     List<Profile> loadedProfiles = storage.loadAllProfiles();
     assertNotNull(loadedProfiles);
@@ -456,8 +550,15 @@ public class PlantTrackerPersistenceTest {
 
   }
 
+   /**
+   * Tests the {@link PlantTrackerPersistence#removeDayFromPlant()} method for
+   * the
+   * {@see PlantTrackerPersistence}class.
+   * 
+   * {@see PlantTrackerPersistence}
+   */
   @Test
-  public void testRemoveDayFromPlant() throws IOException{
+  public void testRemoveDayFromPlant() throws IOException {
     Plant newPlant = p3;
     newPlant.addWateringDay("Monday");
 
@@ -481,20 +582,20 @@ public class PlantTrackerPersistenceTest {
         .orElse(null);
     assertNotNull(newP);
 
-    //Test Edge cases:
-    //Null profile:
-     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+    // Test Edge cases:
+    // Null profile:
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.addDayToPlant(null, p2, "Monday");
     });
     assertEquals("Invalid input", e1.getMessage());
 
-     //Null plant:
-     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+    // Null plant:
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
       storage.addDayToPlant(testP3, null, "Monday");
     });
     assertEquals("Invalid input", e2.getMessage());
 
-    //Null day:
+    // Null day:
     IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
       storage.removeDayFromPlant(testP3, p3, null);
     });

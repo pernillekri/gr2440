@@ -1,6 +1,5 @@
 package core;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -12,6 +11,12 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Test class for the {@see core.Profile} class.
+ * This class has junit tests for methods in the Profile class.
+ * Its purpose is to verify their correct functionality.
+ * {@see core.Profile}
+ */
 public class ProfileTest {
 
     private Profile testP1;
@@ -35,6 +40,13 @@ public class ProfileTest {
         this.p3 = new Plant("Askeladden", "kantarell", 3);
     }
 
+    /**
+     * Tests the {@link core.Profile#validateName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testValidateName() {
         assertTrue(testP1.validateName("Emma Stone"));
@@ -45,6 +57,13 @@ public class ProfileTest {
         assertFalse(testP1.validateName("Bella Baker Olsen"));
     }
 
+    /**
+     * Tests the {@link core.Profile#setFirstName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetFirstName() {
         testP1.setFirstName("Per Kristensen");
@@ -71,6 +90,13 @@ public class ProfileTest {
         assertEquals("Janette", testP2.getFirstName());
     }
 
+    /**
+     * Tests the {@link core.Profile#setLastName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetLastName() {
         testP1.setLastName("Jhonny Jhonson");
@@ -101,6 +127,13 @@ public class ProfileTest {
         assertEquals("Olsen", testP2.getLastName());
     }
 
+    /**
+     * Tests the {@link core.Profile#setFullName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetFullName() {
         String validfullName = "Veronica Stone";
@@ -119,6 +152,12 @@ public class ProfileTest {
         assertThrows(IllegalArgumentException.class, () -> testP2.setFullName(s4));
     }
 
+    /**
+     * Tests the {@link core.Profile#setAge()} method for the {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetAge() {
         int validAge = 10;
@@ -130,6 +169,12 @@ public class ProfileTest {
         assertEquals(validAge2, testP3.getAge());
     }
 
+    /**
+     * Another test for the {@link core.Profile#setAge()} method for the
+     * {@see core.Profile} class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetAgeLocalDate() {
         LocalDate bithDate = LocalDate.of(2003, 10, 3);
@@ -138,6 +183,13 @@ public class ProfileTest {
         assertThrows(IllegalArgumentException.class, () -> testP2.setAge(null));
     }
 
+    /**
+     * Tests the {@link core.Profile#calculateAge()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testCalculateAge() {
         Profile testPerson = testP4;
@@ -167,6 +219,13 @@ public class ProfileTest {
         assertEquals("Invalid date", e2.getMessage());
     }
 
+    /**
+     * Tests the {@link core.Profile#setUsername()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetUsername() {
         testP4.setUsername("valid_username123");
@@ -208,6 +267,13 @@ public class ProfileTest {
         assertEquals("Username can not be null.", e5.getMessage());
     }
 
+    /**
+     * Tests the {@link core.Profile#setPassword()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testSetPassword() {
         Profile testPerson = testP4;
@@ -234,30 +300,63 @@ public class ProfileTest {
 
     }
 
+    /**
+     * Tests the {@link core.Profile#getFullName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testGetFullName() {
         assertEquals("Pernille Kristensen", testP1.getFullName());
         assertEquals("Emma Ruhcheva", testP2.getFullName());
     }
 
+    /**
+     * Tests the {@link core.Profile#getFirstName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testGetFirstName() {
         assertEquals("Pernille", testP1.getFirstName());
         assertEquals("Emma", testP2.getFirstName());
     }
 
+    /**
+     * Tests the {@link core.Profile#getLastName()} method for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testGetLastName() {
         assertEquals("Kristensen", testP1.getLastName());
         assertEquals("Ruhcheva", testP2.getLastName());
     }
 
+    /**
+     * Tests the {@link core.Profile#getAge()} method for the {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testGetAge() {
         assertEquals(20, testP1.getAge());
         assertEquals(21, testP2.getAge());
     }
 
+    /**
+     * Tests the {@link core.Profile#addPlant(Plant plant)} method for the
+     * {@see core.Profile} class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testAddPlant() {
         assertTrue(testP1.getPlants().isEmpty());
@@ -276,6 +375,12 @@ public class ProfileTest {
         assertEquals("Plant can not be null.", e1.getMessage());
     }
 
+    /**
+     * Tests the {@link core.Profile#getPlants()} method for the {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testGetPlants() {
         testP2.addPlant(p1);
@@ -288,22 +393,41 @@ public class ProfileTest {
         assertTrue(plants.contains(p3));
     }
 
-    @Test 
-    public void hasPlantObject(){
+    /**
+     * Tests the {@link core.Profile#hasPlant()} method for the {@see core.Profile}
+     * class.
+     * Tests the method using the object {@see core.Plant} as input parameter.
+     * 
+     * {@see core.Profile}
+     */
+    @Test
+    public void hasPlantObject() {
         assertFalse(testP4.hasPlant(p1));
         testP4.addPlant(p1);
         assertTrue(testP4.hasPlant(p1));
     }
 
-    @Test 
-    public void hasPlantString(){
+    /**
+     * Tests the {@link core.Profile#getAge()} for the {@see core.Profile} class.
+     * Tests the method using a string "plantName" as the input parameter.
+     * 
+     * {@see core.Profile}
+     */
+    @Test
+    public void hasPlantString() {
         assertFalse(testP4.hasPlant("Sussy"));
         testP4.addPlant(p1);
         assertTrue(testP4.hasPlant("Sussy"));
     }
 
+    /**
+     * Tests the {@link core.Profile#removePlant()} for the {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
-    public void testRemovePlant(){
+    public void testRemovePlant() {
         testP4.addPlant(p1);
         assertTrue(testP4.hasPlant(p1));
         testP4.removePlant(p1);
@@ -315,6 +439,13 @@ public class ProfileTest {
         assertEquals("The plant is not contained in this Profile.", e1.getMessage());
     }
 
+    /**
+     * Tests the {@link core.Profile#nameIsEqual()} methods for the
+     * {@see core.Profile}
+     * class.
+     * 
+     * {@see core.Profile}
+     */
     @Test
     public void testNameIsEqual() {
         Profile pro1 = new Profile("Pernille Kristensen", 2, "pe", "gg");
