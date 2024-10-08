@@ -46,19 +46,22 @@ public class PlantTrackerDeserializer extends JsonDeserializer<PlantTracker> {
    */
   PlantTracker deserialize(JsonNode treeNode) {
     if (treeNode instanceof ObjectNode objectNode) {
-      PlantTracker plantTracker = new PlantTracker(false);
+      System.out.println("treenode");
+      PlantTracker plantTracker = new PlantTracker();
       JsonNode profilesNode = objectNode.get("profiles");
       if (profilesNode instanceof ArrayNode arrayNode) {
         for (JsonNode profileNode : arrayNode) {
           Profile profile = profileDeserializer.deserialize(profileNode);
           if (profile != null) {
+
             plantTracker.localSaveProfile(profile);
           }
         }
       }
-      System.out.println(plantTracker.getClass());
+      System.out.println(plantTracker);
       return plantTracker;
     }
+    System.out.println("noe gikk galt");
     return null;
   }
 }
