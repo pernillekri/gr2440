@@ -1,28 +1,44 @@
 package ui;
 
-import static org.junit.jupiter.api.Assertions.*;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.fxml.FXMLLoader;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.testfx.framework.junit5.ApplicationExtension;
-import org.testfx.framework.junit5.Start;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.matcher.base.NodeMatchers;
 
-public class AppTest {
-    
-    // private Parent root;
+import static org.testfx.api.FxAssert.verifyThat;
 
-    // @Override
-    // public void start(Stage stage) throws IOException {
-    //     FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("Register.fxml"));
-    //     root = fxmlLoader.load();
-    //     controller = fxmlLoader.getController();
-    //     stage.setScene(new Scene(root));
-    //     stage.show();
-    // }
+public class AppTest extends ApplicationTest {
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        App app = new App();
+        app.start(stage);
+    }
+
+    @Test
+    public void testAppStart() {
+        verifyThat("#nameLabel", NodeMatchers.isInvisible());
+        verifyThat("#ageLabel", NodeMatchers.isInvisible());
+        verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
+        verifyThat("#usernameTextField", NodeMatchers.isInvisible());
+        verifyThat("#passwordTextField", NodeMatchers.isInvisible());
+        
+        verifyThat("#UsernameLabel", NodeMatchers.isInvisible());
+        verifyThat("#PasswordLabel", NodeMatchers.isInvisible());
+        verifyThat("#NextButton", NodeMatchers.isInvisible());
+
+        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
+
+        verifyThat("#LogInButton1", NodeMatchers.isVisible());
+        
+        verifyThat("#RegisterButton2", NodeMatchers.isInvisible());
+        verifyThat("#LogInButton2", NodeMatchers.isInvisible());
+        
+        verifyThat("#Back", NodeMatchers.isInvisible());
+        verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
+        verifyThat("#nameTextField", NodeMatchers.isInvisible());
+
+        verifyThat("#description", NodeMatchers.isInvisible());
+    }
 }
