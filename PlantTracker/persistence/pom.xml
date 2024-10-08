@@ -10,7 +10,7 @@
           <groupId>it1901</groupId>
           <artifactId>PlantTracker</artifactId>
           <version>0.0.1-SNAPSHOT</version>
-    </parent>    
+    </parent>
 
     <dependencies>
 

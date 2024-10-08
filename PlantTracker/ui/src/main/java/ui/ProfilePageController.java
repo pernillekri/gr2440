@@ -3,6 +3,7 @@ package ui;
 import java.io.IOException;
 
 import core.CurrentProfileInfo;
+import core.PlantTracker;
 import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,6 +19,7 @@ public class ProfilePageController extends SceneController {
 
 
     private PlantTrackerPersistence storageWorker;
+    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -47,7 +49,9 @@ public class ProfilePageController extends SceneController {
         activateButton();
 
         storageWorker = new PlantTrackerPersistence();
-        currentProfile = CurrentProfileInfo.getProfile();
+        tracker = storageWorker.loadTracker();
+        tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+        currentProfile = tracker.getCurrentProfile();
 
         errorLabel.setVisible(false);
         nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
@@ -62,30 +66,39 @@ public class ProfilePageController extends SceneController {
 
     @FXML
     public void handleSave(){
+        errorLabel.setVisible(false);
         if(nameTextField.getText()!=currentProfile.getFullName()){
             try{currentProfile.setFullName(nameTextField.getText());
             }
             catch (IllegalArgumentException e){
                 errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
             }
-            //TODO
-            //change fullname in json file
+            
         }
         if(usernameField.getText()!=currentProfile.getUsername()){
             try{currentProfile.setUsername(usernameField.getText());
             }
             catch (IllegalArgumentException e){
                 errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
             }
-            //TODO
-            //change fullname in json file
+
         }
         if(passwordField.getText()!=currentProfile.getPassword()){
             try{currentProfile.setPassword(passwordField.getText());
             }
             catch (IllegalArgumentException e){
                 errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
             }
+        }
+        try{
+            storageWorker.saveAllProfiles(tracker.getProfiles());
+        }
+        catch (Exception e){
+            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
+            errorLabel.setVisible(true);
         }
         updateNameLabel();
     }

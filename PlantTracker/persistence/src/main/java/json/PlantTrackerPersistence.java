@@ -163,7 +163,7 @@ public class PlantTrackerPersistence {
    * @param profiles the list of Profile objects to save.
    * @throws IOException if an I/O error occurs.
    */
-  private void saveAllProfiles(List<Profile> profiles) throws IOException {
+  public void saveAllProfiles(List<Profile> profiles) throws IOException {
     PlantTracker plantTracker = new PlantTracker();
 
     createFileIfNotExists();
