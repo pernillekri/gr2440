@@ -8,14 +8,31 @@ import org.testfx.matcher.base.NodeMatchers;
 
 import static org.testfx.api.FxAssert.verifyThat;
 
+/**
+ * {@see ui.App}
+ * Test class for verifying the initial state of the Register.fxml view when the app starts.
+ * This class uses the TestFX framework to simulate user interaction with GUI elements and JUnit 5 to run the tests.
+*/
 public class AppTest extends ApplicationTest {
 
+    /**
+     * Starts the application by loading the "Register.fxml" file and setting up the stage.
+     * This method is executed before each test.
+     *
+     * @param stage The JavaFX Stage used to set up the application scene.
+     * @throws Exception if an error occurs during the loading of the FXML file or application startup.
+    */
     @Override
     public void start(Stage stage) throws Exception {
         App app = new App();
         app.start(stage);
     }
 
+    /**
+     * {@link App#start(Stage)}
+     * Tests that correct GUI elements are visible when the application starts.
+     * This method verifies that the correct labels and buttons are visible.
+    */
     @Test
     public void testAppStart() {
         verifyThat("#nameLabel", NodeMatchers.isInvisible());

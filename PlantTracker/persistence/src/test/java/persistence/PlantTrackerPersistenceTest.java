@@ -25,6 +25,9 @@ import json.PlantTrackerPersistence;
  * This class has junit tests for methods in the PlantTrackerPersistence class.
  * Its purpose is to verify their correct functionality.
  * {@see PlantTrackerPersistence}
+ * 
+ * @author Emma Ruhcheva
+ * @author Pernille Kristensen
  */
 public class PlantTrackerPersistenceTest {
 
