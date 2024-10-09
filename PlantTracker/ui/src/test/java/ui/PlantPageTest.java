@@ -57,7 +57,7 @@ public class PlantPageTest extends ApplicationTest {
      *<li> @throws IOException if an error occurs during scene switching.
     */
     @Test
-    public void switchToHomeTest() throws IOException{
+    public void switchToHomeTest() throws IOException {
         clickOn("#homeButton");
 
         WaitForAsyncUtils.waitForFxEvents();

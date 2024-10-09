@@ -23,6 +23,7 @@ public class AppTest extends ApplicationTest {
      * <li> @param stage The JavaFX Stage used to set up the application scene.
      * <li> @throws Exception if an error occurs during the loading of 
      *                        the FXML file or application startup.
+     * 
      * <li> @author Siri Skjørestad
      * <li> @author Jessica Liu
     */

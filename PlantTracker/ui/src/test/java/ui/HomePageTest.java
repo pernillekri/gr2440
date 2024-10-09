@@ -20,6 +20,7 @@ import org.testfx.util.WaitForAsyncUtils;
  * the HomePage Controller {@see ui.HomePageController}.
  * This class uses the TestFX framework to simulate user 
  * interaction with GUI elements and JUnit 5 to run the tests.
+ * 
  * <li> @author Siri Skjørestad
  * <li> @author Jessica Liu
 */
@@ -65,7 +66,7 @@ public class HomePageTest extends ApplicationTest {
      * <li> @throws IOException if an error occurs
     */
     @Test
-    public void switchToProfile() throws IOException{
+    public void switchToProfile() throws IOException {
         clickOn("#profileButton");
       
         //Change the button to a more specific one when possible
@@ -80,7 +81,7 @@ public class HomePageTest extends ApplicationTest {
      * <li> @throws IOException if an error occurs
     */
     @Test
-    public void switchToMyPlantsTest() throws IOException{
+    public void switchToMyPlantsTest() throws IOException {
         clickOn("#myPlantsButton");
 
         WaitForAsyncUtils.waitForFxEvents();
