@@ -1,10 +1,5 @@
 package json;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import core.Plant;
-import core.PlantTracker;
-import core.Profile;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -16,6 +11,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+
+import core.Plant;
+import core.PlantTracker;
+import core.Profile;
 import json.internal.PlantTrackerModule;
 
 /**
@@ -92,22 +94,23 @@ public class PlantTrackerPersistence {
    * <li> @return a PlantTracker {@see core.PlantTracker}
    */
   public PlantTracker loadTracker() {
-    try {
+    try(Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
+
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        System.out.println("Save file not found, creating new PlantTracker instance.");
+        System.out.println("ny");
         return new PlantTracker();
       } else {
-        Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8);
-        System.out.println("Loading PlantTracker from file.");
-        System.out.println(mapper.readValue(reader, PlantTracker.class));
+        System.out.println("funnet");
         return mapper.readValue(reader, PlantTracker.class);
       }
-    } catch (Exception e) {
-      e.getStackTrace();
-      System.out.println("Exception occurred, returning new PlantTracker instance.");
-      return new PlantTracker();
     }
+    catch(Exception e){
+      System.out.println(e.getCause());
+      e.getStackTrace();
+      return null;
+    }
+
   }
 
   /**
@@ -146,16 +149,23 @@ public class PlantTrackerPersistence {
    */
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
+    System.out.println("ny");
 
     if (Files.size(saveFilePath) == 0) {
       return new ArrayList<>();
     }
 
+    System.out.println("File size: " + Files.size(saveFilePath));
+
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
-      PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
 
-      return new ArrayList<>(plantTracker.getProfiles());
+      PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
+      return plantTracker.getProfiles();
+      
+    } catch (Exception e) {
+      e.printStackTrace();
+      throw new IOException("Error loading profiles", e);
     }
   }
 
@@ -241,6 +251,17 @@ public class PlantTrackerPersistence {
     if (!profileExists) {
       throw new IllegalArgumentException("The provided profile does not exist.");
     }
+    profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
+    if (!profileExists) {
+      throw new IllegalArgumentException("The provided profile does not exist.");
+    }
+
+    for (Profile p : allProfiles) {
+      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
+        p.addPlant(plant);
+      }
+    }
+    saveAllProfiles(allProfiles);
 
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
@@ -324,6 +345,7 @@ public class PlantTrackerPersistence {
               .findFirst()
               .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
               .setAge(newAge);
+          ;
           break;
         } else {
           throw new IllegalArgumentException("The provived profile does not contain the provided plant");
@@ -440,11 +462,12 @@ public class PlantTrackerPersistence {
     Plant neededPlant = matchingProfile.getPlants().stream()
         .filter(p -> p.compareTo(plant) == 0)
         .findFirst()
-        .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."));
+        .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
 
     neededPlant.addWateringDay(day);
     saveAllProfiles(allProfiles);
   }
+
 
 
   /**
@@ -459,6 +482,7 @@ public class PlantTrackerPersistence {
       System.out.println("File was not found");
     }
   }
+
 
   // public static void main(String[] args) {
   // PlantTrackerPersistence storage = new PlantTrackerPersistence();
@@ -491,5 +515,4 @@ public class PlantTrackerPersistence {
   // System.out.println("feil");
   // }
 
-  // }
 }

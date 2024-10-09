@@ -12,6 +12,7 @@ import java.util.List;
 public class PlantTracker {
 
     private List<Profile> profiles;
+    private Profile currentProfile;
 
     /**
      * Constructs a {@see core.PlantTracker} instance with an empty list of
@@ -48,6 +49,25 @@ public class PlantTracker {
         System.out.println("profile saved locally");
     }
 
+
+    public void changeUsername(String username){
+        
+    }
+
+    public void setCurrentProfile(Profile profile){
+        Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+        if(cP==null){
+            System.out.println("failed to set current profile.");
+        }
+        currentProfile=cP;
+    }
+
+    public Profile getCurrentProfile(){
+        return currentProfile;
+    }
+
+
+
     /**
      * Checks if a given profile {@see core.Profile} exists in the PlantTracker
      * {@see core.PlantTracker}.
@@ -58,6 +78,8 @@ public class PlantTracker {
     public boolean profileExists(Profile profile) {
         return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
+
+
 
     // public boolean profileExists(String username){
     // return this.profiles.stream().anyMatch(s ->
@@ -78,3 +100,4 @@ public class PlantTracker {
     }
 
 }
+

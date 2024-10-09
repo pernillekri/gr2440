@@ -1,10 +1,9 @@
 package ui;
 
-import static org.testfx.api.FxAssert.verifyThat;
-
 import java.io.IOException;
 
 import org.junit.jupiter.api.Test;
+import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
@@ -81,6 +80,7 @@ public class PlantPageTest extends ApplicationTest {
   */
   @Test
   public void switchToProfile() throws IOException{
+    
     clickOn("#profileButton");
   
     verifyThat("#homeButton", NodeMatchers.isVisible()); //Change the button to a more specific one if possible
