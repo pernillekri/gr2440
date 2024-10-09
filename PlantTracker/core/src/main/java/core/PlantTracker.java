@@ -1,23 +1,43 @@
 package core;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The {@see core.PlantTracker} class manages a collection of profiles
+ * {@see core.Profile}
+ * for a plant tracking application. It allows adding, checking for,
+ * and retrieving profiles, as well as clearing all stored profiles.
+ */
 public class PlantTracker {
-    
+
     private List<Profile> profiles;
     private Profile currentProfile;
 
-    
-    public PlantTracker(){
+    /**
+     * Constructs a {@see core.PlantTracker} instance with an empty list of
+     * profiles.
+     */
+    public PlantTracker() {
         profiles = new ArrayList<>();
     }
 
-    public void clearAllProfiles(){
+    /**
+     * Clears all of the profiles from the tracker.
+     */
+    public void clearAllProfiles() {
         profiles.clear();
     }
 
+    /**
+     * Saves a profile {@see core.Profile} locally
+     * in the PlantTracker {@see core.PlantTracker} instance.
+     *
+     * @param profile the profile {@see core.Profile} to be saved
+     * @throws IllegalArgumentException if the profile already exists in the
+     *                                  PlantTracker instance
+     *                                  or if the provided profile is null
+     */
     public void localSaveProfile(Profile profile) throws IllegalArgumentException {
         if (profileExists(profile)) {
             throw new IllegalArgumentException("Username not available");
@@ -25,7 +45,6 @@ public class PlantTracker {
         if (profile == null) {
             throw new IllegalArgumentException("feil med profileDeserializer");
         }
-        
         this.profiles.add(profile);
         System.out.println("profile saved locally");
     }
@@ -36,52 +55,27 @@ public class PlantTracker {
     }
 
 
-    public boolean profileExists(Profile profile){
+    /**
+     * Checks if a given profile {@see core.Profile} exists in the PlantTracker
+     * {@see core.PlantTracker}.
+     *
+     * @param profile the profile {@see core.Profile} to check
+     * @return true if the profile exists and false otherwise
+     */
+    public boolean profileExists(Profile profile) {
         return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
-    }
-
-    public void setCurrentProfile(Profile profile){
-        Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
-        if(cP==null){
-            System.out.println("failed to set current profile.");
-        }
-        currentProfile=cP;
-    }
-
-    public Profile getCurrentProfile(){
-        return currentProfile;
     }
 
 
 
     // public boolean profileExists(String username){
-    //     return this.profiles.stream().anyMatch(s -> s.getUsername().equals(username));
+    // return this.profiles.stream().anyMatch(s ->
+    // s.getUsername().equals(username));
     // }
-   
 
-
-    public ArrayList<Profile> getProfiles(){
+    public ArrayList<Profile> getProfiles() {
         return new ArrayList<>(profiles);
     }
-
-
-    // public static boolean nameIsValid(String name) {
-    //     String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
-
-    //     return name.matches(regex);
-        
-    // }
-
-    // public void cleanStorage(){
-    //     try {
-    //         storageWorker.clearFile();
-    //     }
-    //     catch (Exception e) {
-    //         e.printStackTrace();
-    //         System.out.println("Error");
-    //     }
-    // }
-
 
     @Override
     public String toString() {
@@ -91,43 +85,6 @@ public class PlantTracker {
         sb.append('}');
         return sb.toString();
     }
-
-
-    // public static void main(String[] args){
-    //     PlantTracker tracker = new PlantTracker();
-        
-    //     // tracker.saveProfile("Jessica Liu",21);
-    //     // tracker.saveProfile("Emma Ruhcheva",20);
-    //     // tracker.saveProfile("Pernille Kristensen",20);
-    //     System.out.println(tracker.getProfiles().size());
-
-    //     // Profile emma = new Profile("Blob Ruhcheva", 20);
-    //     // tracker.setCurrentProfile(emma);
-
-    //     tracker.changeProfileName("Per Kristensen");
-    //     tracker.changeProfileAge(21);
-
-    //     // Profile emma = new Profile("Blob Ruhcheva", 20);
-    //     // tracker.setCurrentProfile(emma);
-
-    //     tracker.changeProfileName("Per Kristensen");
-    //     tracker.changeProfileAge(21);
-
-    //     try {
-    //         System.out.println(tracker.storageWorker.loadAllProfiles());
-    //     } catch (IOException e) {
-    //         e.printStackTrace();
-    //         System.out.println("Error");
-    //     }
-       
-    //     // /METHOD CREATED FOR TESTING!!
-    //     // try {
-    //     //     tracker.storageWorker.clearFile();
-    //     // } catch (Exception e) {
-    //     //     e.printStackTrace();
-    //     //     System.out.println("Error");
-    //     // }
-    // }
 
 }
 

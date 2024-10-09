@@ -23,7 +23,7 @@ public class HomePageController extends SceneController{
   @FXML
   private Pane taskPane, navigationPane;
 
-  @FXML
+    @FXML
   public void initialize() {
     String name = CurrentProfileInfo.getProfile().getFirstName();
     greetingLabel.setText("Hello " + name + ",");

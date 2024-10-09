@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +27,10 @@ public class ProfileTest {
     private Plant p2;
     private Plant p3;
 
+    /**
+     * Initializes test profiles and plants before each test.
+     * 
+     */
     @BeforeEach
     public void setUp() {
         this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
@@ -144,11 +147,12 @@ public class ProfileTest {
         String s1 = "Veronica";
         String s2 = "Veronica 123";
         String s3 = "Veronica Olsen White";
-        String s4 = "";
 
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s1));
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s2));
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s3));
+
+        String s4 = "";
         assertThrows(IllegalArgumentException.class, () -> testP2.setFullName(s4));
     }
 
@@ -160,13 +164,16 @@ public class ProfileTest {
      */
     @Test
     public void testSetAge() {
-        int validAge = 10;
-        testP1.setAge(validAge);
-        assertEquals(validAge, testP1.getAge());
+        testP1.setAge(10);
+        assertEquals(10, testP1.getAge());
+        testP3.setAge(15);
+        assertEquals(15, testP3.getAge());
 
-        int validAge2 = 15;
-        testP3.setAge(validAge2);
-        assertEquals(validAge2, testP3.getAge());
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.setAge(-1);
+            ;
+        });
+        assertEquals("The profile's age can not be below zero.", e1.getMessage());
     }
 
     /**
@@ -215,8 +222,14 @@ public class ProfileTest {
         IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
             testPerson.calculateAge(birthDateAfterToday);
         });
+
+        IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+            testPerson.calculateAge(null);
+        });
+
         assertEquals("Invalid date", e1.getMessage());
         assertEquals("Invalid date", e2.getMessage());
+        assertEquals("The date of birth can not be null.", e3.getMessage());
     }
 
     /**
@@ -437,6 +450,11 @@ public class ProfileTest {
             testP1.removePlant(p1);
         });
         assertEquals("The plant is not contained in this Profile.", e1.getMessage());
+
+        IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.removePlant(null);
+        });
+        assertEquals("Plant can not be null.", e2.getMessage());
     }
 
     /**
@@ -456,5 +474,10 @@ public class ProfileTest {
 
         assertFalse(testP1.nameIsEqual(pro2));
         assertFalse(testP1.nameIsEqual("Bla Bla"));
+
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            testP1.nameIsEqual("Bob");
+        });
+        assertEquals("Invalid input", e1.getMessage());
     }
 }
