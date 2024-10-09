@@ -1,5 +1,10 @@
 package json;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+import core.Plant;
+import core.PlantTracker;
+import core.Profile;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -11,79 +16,72 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-
-import core.Plant;
-import core.PlantTracker;
-import core.Profile;
 import json.internal.PlantTrackerModule;
 
 /**
- * The PlantTrackerPersistence class handles the persistence of profiles
- * {@see core.Profile} and
- * plants {@see core.Plant} for the Plant Tracker {@see core.PlantTracker}
- * application.
- * 
- * It uses the Jackson library for JSON serialization and deserialization.
- * It also manages the reading and writing of data to a specified
- * JSON file.
- * 
- * @author Emma Ruhcheva
- */
+   * The PlantTrackerPersistence class handles the persistence of profiles
+   * {@see core.Profile} and
+   * plants {@see core.Plant} for the Plant Tracker {@see core.PlantTracker}
+   * application.
+   * 
+   *<p>It uses the Jackson library for JSON serialization and deserialization.
+   * It also manages the reading and writing of data to a specified
+   * JSON file.
+   * 
+   * <li> @author Emma Ruhcheva
+   */
 public class PlantTrackerPersistence {
 
-  private ObjectMapper mapper;
-  private Path saveFilePath;
-  private String filename;
+    private ObjectMapper mapper;
+    private Path saveFilePath;
+    private String filename;
 
-  public PlantTrackerPersistence() {
-    this.mapper = createObjectMapper();
-    this.filename = "PlantTracker.json";
-    this.saveFilePath = setSaveFile(filename);
-  }
-
-  public PlantTrackerPersistence(String testFilename) {
-    this.mapper = createObjectMapper();
-    this.filename = testFilename;
-    this.saveFilePath = setSaveFile(filename);
-  }
-
-  public static SimpleModule createJacksonModule() {
-    return new PlantTrackerModule();
-  }
-
-  public static ObjectMapper createObjectMapper() {
-    return new ObjectMapper().registerModule(createJacksonModule());
-  }
-
-  /**
-   * Sets the file path for saving the data based on the provided filename.
-   * 
-   * @param saveFile the name of the file to be saved.
-   * @return a Path object for the file path.
-   */
-  public Path setSaveFile(String saveFile) {
-    return Paths.get(System.getProperty("user.home"), saveFile);
-  }
-
-  public Path getSaveFilePath() {
-    return this.saveFilePath;
-  }
-
-  /**
-   * Creates the necessary directories and save file if it does not already
-   * exist.
-   * 
-   * @throws IOException if an I/O error occurs.
-   */
-  public void createFileIfNotExists() throws IOException {
-    Files.createDirectories(this.getSaveFilePath().getParent());
-    if (!Files.exists(this.getSaveFilePath())) {
-      Files.createFile(this.getSaveFilePath());
+    public PlantTrackerPersistence() {
+        this.mapper = createObjectMapper();
+        this.filename = "PlantTracker.json";
+        this.saveFilePath = setSaveFile(filename);
     }
-  }
+
+    public PlantTrackerPersistence(String testFilename) {
+        this.mapper = createObjectMapper();
+        this.filename = testFilename;
+        this.saveFilePath = setSaveFile(filename);
+    }
+
+    public static SimpleModule createJacksonModule() {
+        return new PlantTrackerModule();
+    }
+
+    public static ObjectMapper createObjectMapper() {
+        return new ObjectMapper().registerModule(createJacksonModule());
+    }
+
+    /**
+     * Sets the file path for saving the data based on the provided filename.
+     * 
+     * <li> @param saveFile the name of the file to be saved.
+     * <li> @return a Path object for the file path.
+     */
+    public Path setSaveFile(String saveFile) {
+        return Paths.get(System.getProperty("user.home"), saveFile);
+    }
+
+    public Path getSaveFilePath() {
+        return this.saveFilePath;
+    }
+
+    /**
+     * Creates the necessary directories and save file if it does not already
+     * exist.
+     * 
+     * <li> @throws IOException if an I/O error occurs.
+     */
+    public void createFileIfNotExists() throws IOException {
+        Files.createDirectories(this.getSaveFilePath().getParent());
+        if (!Files.exists(this.getSaveFilePath())) {
+            Files.createFile(this.getSaveFilePath());
+        }
+    }
 
   /**
    * Loads a PlantTracker object {@see core.PlantTracker} if there are profiles
@@ -91,7 +89,7 @@ public class PlantTrackerPersistence {
    * If there is no file it creates a new, empty PlantTracker object
    * {@see core.PlantTracker}.
    * 
-   * @return a PlantTracker {@see core.PlantTracker}
+   * <li> @return a PlantTracker {@see core.PlantTracker}
    */
   public PlantTracker loadTracker() {
     try {
@@ -415,13 +413,13 @@ public class PlantTrackerPersistence {
    * A method that is used to add a watering day to a saved plant object
    * {@see core.Plant} in a saved profile {@see core.Profile} (saved in the JSON file).
    * 
-   * @param profile the Profile {@see core.Profile} object that contains the
+   * <li> @param profile the Profile {@see core.Profile} object that contains the
    *                plant.
-   * @param plant   the Plant {@see core.Plant} object that the watering day will be added to.
-   * @throws IOException              if an I/O error occurs.
-   * @throws IllegalArgumentException if the profile does not exist in the file
+   * <li> @param plant   the Plant {@see core.Plant} object that the watering day will be added to.
+   * <li> @throws IOException              if an I/O error occurs.
+   * <li> @throws IllegalArgumentException if the profile does not exist in the file
    *                                  or any input is invalid.
-   * @throws IllegalArgumentException if the provided plant does not exist in the
+   * <li> @throws IllegalArgumentException if the provided plant does not exist in the
    *                                  given profile
    */
   public void addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
@@ -450,9 +448,9 @@ public class PlantTrackerPersistence {
 
 
   /**
-   * A method that is used to clear the existing JSON file's contents
+   * A method that is used to clear the existing JSON file's contents.
    * 
-   * @throws IOException              if the file was not found, ioException occurs.
+   * <li> @throws IOException              if the file was not found, ioException occurs.
    */
   public void clearFile() {
     try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
