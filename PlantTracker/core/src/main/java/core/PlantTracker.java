@@ -7,6 +7,7 @@ import java.util.List;
 public class PlantTracker {
     
     private List<Profile> profiles;
+    private Profile currentProfile;
 
     
     public PlantTracker(){
@@ -20,7 +21,7 @@ public class PlantTracker {
     public void localSaveProfile(Profile profile) throws IllegalArgumentException {
         if (profileExists(profile)) {
             throw new IllegalArgumentException("Username not available");
-        } 
+        }
         if (profile == null) {
             throw new IllegalArgumentException("feil med profileDeserializer");
         }
@@ -29,8 +30,26 @@ public class PlantTracker {
         System.out.println("profile saved locally");
     }
 
+
+    public void changeUsername(String username){
+        
+    }
+
+
     public boolean profileExists(Profile profile){
         return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
+    }
+
+    public void setCurrentProfile(Profile profile){
+        Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+        if(cP==null){
+            System.out.println("failed to set current profile.");
+        }
+        currentProfile=cP;
+    }
+
+    public Profile getCurrentProfile(){
+        return currentProfile;
     }
 
 

@@ -2,63 +2,149 @@ package ui;
 
 import java.io.IOException;
 
+import core.CurrentProfileInfo;
 import core.PlantTracker;
+import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import json.PlantTrackerPersistence;
 
 public class ProfilePageController extends SceneController {
 
-    @FXML
-    private Button myPlantsButton, profileButton, homeButton;
 
-    @FXML
+  private PlantTrackerPersistence storageWorker;
+  private PlantTracker tracker;
+  private Profile currentProfile;
+
+
+  @FXML
+  private Button myPlantsButton;
+
+  @FXML
+  private Button profileButton;
+
+  @FXML
+  private Button homeButton;
+
+  @FXML
+  private Button saveButton;
+
+  @FXML
+  private TextField nameTextField;
+
+  @FXML
+  private TextField usernameField;
+
+  @FXML
+  private TextField passwordField;
+
+  @FXML
+  private Label nameLabel;
+
+  @FXML
+  private Label errorLabel;
+
+  @FXML
     private Circle profilePictureCircle;
 
-    @FXML
+  @FXML
     private ImageView profilePicture;
 
-    private PlantTracker plant;
-
-    public ProfilePageController() {
-        plant = new PlantTracker();
+  public ProfilePageController() {
         
-    }
+  }
 
-    @FXML
+  @FXML
     public void initialize() {
-        profilePicture.setImage(new Image("last ned (1).jpg"));      
-        profilePicture.setClip(profilePictureCircle);
+    profilePicture.setImage(new Image("last ned (1).jpg"));
+    profilePicture.setClip(profilePictureCircle);
+    activateButton();
+    storageWorker = new PlantTrackerPersistence();
+    tracker = storageWorker.loadTracker();
+    tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+    currentProfile = tracker.getCurrentProfile();
 
-        activateButton();
+    errorLabel.setVisible(false);
+    nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+    nameTextField.setText(currentProfile.getFullName());
+    usernameField.setText(currentProfile.getUsername());
+    passwordField.setText(currentProfile.getPassword());
+  }
+
+  public void activateButton() {
+    profileButton.setId("activeNavigationButton");
+  }
+
+  @FXML
+  public void handleSave() {
+    errorLabel.setVisible(false);
+    if (nameTextField.getText().equals(currentProfile.getFullName())) {
+      try {
+        currentProfile.setFullName(nameTextField.getText());
+      } catch (IllegalArgumentException e) {
+        errorLabel.setText(e.getLocalizedMessage());
+        errorLabel.setVisible(true);
+      }
     }
-
-    public void activateButton() {
-        profileButton.setId("activeNavigationButton");
+    if (usernameField.getText().equals(currentProfile.getUsername())) {
+      try {
+        currentProfile.setUsername(usernameField.getText());
+      } catch (IllegalArgumentException e) {
+        errorLabel.setText(e.getLocalizedMessage());
+        errorLabel.setVisible(true);
+      }
     }
-
-    @FXML
-    public void switchToHome(ActionEvent event){
-        try {
-        switchToScene(event, "HomePage.fxml");
-
-        } catch (IOException ioe) {
-        ioe.printStackTrace();
-        }
+    if (passwordField.getText().equals(currentProfile.getPassword())){
+      try {
+        currentProfile.setPassword(passwordField.getText());
+      } catch (IllegalArgumentException e) {
+        errorLabel.setText(e.getLocalizedMessage());
+        errorLabel.setVisible(true);
+      }
     }
+    try {
+      storageWorker.saveAllProfiles(tracker.getProfiles());
+    } catch (Exception e){
+      errorLabel.setText(
+          "Failed to save to file, changes won't be saved when you leave the app. Please try again."
+          + "Please try again.");
+      errorLabel.setVisible(true);
+    }
+    updateNameLabel();
+  }
 
-    @FXML
+  public void updateNameLabel() {
+    nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+  }
+
+  @FXML
+    public void switchToHome(ActionEvent event) {
+    try {
+      switchToScene(event, "HomePage.fxml");
+    } catch (IOException ioe) {
+      ioe.printStackTrace();
+    }
+  }
+
+  @FXML
     public void switchToMyPlants(ActionEvent event){
-        try {
-        switchToScene(event, "PlantPage.fxml");
-
-        } catch (IOException ioe) {
-        ioe.printStackTrace();
-        }
+    try {
+      switchToScene(event, "PlantPage.fxml");
+    } catch (IOException ioe) {
+      ioe.printStackTrace();
     }
+  }
+
+  public PlantTracker getTracker() {
+    return tracker;
+  }
+
 
     // @FXML
     // private
