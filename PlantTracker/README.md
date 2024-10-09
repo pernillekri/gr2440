@@ -23,6 +23,7 @@ This is the core of the project and contains the following files and classes:
 - "PlantTracker": The main class for the plant tracker. 
 - "Plant": Plant class containing name, type, age, and watering days. 
 - "Profile": Profile class containing name, age, and a list of plants. 
+- "CurrentProfileInfo.java": contains the information for the profile that is currently logged in the app.
 - "module-info.java": Module definition for the core component. 
 
 ### "ui"
@@ -107,7 +108,9 @@ As a user, I want to be able to modify a plant's attributes, such as its waterin
 
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
-The test classes that test the performance of the code are the following:
+Testing has been conducted using JUnit for unit testing, and JaCoCo for code coverage analysis, which verifies the extent of code executed during testing.
+
+**The test classes that test the performance of the code are the following:**
 
 In the core module:
 
