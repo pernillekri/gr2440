@@ -31,11 +31,11 @@ public class Profile implements Comparable<Profile> {
     /**
      * Creates a new Profile {@see Profile} with the a specified name, age, username, and password.
      * 
-     * @param fullName the full name of the user
-     * @param age      the age of the user
-     * @param username the username for the profile
-     * @param password the password for the profile
-     * @throws IllegalArgumentException if any of the arguments are invalid
+     * <li> @param fullName the full name of the user
+     * <li> @param age      the age of the user
+     * <li> @param username the username for the profile
+     * <li> @param password the password for the profile
+     * <li> @throws IllegalArgumentException if any of the arguments are invalid
      */
     public Profile(String fullName, int age, String username, String password) {
         setAge(age);
@@ -50,10 +50,10 @@ public class Profile implements Comparable<Profile> {
      * The age is automatically calculated from the date of birth, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
      * 
-     * @param fullName    the full name of the user
-     * @param dateOfBirth the date of birth of the user which is a {@see LocalDate}
+     * <li> @param fullName    the full name of the user
+     * <li> @param dateOfBirth the date of birth of the user which is a {@see LocalDate}
      *                    object
-     * @throws IllegalArgumentException if the date of birth is invalid
+     * <li> @throws IllegalArgumentException if the date of birth is invalid
      */
     public Profile(String fullName, LocalDate dateOfBirth) {
         setAge(dateOfBirth);
@@ -64,8 +64,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the first name of the user based on the provided full name.
      * 
-     * @param fullName the full name of the user
-     * @throws IllegalArgumentException if the name is invalid
+     * <li> @param fullName the full name of the user
+     * <li> @throws IllegalArgumentException if the name is invalid
      */
     public void setFirstName(String fullName) throws IllegalArgumentException {
         if (!validateName(fullName)) {
@@ -78,8 +78,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the last name of the user based on the provided full name.
      * 
-     * @param fullName the full name of the user
-     * @throws IllegalArgumentException if the name is invalid
+     * <li> @param fullName the full name of the user
+     * <li> @throws IllegalArgumentException if the name is invalid
      */
     public void setLastName(String fullName) {
         if (!validateName(fullName)) {
@@ -92,8 +92,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the full name (first and last name separated with a space) of the user.
      * 
-     * @param fullName the full name of the user
-     * @throws IllegalArgumentException if the name is not in the correct format
+     * <li> @param fullName the full name of the user
+     * <li> @throws IllegalArgumentException if the name is not in the correct format
      */
     public void setFullName(String fullName) {
         if (!validateName(fullName)) {
@@ -112,8 +112,8 @@ public class Profile implements Comparable<Profile> {
      * and is in the format "firstname lastname" (a space separating the first and
      * last name). 
      * 
-     * @param name the name to validate
-     * @return true if the name is valid, false otherwise
+     * <li> @param name the name to validate
+     * <li> @return true if the name is valid, false otherwise
      */
     public boolean validateName(String name) {
         List<String> nameArray = Arrays.asList(name.trim().split(" "));
@@ -131,8 +131,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the age of the user.
      * 
-     * @param age an int representing the age of the user
-     * @throws IllegalArgumentException if the age is below zero.
+     * <li> @param age an int representing the age of the user
+     * <li> @throws IllegalArgumentException if the age is below zero.
      */
     public void setAge(int age) {
         if (age < 0) {
@@ -145,9 +145,9 @@ public class Profile implements Comparable<Profile> {
      * Sets the age of the user based on their birthdate, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
      * 
-     * @param age an {@see LocalDate} object representing the date of birth of a
+     * <li> @param age an {@see LocalDate} object representing the date of birth of a
      *            user
-     * @throws IllegalArgumentException if the {@see LocalDate} object is null, or
+     * <li> @throws IllegalArgumentException if the {@see LocalDate} object is null, or
      *                                  if
      *                                  the calculated age is unvalid.
      */
@@ -163,10 +163,10 @@ public class Profile implements Comparable<Profile> {
     /**
      * Calculates the user's age based on their date of birth.
      * 
-     * @param dateOfBirth the date of birth of the user as a {@see LocalDate} object
-     * @return the calculated age
+     * <li> @param dateOfBirth the date of birth of the user as a {@see LocalDate} object
+     * <li> @return the calculated age
      * 
-     * @throws IllegalArgumentException if the {@see LocalDate} object is null, or
+     * <li> @throws IllegalArgumentException if the {@see LocalDate} object is null, or
      *                                  if
      *                                  the calculated age is unvalid.
      */
@@ -208,8 +208,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the username of the profile.
      * 
-     * @param username the username to set
-     * @throws IllegalArgumentException if the username is null or invalid
+     * <li> @param username the username to set
+     * <li> @throws IllegalArgumentException if the username is null or invalid
      */
     public void setUsername(String username) throws IllegalArgumentException {
         if (username == null) {
@@ -227,8 +227,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the password of the profile.
      * 
-     * @param password the password to set
-     * @throws IllegalArgumentException if the password is null or invalid
+     * <li> @param password the password to set
+     * <li> @throws IllegalArgumentException if the password is null or invalid
      */
     public void setPassword(String password) throws IllegalArgumentException {
         if (password == null) {
@@ -262,7 +262,7 @@ public class Profile implements Comparable<Profile> {
     /**
      * Calculates the fullname based on the users first name and last name.
      * 
-     * @return the fullname (first and last name combined)
+     * <li> @return the fullname (first and last name combined)
      * 
      */
     public String getFullName() {
@@ -427,6 +427,14 @@ public class Profile implements Comparable<Profile> {
             && Objects.equals(plants, profile.plants);
     }
 
+    /**
+     * Returns a hash code value for the {@see Profile} object.
+     * This is based on the username, password, firstname, lastname,
+     * age, and plants fields.
+     * 
+     * 
+     * <li> @return a hash code value for this profile
+     */
     @Override
     public int hashCode() {
         return Objects.hash(username, password, firstName, lastName, age, plants);
