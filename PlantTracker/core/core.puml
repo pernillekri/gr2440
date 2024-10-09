@@ -1,0 +1,85 @@
+@startuml Core
+class CurrentProfileInfo {
+  +Profile profile
+  +setProfile(Profile profile)
+  +getProfile(): Profile
+}
+
+
+class Plant {
+  -List<String> wateringDays
+  -String name
+  -String type
+  -Integer age
+  +Plant(String name, String type, int age)
+  +validWateringDay(String day): boolean
+  +addWateringDay(String day)
+  +removeWateringDay(String day)
+  +hasWateringDays(): boolean
+  +setName(String name)
+  +setType(String type)
+  +setAge(int age)
+  +getWateringDays(): List<String>
+  +getName(): String
+  +getType(): String
+  +getAge(): Integer
+  +compareTo(Plant otherPlant): int
+  +toString(): String
+  +static nameIsValid(String name): boolean
+}
+
+class PlantTracker {
+  -List<Profile> profiles
+  -Profile currentProfile
+  +PlantTracker()
+  +clearAllProfiles()
+  +localSaveProfile(Profile profile)
+  +changeUsername(String username)
+  +profileExists(Profile profile): boolean
+  +setCurrentProfile(Profile profile)
+  +getCurrentProfile(): Profile
+  +getProfiles(): ArrayList<Profile>
+  +toString(): String
+}
+
+class Profile {
+  -String username
+  -String password
+  -String firstName
+  -String lastName
+  -int age
+  -List<Plant> plants
+  +Profile(String name, int age, String username, String password)
+  +Profile(String name, LocalDate dateOfBirth)
+  +setFirstName(String fullName)
+  +setLastName(String fullName)
+  +setFullName(String fullName)
+  +validateName(String name): boolean
+  +setAge(int age)
+  +setAge(LocalDate dateOfBirth)
+  +calculateAge(LocalDate dateOfBirth): int
+  +setUsername(String username)
+  +setPassword(String password)
+  +getUsername(): String
+  +getPassword(): String
+  +getFirstName(): String
+  +getLastName(): String
+  +getFullName(): String
+  +getAge(): int
+  +addPlant(Plant plant)
+  +getPlants(): List<Plant>
+  +getNumberOfPlants(): int
+  +hasPlant(Plant plant): boolean
+  +hasPlant(String plantName): boolean
+  +removePlant(Plant plant)
+  +nameIsEqual(String name): boolean
+  +nameIsEqual(Profile p): boolean
+  +equalsProfile(Profile otherProfile): boolean
+  +compareTo(Profile otherProfile): int
+  +toString(): String
+}
+
+CurrentProfileInfo --> Profile
+PlantTracker --> Profile
+Profile --> Plant
+@enduml

@@ -10,30 +10,78 @@ On the app's homepage, the user receives a daily overview of which plants need w
 
 The app also includes a dedicated page for managing the logged-in user's plants. Here, a complete list of all registered plants is displayed. Users can click on each plant to modify information, including watering days, age, name, or to add notes about the plant.
 
+## Project Structure 
+
+The project is divided into three main modules: 
+- **core**: Contains the core functionality and logic of the application. Contains the code for the project. 
+- **ui**: Contains the user interface and controllers.
+- **persistence**: Contains a all logic that pertains to storing data using json. All seriealizer and deseriealizer classes are heavily inspired by those in the 
+todo-list-example(https://gitlab.stud.idi.ntnu.no/it1901/todo-list)
+
+### "core" 
+This is the core of the project and contains the following files and classes:  
+- "PlantTracker": The main class for the plant tracker. 
+- "Plant": Plant class containing name, type, age, and watering days. 
+- "Profile": Profile class containing name, age, and a list of plants. 
+- "module-info.java": Module definition for the core component. 
+
+### "ui"
+This is the user interface for the project and includes: 
+- "App.java": The main entry point for the user interface. 
+- "ProfilePageController.java": Controller for profile viewing. 
+- "RegisterController.java": Controller for the registration function of the app.
+- "HomePageController": Controller for the homepage of the app.
+- "PlantPageController": Controller for the page displaying all the plant objects.
+- "SceneController": Controller which assists the other controllers in switching between two different scenes.
+
+### "persistence"
+This is the data storage part of the project and includes:
+- "PlantTrackerPersistence": The main persistence class that contains all the logic for saving and loading data from a json file.
+- "internal": a package containing all the deserializers and serializers used by "PlantTrackerPersistence".
+- "internal/PlantTrackerSerializer": Class which serializes a PlantTracker object.
+- "internal/ProfileSerializer": Class which serializes a Profile object.
+- "internal/PlantSerializer": Class which serializes a Plant object.
+- "internal/PlantTrackerDeserializer": Class which deserializes a PlantTracker object.
+- "internal/PlantTrackerDeserializer": Class which deserializes a Profile object.
+- "internal/PlantTrackerDeserializer": Class which deserializes a Plant object.
+- "internal/PlantTrackerModule": Class which registers custom serializers and deserializers for the PlantTracker, Profile, and Plant classes which allows ObjectMapper to correctly handle objects related to the PlantTracker application
+
+### Resources 
+The resources folder ("resources") contains FXML files for the user interface: 
+- "ProfilePage.fxml": The interface for the profile page. 
+- "HomePage.fxml": The interface for the home page. 
+- "PlantPage.fxml": The interface for the plant page. 
+- "Register.fxml": The interface for the register page. 
+
+
 ## UI: how the app looks like
 
 ### Log in/register
 
-![alt text](\ui\src\main\resources\image.png)
+![Registration page](\ui\src\main\resources\image.png)
 Figure 1: When an user opens the app, they are met with the screen above. The user can choose wither they want to register into the app, or log into an existing profile.
 
-\ui\src\main\resources\images\Skjermbilde 2024-10-09 144628.png
+![Registration](./ui/src/main/resources/images/firstpage.png)
 Figure 2: If the user chooses to register for the first time, they are met with the screen above. Here, the user must fill out their name and age.
 
-\ui\src\main\resources\images\Skjermbilde 2024-10-09 144545.png
+![Registration](./ui/src/main/resources/images/register1.png)
 Figure 3: After choosing their name and age, they will enter the page above after clicking next. Here they will have to choose a username and a password.
 
-\ui\src\main\resources\images\Skjermbilde 2024-10-09 144728.png
+![Login](./ui/src/main/resources/images/login.png)
 Figure 3: If the uses chooses to log in instead of registering, they only need to fill out their username and password to enter the app.
 
 ### Home screen
 
-![alt text](\ui\src\main\resources\HomeScreen.png)
+![homepage](/ui/src/main/resources/images/homepage.png)
 Figure 4: The current appearance of the home screen is shown here. Each day, the user sees the tasks for that day, including which plants need watering.
+
+### Plants
+![Plantpage](./ui/src/main/resources/images/plantpage.png)
+Figure 5: Displays all the plant you have added to your profile
 
 ### Profile
 
-![alt text](\ui\src\main\resources\image-3.png)
+![profilepage](./ui/src/main/resources/images/profilepage.png)
 Figure 5: by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
 
 ## User Stories
@@ -48,100 +96,19 @@ As a user, I want to add plants to my plant inventory, including details such as
 As a user, I want to have an overview of all my plants and see the specific days they need to be watered. This will make it easier for me to manage the care of my plants and be reminded when i need to water them in case i forget.
 
 **User Story 4:**
-As a user, I want to be able to change my profile's details, such as the profile name and my age.
+As a user, I want to be able to change my profile's details, such as the profile name, age, username and password because this information might change in the future or i will want to change it for other reasons.
 
 **User Story 5:**
-As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory.
+As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory. This is important because i might want to change this in future in case i made mistakes when making the plant. This is also relevant for when i change the location or the environment that my plants are in and I they need different care routines. Or in case they die.
 
 **Class Diagrams**
-# Class Diagram
+[Link to the classdiagram for the core package](./core/core.puml)
 
-```plantuml
-@startuml
-class CurrentProfileInfo {
-  +Profile profile
-  +setProfile(Profile profile)
-  +getProfile(): Profile
-}
+## Testing 
+The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
 
-class Plant {
-  -List<String> wateringDays
-  -String name
-  -String type
-  -Integer age
-  +Plant(String name, String type, int age)
-  +validWateringDay(String day): boolean
-  +addWateringDay(String day)
-  +removeWateringDay(String day)
-  +hasWateringDays(): boolean
-  +setName(String name)
-  +setType(String type)
-  +setAge(int age)
-  +getWateringDays(): List<String>
-  +getName(): String
-  +getType(): String
-  +getAge(): Integer
-  +compareTo(Plant otherPlant): int
-  +toString(): String
-  +static nameIsValid(String name): boolean
-}
-
-class PlantTracker {
-  -List<Profile> profiles
-  -Profile currentProfile
-  +PlantTracker()
-  +clearAllProfiles()
-  +localSaveProfile(Profile profile)
-  +changeUsername(String username)
-  +profileExists(Profile profile): boolean
-  +setCurrentProfile(Profile profile)
-  +getCurrentProfile(): Profile
-  +getProfiles(): ArrayList<Profile>
-  +toString(): String
-}
-
-class Profile {
-  -String username
-  -String password
-  -String firstName
-  -String lastName
-  -int age
-  -List<Plant> plants
-  +Profile(String name, int age, String username, String password)
-  +Profile(String name, LocalDate dateOfBirth)
-  +setFirstName(String fullName)
-  +setLastName(String fullName)
-  +setFullName(String fullName)
-  +validateName(String name): boolean
-  +setAge(int age)
-  +setAge(LocalDate dateOfBirth)
-  +calculateAge(LocalDate dateOfBirth): int
-  +setUsername(String username)
-  +setPassword(String password)
-  +getUsername(): String
-  +getPassword(): String
-  +getFirstName(): String
-  +getLastName(): String
-  +getFullName(): String
-  +getAge(): int
-  +addPlant(Plant plant)
-  +getPlants(): List<Plant>
-  +getNumberOfPlants(): int
-  +hasPlant(Plant plant): boolean
-  +hasPlant(String plantName): boolean
-  +removePlant(Plant plant)
-  +nameIsEqual(String name): boolean
-  +nameIsEqual(Profile p): boolean
-  +equalsProfile(Profile otherProfile): boolean
-  +compareTo(Profile otherProfile): int
-  +toString(): String
-}
-
-CurrentProfileInfo --> Profile
-PlantTracker --> Profile
-Profile --> Plant
-@enduml
-
+## Codequality
+Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Google's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
 
 **Notes:**
 *Link to Eclipse Che, Java version and build: Maven version is referred in the outermost READ.ME file*
