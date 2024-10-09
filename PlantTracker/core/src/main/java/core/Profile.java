@@ -39,8 +39,8 @@ public class Profile implements Comparable<Profile> {
      * <li> @throws IllegalArgumentException
      * if any of the arguments are invalid
      */
-    public Profile(final String name, final int age,
-            final String username, final String password) {
+    public Profile(String name, int age,
+            String username, String password) {
         setAge(age);
         setFullName(name);
         setUsername(username);
@@ -58,7 +58,7 @@ public class Profile implements Comparable<Profile> {
      * date of birth of the user which is a {@see LocalDate} object
      * <li> @throws IllegalArgumentException if the date of birth is invalid
      */
-    public Profile(final String fullName, final LocalDate dateOfBirth) {
+    public Profile(String fullName, LocalDate dateOfBirth) {
         setAge(dateOfBirth);
         setFullName(fullName);
         this.plants = new ArrayList<>();
@@ -70,7 +70,7 @@ public class Profile implements Comparable<Profile> {
      * <li> @param fullName the full name of the user
      * <li> @throws IllegalArgumentException if the name is invalid
      */
-    public void setFirstName(final String fullName)
+    public void setFirstName(String fullName)
         throws IllegalArgumentException {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
@@ -85,7 +85,7 @@ public class Profile implements Comparable<Profile> {
      * <li> @param fullName the full name of the user
      * <li> @throws IllegalArgumentException if the name is invalid
      */
-    public void setLastName(final String fullName) {
+    public void setLastName(String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -101,7 +101,7 @@ public class Profile implements Comparable<Profile> {
      * <li> @throws IllegalArgumentException
      * if the name is not in the correct format
      */
-    public void setFullName(final String fullName) {
+    public void setFullName(String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -121,7 +121,7 @@ public class Profile implements Comparable<Profile> {
      * <li> @param name the name to validate
      * <li> @return true if the name is valid, false otherwise
      */
-    public boolean validateName(final String name) {
+    public boolean validateName(String name) {
         List<String> nameArray = Arrays.asList(name.trim().split(" "));
         if (nameArray.size() != 2) {
             return false;
@@ -140,7 +140,7 @@ public class Profile implements Comparable<Profile> {
      * <li> @param age an int representing the age of the user
      * <li> @throws IllegalArgumentException if the age is below zero.
      */
-    public void setAge(final int age) {
+    public void setAge(int age) {
         if (age < 0) {
             throw new IllegalArgumentException("The profile's age"
                     + " can not be below zero.");
@@ -158,7 +158,7 @@ public class Profile implements Comparable<Profile> {
      *                  if the {@see LocalDate} object is null, or if
      *                  the calculated age is unvalid.
      */
-    public void setAge(final LocalDate dateOfBirth)
+    public void setAge(LocalDate dateOfBirth)
         throws IllegalArgumentException {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("please choose a date");
@@ -179,7 +179,7 @@ public class Profile implements Comparable<Profile> {
      * if the {@see LocalDate} object is null, or if
      *                  the calculated age is unvalid.
      */
-    public int calculateAge(final LocalDate dateOfBirth) {
+    public int calculateAge(LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("The date of birth"
                     + " can not be null.");
@@ -223,7 +223,7 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException
      *          if the username is {@code null} or invalid.
      */
-    public void setUsername(final String u) throws IllegalArgumentException {
+    public void setUsername(String u) throws IllegalArgumentException {
         if (u == null) {
             throw new IllegalArgumentException("Username can not be null.");
         }
@@ -241,7 +241,7 @@ public class Profile implements Comparable<Profile> {
      * @param p the password to be set, a {@code String}.
      * @throws IllegalArgumentException if the password is null or invalid.
      */
-    public void setPassword(final String p) throws IllegalArgumentException {
+    public void setPassword(String p) throws IllegalArgumentException {
         if (p == null) {
             throw new IllegalArgumentException("Password can not be null.");
         }
@@ -317,7 +317,7 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant to add.
      * @throws IllegalArgumentException if the plant is null.
      */
-    public void addPlant(final Plant plant) {
+    public void addPlant(Plant plant) {
         if (plant == null) {
             throw new IllegalArgumentException("Plant can not be null.");
         }
@@ -349,7 +349,7 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant {@see core.Plant} object to check for.
      * @return true if the user has the plant, false otherwise.
      */
-    public boolean hasPlant(final Plant plant) {
+    public boolean hasPlant(Plant plant) {
         return this.getPlants()
                     .stream().anyMatch(p -> p.compareTo(plant) == 0);
     }
@@ -363,7 +363,7 @@ public class Profile implements Comparable<Profile> {
      *          object {@see core.Plant} to check for.
      * @return true if the user has the plant, false otherwise.
      */
-    public boolean hasPlant(final String plantName) {
+    public boolean hasPlant(String plantName) {
         return this.getPlants().stream()
                     .anyMatch(p -> p.getName().equals(plantName));
     }
@@ -375,7 +375,7 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant {@see core.Plant} to remove.
      * @throws IllegalArgumentException if the plant is null or not found.
      */
-    public void removePlant(final Plant plant) {
+    public void removePlant(Plant plant) {
         if (plant == null) {
             throw new IllegalArgumentException("Plant can not be null.");
         }
@@ -415,9 +415,9 @@ public class Profile implements Comparable<Profile> {
      *         names
      *         as this profile, false otherwise.
      */
-    public boolean nameIsEqual(final Profile p) {
-        return (this.firstName.equals(getFirstName())
-            && this.lastName.equals(getLastName()));
+    public boolean nameIsEqual(Profile p) {
+        return (this.firstName.equals(p.getFirstName())
+            && this.lastName.equals(p.getLastName()));
     }
 
     /**
@@ -427,7 +427,7 @@ public class Profile implements Comparable<Profile> {
      * @return true if this profile is equal to the provided profile,
      *         false otherwise.
      */
-    public boolean equalsProfile(final Profile otherProfile) {
+    public boolean equalsProfile(Profile otherProfile) {
         return this.compareTo(otherProfile) == 0;
     }
 
@@ -442,7 +442,7 @@ public class Profile implements Comparable<Profile> {
      *         less than, equal to, or greater than the specified profile.
      */
     @Override
-    public int compareTo(final Profile otherProfile) {
+    public int compareTo(Profile otherProfile) {
         return this.username.compareTo(otherProfile.getUsername());
     }
 
@@ -456,7 +456,7 @@ public class Profile implements Comparable<Profile> {
      *         otherwise.
      */
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) {
             return true;
         }
@@ -465,12 +465,12 @@ public class Profile implements Comparable<Profile> {
         }
 
         Profile profile = (Profile) o;
-        return age == profile.age
-            && Objects.equals(username, profile.username)
-            && Objects.equals(password, profile.password)
-            && Objects.equals(firstName, profile.firstName)
-            && Objects.equals(lastName, profile.lastName)
-            && Objects.equals(plants, profile.plants);
+        return age == profile.age &&
+                Objects.equals(username, profile.username) &&
+                Objects.equals(password, profile.password) &&
+                Objects.equals(firstName, profile.firstName) &&
+                Objects.equals(lastName, profile.lastName) &&
+                Objects.equals(plants, profile.plants);
     }
 
     /**
