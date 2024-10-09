@@ -45,7 +45,7 @@ public class RegisterTest extends ApplicationTest {
     @BeforeEach
     void setUp() {
         dummyTracker = new PlantTracker();
-        dummyTracker.localSaveProfile(new Profile("Siri Skjørestad", 21, "siri", "hei123"));
+        dummyTracker.localSaveProfile(new Profile("Kari Olsen", 21, "kari", "hei123"));
 
         controller = new RegisterController();
         controller.setTracker(dummyTracker);
@@ -163,7 +163,7 @@ public class RegisterTest extends ApplicationTest {
     // public void testHandleRegisterSuccess() {
     //     clickOn("#RegisterButton1");
 
-    //     clickOn("#nameTextField").write("Siri Skjørestad");
+    //     clickOn("#nameTextField").write("Kari Olsen");
 
     //     DatePicker birthdayPicker = lookup("#birthdayPicker").query();
     //     interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
@@ -173,14 +173,14 @@ public class RegisterTest extends ApplicationTest {
     //     verifyThat("#usernameTextField", NodeMatchers.isVisible());
     //     verifyThat("#passwordTextField", NodeMatchers.isVisible());
         
-    //     clickOn("#usernameTextField").write("Siri");
+    //     clickOn("#usernameTextField").write("KariO");
     //     clickOn("#passwordTextField").write("hei123");
 
     //     clickOn("#RegisterButton2");
 
     //     WaitForAsyncUtils.waitForFxEvents();
         
-    //     // verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
+    //     verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
     // }
     
     /**
@@ -193,7 +193,7 @@ public class RegisterTest extends ApplicationTest {
     public void testHandleRegisterFailiure() {
         clickOn("#RegisterButton1");
         
-        clickOn("#nameTextField").write("Siri123");
+        clickOn("#nameTextField").write("Kari123");
         clickOn("#birthdayPicker").type(KeyCode.ENTER);
         
         clickOn("#NextButton");
@@ -210,7 +210,7 @@ public class RegisterTest extends ApplicationTest {
     public void testHandleNextButton() {
         clickOn("#RegisterButton1");
 
-        clickOn("#nameTextField").write("Siri Skjørestad");
+        clickOn("#nameTextField").write("Kari Olsen");
         
         DatePicker birthdayPicker = lookup("#birthdayPicker").query();
         interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
@@ -271,7 +271,7 @@ public class RegisterTest extends ApplicationTest {
     public void testHandleBack2() {
         clickOn("#LogInButton1");
 
-        clickOn("#usernameTextField").write("Siri");
+        clickOn("#usernameTextField").write("KariO");
         clickOn("#passwordTextField").write("hei123");
         
         clickOn("#Back2");
@@ -293,7 +293,7 @@ public class RegisterTest extends ApplicationTest {
     // public void testLogInSuccess() throws IOException {
     //     clickOn("#LogInButton1");
         
-    //     clickOn("#usernameTextField").write("Siri");
+    //     clickOn("#usernameTextField").write("KariO");
     //     clickOn("#passwordTextField").write("hei123");
         
     //     clickOn("#LogInButton2");
