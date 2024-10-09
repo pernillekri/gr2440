@@ -16,5 +16,5 @@ All profiles created in the PlantTracker application are stored in a JSON file l
 ### Hierarchy
 The main logic for the persistance is contained in the PlantTrackerPersistence.java class. this class uses deserializers and serializer classes to save and read data from a json file. tha PlantTrackerDeserializer class uses the ProfileDeserializer to decode each profile contained in the planttracker. In turn the ProfileDeserializer uses the PlantDeserializer class to decode each individual plant in the profile. This explains the hierarcy of the persistence (de)serializers.
 
-### Testing
+## Testing
 In this release we have tested the majority of the codes(about 70%). In the ui module tests, our testing ability has been limited by the controllers not being fully completed during the developement of this release. This will be completed before the 3rd release. Some of the tests in the ui module lack some validation testing because that requires a larges use of mocking, which is something we will get further into during the implementation of the 3rd deliverable.
