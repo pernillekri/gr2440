@@ -13,7 +13,7 @@ import java.util.Objects;
  * different plants based on their names.
  * The class provides methods to manage watering days, validate names, and
  * access and change the plant's attributes.
- * 
+ *
  */
 public class Plant implements Comparable<Plant> {
 
@@ -23,7 +23,8 @@ public class Plant implements Comparable<Plant> {
     private Integer age;
 
     /**
-     * Constructs a new {@see core.Plant} with the specified name, type, and age.
+     * Constructs a new {@see core.Plant} with 
+     * the specified name, type, and age.
      *
      * @param name the name of the plant.
      * @param type the type of the plant.
@@ -42,8 +43,8 @@ public class Plant implements Comparable<Plant> {
      * @return true if the day is valid; false otherwise.
      */
     public boolean validWateringDay(String day) {
-        List<String> validDays = Arrays.asList("Monday", "Tuesday", "Wednesday", "Thursday",
-                "Friday", "Saturday", "Sunday");
+        List<String> validDays = Arrays.asList("Monday", "Tuesday",
+            "Wednesday", "Thursday", "Friday", "Saturday", "Sunday");
         return validDays.contains(day);
     }
 
@@ -114,6 +115,12 @@ public class Plant implements Comparable<Plant> {
         this.name = name;
     }
 
+    /**
+     * Sets the type of the plant {@see core.Plant}.
+     *
+     * <li> @param age the new type of the plant.
+     * <li> @throws IllegalArgumentException if the age is below zero.
+     */
     public void setType(String type) {
         this.type = type;
     }
@@ -121,8 +128,8 @@ public class Plant implements Comparable<Plant> {
     /**
      * Sets the age of the plant {@see core.Plant}.
      *
-     * @param age the new age of the plant.
-     * @throws IllegalArgumentException if the age is below zero.
+     * <li> @param age the new age of the plant.
+     * <li> @throws IllegalArgumentException if the age is below zero.
      */
     public void setAge(int age) {
         if (age < 0) {
@@ -132,18 +139,38 @@ public class Plant implements Comparable<Plant> {
         this.age = age;
     }
 
+    /**
+     * Gets the list of watering days for the plant.
+     *
+     * <li> @return a list of days the plant needs to be watered.
+     */
     public List<String> getWateringDays() {
         return this.wateringDays;
     }
 
+    /**
+     * Gets the name of the plant.
+     *
+     * <li> @return the name of the plant.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Gets the type of the plant.
+     *
+     * @return the type of the plant.
+     */
     public String getType() {
         return type;
     }
 
+    /**
+     * Gets the age of the plant.
+     *
+     * @return the age of the plant.
+     */
     public Integer getAge() {
         return age;
     }
@@ -185,14 +212,26 @@ public class Plant implements Comparable<Plant> {
                 && Objects.equals(wateringDays, p.wateringDays));
     }
 
+    /**
+     * Returns a hash code value for the plant, using its name, type, age, and
+     * watering days.
+     *
+     * @return a hash code value for this plant.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(name, type, age, wateringDays);
     }
 
+    /**
+     * Returns a string representation of the plant, including its name, type,
+     * age, and watering days.
+     *
+     * @return a string representation of the plant.
+     */
     @Override
     public String toString() {
-        return "Plant [wateringDays=" + wateringDays 
+        return "Plant [wateringDays=" + wateringDays
                     + ", name=" + name + ", type=" + type + ", age=" + age + "]";
     }
 }
