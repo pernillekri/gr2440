@@ -103,7 +103,7 @@ As a user, I want to be able to change my profile's details, such as the profile
 **User Story 5:**
 As a user, I want to be able to modify a plant's attributes, such as its watering days, name, age, and type. I also want the option to delete a plant from my inventory. This is important because i might want to change this in future in case i made mistakes when making the plant. This is also relevant for when i change the location or the environment that my plants are in and I they need different care routines. Or in case they die.
 
-### UML diagrams
+## UML diagrams
 **Class Diagrams**
 [Classdiagram for the core package](./ui/src/main/resources/images/umlClassDiagram.png)
 
