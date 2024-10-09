@@ -18,6 +18,21 @@ public class RegisterController extends SceneController {
     private PlantTracker tracker;
     private PlantTrackerPersistence storageWorker;
 
+    /**
+     * Sets the PlantTracker instance for this RegisterController.
+     * Only used for testing to be able to make dummy-controllers.
+     * 
+     * <li>@param tracker the PlantTracker instance to be set.
+     * 
+     * <li>@throws IllegalArgumentException if the provided tracker is null.
+    */
+    public void setTracker(PlantTracker tracker) {
+        if (tracker == null) {
+            throw new IllegalArgumentException("Tracker cannot be null");
+        }
+        this.tracker = tracker;
+    }
+
     @FXML
     private Label description, nameLabel, ageLabel, PasswordLabel, UsernameLabel, errorMessageLabel;
 
