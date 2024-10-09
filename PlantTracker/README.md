@@ -17,11 +17,14 @@ The app also includes a dedicated page for managing the logged-in user's plants.
 ![alt text](\ui\src\main\resources\image.png)
 Figure 1: When an user opens the app, they are met with the screen above. The user can choose wither they want to register into the app, or log into an existing profile.
 
-![alt text](\ui\src\main\resources\image-1.png)
+\ui\src\main\resources\images\Skjermbilde 2024-10-09 144628.png
 Figure 2: If the user chooses to register for the first time, they are met with the screen above. Here, the user must fill out their name and age.
 
-![alt text](\ui\src\main\resources\image-2.png)
-Figure 3: If the uses chooses to log in instead of registering, they only need to fill out their name.
+\ui\src\main\resources\images\Skjermbilde 2024-10-09 144545.png
+Figure 3: After choosing their name and age, they will enter the page above after clicking next. Here they will have to choose a username and a password.
+
+\ui\src\main\resources\images\Skjermbilde 2024-10-09 144728.png
+Figure 3: If the uses chooses to log in instead of registering, they only need to fill out their username and password to enter the app.
 
 ### Home screen
 
