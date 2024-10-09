@@ -54,6 +54,19 @@ public class PlantTracker {
         
     }
 
+    public void setCurrentProfile(Profile profile){
+        Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+        if(cP==null){
+            System.out.println("failed to set current profile.");
+        }
+        currentProfile=cP;
+    }
+
+    public Profile getCurrentProfile(){
+        return currentProfile;
+    }
+
+
 
     /**
      * Checks if a given profile {@see core.Profile} exists in the PlantTracker
