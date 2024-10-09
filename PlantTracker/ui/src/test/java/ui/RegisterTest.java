@@ -20,16 +20,24 @@
 // import javafx.stage.Stage;
 // import java.time.LocalDate;
 
+// /**
+//  * Test class for verifying the functionality of the register controller {@link ui.RegisterController}.
+//  * This class uses the TestFX framework to simulate user interaction with GUI elements and JUnit 5 to run the tests.
+// */
 // public class RegisterTest extends ApplicationTest {
 
 //     private SceneController controller;
 //     private Parent root;
-
-//     // private Profile profile = new Profile("Siri Skjørestad", 21, "Siri", "hei123");
     
+//     /**
+//      * Starts the application by loading the "Register.fxml" file and setting up the stage.
+//      * This method is executed before each test.
+//      * 
+//      * @param stage The JavaFX Stage used to set up the application scene.
+//      * @throws IOException if an error occurs during the loading of the FXML file.
+//     */
 //     @Override
 //     public void start(Stage stage) throws IOException {
-//         // CurrentProfileInfo.setProfile(profile);
 //         FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("Register.fxml"));
 //         root = fxmlLoader.load();
 //         controller = fxmlLoader.getController();
@@ -37,7 +45,11 @@
 //         stage.show();
 //     }
 
-//     //Test if correct buttons are showing in initial view
+//     /**
+//      * {@link RegisterController#initialize()}
+//      * Tests the initial view of the register page.
+//      * This method verifies that the correct labels and buttons are visible.
+//     */
 //     @Test
 //     public void testInitialView() {
 //         verifyThat("#nameLabel", NodeMatchers.isInvisible());
@@ -64,7 +76,11 @@
 //         verifyThat("#description", NodeMatchers.isInvisible());
 //     }
 
-//     //Test if correct buttons are showing in register view
+//     /**
+//      * {@link RegisterController#handleRegisterOption()}
+//      * {@link RegisterController#handleRegister(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches to the registration view by clicking the "Register" button.
+//     */
 //     @Test
 //     public void testRegisterView() {
 //         clickOn("#RegisterButton1");
@@ -84,7 +100,11 @@
 //         verifyThat("#description", NodeMatchers.isVisible());
 //     }
     
-// //     //Test if correct buttons are showing in login view
+//     /**
+//      * {@link RegisterController#handleLoginOption()}
+//      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches to the login view by clicking the "Log In" button.
+//     */
 //     @Test
 //     public void testLoginView() {
 //         clickOn("#LogInButton1");
@@ -107,7 +127,12 @@
 //         verifyThat("#description", NodeMatchers.isVisible());
 //     }
 
-// //     //Test register success
+//     /**
+//      * {@link RegisterController#handleRegisterOption()}
+//      * {@link RegisterController#handleRegister(javafx.event.ActionEvent)}
+//      * Tests the registration process when it is successfull.
+//      * Simulates entering the user's name, date of birth and verifies that the registration is successfull.
+//     */
 //     @Test
 //     public void testHandleRegisterSuccess() {
 //         clickOn("#RegisterButton1");
@@ -132,7 +157,12 @@
 //         // verifyThat("#errorMessageLabel", (Label label) -> !label.isVisible());
 //     }
     
-//     //Test register failiure
+//     /**
+//      * {@link RegisterController#handleRegisterOption()}
+//      * {@link RegisterController#handleRegister(javafx.event.ActionEvent)}
+//      * Tests the registration process when it fails.
+//      * Simulates entering invalid information and verifies that the error message is displayed.
+//     */
 //     @Test
 //     public void testHandleRegisterFailiure() {
 //         clickOn("#RegisterButton1");
@@ -145,7 +175,11 @@
 //         verifyThat("#errorMessageLabel", (Label label) -> label.isVisible());
 //     }
     
-//     //Test next button
+//     /**
+//      * {@link RegisterController#handleNextButton()}
+//      * Tests the behavior of the "Next" button during the registration process.
+//      * Verifies the transition from entering the name and date of birth to the username and password screen.
+//     */
 //     @Test
 //     public void testHandleNextButton() {
 //         clickOn("#RegisterButton1");
@@ -176,50 +210,74 @@
 
 //     }
 
+//     /**
+//      * {@link RegisterController#handleBack}
+//      * Tests the behavior of the "Back" button during the registration process.
+//      * Verifies the transition from entering the name and date of birth to the register screen.
+//     */
 //     // @Test
 //     // public void testHandleBack() {
-//     //     clickOn("#RegisterButton1");
+//     //         clickOn("#RegisterButton1");
         
-//     //     clickOn("#Back");
+//     //         clickOn("#Back");
         
-//     //     verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
-//     //     verifyThat("#LogInButton1", NodeMatchers.isVisible());
-
-//     //     verifyThat("#nameTextField", NodeMatchers.isInvisible());
-//     //     verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
-//     // }
-    
+//     //         verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
+//     //         verifyThat("#LogInButton1", NodeMatchers.isVisible());
+        
+//     //         verifyThat("#nameTextField", NodeMatchers.isInvisible());
+//     //         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
+//     //     }
+        
+        
+//     /**
+//      * {@link RegisterController#handleBack2}
+//      * Tests the behavior of the other "Back" button during the registration process.
+//      * Verifies the transition from entering the username and password to the name and date of birth screen.
+//     */
 //     // @Test
 //     // public void testHandleBack2() {
 //     //     clickOn("#LogInButton1");
-        
-//     //     clickOn("#Back");
-        
-//     //     verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
-//     //     verifyThat("#LogInButton1", NodeMatchers.isVisible());
 
-//     //     verifyThat("#nameTextField", NodeMatchers.isInvisible());
-//     //     verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
+//         // clickOn("#usernameTextField").write("Siri");
+//         // clickOn("#passwordTextField").write("hei123");
+        
+//     //     clickOn("#Back2");
+
+//     //     verifyThat("#nameTextField", NodeMatchers.isVisible());
+//     //     verifyThat("#birthdayPicker", NodeMatchers.isVisible());
 //     // }
 
 
-//     //Test login success
+//     /**
+//      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
+//      * {@link RegisterController#handleLoginOption()}
+//      * Tests a successful login by entering valid username and password.
+//      * Currently fails if user credentials are not found.
+//      * 
+//      * @throws IOException if an error occurs during the login process.
+//     */
 //     @Test
 //     public void testLogInSuccess() throws IOException {
 //         clickOn("#LogInButton1");
         
 //         clickOn("#usernameTextField").write("Siri");
 //         clickOn("#passwordTextField").write("hei123");
-
+        
 //         clickOn("#LogInButton2");
         
 //         //Errormessage when running test: user not found
 //         // verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
 //     }
     
-// //     //Test login failiure
+//     /**
+//      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
+//      * {@link RegisterController#handleLoginOption()}
+//      * Tests login failiure by entering invalid username and password.
+//      * 
+//      * @throws IOException if an error occurs during the login process.
+//     */
 // //     @Test
-// //     public void testLogInFailiure() {
+// //     public void testLogInFailiure() throws IOException {
 // //         clickOn("#LogInButton1");
         
 // //         //Try to log in without writing a name or age
@@ -228,8 +286,5 @@
 // //         verifyThat("#errorMessageLabel", (label) -> label.isVisible());
 
 //     // }
-//     //Can also do the same with invalid name or password :)
-
-
 
 // }
