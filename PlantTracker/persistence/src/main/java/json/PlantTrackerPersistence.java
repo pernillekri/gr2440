@@ -29,6 +29,8 @@ import json.internal.PlantTrackerModule;
  * It uses the Jackson library for JSON serialization and deserialization.
  * It also manages the reading and writing of data to a specified
  * JSON file.
+ * 
+ * @author Emma Ruhcheva
  */
 public class PlantTrackerPersistence {
 
