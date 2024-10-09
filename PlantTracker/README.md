@@ -35,7 +35,7 @@ This is the user interface for the project and includes:
 - "SceneController": Controller which assists the other controllers in switching between two different scenes.
 
 ### "persistence"
-This is the data storage part of the project and includes:
+This is the data storage part of the project and it includes:
 - "PlantTrackerPersistence": The main persistence class that contains all the logic for saving and loading data from a json file.
 - "internal": a package containing all the deserializers and serializers used by "PlantTrackerPersistence".
 - "internal/PlantTrackerSerializer": Class which serializes a PlantTracker object.
@@ -85,6 +85,7 @@ Figure 5: Displays all the plant you have added to your profile
 Figure 5: by opening your own profile, the user is able to change their name and/or their age. The log out function is alo located here.
 
 ## User Stories
+The following user stories will represent the motives behind the features in the PlantTracker application.
 
 **User Story 1:**
 As a user, I want to be able to log onto the app and view my homescreen. When I register a profile, my information (name and age) should be saved. This is because i want to be able to log into the plantTracker at later times, and not have to register every time i enter the app.
@@ -106,6 +107,25 @@ As a user, I want to be able to modify a plant's attributes, such as its waterin
 
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
+The test classes that test the performance of the code are the following:
+
+In the core module:
+
+- "PlantTest.java": tests the Plant.java class
+- "ProfileTest.java": tests the Profile.java class
+- "PlantTrackerTest.java": tests the PlantTracker.java class
+
+In the persistence module:
+
+- "PlantTrackerPersistenceTest.java": tests the PlantTrackerPersistence.java class
+
+In the ui module:
+
+- "AppTest.java": tests the App.java class
+- "HomePageTest.java": tests the HomePageController.java class
+- "PlantPageTest.java": tests the PlantPageController.java class
+- "ProfilePageTest.java": tests the ProfilePageController.java class
+- "RegisterTest.java": tests the RegisterController.java class
 
 ## Codequality
 Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Google's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
