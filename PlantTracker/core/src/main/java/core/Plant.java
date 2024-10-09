@@ -149,11 +149,30 @@ public class Plant implements Comparable<Plant> {
         return age;
     }
 
+    /**
+     * Compares this plant {@see core.Plant} with another plant object based on
+     * their name.
+     * {@see core.Profile}.
+     *
+     * @param otherProfile {@see core.Profile} the other profile to compare with.
+     * @return a negative integer, zero, or a positive integer as this profile is
+     *         less than, equal to, or greater than the specified profile.
+     */
     @Override
     public int compareTo(Plant otherPlant) {
         return this.getName().compareTo(otherPlant.getName());
     }
 
+    /**
+     * Compares this {@see core.Plant} instance to the specified object for
+     * equality.
+     * Two {@see core.Plant} instances are considered equal if they have the same
+     * name, type, age, and watering days.
+     *
+     * @param object the object to compare with this {@see core.Plant} instance.
+     * @return true if the specified object is equal to this {@code Plant};
+     *         false otherwise.
+     */
     @Override
     public boolean equals(Object object) {
         if (this == object) {
