@@ -110,7 +110,7 @@ public class Profile implements Comparable<Profile> {
      * Validates the provided name to ensure it consists of two words, consists of
      * letters only letters,
      * and is in the format "firstname lastname" (a space separating the first and
-     * last name).
+     * last name). 
      * 
      * @param name the name to validate
      * @return true if the name is valid, false otherwise
@@ -188,7 +188,8 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("Invalid date");
         } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
             throw new IllegalArgumentException("Invalid date");
-        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth == 0 && currentDay - birthDay < 0) {
+        } else if (currentYear - birthYear == 0 && currentMonth 
+               - birthMonth == 0 && currentDay - birthDay < 0) {
             throw new IllegalArgumentException("Invalid date");
         }
 
@@ -216,7 +217,8 @@ public class Profile implements Comparable<Profile> {
         }
 
         if (!username.matches("^[a-zA-Z0-9_-]+$")) {
-            throw new IllegalArgumentException("Username can only contain letters, numbers, '-' and '_'");
+            throw new 
+                IllegalArgumentException("Username can only contain letters, numbers, '-' and '_'");
         }
 
         this.username = username;
@@ -258,9 +260,10 @@ public class Profile implements Comparable<Profile> {
     }
 
     /**
-     * Calculates the fullname based on the users first name and last name
+     * Calculates the fullname based on the users first name and last name.
      * 
      * @return the fullname (first and last name combined)
+     * 
      */
     public String getFullName() {
         return firstName + " " + lastName;
@@ -315,7 +318,7 @@ public class Profile implements Comparable<Profile> {
     /**
      * Checks if the profile {@see core.Profile} contains a specific plant
      * {@see core.Plant},
-     * based on the name of the plant
+     * based on the name of the plant.
      *
      * @param plantName the name of the plant object {@see core.Plant} to check for.
      * @return true if the user has the plant, false otherwise.
@@ -416,12 +419,12 @@ public class Profile implements Comparable<Profile> {
         }
 
         Profile profile = (Profile) o;
-        return age == profile.age &&
-                Objects.equals(username, profile.username) &&
-                Objects.equals(password, profile.password) &&
-                Objects.equals(firstName, profile.firstName) &&
-                Objects.equals(lastName, profile.lastName) &&
-                Objects.equals(plants, profile.plants);
+        return age == profile.age 
+            && Objects.equals(username, profile.username) 
+            && Objects.equals(password, profile.password) 
+            && Objects.equals(firstName, profile.firstName) 
+            && Objects.equals(lastName, profile.lastName) 
+            && Objects.equals(plants, profile.plants);
     }
 
     @Override

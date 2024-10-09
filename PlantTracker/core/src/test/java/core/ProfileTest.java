@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +27,10 @@ public class ProfileTest {
     private Plant p2;
     private Plant p3;
 
+    /**
+     * Initializes test profiles and plants before each test.
+     * 
+     */
     @BeforeEach
     public void setUp() {
         this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
@@ -144,11 +147,12 @@ public class ProfileTest {
         String s1 = "Veronica";
         String s2 = "Veronica 123";
         String s3 = "Veronica Olsen White";
-        String s4 = "";
 
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s1));
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s2));
         assertThrows(IllegalArgumentException.class, () -> testP3.setFullName(s3));
+
+        String s4 = "";
         assertThrows(IllegalArgumentException.class, () -> testP2.setFullName(s4));
     }
 
@@ -166,7 +170,8 @@ public class ProfileTest {
         assertEquals(15, testP3.getAge());
 
         IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-            testP1.setAge(-1);;
+            testP1.setAge(-1);
+            ;
         });
         assertEquals("The profile's age can not be below zero.", e1.getMessage());
     }
