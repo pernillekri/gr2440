@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Plant {
+public class Plant implements Comparable<Plant>{
     
     private List<String> wateringDays = new ArrayList<>();
     private String name;
@@ -56,6 +56,7 @@ public class Plant {
         if(age < 0){
             throw new IllegalArgumentException("Invalid age");
         }
+        this.age = age;
     }
 
     public List<String> getWateringDays(){
@@ -73,5 +74,16 @@ public class Plant {
     public Integer getAge() {
         return age;
     }
+
+    @Override
+    public int compareTo(Plant otherPlant) {
+        return this.getName().compareTo(otherPlant.getName());
+    }
+
+    @Override
+    public String toString() {
+        return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+    }
+
 
 }

@@ -27,27 +27,41 @@ public class HomePageController extends SceneController{
   public void initialize() {
     String name = CurrentProfileInfo.getProfile().getFirstName();
     greetingLabel.setText("Hello " + name + ",");
+
+    activateButton();
       
+  }
+
+  public void activateButton() {
+    homeButton.setId("activeNavigationButton");
+  }
+
+  public void deactivateButton() {
+    homeButton.setId(null);
   }
 
   @FXML
   public void switchToMyPlants(ActionEvent event){
     try {
+      //deactivateButton();
       switchToScene(event, "PlantPage.fxml");
 
     } catch (IOException ioe) {
       ioe.printStackTrace();
     }
+    
   }
 
   @FXML
   public void switchToProfile(ActionEvent event){
     try {
+      //deactivateButton();
       switchToScene(event, "ProfilePage.fxml");
 
     } catch (IOException ioe) {
       ioe.printStackTrace();
     }
+    
   }
 
 }

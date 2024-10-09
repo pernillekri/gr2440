@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.HomePageController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.HomePageController">
    <center>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
+      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                <children>
                   <Label fx:id="greetingLabel" alignment="CENTER" layoutX="6.0" layoutY="23.0" maxHeight="200.0" prefHeight="35.0" prefWidth="323.0" style="-fx-text-alignment: center;" text="Hello Name!" textAlignment="CENTER" wrapText="true">
                      <font>
@@ -49,11 +49,11 @@
       </ScrollPane>
    </center>
    <bottom>
-      <Pane prefHeight="50.0" prefWidth="335.0" style="-fx-background-color: #a0ad89;" BorderPane.alignment="CENTER">
+      <Pane id="navigationBar" prefHeight="50.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" textFill="WHITE" />
-            <Button layoutX="245.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToProfile" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Profile" textFill="WHITE" />
-            <Button layoutX="40.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Home" textFill="WHITE" />
+            <Button fx:id="myPlantsButton" layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" style="-fx-background-radius: 30;" text="My plants" styleClass="navigationButton"/>
+            <Button fx:id="profileButton" layoutX="245.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToProfile" style="-fx-background-radius: 30;" text="Profile" styleClass="navigationButton"/>
+            <Button fx:id="homeButton" layoutX="40.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30;" text="Home" styleClass="navigationButton" />
          </children>
       </Pane>
    </bottom>

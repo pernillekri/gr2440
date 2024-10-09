@@ -4,13 +4,22 @@ import java.io.IOException;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 
 public class PlantPageController extends SceneController{
 
   @FXML
+  private Button myPlantsButton, profileButton, homeButton;
+
+  @FXML
   public void initialize() {
-      
+    activateButton();
   }
+
+  public void activateButton() {
+    myPlantsButton.setId("activeNavigationButton");
+  }
+
 
   @FXML
   public void switchToHome(ActionEvent event){
