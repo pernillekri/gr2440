@@ -22,7 +22,6 @@ public class Profile implements Comparable<Profile> {
 
     private String username;
     private String password;
-
     private String firstName;
     private String lastName;
     private int age;
@@ -41,11 +40,11 @@ public class Profile implements Comparable<Profile> {
      */
     public Profile(String name, int age,
             String username, String password) {
+        this.plants = new ArrayList<>();
         setAge(age);
         setFullName(name);
         setUsername(username);
         setPassword(password);
-        this.plants = new ArrayList<>();
     }
 
     /**
@@ -54,14 +53,17 @@ public class Profile implements Comparable<Profile> {
      * {@link core.Profile#calculateAge(LocalDate)} method.
      *
      * <li> @param fullName    the full name of the user
-     * <li> @param dateOfBirth the
-     * date of birth of the user which is a {@see LocalDate} object
+     * <li> @param dateOfBirth the date of birth of
+     * the user which is a {@see LocalDate} object
      * <li> @throws IllegalArgumentException if the date of birth is invalid
      */
     public Profile(String fullName, LocalDate dateOfBirth) {
+        if (dateOfBirth == null) {
+            throw new IllegalArgumentException("please choose a date");
+        }
+        this.plants = new ArrayList<>();
         setAge(dateOfBirth);
         setFullName(fullName);
-        this.plants = new ArrayList<>();
     }
 
     /**
@@ -465,12 +467,12 @@ public class Profile implements Comparable<Profile> {
         }
 
         Profile profile = (Profile) o;
-        return age == profile.age &&
-                Objects.equals(username, profile.username) &&
-                Objects.equals(password, profile.password) &&
-                Objects.equals(firstName, profile.firstName) &&
-                Objects.equals(lastName, profile.lastName) &&
-                Objects.equals(plants, profile.plants);
+        return age == profile.age
+               && Objects.equals(username, profile.username)
+               && Objects.equals(password, profile.password)
+               && Objects.equals(firstName, profile.firstName)
+               && Objects.equals(lastName, profile.lastName)
+               && Objects.equals(plants, profile.plants);
     }
 
     /**

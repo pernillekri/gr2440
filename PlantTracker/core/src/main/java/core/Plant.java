@@ -181,7 +181,7 @@ public class Plant implements Comparable<Plant> {
         }
 
         Plant p = (Plant) object;
-        return (age == p.age && Objects.equals(type, p.type) && Objects.equals(name, p.name)
+        return (Objects.equals(age, p.age) && Objects.equals(type, p.type) && Objects.equals(name, p.name)
                 && Objects.equals(wateringDays, p.wateringDays));
     }
 
