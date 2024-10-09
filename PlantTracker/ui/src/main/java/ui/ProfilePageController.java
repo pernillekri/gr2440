@@ -2,18 +2,35 @@ package ui;
 
 import java.io.IOException;
 
+import core.CurrentProfileInfo;
 import core.PlantTracker;
+import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import json.PlantTrackerPersistence;
 
 public class ProfilePageController extends SceneController {
 
+
+    private PlantTrackerPersistence storageWorker;
+    private PlantTracker tracker;
+    private Profile currentProfile;
+
+
     @FXML
-    private Button myPlantsButton, profileButton, homeButton;
+    private Button myPlantsButton, profileButton, homeButton, saveButton;
+
+    @FXML
+    private TextField nameTextField, usernameField, passwordField;
+
+    @FXML
+    private Label nameLabel, errorLabel;
 
     @FXML
     private Circle profilePictureCircle;
@@ -21,23 +38,73 @@ public class ProfilePageController extends SceneController {
     @FXML
     private ImageView profilePicture;
 
-    private PlantTracker plant;
-
     public ProfilePageController() {
-        plant = new PlantTracker();
         
     }
 
     @FXML
     public void initialize() {
-        profilePicture.setImage(new Image("last ned (1).jpg"));      
+        profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
-
         activateButton();
+
+        storageWorker = new PlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
+        tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+        currentProfile = tracker.getCurrentProfile();
+
+        errorLabel.setVisible(false);
+        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+        nameTextField.setText(currentProfile.getFullName());
+        usernameField.setText(currentProfile.getUsername());
+        passwordField.setText(currentProfile.getPassword());
     }
 
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
+    }
+
+    @FXML
+    public void handleSave(){
+        errorLabel.setVisible(false);
+        if(nameTextField.getText()!=currentProfile.getFullName()){
+            try{currentProfile.setFullName(nameTextField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+            
+        }
+        if(usernameField.getText()!=currentProfile.getUsername()){
+            try{currentProfile.setUsername(usernameField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+
+        }
+        if(passwordField.getText()!=currentProfile.getPassword()){
+            try{currentProfile.setPassword(passwordField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+        }
+        try{
+            storageWorker.saveAllProfiles(tracker.getProfiles());
+        }
+        catch (Exception e){
+            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
+            errorLabel.setVisible(true);
+        }
+        updateNameLabel();
+    }
+
+    public void updateNameLabel(){
+        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
     }
 
     @FXML
@@ -59,6 +126,7 @@ public class ProfilePageController extends SceneController {
         ioe.printStackTrace();
         }
     }
+
 
     // @FXML
     // private

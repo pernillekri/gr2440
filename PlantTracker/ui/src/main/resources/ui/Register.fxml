@@ -3,11 +3,12 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.RegisterController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.RegisterController">
    <children>
       <Label layoutX="57.0" layoutY="59.0" prefHeight="68.0" prefWidth="223.0" text="Start your growing journey with PlantTracker" textAlignment="CENTER" wrapText="true">
          <font>
@@ -15,15 +16,22 @@
          </font>
       </Label>
       <Label fx:id="description" layoutX="120.0" layoutY="139.0" text="Make your profile" />
-      <Button fx:id="RegisterButton2" layoutX="131.0" layoutY="263.0" mnemonicParsing="false" onAction="#handleRegister" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
-      <Button fx:id="LogInButton2" layoutX="135.0" layoutY="263.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
-      <Button fx:id="Back" layoutX="139.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
+      <Button fx:id="RegisterButton2" layoutX="130.0" layoutY="381.0" mnemonicParsing="false" onAction="#handleRegister" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
+      <Button fx:id="LogInButton2" layoutX="135.0" layoutY="381.0" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
+      <Button fx:id="Back" layoutX="139.0" layoutY="423.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
+      <Button fx:id="Back2" layoutX="139.0" layoutY="423.0" mnemonicParsing="false" onAction="#handleBack2" text="Back" />
+
       <Label fx:id="nameLabel" layoutX="47.0" layoutY="180.0" text="Name" />
       <Label fx:id="ageLabel" layoutX="52.0" layoutY="226.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
-      <TextField fx:id="nameTextField" layoutX="89.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="Name Nameson" />
+      <TextField fx:id="nameTextField" layoutX="89.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="Name Nameson" text="Default Name"/>
       <DatePicker fx:id="birthdayPicker" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="Choose date" />
       <Button fx:id="LogInButton1" layoutX="111.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleLoginOption" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
       <Button fx:id="RegisterButton1" layoutX="169.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleRegisterOption" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />
-      <Label fx:id="errorMessageLabel" layoutX="61.0" layoutY="358.0" prefHeight="17.0" prefWidth="199.0" text="Feilmelding" textAlignment="CENTER" textFill="RED" />
+      <Label fx:id="errorMessageLabel" layoutX="62.0" layoutY="470.0" prefHeight="17.0" prefWidth="199.0" text="Feilmelding" textAlignment="CENTER" textFill="RED" />
+      <TextField fx:id="usernameTextField" layoutX="90.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="username" />
+      <PasswordField fx:id="passwordTextField" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="password" />
+      <Label fx:id="UsernameLabel" layoutX="25.0" layoutY="180.0" text="Username" />
+      <Label fx:id="PasswordLabel" layoutX="27.0" layoutY="228.0" text="Password" />
+      <Button fx:id="NextButton" layoutX="135.0" layoutY="381.0" mnemonicParsing="false" onAction="#handleNextButton" style="-fx-background-color: #ffffff;" text="Next" textAlignment="CENTER" />
    </children>
 </AnchorPane>
