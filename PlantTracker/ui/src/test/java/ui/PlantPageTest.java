@@ -83,6 +83,7 @@ public class PlantPageTest extends ApplicationTest {
     */
     @Test
     public void switchToProfile() throws IOException{
+    
         clickOn("#profileButton");
       
         //Change the button to a more specific one when possible

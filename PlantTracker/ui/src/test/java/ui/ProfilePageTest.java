@@ -1,18 +1,20 @@
 package ui;
 
-import static org.testfx.api.FxAssert.verifyThat;
+import static org.testfx.api.FxAssert.*;
 
+import core.CurrentProfileInfo;
+import core.Profile;
 import java.io.IOException;
-
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 
 /**
  * Test class for the ProfilePageController {@see ui.ProfilePageController}.
@@ -35,11 +37,13 @@ public class ProfilePageTest extends ApplicationTest {
   */
   @Override
   public void start(Stage stage) throws IOException {
-      FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("ProfilePage.fxml"));
-      root = fxmlLoader.load();
-      controller = fxmlLoader.getController();
-      stage.setScene(new Scene(root));
-      stage.show();
+    CurrentProfileInfo.setProfile(new Profile("Test Name", 0, "testUsername", "1"));
+    System.out.println("resource" + this.getClass().getResource("ProfilePage.fxml"));
+    FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("ProfilePage.fxml"));
+    root = fxmlLoader.load();
+    controller = fxmlLoader.getController();
+    stage.setScene(new Scene(root));
+    stage.show();
   }
 
   /**
@@ -61,12 +65,12 @@ public class ProfilePageTest extends ApplicationTest {
    * @throws IOException if an error occurs during scene switching.
   */
   @Test
-  public void switchToHomeTest() throws IOException{
-    clickOn("#homeButton");
-
+  public void switchToHomeTest() throws IOException {
+    Platform.runLater(() -> {
+      clickOn("#homeButton");
+    });
     WaitForAsyncUtils.waitForFxEvents();
-  
-    // verifyThat("#greetingLabel", NodeMatchers.isVisible());
+    verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
 
   /**
@@ -90,11 +94,12 @@ public class ProfilePageTest extends ApplicationTest {
   */
   @Test
   public void switchToMyPlantsTest() throws IOException{
-    clickOn("#myPlantsButton");
-
+    Platform.runLater(() -> {
+      clickOn("#myPlantsButton");
+    });
     WaitForAsyncUtils.waitForFxEvents();
   
-    verifyThat("#homeButton", NodeMatchers.isVisible()); //Change the button to a more specific one if possible
+    verifyThat("#plantNameLabel", NodeMatchers.isVisible());
   }
 
 
