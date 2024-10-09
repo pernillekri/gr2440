@@ -94,22 +94,21 @@ public class PlantTrackerPersistence {
    * <li> @return a PlantTracker {@see core.PlantTracker}
    */
   public PlantTracker loadTracker() {
-    try(Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
-
+    try {
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        System.out.println("ny");
-        return new PlantTracker();
+          System.out.println("Ny fil, returnerer en ny PlantTracker");
+          return new PlantTracker();  // Hvis filen ikke eksisterer, returner en ny PlantTracker
       } else {
-        System.out.println("funnet");
-        return mapper.readValue(reader, PlantTracker.class);
+          System.out.println("Fil funnet, leser PlantTracker fra fil");
+          try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
+              return mapper.readValue(reader, PlantTracker.class);
+          }
       }
-    }
-    catch(Exception e){
-      System.out.println(e.getCause());
-      e.getStackTrace();
+  } catch (Exception e) {
+      e.printStackTrace();
       return null;
-    }
+  }
 
   }
 
@@ -126,7 +125,6 @@ public class PlantTrackerPersistence {
     }
     createFileIfNotExists();
     List<Profile> allProfiles = loadAllProfiles();
-
     allProfiles.add(profile);
     saveAllProfiles(allProfiles);
   }
