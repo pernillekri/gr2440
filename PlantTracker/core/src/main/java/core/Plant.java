@@ -11,7 +11,6 @@ import java.util.Objects;
  * including its name, type, age, and the days it needs watering.
  * It implements the {@link Comparable} interface to allow comparison between
  * different plants based on their names.
- * 
  * The class provides methods to manage watering days, validate names, and
  * access and change the plant's attributes.
  * 
@@ -43,8 +42,8 @@ public class Plant implements Comparable<Plant> {
      * @return true if the day is valid; false otherwise.
      */
     public boolean validWateringDay(String day) {
-        List<String> validDays = Arrays.asList("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
-                "Sunday");
+        List<String> validDays = Arrays.asList("Monday", "Tuesday", "Wednesday", "Thursday",
+                "Friday", "Saturday", "Sunday");
         return validDays.contains(day);
     }
 
@@ -152,9 +151,8 @@ public class Plant implements Comparable<Plant> {
     /**
      * Compares this plant {@see core.Plant} with another plant object based on
      * their name.
-     * {@see core.Profile}.
      *
-     * @param otherProfile {@see core.Profile} the other profile to compare with.
+     * @param otherPlant {@see core.Plant} the other plant to compare with.
      * @return a negative integer, zero, or a positive integer as this profile is
      *         less than, equal to, or greater than the specified profile.
      */
@@ -194,7 +192,7 @@ public class Plant implements Comparable<Plant> {
 
     @Override
     public String toString() {
-        return "Plant [wateringDays=" + wateringDays + ", name=" + name + ", type=" + type + ", age=" + age + "]";
+        return "Plant [wateringDays=" + wateringDays 
+                    + ", name=" + name + ", type=" + type + ", age=" + age + "]";
     }
-
 }

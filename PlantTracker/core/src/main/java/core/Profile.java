@@ -9,13 +9,11 @@ import java.util.Objects;
 /**
  * The {@see Profile} class represents a user profile within the PlantTracker
  * application {@see core.PlantTracker}
- * 
  * The Profile class contains a users personal details, such as first name, last
  * name, username, and password.
  * It includes methods to handle basic profile functionality, such that the
  * names in the profile follow a specific format, and that the age of a profile
  * is valid.
- * 
  * The class also includes managment of a user profiles inventory of plants, and
  * according methods for handling those plants.
  * 
@@ -31,7 +29,7 @@ public class Profile implements Comparable<Profile> {
     private List<Plant> plants;
 
     /**
-     * Creates a new Profile with the a specified name, age, username, and password.
+     * Creates a new Profile {@see Profile} with the a specified name, age, username, and password.
      * 
      * @param fullName the full name of the user
      * @param age      the age of the user
@@ -410,10 +408,12 @@ public class Profile implements Comparable<Profile> {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o)
+        if (this == o) {
             return true;
-        if (o == null || getClass() != o.getClass())
+        }
+        if (o == null || getClass() != o.getClass()) {
             return false;
+        }
 
         Profile profile = (Profile) o;
         return age == profile.age &&
