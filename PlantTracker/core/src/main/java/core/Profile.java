@@ -29,17 +29,20 @@ public class Profile implements Comparable<Profile> {
     private List<Plant> plants;
 
     /**
-     * Creates a new Profile {@see Profile} with the a specified name, age, username, and password.
+     * Creates a new Profile {@see Profile} with the
+     * a specified name, age, username, and password.
      * 
-     * <li> @param fullName the full name of the user
+     * <li> @param name the full name of the user
      * <li> @param age      the age of the user
      * <li> @param username the username for the profile
      * <li> @param password the password for the profile
-     * <li> @throws IllegalArgumentException if any of the arguments are invalid
+     * <li> @throws IllegalArgumentException
+     * if any of the arguments are invalid
      */
-    public Profile(String fullName, int age, String username, String password) {
+    public Profile(final String name, final int age,
+            final String username, final String password) {
         setAge(age);
-        setFullName(fullName);
+        setFullName(name);
         setUsername(username);
         setPassword(password);
         this.plants = new ArrayList<>();
@@ -49,13 +52,13 @@ public class Profile implements Comparable<Profile> {
      * Creates a new Profile with the specified name and date of birth.
      * The age is automatically calculated from the date of birth, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
-     * 
+     *
      * <li> @param fullName    the full name of the user
-     * <li> @param dateOfBirth the date of birth of the user which is a {@see LocalDate}
-     *                    object
+     * <li> @param dateOfBirth the
+     * date of birth of the user which is a {@see LocalDate} object
      * <li> @throws IllegalArgumentException if the date of birth is invalid
      */
-    public Profile(String fullName, LocalDate dateOfBirth) {
+    public Profile(final String fullName, final LocalDate dateOfBirth) {
         setAge(dateOfBirth);
         setFullName(fullName);
         this.plants = new ArrayList<>();
@@ -63,11 +66,12 @@ public class Profile implements Comparable<Profile> {
 
     /**
      * Sets the first name of the user based on the provided full name.
-     * 
+     *
      * <li> @param fullName the full name of the user
      * <li> @throws IllegalArgumentException if the name is invalid
      */
-    public void setFirstName(String fullName) throws IllegalArgumentException {
+    public void setFirstName(final String fullName)
+        throws IllegalArgumentException {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -77,11 +81,11 @@ public class Profile implements Comparable<Profile> {
 
     /**
      * Sets the last name of the user based on the provided full name.
-     * 
+     *
      * <li> @param fullName the full name of the user
      * <li> @throws IllegalArgumentException if the name is invalid
      */
-    public void setLastName(String fullName) {
+    public void setLastName(final String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -90,12 +94,14 @@ public class Profile implements Comparable<Profile> {
     }
 
     /**
-     * Sets the full name (first and last name separated with a space) of the user.
-     * 
+     * Sets the full name (first and last name
+     * separated with a space) of the user.
+     *
      * <li> @param fullName the full name of the user
-     * <li> @throws IllegalArgumentException if the name is not in the correct format
+     * <li> @throws IllegalArgumentException
+     * if the name is not in the correct format
      */
-    public void setFullName(String fullName) {
+    public void setFullName(final String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -107,15 +113,15 @@ public class Profile implements Comparable<Profile> {
     }
 
     /**
-     * Validates the provided name to ensure it consists of two words, consists of
-     * letters only letters,
-     * and is in the format "firstname lastname" (a space separating the first and
-     * last name). 
-     * 
+     * Validates the provided name to
+     * ensure it consists of two words, consists of only letters,
+     * and is in the format "firstname lastname"
+     * (a space separating the first and last name).
+     *
      * <li> @param name the name to validate
      * <li> @return true if the name is valid, false otherwise
      */
-    public boolean validateName(String name) {
+    public boolean validateName(final String name) {
         List<String> nameArray = Arrays.asList(name.trim().split(" "));
         if (nameArray.size() != 2) {
             return false;
@@ -130,13 +136,14 @@ public class Profile implements Comparable<Profile> {
 
     /**
      * Sets the age of the user.
-     * 
+     *
      * <li> @param age an int representing the age of the user
      * <li> @throws IllegalArgumentException if the age is below zero.
      */
-    public void setAge(int age) {
+    public void setAge(final int age) {
         if (age < 0) {
-            throw new IllegalArgumentException("The profile's age can not be below zero.");
+            throw new IllegalArgumentException("The profile's age"
+                    + " can not be below zero.");
         }
         this.age = age;
     }
@@ -144,14 +151,15 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the age of the user based on their birthdate, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
-     * 
-     * <li> @param age an {@see LocalDate} object representing the date of birth of a
-     *            user
-     * <li> @throws IllegalArgumentException if the {@see LocalDate} object is null, or
-     *                                  if
-     *                                  the calculated age is unvalid.
+     *
+     * <li> @param age an {@see LocalDate}
+     *          object representing the date of birth of a user
+     * <li> @throws IllegalArgumentException
+     *                  if the {@see LocalDate} object is null, or if
+     *                  the calculated age is unvalid.
      */
-    public void setAge(LocalDate dateOfBirth) throws IllegalArgumentException {
+    public void setAge(final LocalDate dateOfBirth)
+        throws IllegalArgumentException {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("please choose a date");
         }
@@ -162,17 +170,19 @@ public class Profile implements Comparable<Profile> {
 
     /**
      * Calculates the user's age based on their date of birth.
-     * 
-     * <li> @param dateOfBirth the date of birth of the user as a {@see LocalDate} object
+     *
+     * <li> @param dateOfBirth the date of
+     * birth of the user as a {@see LocalDate} object
      * <li> @return the calculated age
-     * 
-     * <li> @throws IllegalArgumentException if the {@see LocalDate} object is null, or
-     *                                  if
-     *                                  the calculated age is unvalid.
+     *
+     * <li> @throws IllegalArgumentException
+     * if the {@see LocalDate} object is null, or if
+     *                  the calculated age is unvalid.
      */
-    public int calculateAge(LocalDate dateOfBirth) {
+    public int calculateAge(final LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
-            throw new IllegalArgumentException("The date of birth can not be null.");
+            throw new IllegalArgumentException("The date of birth"
+                    + " can not be null.");
         }
 
         LocalDate today = LocalDate.now();
@@ -186,89 +196,117 @@ public class Profile implements Comparable<Profile> {
 
         if (currentYear - birthYear < 0) {
             throw new IllegalArgumentException("Invalid date");
-        } else if (currentYear - birthYear == 0 && currentMonth - birthMonth < 0) {
+        } else if (currentYear - birthYear == 0
+                && currentMonth - birthMonth < 0) {
             throw new IllegalArgumentException("Invalid date");
-        } else if (currentYear - birthYear == 0 && currentMonth 
+        } else if (currentYear - birthYear == 0 && currentMonth
                - birthMonth == 0 && currentDay - birthDay < 0) {
             throw new IllegalArgumentException("Invalid date");
         }
 
-        int age = currentYear - birthYear;
+        int age1 = currentYear - birthYear;
 
         if (currentMonth < birthMonth) {
-            age--;
+            age1--;
         } else if (currentMonth == birthMonth) {
             if (currentDay < birthDay) {
-                age--;
+                age1--;
             }
         }
-        return age;
+        return age1;
     }
 
     /**
      * Sets the username of the profile.
-     * 
-     * <li> @param username the username to set
-     * <li> @throws IllegalArgumentException if the username is null or invalid
+     *
+     * @param u the username to set.
+     * @throws IllegalArgumentException
+     *          if the username is {@code null} or invalid.
      */
-    public void setUsername(String username) throws IllegalArgumentException {
-        if (username == null) {
+    public void setUsername(final String u) throws IllegalArgumentException {
+        if (u == null) {
             throw new IllegalArgumentException("Username can not be null.");
         }
-
-        if (!username.matches("^[a-zA-Z0-9_-]+$")) {
-            throw new 
-                IllegalArgumentException("Username can only contain letters, numbers, '-' and '_'");
+        if (!u.matches("^[a-zA-Z0-9_-]+$")) {
+            throw new
+                IllegalArgumentException("Username can only contain "
+                     + "letters, numbers, '-' and '_'");
         }
-
-        this.username = username;
+        this.username = u;
     }
 
     /**
      * Sets the password of the profile.
-     * 
-     * <li> @param password the password to set
-     * <li> @throws IllegalArgumentException if the password is null or invalid
+     *
+     * @param p the password to be set, a {@code String}.
+     * @throws IllegalArgumentException if the password is null or invalid.
      */
-    public void setPassword(String password) throws IllegalArgumentException {
-        if (password == null) {
+    public void setPassword(final String p) throws IllegalArgumentException {
+        if (p == null) {
             throw new IllegalArgumentException("Password can not be null.");
         }
-        if (password.length() == 0) {
+        if (p.length() == 0) {
             throw new IllegalArgumentException("Please enter password");
         }
-        if (password.contains(" ")) {
-            throw new IllegalArgumentException("Password cannot contain spaces");
+        if (p.contains(" ")) {
+            throw new
+            IllegalArgumentException("Password cannot contain spaces");
         }
-        this.password = password;
+        this.password = p;
     }
 
+    /**
+     * Retrieves the username of the user.
+     *
+     * @return the username as a {@code String}.
+     */
     public String getUsername() {
         return this.username;
     }
 
+    /**
+     * Retrieves the password of the user.
+     *
+     * @return the password as a {@code String}.
+     */
     public String getPassword() {
         return this.password;
     }
 
+    /**
+     * Retrieves the first name of the user.
+     *
+     * @return the first name as a {@code String}.
+     */
     public String getFirstName() {
         return this.firstName;
     }
 
+    /**
+     * Retrieves the last name of the user.
+     *
+     * @return the last name as a {@code String}.
+     */
     public String getLastName() {
         return this.lastName;
     }
 
     /**
-     * Calculates the fullname based on the users first name and last name.
-     * 
-     * <li> @return the fullname (first and last name combined)
-     * 
+     * Retrieves the full name of the user
+     * by combining the first and last name.
+     *
+     * @return the full name as a {@code String},
+     *          which consists of the first name followed by the last name.
      */
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
+    /**
+     * Returns the age of the profile {@see core.Profile}.
+     *
+     * @return the age of the profile, represented as an integer.
+     */
     public int getAge() {
         return this.age;
     }
@@ -279,7 +317,7 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant to add.
      * @throws IllegalArgumentException if the plant is null.
      */
-    public void addPlant(Plant plant) {
+    public void addPlant(final Plant plant) {
         if (plant == null) {
             throw new IllegalArgumentException("Plant can not be null.");
         }
@@ -311,8 +349,9 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant {@see core.Plant} object to check for.
      * @return true if the user has the plant, false otherwise.
      */
-    public boolean hasPlant(Plant plant) {
-        return this.getPlants().stream().anyMatch(p -> p.compareTo(plant) == 0);
+    public boolean hasPlant(final Plant plant) {
+        return this.getPlants()
+                    .stream().anyMatch(p -> p.compareTo(plant) == 0);
     }
 
     /**
@@ -320,11 +359,13 @@ public class Profile implements Comparable<Profile> {
      * {@see core.Plant},
      * based on the name of the plant.
      *
-     * @param plantName the name of the plant object {@see core.Plant} to check for.
+     * @param plantName the name of the plant
+     *          object {@see core.Plant} to check for.
      * @return true if the user has the plant, false otherwise.
      */
-    public boolean hasPlant(String plantName) {
-        return this.getPlants().stream().anyMatch(p -> p.getName().equals(plantName));
+    public boolean hasPlant(final String plantName) {
+        return this.getPlants().stream()
+                    .anyMatch(p -> p.getName().equals(plantName));
     }
 
     /**
@@ -334,21 +375,24 @@ public class Profile implements Comparable<Profile> {
      * @param plant the plant {@see core.Plant} to remove.
      * @throws IllegalArgumentException if the plant is null or not found.
      */
-    public void removePlant(Plant plant) {
+    public void removePlant(final Plant plant) {
         if (plant == null) {
             throw new IllegalArgumentException("Plant can not be null.");
         }
         if (!hasPlant(plant)) {
-            throw new IllegalArgumentException("The plant is not contained in this Profile.");
+            throw new IllegalArgumentException("The plant is not "
+            + "contained in this Profile.");
         }
         this.plants.remove(plant);
     }
 
     /**
-     * Checks if the provided name matches the first and last names of this profile
+     * Checks if the provided name matches
+     * the first and last names of this profile
      * {@see core.Profile}.
      *
-     * @param fullName the full name to compare, formatted as "firstName lastName".
+     * @param fullName the full name to compare,
+     *          formatted as "firstName lastName".
      * @return true if the provided name matches the first and last names
      *         of this profile, false otherwise.
      */
@@ -356,14 +400,14 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid input");
         }
-        String firstName = fullName.split(" ")[0];
-        String lastName = fullName.split(" ")[1];
-        return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
+        String first = fullName.split(" ")[0];
+        String last = fullName.split(" ")[1];
+        return (first.equals(this.firstName) && last.equals(this.lastName));
     }
 
     /**
-     * Checks if the provided profile @see core.Profile} has the same first and last
-     * names as this
+     * Checks if the provided profile @see core.Profile}
+     * has the same first and last names as this
      * profile @see core.Profile}.
      *
      * @param p the profile to compare against.
@@ -371,10 +415,9 @@ public class Profile implements Comparable<Profile> {
      *         names
      *         as this profile, false otherwise.
      */
-    public boolean nameIsEqual(Profile p) {
-        String firstName = p.getFirstName();
-        String lastName = p.getLastName();
-        return (firstName.equals(getFirstName()) && lastName.equals(getLastName()));
+    public boolean nameIsEqual(final Profile p) {
+        return (this.firstName.equals(getFirstName())
+            && this.lastName.equals(getLastName()));
     }
 
     /**
@@ -384,7 +427,7 @@ public class Profile implements Comparable<Profile> {
      * @return true if this profile is equal to the provided profile,
      *         false otherwise.
      */
-    public boolean equalsProfile(Profile otherProfile) {
+    public boolean equalsProfile(final Profile otherProfile) {
         return this.compareTo(otherProfile) == 0;
     }
 
@@ -392,17 +435,20 @@ public class Profile implements Comparable<Profile> {
      * Compares this profile with another profile based on the username
      * {@see core.Profile}.
      *
-     * @param otherProfile {@see core.Profile} the other profile to compare with.
-     * @return a negative integer, zero, or a positive integer as this profile is
+     * @param otherProfile {@see core.Profile}
+     *          the other profile to compare with.
+     * @return a negative integer, zero, or a positive integer
+     *         as this profile is
      *         less than, equal to, or greater than the specified profile.
      */
     @Override
-    public int compareTo(Profile otherProfile) {
+    public int compareTo(final Profile otherProfile) {
         return this.username.compareTo(otherProfile.getUsername());
     }
 
     /**
-     * Compares this profile object {@see core.Profile} to another profile object to
+     * Compares this profile object {@see core.Profile}
+     * to another profile object to
      * chech if they are equal for all parameters.
      *
      * @param o the object to compare with.
@@ -410,7 +456,7 @@ public class Profile implements Comparable<Profile> {
      *         otherwise.
      */
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) {
             return true;
         }
@@ -419,11 +465,11 @@ public class Profile implements Comparable<Profile> {
         }
 
         Profile profile = (Profile) o;
-        return age == profile.age 
-            && Objects.equals(username, profile.username) 
-            && Objects.equals(password, profile.password) 
-            && Objects.equals(firstName, profile.firstName) 
-            && Objects.equals(lastName, profile.lastName) 
+        return age == profile.age
+            && Objects.equals(username, profile.username)
+            && Objects.equals(password, profile.password)
+            && Objects.equals(firstName, profile.firstName)
+            && Objects.equals(lastName, profile.lastName)
             && Objects.equals(plants, profile.plants);
     }
 
@@ -431,18 +477,27 @@ public class Profile implements Comparable<Profile> {
      * Returns a hash code value for the {@see Profile} object.
      * This is based on the username, password, firstname, lastname,
      * age, and plants fields.
-     * 
-     * 
+     *
      * <li> @return a hash code value for this profile
      */
     @Override
     public int hashCode() {
-        return Objects.hash(username, password, firstName, lastName, age, plants);
+        return Objects
+        .hash(username, password, firstName, lastName, age, plants);
     }
 
+    /**
+     * Returns a string representation of the {@code Profile} object.
+     * The string includes the {@code username},
+     *{@code password}, {@code firstName},
+     * {@code lastName}, {@code age}, and {@code plants}.
+     *
+     * <li> @return a string representation of the profile
+     */
     @Override
     public String toString() {
-        return "Profile [username:" + username + ", password:" + password + ", " + firstName + " "
+        return "Profile [username:" + username + ", password:" + password
+            + ", " + firstName + " "
                 + lastName + ", age:" + age + ", plants=" + plants + "]";
     }
 

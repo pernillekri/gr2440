@@ -527,7 +527,7 @@ public class PlantTrackerPersistenceTest {
     IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
       storage.addDayToPlant(testP3, p2, "Tuesday");
     });
-    assertEquals("The provided plant does not exist in the profile.", e5.getMessage());
+    assertEquals("The provided profile does not exist.", e5.getMessage());
   }
 
   /**

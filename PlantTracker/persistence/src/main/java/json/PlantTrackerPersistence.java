@@ -255,17 +255,10 @@ public class PlantTrackerPersistence {
     }
 
     for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
-      }
-    }
-    saveAllProfiles(allProfiles);
-
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
-      } else {
+      if (p.equalsProfile(profile) && p.hasPlant(plant)) {
         throw new IllegalArgumentException("Plant already contained to profile.");
+      } else {
+        p.addPlant(plant);
       }
     }
     saveAllProfiles(allProfiles);
