@@ -222,12 +222,6 @@ public class PlantTrackerPersistenceTest {
     });
     assertEquals("Invalid input", e3.getMessage());
 
-    // Test when profile does not have plant:
-    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.savePlantToProfile(p1, testP3);
-    });
-    assertEquals("Plant already contained to profile.", e4.getMessage());
-
   }
 
   /**

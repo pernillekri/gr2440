@@ -252,15 +252,9 @@ public class PlantTrackerPersistence {
     if (!profileExists) {
       throw new IllegalArgumentException("The provided profile does not exist.");
     }
-    profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
-    if (!profileExists) {
-      throw new IllegalArgumentException("The provided profile does not exist.");
-    }
 
     for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && p.hasPlant(plant)) {
-        throw new IllegalArgumentException("Plant already contained to profile.");
-      } else {
+      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
         p.addPlant(plant);
       }
     }
@@ -478,35 +472,33 @@ public class PlantTrackerPersistence {
   }
 
 
-  // public static void main(String[] args) {
-  // PlantTrackerPersistence storage = new PlantTrackerPersistence();
+  public static void main(String[] args) {
+  PlantTrackerPersistence storage = new PlantTrackerPersistence();
 
-  // // Instansiering og lagring av profiler:
-  // Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-  // Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-  // Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-  // Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-  // ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
-  // jessica));
+  // Instansiering og lagring av profiler:
+  Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+  Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+  Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+  Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+  ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
+  jessica));
 
-  // // Instansiering av planter:
-  // Plant p1 = new Plant("Sussy", "orkide", 1);
-  // Plant p2 = new Plant("Ingebord", "kantarell", 2);
-  // Plant p3 = new Plant("Askeladden", "kantarell", 3);
+  // Instansiering av planter:
+  Plant p1 = new Plant("Sussy", "orkide", 1);
+  Plant p2 = new Plant("Ingebord", "kantarell", 2);
+  Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-  // try {
-  // storage.saveAllProfiles(oss);
+  try {
+  storage.saveAllProfiles(oss);
   // System.out.println(storage.loadAllProfiles());
 
-  // storage.savePlantToProfile(p1, emma);
-  // // storage.addDayToPlant(emma, p1, "Monday");
-  // // storage.addDayToPlant(emma, p1, "Tuesday");
-  // // storage.removeDayFromPlant(emma, p1, "Monday");
-  // // storage.deletePlantFromProfile(emma, p1);
-  // // storage.changePlantName(emma, p1, "Veronika");
+  storage.savePlantToProfile(p1, emma);
+  storage.addDayToPlant(emma, p1, "Monday");
+  storage.addDayToPlant(emma, p1, "Tuesday");
 
-  // } catch (IOException ioe) {
-  // System.out.println("feil");
-  // }
-
+  } catch (IOException ioe) {
+  System.out.println("feil");
+    }
+  // storage.clearFile();
+  }
 }
