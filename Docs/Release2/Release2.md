@@ -31,6 +31,31 @@ The main logic for the persistance is contained in the PlantTrackerPersistence.j
 
 The structure in the JSON- file is similar to the hierarchy of the serializers and deserializers. In the file, a plantTracker JSON-object contains a list of Profile JSON- objects, and each Profile JSON- object can contain a list of Plant JSON- objects, in a pyramid like structure.
 
+```json
+{
+  "profiles" : [ {
+    "first_name" : "Jonathan",
+    "last_name" : "Johnson",
+    "username" : "JonnyBoy",
+    "password" : "jonny79",
+    "age" : 20,
+    "plants" : [ ]   //Jonathan does not own any plants yet.
+  }, {
+    "first_name" : "Jenny",
+    "last_name" : "Johnson",
+    "username" : "JenJen",
+    "password" : "jenni03",
+    "age" : 21,
+    "plants" : [ {
+      "name" : "Patricia",
+      "type" : "orchid",
+      "age" : 1,
+      "watering_days" : [ "Monday", "Tuesday" ]
+    } ]
+  }
+}
+```
+
 ## Testing
 In this release we have tested the majority of the codes(about 70%). In the ui module tests, our testing ability has been limited by the controllers not being fully completed during the developement of this release. This will be completed before the 3rd release. Some of the tests in the ui module lack some validation testing because that requires a larges use of mocking, which is something we will get further into during the implementation of the 3rd deliverable.
 

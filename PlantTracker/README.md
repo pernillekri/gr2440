@@ -51,6 +51,35 @@ This is the data storage part of the project and it includes:
 - "internal/PlantTrackerDeserializer": Class which deserializes a Plant object.
 - "internal/PlantTrackerModule": Class which registers custom serializers and deserializers for the PlantTracker, Profile, and Plant classes which allows ObjectMapper to correctly handle objects related to the PlantTracker application
 
+#### Persistence structure
+
+The structure in the JSON- file is similar to the hierarchy of the serializers and deserializers. In the file, a plantTracker JSON-object contains a list of Profile JSON- objects, and each Profile JSON- object can contain a list of Plant JSON- objects, in a pyramid like structure.
+
+```json
+{
+  "profiles" : [ {
+    "first_name" : "Jonathan",
+    "last_name" : "Johnson",
+    "username" : "JonnyBoy",
+    "password" : "jonny79",
+    "age" : 20,
+    "plants" : [ ]   //Jonathan does not own any plants yet.
+  }, {
+    "first_name" : "Jenny",
+    "last_name" : "Johnson",
+    "username" : "JenJen",
+    "password" : "jenni03",
+    "age" : 21,
+    "plants" : [ {
+      "name" : "Patricia",
+      "type" : "orchid",
+      "age" : 1,
+      "watering_days" : [ "Monday", "Tuesday" ]
+    } ]
+  }
+}
+```
+
 ### Resources 
 The resources folder ("resources") contains FXML files for the user interface:
 
