@@ -33,18 +33,6 @@ public class ProfilePageController extends SceneController {
 
 
     @FXML
-    private Button myPlantsButton, profileButton, homeButton, saveButton;
-
-    @FXML
-    private TextField nameTextField, usernameField, passwordField;
-
-
-    private PlantTrackerPersistence storageWorker;
-    private PlantTracker tracker;
-    private Profile currentProfile;
-
-
-    @FXML
     private Button myPlantsButton;
     @FXML
     private Button profileButton;
@@ -115,8 +103,76 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
+    public void loadTracker(){
+        storageWorker = new PlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
+    }
+
+    /**
+     * Handles the save operation for profile updates.
+     * 
+     * <p>This method validates and updates the user's profile information based on the 
+     * inputs in the text fields for name, username, and password.</p>
+     */
     @FXML
-    public void switchToHome(ActionEvent event){
+    public void handleSave() {
+        errorLabel.setVisible(false);
+        if (nameTextField.getText() != currentProfile.getFullName()) {
+            try {
+                currentProfile.setFullName(nameTextField.getText());
+            }
+            catch (IllegalArgumentException e){
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+            
+        }
+        if (usernameField.getText() != currentProfile.getUsername()) {
+            try {
+                currentProfile.setUsername(usernameField.getText());
+            }
+            catch (IllegalArgumentException e) {
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+
+        }
+        if (passwordField.getText() != currentProfile.getPassword()) {
+            try {
+                currentProfile.setPassword(passwordField.getText());
+            }
+            catch (IllegalArgumentException e) {
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
+        }
+        try {
+            storageWorker.saveAllProfiles(tracker.getProfiles());
+        }
+        catch (Exception e) {
+            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
+            errorLabel.setVisible(true);
+        }
+        updateNameLabel();
+    }
+
+    /**
+     * Updates the label displaying the user's full name and age.
+     */
+    public void updateNameLabel() {
+        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+    }
+
+    /**
+     * Switches the scene to the home page.
+     * 
+     * <p>This method is triggered when the user clicks the "Home" button. It changes 
+     * the current scene to the home page ("HomePage.fxml").</p>
+     * 
+     * <li> @param event the action event triggered by clicking the "Home" button
+     */
+    @FXML
+    public void switchToHome(ActionEvent event) {
         try {
             profileButton.setId(null);
             switchToScene(event, "HomePage.fxml");
@@ -155,4 +211,3 @@ public class ProfilePageController extends SceneController {
 
 }
     
-
