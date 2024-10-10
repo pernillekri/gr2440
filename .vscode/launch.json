@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PlantTrackerPersistence",
+            "request": "launch",
+            "mainClass": "plant_tracker.persistence/json.PlantTrackerPersistence",
+            "projectName": "persistence"
+        },
+        {
+            "type": "java",
             "name": "Profile",
             "request": "launch",
             "mainClass": "plant_tracker.core/core.Profile",
