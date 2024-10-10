@@ -76,7 +76,7 @@ public class HomePageTest extends ApplicationTest {
           WaitForAsyncUtils.waitForFxEvents();
         
           //Change the button to a more specific one when possible
-          verifyThat("#ChangesButton", NodeMatchers.isVisible());
+          verifyThat("#saveButton", NodeMatchers.isVisible());
     }
     
     /**

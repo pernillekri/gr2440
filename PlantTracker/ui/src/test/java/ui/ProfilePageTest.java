@@ -1,5 +1,6 @@
 package ui;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.testfx.api.FxAssert.*;
 
 import java.io.IOException;
@@ -8,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -23,6 +23,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import json.PlantTrackerPersistence;
 
@@ -76,33 +78,23 @@ public class ProfilePageTest extends ApplicationTest {
   public void start(Stage stage) throws IOException {
 
     Profile testP = new Profile("Test Name", 0, "testUsername", "1");
-
     setUpWorker = new PlantTrackerPersistence("testFile.json");
-
       try {
         setUpWorker.saveProfile(testP);
       } catch (Exception e) {
       }
-
-    // Initialize the profile for the tests
     CurrentProfileInfo.setProfile(testP);
 
-    // Load the FXML file for the Profile Page
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
-    // Create a new instance of the controller
     ProfilePageController actualController = new ProfilePageController();
-    // Create a spy for the controller to allow partial mocking
     ProfilePageController mockController = Mockito.spy(actualController);
-
-    // Set the controller instance to the mocked one for further testing
     this.controller = mockController;
 
-    // Set the controller factory to return the mock controller when needed
     fxmlLoader.setControllerFactory(param -> {
         if (param == ProfilePageController.class) {
-            return mockController;  // Return the spy controller
+            return mockController;
         }
-        return null;  // Default behavior for other controllers
+        return null;
     });
 
     Mockito.doAnswer(invocation -> {
@@ -119,11 +111,8 @@ public class ProfilePageTest extends ApplicationTest {
     }).when(mockController).loadTracker();
 
 
-    // Load the actual UI from the FXML file
     Parent root = fxmlLoader.load();
-    
     stage.setScene(new Scene(root));
-
     stage.show();
 }
 
@@ -139,6 +128,64 @@ public class ProfilePageTest extends ApplicationTest {
         verifyThat("#homeButton", NodeMatchers.isVisible());
     }
 
+    @Test
+    public void testSave(){
+      //test name
+      clickOn("#nameTextField").doubleClickOn("#nameTextField").write("!");
+      clickOn("#saveButton");
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name"));
+
+      clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#nameLabel", (Label label) -> label.getText().equals("Second Name, 0"));
+
+
+      //test username
+      clickOn("#usernameField").doubleClickOn("#usernameField").write("username!");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
+                     + "letters, numbers, '-' and '_'"));
+      
+
+      clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      assertEquals("newusername", controller.getTracker().getCurrentProfile().getUsername());
+
+
+      // test password
+      clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
+      clickOn("#saveButton");
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Please enter password"));
+
+      
+      clickOn("#passwordField").doubleClickOn("#passwordField").write("pass word");
+      clickOn("#saveButton");
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
+
+
+      clickOn("#passwordField").doubleClickOn("#passwordField").write("newpassword");
+      clickOn("#saveButton");
+      WaitForAsyncUtils.waitForFxEvents();
+      assertEquals("newpassword", controller.getTracker().getCurrentProfile().getPassword());
+
+      
+      //clickOn("#birthdayPicker").type(KeyCode.ENTER);
+    }
+
+
   /**
    * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
    * Tests if correct labels and buttons are showing when the user switches to the home view by clicking the "Home" button.
@@ -153,18 +200,6 @@ public class ProfilePageTest extends ApplicationTest {
     WaitForAsyncUtils.waitForFxEvents();
     verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
-
-    /**
-     * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-     * Tests when switch to home fails
-     */
-    //   @Test
-    //   public void switchToHomeTestFail() throws IOException{
-    //     clickOn("#homeButton");
-
-    //     WaitForAsyncUtils.waitForFxEvents();
-    //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    // }
   
   /**
    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
@@ -192,5 +227,17 @@ public class ProfilePageTest extends ApplicationTest {
     }
 
   }
+
+     // /**
+    //  * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
+    //  * Tests when switch to home fails
+    //  */
+    //   @Test
+    //   public void switchToHomeTestFail() throws IOException{
+    //     clickOn("#homeButton");
+
+    //     WaitForAsyncUtils.waitForFxEvents();
+    //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
+    // }
 
 }

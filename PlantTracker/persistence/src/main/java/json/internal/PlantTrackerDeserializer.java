@@ -58,7 +58,7 @@ public class PlantTrackerDeserializer extends JsonDeserializer<PlantTracker> {
                     }
                 }
             }
-            System.out.println(plantTracker);
+            //System.out.println(plantTracker);
             return plantTracker;
         }
         System.out.println("noe gikk galt");
