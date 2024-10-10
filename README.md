@@ -1,4 +1,4 @@
-# PlantTracker 
+# PlantTracker
 
 This project is an application that helps the user keep track of plants and watering times, developed in Java 17, using JavaFX for the user interface.
 
@@ -13,9 +13,11 @@ Testing has been conducted using JUnit for unit testing, and JaCoCo for code cov
 Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Google's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
 
 ## Open in eclipse che
+
 Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2440/gr2440/-/tree/master?ref_type=heads?new
 
 ## Run the project
+
 All projects can be tried out by cd-ing into the corresponding folder and using `mvn`:
 
 - compile with `mvn compile` (after `cd javafx-template` of course)
