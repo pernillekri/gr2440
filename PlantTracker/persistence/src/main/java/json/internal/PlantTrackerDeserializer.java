@@ -1,5 +1,7 @@
 package json.internal;
 
+import java.io.IOException;
+
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.TreeNode;
@@ -8,9 +10,9 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import core.PlantTracker;
 import core.Profile;
-import java.io.IOException;
 
 /**
  * Deserializer for {@see core.PlantTracker} objects from JSON, including their list
@@ -45,7 +47,7 @@ public class PlantTrackerDeserializer extends JsonDeserializer<PlantTracker> {
    */
     PlantTracker deserialize(JsonNode treeNode) {
         if (treeNode instanceof ObjectNode objectNode) {
-            System.out.println("treenode");
+            //System.out.println("treenode");
             PlantTracker plantTracker = new PlantTracker();
             JsonNode profilesNode = objectNode.get("profiles");
             if (profilesNode instanceof ArrayNode arrayNode) {

@@ -98,10 +98,14 @@ public class PlantTrackerPersistence {
 
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        System.out.println("ny");
+        System.out.println("loading new tracker:");
+        return new PlantTracker();
+      }
+      else if (Files.size(this.getSaveFilePath())==0) {
+        System.out.println("file found, but empty: loading new tracker");
         return new PlantTracker();
       } else {
-        System.out.println("funnet");
+        System.out.println("found existing tacker in " + filename);
         return mapper.readValue(reader, PlantTracker.class);
       }
     }
@@ -141,6 +145,8 @@ public class PlantTrackerPersistence {
     Files.deleteIfExists(this.getSaveFilePath());
   }
 
+  
+
   /**
    * Loads all profiles from the JSON file in a list.
    * 
@@ -149,13 +155,10 @@ public class PlantTrackerPersistence {
    */
   public ArrayList<Profile> loadAllProfiles() throws IOException {
     createFileIfNotExists();
-    System.out.println("ny");
 
     if (Files.size(saveFilePath) == 0) {
       return new ArrayList<>();
     }
-
-    System.out.println("File size: " + Files.size(saveFilePath));
 
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 

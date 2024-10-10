@@ -48,8 +48,8 @@ public class ProfilePageController extends SceneController {
         profilePicture.setClip(profilePictureCircle);
         activateButton();
 
-        storageWorker = new PlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        loadTracker();
+
         tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
         currentProfile = tracker.getCurrentProfile();
 
@@ -62,6 +62,11 @@ public class ProfilePageController extends SceneController {
 
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
+    }
+
+    public void loadTracker(){
+        storageWorker = new PlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
     }
 
     @FXML
@@ -127,8 +132,14 @@ public class ProfilePageController extends SceneController {
         }
     }
 
+    public PlantTracker getTracker(){
+        return tracker;
+    }
+
 
     // @FXML
     // private
+
 }
+    
 

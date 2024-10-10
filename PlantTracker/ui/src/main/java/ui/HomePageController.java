@@ -9,10 +9,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
+import json.PlantTrackerPersistence;
 
 public class HomePageController extends SceneController{
 
   private PlantTracker tracker;
+  private PlantTrackerPersistence storageWorker;
 
   @FXML
   private Button upcomingButton, todayButton, myPlantsButton, profileButton, homeButton;
@@ -25,8 +27,11 @@ public class HomePageController extends SceneController{
 
     @FXML
   public void initialize() {
+    storageWorker = new PlantTrackerPersistence();
+    tracker = storageWorker.loadTracker();
     String name = CurrentProfileInfo.getProfile().getFirstName();
     greetingLabel.setText("Hello " + name + ",");
+
 
     activateButton();
       
@@ -63,5 +68,10 @@ public class HomePageController extends SceneController{
     }
     
   }
+
+  public PlantTracker getTracker(){
+    return tracker;
+}
+
 
 }

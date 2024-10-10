@@ -46,7 +46,7 @@ public class PlantTracker {
             throw new IllegalArgumentException("feil med profileDeserializer");
         }
         this.profiles.add(profile);
-        System.out.println("profile saved locally");
+        System.out.println("PlantTracker.java: profile saved locally");
     }
 
 
@@ -57,7 +57,7 @@ public class PlantTracker {
     public void setCurrentProfile(Profile profile){
         Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
         if(cP==null){
-            System.out.println("failed to set current profile.");
+            System.out.println("PlantTracker.java: failed to set current profile.");
         }
         currentProfile=cP;
     }

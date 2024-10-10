@@ -21,7 +21,6 @@ public class SceneController {
 
             // stage.setScene(new Scene(FXMLLoader.load(ProjectApp.class.getResource(sceneName))));
             // stage.show();
-            
             FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
             Parent parent = fxmlLoader.load();
             stage.setScene(new Scene(parent));
