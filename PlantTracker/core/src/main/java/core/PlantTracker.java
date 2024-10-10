@@ -42,22 +42,22 @@ public class PlantTracker {
         if (profileExists(profile)) {
             throw new IllegalArgumentException("Username not available");
         }
-        if (profile == null) {
-            throw new IllegalArgumentException("feil med profileDeserializer");
-        }
         this.profiles.add(profile);
         System.out.println("PlantTracker.java: profile saved locally");
     }
 
-
-    public void changeUsername(String username){
-        
-    }
-
+    /**
+     * Sets the current profile {@see core.Profile} to
+     * the given profile if it exists in the tracker {@see core.PlantTracker}.
+     * 
+     * @param profile the profile to set as the current profile
+     * @throws IllegalArgumentException if the profile does not exist in the tracker
+     */
     public void setCurrentProfile(Profile profile){
         Profile cP = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
         if(cP==null){
-            System.out.println("PlantTracker.java: failed to set current profile.");
+            System.out.println("failed to set current profile.");
+            throw new IllegalArgumentException("failed to set current profile.");
         }
         currentProfile=cP;
     }
@@ -76,10 +76,11 @@ public class PlantTracker {
      * @return true if the profile exists and false otherwise
      */
     public boolean profileExists(Profile profile) {
+        if(profile == null){
+            throw new IllegalArgumentException("Profile can not be null.");
+        }
         return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
-
-
 
     // public boolean profileExists(String username){
     // return this.profiles.stream().anyMatch(s ->

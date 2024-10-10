@@ -94,8 +94,7 @@ public class PlantTrackerPersistence {
    * <li> @return a PlantTracker {@see core.PlantTracker}
    */
   public PlantTracker loadTracker() {
-    try(Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
-
+    try {
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
         System.out.println("loading new tracker:");
@@ -105,15 +104,15 @@ public class PlantTrackerPersistence {
         System.out.println("file found, but empty: loading new tracker");
         return new PlantTracker();
       } else {
-        System.out.println("found existing tacker in " + filename);
-        return mapper.readValue(reader, PlantTracker.class);
+          System.out.println("Fil funnet, leser PlantTracker fra fil");
+          try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
+              return mapper.readValue(reader, PlantTracker.class);
+          }
       }
-    }
-    catch(Exception e){
-      System.out.println(e.getCause());
-      e.getStackTrace();
+  } catch (Exception e) {
+      e.printStackTrace();
       return null;
-    }
+  }
 
   }
 
@@ -130,7 +129,6 @@ public class PlantTrackerPersistence {
     }
     createFileIfNotExists();
     List<Profile> allProfiles = loadAllProfiles();
-
     allProfiles.add(profile);
     saveAllProfiles(allProfiles);
   }
@@ -260,17 +258,10 @@ public class PlantTrackerPersistence {
     }
 
     for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
-      }
-    }
-    saveAllProfiles(allProfiles);
-
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
-      } else {
+      if (p.equalsProfile(profile) && p.hasPlant(plant)) {
         throw new IllegalArgumentException("Plant already contained to profile.");
+      } else {
+        p.addPlant(plant);
       }
     }
     saveAllProfiles(allProfiles);

@@ -29,7 +29,11 @@ import json.PlantTrackerPersistence;
 
 /**
  * Test class for the ProfilePageController {@see ui.ProfilePageController}.
- * This class uses the TestFX framework to simulate user interaction with GUI elements and JUnit 5 to run the tests.
+ * This class uses the TestFX framework to simulate user interaction with 
+ * GUI elements and JUnit 5 to run the tests.
+ * 
+ * <li> @author Siri Skjørestad
+ * <li> @author Jessica Liu
 */
 public class ProfilePageTest extends ApplicationTest {
   
@@ -125,17 +129,17 @@ public class ProfilePageTest extends ApplicationTest {
     System.out.println("success in loading profile page");
 }
 
-  /**
-   * {@link ProfilePageController#initialize()}
-   * Tests the initial view of the profile page when the app is launched.
-   * Verifies that profile button, my plants button and home button are visible.
-  */
-  @Test
-  public void testInitialize() {
-    verifyThat("#profilePicture", NodeMatchers.isVisible());
-    verifyThat("#myPlantsButton", NodeMatchers.isVisible());
-    verifyThat("#homeButton", NodeMatchers.isVisible());
-  }
+    /**
+     * {@link ProfilePageController#initialize()}
+     * Tests the initial view of the profile page when the app is launched.
+     * Verifies that profile button, my plants button and home button are visible.
+    */
+    @Test
+    public void testInitialize() {
+        verifyThat("#profilePicture", NodeMatchers.isVisible());
+        verifyThat("#myPlantsButton", NodeMatchers.isVisible());
+        verifyThat("#homeButton", NodeMatchers.isVisible());
+    }
 
   /**
    * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
@@ -153,18 +157,17 @@ public class ProfilePageTest extends ApplicationTest {
     verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
 
-  /**
-   * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-   * Tests when switch to home fails
-  */
-  // @Test
-  // public void switchToHomeTestFail() throws IOException{
-  //   clickOn("#homeButton");
+    /**
+     * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
+     * Tests when switch to home fails
+     */
+    //   @Test
+    //   public void switchToHomeTestFail() throws IOException{
+    //     clickOn("#homeButton");
 
-  //   WaitForAsyncUtils.waitForFxEvents();
-  
-  //   // verifyThat("#greetingLabel", NodeMatchers.isVisible());
-  // }
+    //     WaitForAsyncUtils.waitForFxEvents();
+    //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
+    // }
   
   /**
    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
