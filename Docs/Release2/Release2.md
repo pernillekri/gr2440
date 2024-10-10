@@ -23,7 +23,7 @@ The PlantTracker persistence classes are designed to handle the storage and retr
 
 ### File Storage
 
-All profiles created in the PlantTracker application are stored in a JSON file located in the user's home directory. The default filename is PlantTracker.json. The application creates the file if it does not exist and ensures that it is organized in a way that can be easily loaded and modified.
+We have chosen to use implicit storage in our app. All profiles created in the PlantTracker application are stored in a JSON file located in the user's home directory. The default filename is PlantTracker.json. The application creates the file if it does not exist and ensures that it is organized in a way that can be easily loaded and modified.
 
 ### Hierarchy
 
