@@ -105,7 +105,7 @@ As a user, I want to be able to modify a plant's attributes, such as its waterin
 
 ## UML diagrams
 **Class Diagrams**
-[Classdiagram for the core package](./ui/src/main/resources/images/umlClassDiagram.png)
+![Classdiagram for the core package](./ui/src/main/resources/images/umlClassDiagram.png)
 
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
