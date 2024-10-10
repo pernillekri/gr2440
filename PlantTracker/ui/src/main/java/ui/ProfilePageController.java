@@ -15,6 +15,15 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import json.PlantTrackerPersistence;
 
+/**
+ * Controller class for the profile page.
+ * 
+ * <p>This class manages the user's profile page, allowing the user 
+ * to view and edit their profile information.
+ * It also provides navigation options to switch between different scenes, 
+ * such as the home page and the plant page.</p>
+ * 
+ */
 public class ProfilePageController extends SceneController {
 
 
@@ -29,105 +38,121 @@ public class ProfilePageController extends SceneController {
     @FXML
     private TextField nameTextField, usernameField, passwordField;
 
-    @FXML
-    private Label nameLabel, errorLabel;
 
+    private PlantTrackerPersistence storageWorker;
+    private PlantTracker tracker;
+    private Profile currentProfile;
+
+
+    @FXML
+    private Button myPlantsButton;
+    @FXML
+    private Button profileButton;
+    @FXML
+    private Button homeButton;
+    @FXML
+    private Button saveButton;
+    @FXML
+    private TextField nameTextField;
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private TextField passwordField;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label errorLabel;
     @FXML
     private Circle profilePictureCircle;
 
     @FXML
     private ImageView profilePicture;
 
+    /**
+     * Default constructor for ProfilePageController.
+     */
     public ProfilePageController() {
         
     }
 
+    /**
+     * Initializes the profile page controller.
+     * 
+     * <p>This method sets up the profile picture, loads profile data from the {@link PlantTracker},
+     * and displays the user's current profile information. It also sets the "Profile" button to be 
+     * active in the navigation bar.</p>
+     */
     @FXML
     public void initialize() {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
 
-        storageWorker = new PlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
-        tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
-        currentProfile = tracker.getCurrentProfile();
+        loadTracker();
 
-        errorLabel.setVisible(false);
-        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
-        nameTextField.setText(currentProfile.getFullName());
-        usernameField.setText(currentProfile.getUsername());
-        passwordField.setText(currentProfile.getPassword());
+        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
+            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+            currentProfile = tracker.getCurrentProfile();
+
+            nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+            errorLabel.setVisible(false);
+            nameLabel.setVisible(true);
+            nameTextField.setText(currentProfile.getFullName());
+            usernameField.setText(currentProfile.getUsername());
+            passwordField.setText(currentProfile.getPassword());
+        }
+        else{
+            System.out.println("no current profile");
+        }
+        saveButton.setVisible(true);
     }
 
+    /**
+     * Activates the "Profile" button in the navigation pane to visually indicate that
+     * the user is on the profile page.
+     */
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
     }
 
     @FXML
-    public void handleSave(){
-        errorLabel.setVisible(false);
-        if(nameTextField.getText()!=currentProfile.getFullName()){
-            try{currentProfile.setFullName(nameTextField.getText());
-            }
-            catch (IllegalArgumentException e){
-                errorLabel.setText(e.getLocalizedMessage());
-                errorLabel.setVisible(true);
-            }
-            
-        }
-        if(usernameField.getText()!=currentProfile.getUsername()){
-            try{currentProfile.setUsername(usernameField.getText());
-            }
-            catch (IllegalArgumentException e){
-                errorLabel.setText(e.getLocalizedMessage());
-                errorLabel.setVisible(true);
-            }
-
-        }
-        if(passwordField.getText()!=currentProfile.getPassword()){
-            try{currentProfile.setPassword(passwordField.getText());
-            }
-            catch (IllegalArgumentException e){
-                errorLabel.setText(e.getLocalizedMessage());
-                errorLabel.setVisible(true);
-            }
-        }
-        try{
-            storageWorker.saveAllProfiles(tracker.getProfiles());
-        }
-        catch (Exception e){
-            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
-            errorLabel.setVisible(true);
-        }
-        updateNameLabel();
-    }
-
-    public void updateNameLabel(){
-        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
-    }
-
-    @FXML
     public void switchToHome(ActionEvent event){
         try {
-        switchToScene(event, "HomePage.fxml");
+            profileButton.setId(null);
+            switchToScene(event, "HomePage.fxml");
 
         } catch (IOException ioe) {
-        ioe.printStackTrace();
+            ioe.printStackTrace();
         }
     }
 
+    /**
+     * Switches the scene to the plant page.
+     * 
+     * <p>This method is triggered when the user clicks the "My Plants" button. It changes 
+     * the current scene to the plant page ("PlantPage.fxml").</p>
+     * 
+     * <li> @param event the action event triggered by clicking the "My Plants" button
+     */
     @FXML
-    public void switchToMyPlants(ActionEvent event){
+    public void switchToMyPlants(ActionEvent event) {
         try {
-        switchToScene(event, "PlantPage.fxml");
+            profileButton.setId(null);
+            switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {
-        ioe.printStackTrace();
+            ioe.printStackTrace();
         }
+    }
+
+    public PlantTracker getTracker(){
+        return tracker;
     }
 
 
     // @FXML
     // private
+
 }
+    
+

@@ -23,7 +23,7 @@
 
       <Label fx:id="nameLabel" layoutX="47.0" layoutY="180.0" text="Name" />
       <Label fx:id="ageLabel" layoutX="52.0" layoutY="226.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
-      <TextField fx:id="nameTextField" layoutX="89.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="Name Nameson" text="Default Name"/>
+      <TextField fx:id="nameTextField" layoutX="89.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="Name Nameson"/>
       <DatePicker fx:id="birthdayPicker" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="Choose date" />
       <Button fx:id="LogInButton1" layoutX="111.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleLoginOption" style="-fx-background-color: #ffffff;" text="Log in" textAlignment="CENTER" />
       <Button fx:id="RegisterButton1" layoutX="169.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleRegisterOption" style="-fx-background-color: #ffffff;" text="Register" textAlignment="CENTER" />

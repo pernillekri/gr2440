@@ -34,12 +34,12 @@
                         <TextField fx:id="usernameField" layoutX="87.0" layoutY="100.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
                         <Label layoutX="21.0" layoutY="137.0" prefHeight="17.0" prefWidth="61.0" text="Password" />
                         <TextField fx:id="passwordField" layoutX="88.0" layoutY="136.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
-                        <Button fx:id="ChangesButton" layoutX="81.0" layoutY="174.0" mnemonicParsing="false" onAction="#handleSave" prefHeight="29.0" prefWidth="108.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Save Changes" textAlignment="CENTER" textFill="WHITE">
+                        <Button fx:id="saveButton" layoutX="81.0" layoutY="174.0" mnemonicParsing="false" onAction="#handleSave" prefHeight="29.0" prefWidth="108.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Save Changes" textAlignment="CENTER" textFill="WHITE">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <Label fx:id="errorLabel" layoutX="74.0" layoutY="212.0" prefHeight="17.0" prefWidth="128.0" text="Error message" textFill="RED" />
+                        <Label fx:id="errorLabel" layoutX="29.0" layoutY="204.0" prefHeight="36.0" prefWidth="217.0" text="Error message" textFill="RED" wrapText="true" />
                      </children>
                   </Pane>
                   <Label fx:id="nameLabel" layoutX="114.0" layoutY="173.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
