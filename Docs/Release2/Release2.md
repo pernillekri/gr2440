@@ -15,7 +15,7 @@ For this release we have not changed the interface a very considerable amount. W
 
 ## Persistence
 
-For this release we have implemented persistence using json file storage. The persistence module contains a package called json which again contains the class file PlantTrackerPersistence. This file is responsible for managing the storage of input data and loading of said data, which it has methods to accomplish. The package also contains a subpackage with all serializers and deserializers that make it possible to convert the classobjects to json objects using a jackson objectmapper. These serializer classes are heavily inspired by those in the Todolist-example we were provided in the subject repositry.
+We have decided to use implicit persistence. For this release we have implemented persistence using json file storage. The persistence module contains a package called json which again contains the class file PlantTrackerPersistence. This file is responsible for managing the storage of input data and loading of said data, which it has methods to accomplish. The package also contains a subpackage with all serializers and deserializers that make it possible to convert the classobjects to json objects using a jackson objectmapper. These serializer classes are heavily inspired by those in the Todolist-example we were provided in the subject repositry.
 
 ### Overview
 
