@@ -123,7 +123,7 @@ public class HomePageController extends SceneController {
     @FXML
     public void switchToProfile(ActionEvent event) {
         try {
-            //deactivateButton();
+            deactivateButton();
             switchToScene(event, "ProfilePage.fxml");
 
         } catch (IOException ioe) {

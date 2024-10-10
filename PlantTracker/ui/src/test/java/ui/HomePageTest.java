@@ -1,18 +1,20 @@
 package ui;
 
+import java.io.IOException;
+
+import org.junit.jupiter.api.Test;
 import static org.testfx.api.FxAssert.verifyThat;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.matcher.base.NodeMatchers;
+import org.testfx.util.WaitForAsyncUtils;
 
 import core.CurrentProfileInfo;
 import core.Profile;
-import java.io.IOException;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.Test;
-import org.testfx.framework.junit5.ApplicationTest;
-import org.testfx.matcher.base.NodeMatchers;
-import org.testfx.util.WaitForAsyncUtils;
 
 
 /**
@@ -67,10 +69,14 @@ public class HomePageTest extends ApplicationTest {
     */
     @Test
     public void switchToProfile() throws IOException {
+      Platform.runLater(() -> {
         clickOn("#profileButton");
-      
-        //Change the button to a more specific one when possible
-        verifyThat("#homeButton", NodeMatchers.isVisible()); 
+      });
+  
+          WaitForAsyncUtils.waitForFxEvents();
+        
+          //Change the button to a more specific one when possible
+          verifyThat("#ChangesButton", NodeMatchers.isVisible());
     }
     
     /**
@@ -82,12 +88,14 @@ public class HomePageTest extends ApplicationTest {
     */
     @Test
     public void switchToMyPlantsTest() throws IOException {
-        clickOn("#myPlantsButton");
+        Platform.runLater(() -> {
+      clickOn("#myPlantsButton");
+    });
 
         WaitForAsyncUtils.waitForFxEvents();
       
         //Change the button to a more specific one when possible
-        verifyThat("#homeButton", NodeMatchers.isVisible()); 
+        verifyThat("#plantNameLabel", NodeMatchers.isVisible());
     }
 
 }

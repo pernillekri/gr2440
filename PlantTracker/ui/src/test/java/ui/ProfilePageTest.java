@@ -112,7 +112,6 @@ public class ProfilePageTest extends ApplicationTest {
       storageWorkerField.set(mockController, mockStorageWorker);
         
       PlantTracker loadedTracker = mockStorageWorker.loadTracker();
-      System.out.println("loaded tracker: " + loadedTracker);
       Field mockTrackerField = ProfilePageController.class.getDeclaredField("tracker");
       mockTrackerField.setAccessible(true); 
       mockTrackerField.set(mockController, loadedTracker);
@@ -126,7 +125,6 @@ public class ProfilePageTest extends ApplicationTest {
     stage.setScene(new Scene(root));
 
     stage.show();
-    System.out.println("success in loading profile page");
 }
 
     /**
@@ -149,7 +147,6 @@ public class ProfilePageTest extends ApplicationTest {
   */
   @Test
   public void switchToHomeTest() throws IOException {
-    System.out.println("ProfilePageTest: switching sene to HomePage");
     Platform.runLater(() -> {
       clickOn("#homeButton");
     });
@@ -177,7 +174,6 @@ public class ProfilePageTest extends ApplicationTest {
   */
   @Test
   public void switchToMyPlantsTest() throws IOException{
-    System.out.println("ProfilePageTest: switching sene to PlantsPage");
     Platform.runLater(() -> {
       clickOn("#myPlantsButton");
     });
@@ -188,7 +184,6 @@ public class ProfilePageTest extends ApplicationTest {
 
   @AfterEach
   public void clearFile(){
-    System.out.println("clearing test file.");
     try {
       Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
       Files.deleteIfExists(testFilePath);

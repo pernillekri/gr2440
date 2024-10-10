@@ -72,20 +72,28 @@ public class ProfilePageController extends SceneController {
      */
     @FXML
     public void initialize() {
+        System.out.println("loading profile page.");
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
 
         loadTracker();
 
-        tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
-        currentProfile = tracker.getCurrentProfile();
+        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
+            System.out.println("going in");
+            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+            currentProfile = tracker.getCurrentProfile();
 
-        errorLabel.setVisible(false);
-        nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
-        nameTextField.setText(currentProfile.getFullName());
-        usernameField.setText(currentProfile.getUsername());
-        passwordField.setText(currentProfile.getPassword());
+            nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
+            errorLabel.setVisible(false);
+            nameLabel.setVisible(true);
+            nameTextField.setText(currentProfile.getFullName());
+            usernameField.setText(currentProfile.getUsername());
+            passwordField.setText(currentProfile.getPassword());
+        }
+        else{
+            System.out.println("no current profile");
+        }
     }
 
     /**
@@ -100,7 +108,7 @@ public class ProfilePageController extends SceneController {
         storageWorker = new PlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
-    
+
     /**
      * Handles the save operation for profile updates.
      * 
@@ -167,6 +175,7 @@ public class ProfilePageController extends SceneController {
     @FXML
     public void switchToHome(ActionEvent event) {
         try {
+            profileButton.setId(null);
             switchToScene(event, "HomePage.fxml");
 
         } catch (IOException ioe) {
@@ -185,6 +194,7 @@ public class ProfilePageController extends SceneController {
     @FXML
     public void switchToMyPlants(ActionEvent event) {
         try {
+            profileButton.setId(null);
             switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {

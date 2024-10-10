@@ -43,7 +43,7 @@ public class PlantTracker {
             throw new IllegalArgumentException("Username not available");
         }
         this.profiles.add(profile);
-        System.out.println("PlantTracker.java: profile saved locally");
+        //System.out.println("PlantTracker.java: profile saved locally");
     }
 
     /**
