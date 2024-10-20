@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * The {@see Profile} class represents a user profile within the PlantTracker
@@ -26,6 +27,7 @@ public class Profile implements Comparable<Profile> {
     private String lastName;
     private int age;
     private List<Plant> plants;
+    private String token;
 
     /**
      * Creates a new Profile {@see Profile} with the
@@ -45,6 +47,7 @@ public class Profile implements Comparable<Profile> {
         setFullName(name);
         setUsername(username);
         setPassword(password);
+        setNewToken();
     }
 
     /**
@@ -64,6 +67,22 @@ public class Profile implements Comparable<Profile> {
         this.plants = new ArrayList<>();
         setAge(dateOfBirth);
         setFullName(fullName);
+        setNewToken();
+    }
+
+    public void setNewToken(){
+        this.token = UUID.randomUUID().toString();
+    }
+
+    public String getToken(){
+        return this.token;
+    }
+
+    public void setToken(String token){
+        if(token == null){
+            throw new IllegalArgumentException("token can not be null");
+        }
+        this.token = token;
     }
 
     /**

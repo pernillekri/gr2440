@@ -159,8 +159,7 @@ public class PlantTrackerPersistence {
     }
 
     try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
-
-
+      
       PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
       return plantTracker.getProfiles();
       
@@ -490,11 +489,11 @@ public class PlantTrackerPersistence {
 
   try {
   storage.saveAllProfiles(oss);
-  // System.out.println(storage.loadAllProfiles());
+  System.out.println(storage.loadAllProfiles());
 
-  storage.savePlantToProfile(p1, emma);
-  storage.addDayToPlant(emma, p1, "Monday");
-  storage.addDayToPlant(emma, p1, "Tuesday");
+  // storage.savePlantToProfile(p1, emma);
+  // storage.addDayToPlant(emma, p1, "Monday");
+  // storage.addDayToPlant(emma, p1, "Tuesday");
 
   } catch (IOException ioe) {
   System.out.println("feil");
