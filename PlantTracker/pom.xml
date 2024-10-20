@@ -139,5 +139,7 @@
         <module>core</module>
         <module>ui</module>
         <module>persistence</module>
+        <module>restapi</module>
+        <module>restserver</module>
     </modules>
 </project>
