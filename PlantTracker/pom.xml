@@ -113,6 +113,14 @@
                     </dependencies>
                 </plugin>
 
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>3.3.4</version>
+                    <configuration>
+                        <mainClass>restserver.PlantTrackerApp</mainClass>
+                    </configuration>
+                </plugin>
 
             </plugins>
         </pluginManagement>
