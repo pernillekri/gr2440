@@ -11,7 +11,6 @@ import java.util.List;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import java.util.Optional;
 
 /**
  * REST controller.
@@ -49,6 +48,14 @@ public class RestApiController {
         }
     }
 
+    /**
+     * Endpoint to retrieve all profiles.
+     * 
+     * <p>This method fetches all user profiles from the JSON file.
+     * If no profiles are found, it returns a 404 (Not Found) response.
+     * 
+     * @return A ResponseEntity containing the list of profiles or an appropriate HTTP status.
+     */
     @GetMapping("/profile/loadAll")
     public ResponseEntity<ArrayList<Profile>> getAllProfiles() {
       try {
@@ -56,7 +63,7 @@ public class RestApiController {
             if (profiles.isEmpty()) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             } else {
-                return new ResponseEntity<>(profiles, HttpStatus.OK);
+                return new ResponseEntity<>(new ArrayList<>(profiles), HttpStatus.OK);
             }
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -99,36 +106,62 @@ public class RestApiController {
      */
     @GetMapping("/profile/{token}")
     public ResponseEntity<Profile> getProfileByToken(@PathVariable String token) {
-        Optional<Profile> profile = plantTrackerPersistence.loadProfile(token);
-        return profile.map(p -> new ResponseEntity<>(p, HttpStatus.OK))
-                      .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
+        try {
+            Profile profile = plantTrackerPersistence.loadProfile(token);
+            if (profile != null) {
+                return new ResponseEntity<>(profile, HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
+    /**
+     * Endpoint to change the name of an existing user profile.
+     * 
+     * <p>This method allows the client to update the name of a profile.
+     * 
+     * @param profile The profile to update.
+     * @param newName The new name for the profile.
+     * @return A ResponseEntity indicating the result of the update operation.
+     */
     @PostMapping("/profile/change/name")
     public ResponseEntity<Profile> changeProfileName(Profile profile, String newName) {
       try {
             boolean success = plantTrackerPersistence.changeProfile(profile, newName);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not change profile name", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error changing profile name", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
+    /**
+     * Endpoint to change the age of an existing user profile.
+     * 
+     * <p>This method allows the client to update the age of a profile.
+     * 
+     * @param profile The profile to update.
+     * @param newAge The new age for the profile.
+     * @return A ResponseEntity indicating the result of the update operation.
+     */
     @PostMapping("/profile/change/age")
     public ResponseEntity<Profile> changeProfileAge(Profile profile, String newAge) {
       try {
             boolean success = plantTrackerPersistence.changeProfile(profile, newAge);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not change profile age", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error changing profile age", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     
@@ -145,82 +178,136 @@ public class RestApiController {
      */
     @PostMapping("/plant/add")
     public ResponseEntity<String> addPlant(@RequestBody Plant plant, @RequestParam String token) {
-      boolean success = plantTrackerPersistence.savePlantToProfile(plant, plantTrackerPersistence.loadProfile(token));
-
-      if (success) {
-        return new ResponseEntity<>("Plant added successfully", HttpStatus.OK); //add plant ID
-      } else {
-        return new ResponseEntity<>("Unable to add plant", HttpStatus.INTERNAL_SERVER_ERROR);
-      }
+        try {
+            boolean success = plantTrackerPersistence.savePlantToProfile(plant, plantTrackerPersistence.loadProfile(token));
+    
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
+    /**
+     * Endpoint to change the name of a plant in a user's profile.
+     * 
+     * <p>This method allows the client to update the name of a plant associated with a user's profile.
+     * 
+     * @param profile The profile containing the plant.
+     * @param plant The plant to update.
+     * @param newName The new name for the plant.
+     * @return A ResponseEntity indicating the result of the update operation.
+     */
     @PostMapping("/plant/change/name")
     public ResponseEntity<Plant> changePlantName(Profile profile, Plant plant, String newName) {
       try {
             boolean success = plantTrackerPersistence.changePlantName(profile ,plant, newName);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not change plant name", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error changing plant name", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     
+    /**
+     * Endpoint to change the age of a plant in a user's profile.
+     * 
+     * <p>This method allows the client to update the age of a plant associated with a user's profile.
+     * 
+     * @param profile The profile containing the plant.
+     * @param plant The plant to update.
+     * @param newAge The new age for the plant.
+     * @return A ResponseEntity indicating the result of the update operation.
+     */
     @PostMapping("/plant/change/age")
     public ResponseEntity<Plant> changePlantAge(Profile profile, Plant plant, int newAge) {
       try {
             boolean success = plantTrackerPersistence.changePlantAge(profile, plant, newAge);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not change plant age", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error changing plant age", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     
+    /**
+     * Endpoint to delete a plant from a user's profile.
+     * 
+     * <p>This method allows the client to remove a plant from the user's profile.
+     * 
+     * @param profile The profile containing the plant.
+     * @param plant The plant to be deleted.
+     * @return A ResponseEntity indicating the result of the delete operation.
+     */
     @PostMapping("/plant/delete")
     public ResponseEntity<Plant> deletePlantFromProfile(Profile profile, Plant plant) {
       try {
             boolean success = plantTrackerPersistence.deletePlantFromProfile(profile, plant);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not delete plant from profile", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error" + HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
+    /**
+     * Endpoint to remove a watering day from a plant in a user's profile.
+     * 
+     * <p>This method allows the client to remove a specific watering day from a plant associated with a user's profile.
+     * 
+     * @param profile The profile containing the plant.
+     * @param plant The plant to update.
+     * @param day The day to remove.
+     * @return A ResponseEntity indicating the result of the operation.
+     */
     @PostMapping("/plant/remove/day")
     public ResponseEntity<Plant> removeDayFromPlant(Profile profile, Plant plant, String day) {
       try {
             boolean success = plantTrackerPersistence.removeDayFromPlant(profile, plant, day);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not remove day from plant", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error removing day from plant", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     
+    /**
+     * Endpoint to add a watering day to a plant in a user's profile.
+     * 
+     * <p>This method allows the client to add a specific watering day to a plant associated with a user's profile.
+     * 
+     * @param profile The profile containing the plant.
+     * @param plant The plant to update.
+     * @param day The day to add.
+     * @return A ResponseEntity indicating the result of the operation.
+     */
     @PostMapping("/plant/add/day")
     public ResponseEntity<Plant> addDayToPlant(Profile profile, Plant plant, String day) {
       try {
             boolean success = plantTrackerPersistence.addDayToPlant(profile, plant, day);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
+                return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>("Could not add day to plant", HttpStatus.CONFLICT);
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
         } catch (IOException e) {
-            return new ResponseEntity<>("Error adding day to plant", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
