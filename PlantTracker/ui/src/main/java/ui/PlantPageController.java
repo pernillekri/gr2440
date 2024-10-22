@@ -198,7 +198,7 @@ public class PlantPageController extends SceneController {
 
         addPlantGraphics(plant);
         
-        // TODO: Save plant to file 
+        // TODO: Save plant to file
         
         newPlantAnchor.setVisible(false);
 
