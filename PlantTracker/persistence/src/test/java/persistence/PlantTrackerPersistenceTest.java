@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 
 import core.Plant;
 import core.Profile;
-import json.PlantTrackerPersistence;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Test class for the {@see PlantTrackerPersistence} class.
@@ -31,7 +31,7 @@ import json.PlantTrackerPersistence;
  */
 public class PlantTrackerPersistenceTest {
 
-  private PlantTrackerPersistence storage;
+  private JsonPlantTrackerPersistence storage;
   private Profile testP1;
   private Profile testP2;
   private Profile testP3;
@@ -47,7 +47,7 @@ public class PlantTrackerPersistenceTest {
 
   @BeforeEach
   public void setUp() throws IOException {
-    storage = new PlantTrackerPersistence("testFile.json");
+    storage = new JsonPlantTrackerPersistence("testFile.json");
 
     this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
     this.testP2 = new Profile("Emma Ruhcheva", 21, "emm", "e");
@@ -76,7 +76,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#saveProfile()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#saveProfile()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -96,7 +96,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#deleteTestFile()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#deleteTestFile()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -112,7 +112,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#loadAllProfiles()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#loadAllProfiles()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -135,7 +135,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * One of the tests for the {@link PlantTrackerPersistence#changeProfile()}
+   * One of the tests for the {@link JsonPlantTrackerPersistence#changeProfile()}
    * method for the {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -161,7 +161,7 @@ public class PlantTrackerPersistenceTest {
 
   /**
    * The second of the tests for the
-   * {@link PlantTrackerPersistence#changeProfile()}
+   * {@link JsonPlantTrackerPersistence#changeProfile()}
    * method for the {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -186,7 +186,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#savePlantToProfile()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#savePlantToProfile()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -225,7 +225,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Another test for the {@link PlantTrackerPersistence#savePlantToProfile()}
+   * Another test for the {@link JsonPlantTrackerPersistence#savePlantToProfile()}
    * method for the
    * {@see PlantTrackerPersistence}class.
    * 
@@ -243,7 +243,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#changePlantName()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#changePlantName()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -306,7 +306,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#changePlantAge()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#changePlantAge()} method for the
    * {@see PlantTrackerPersistence}class.
    * 
    * {@see PlantTrackerPersistence}
@@ -371,7 +371,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#deletePlantFromProfile()} method for
+   * Tests the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()} method for
    * the
    * {@see PlantTrackerPersistence}class.
    * 
@@ -412,7 +412,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Another test the {@link PlantTrackerPersistence#deletePlantFromProfile()} method in
+   * Another test the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()} method in
    * the
    * {@see PlantTrackerPersistence}class.
    * 
@@ -461,7 +461,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link PlantTrackerPersistence#addDayToPlant()} method for
+   * Tests the {@link JsonPlantTrackerPersistence#addDayToPlant()} method for
    * the
    * {@see PlantTrackerPersistence}class.
    * 
@@ -525,7 +525,7 @@ public class PlantTrackerPersistenceTest {
   }
 
   /**
-   * Another test for the {@link PlantTrackerPersistence#addDayToPlant()} method in
+   * Another test for the {@link JsonPlantTrackerPersistence#addDayToPlant()} method in
    * the
    * {@see PlantTrackerPersistence}class.
    * 
@@ -548,7 +548,7 @@ public class PlantTrackerPersistenceTest {
   }
 
    /**
-   * Tests the {@link PlantTrackerPersistence#removeDayFromPlant()} method for
+   * Tests the {@link JsonPlantTrackerPersistence#removeDayFromPlant()} method for
    * the
    * {@see PlantTrackerPersistence}class.
    * 
