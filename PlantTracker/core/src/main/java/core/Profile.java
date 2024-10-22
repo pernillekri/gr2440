@@ -181,7 +181,7 @@ public class Profile implements Comparable<Profile> {
      * if the {@see LocalDate} object is null, or if
      *                  the calculated age is unvalid.
      */
-    public int calculateAge(LocalDate dateOfBirth) {
+    public static int calculateAge(LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("The date of birth"
                     + " can not be null.");

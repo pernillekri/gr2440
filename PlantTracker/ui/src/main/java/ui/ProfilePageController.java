@@ -8,6 +8,7 @@ import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -52,6 +53,9 @@ public class ProfilePageController extends SceneController {
     private Label errorLabel;
     @FXML
     private Circle profilePictureCircle;
+    @FXML
+    private DatePicker birthdayPicker;
+
 
     @FXML
     private ImageView profilePicture;
@@ -127,6 +131,13 @@ public class ProfilePageController extends SceneController {
             }
             
         }
+
+        if(birthdayPicker.getValue()!=null){
+            Integer age = Profile.calculateAge(birthdayPicker.getValue());
+            currentProfile.setAge(age);
+        }
+
+
         if (usernameField.getText() != currentProfile.getUsername()) {
             try {
                 currentProfile.setUsername(usernameField.getText());
