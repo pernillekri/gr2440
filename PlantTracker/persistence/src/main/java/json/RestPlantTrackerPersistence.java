@@ -3,7 +3,7 @@ package json;
 import core.Plant;
 import core.Profile;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
+// import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
