@@ -1,80 +1,96 @@
 package json;
 
+import core.Plant;
+import core.Profile;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.Plant;
-import core.Profile;
-
 public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
-
-  private final RestTemplate restTemplate;
   
+  private final String BASE_URL = "http://localhost:8080/planttracker/api";
+  private final RestTemplate restTemplate;
+
+  public RestPlantTrackerPersistence() {
+      this.restTemplate = new RestTemplate();
+  }
+
   @Override
-  public void saveProfile(Profile profile) throws IOException {
-    
+  public boolean saveProfile(Profile profile) throws IOException {
+    ResponseEntity<String> response = restTemplate.postForEntity(BASE_URL + "/profile/create",profile, String.class);
+    return response.getBody();
   }
 
   @Override
   public ArrayList<Profile> loadAllProfiles() throws IOException {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'loadAllProfiles'");
+    ResponseEntity<Profile[]> response = restTemplate.getForEntity(BASE_URL + "/profiles", Profile[].class);
+    return List.of(response.getBody());
   }
 
   @Override
-  public void saveAllProfiles(List<Profile> profiles) throws IOException {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'saveAllProfiles'");
+  public Profile loadProfile(String username, String password) throws IOException {
+    ResponceEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/login?username=" + username
+            + "&password=" + password, Profile.class);
+    return response.getBody();
   }
 
   @Override
-  public void changeProfile(Profile profile, String newName) throws IOException {
+  public Profile loadProfile(String token) throws IOException {
+    ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/{token}", Profile.class);
+    return response.getBody();
+  }
+
+  @Override
+  public boolean changeProfile(Profile profile, String newName) throws IOException {
+    ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/change/name?profile=" + profile
+        + "newName=" + newName, Profile.class);
+    return response.getBody();
+  }
+
+  @Override
+  public boolean changeProfile(Profile profile, int newAge) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'changeProfile'");
   }
 
   @Override
-  public void changeProfile(Profile profile, int newAge) throws IOException {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'changeProfile'");
-  }
-
-  @Override
-  public void savePlantToProfile(Plant plant, Profile profile) throws IOException {
+  public boolean savePlantToProfile(Plant plant, Profile profile) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'savePlantToProfile'");
   }
 
   @Override
-  public void changePlantName(Profile profile, Plant plant, String newName) throws IOException {
+  public boolean changePlantName(Profile profile, Plant plant, String newName) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'changePlantName'");
   }
 
   @Override
-  public void changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
+  public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'changePlantAge'");
   }
 
   @Override
-  public void deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
+  public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'deletePlantFromProfile'");
   }
 
   @Override
-  public void removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
+  public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'removeDayFromPlant'");
   }
 
   @Override
-  public void addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
+  public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'addDayToPlant'");
   }
-  
+
 }
