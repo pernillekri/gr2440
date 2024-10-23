@@ -62,9 +62,6 @@ public class PlantPageController extends SceneController {
     public void initialize() {
         activateButton();
 
-        storageWorker = new PlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
-
         CurrentProfileInfo.getProfile().getPlants().stream().forEach(plant -> addPlantGraphics(plant));
 
         // plantNameLabel.setVisible(true);
