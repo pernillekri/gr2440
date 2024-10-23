@@ -44,29 +44,6 @@ public class ProfilePageTest extends ApplicationTest {
   private PlantTracker ctracker;
   JsonPlantTrackerPersistence setUpWorker;
 
-
-  // @BeforeEach
-  //   public void setup() {
-  //     Profile setUpP = new Profile("Test Name", 0, "testUsername", "1");
-
-  //     PlantTrackerPersistence setUpWorker = new PlantTrackerPersistence("testFile.json");
-  //     PlantTrackerPersistence setUpWorker2 = new PlantTrackerPersistence();
-      
-  //     try {
-  //       setUpWorker2.saveProfile(setUpP);
-  //     } catch (Exception e) {
-  //       System.out.println("failed to save to normal file????????????");
-  //     }
-
-  //     System.out.println("SUCCESSFULLY save to normal file????????????");
-  //     try {
-  //       setUpWorker.saveProfile(setUpP);
-  //     } catch (Exception e) {
-  //       System.out.println("setup failed lol.");
-  //     }
-  //     System.out.println("SUCCESSFULLY SETUP????????????");
-  //   }
-
   /**
    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
    * This method is executed before each test.

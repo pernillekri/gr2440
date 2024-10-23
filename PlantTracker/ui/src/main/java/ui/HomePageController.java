@@ -1,14 +1,23 @@
 package ui;
 
 import java.io.IOException;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import core.CurrentProfileInfo;
+import core.Plant;
 import core.PlantTracker;
+import core.Profile;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the HomePage view.
@@ -22,6 +31,9 @@ import javafx.scene.layout.Pane;
 public class HomePageController extends SceneController {
 
     private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
+    private Profile currentProfile;
+
 
     @FXML
     private Button upcomingButton;
@@ -51,6 +63,9 @@ public class HomePageController extends SceneController {
     private Pane taskPane;
 
     @FXML
+    private VBox taskBox;
+
+    @FXML
     private Pane navigationPane;
 
     /**
@@ -66,11 +81,65 @@ public class HomePageController extends SceneController {
      */
     @FXML
     public void initialize() {
-        String name = CurrentProfileInfo.getProfile().getFirstName();
-        greetingLabel.setText("Hello " + name + ",");
-
         activateButton();
-        
+        loadTracker();
+
+        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
+            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+            currentProfile = tracker.getCurrentProfile();
+            String name = CurrentProfileInfo.getProfile().getFirstName();
+            greetingLabel.setText("Hello " + name + ",");
+            setUpTasks();
+        }
+        else{
+            System.out.println("no current profile");
+            greetingLabel.setText("Hello,");
+        }
+    }
+
+    public void loadTracker(){
+        storageWorker = new PlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
+    }
+
+    public void setUpTasks(){
+
+        LocalDate currentDate = LocalDate.now();
+        DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
+        String today = dayOfWeek.toString().substring(0,1) + dayOfWeek.toString().substring(1).toLowerCase();
+
+        List<Plant> plants = currentProfile.getPlants();
+        List<String> needWatering = new ArrayList<>();
+
+        int tasknr = 1;
+
+        for(Plant plant : plants){
+            if(plant.getWateringDays().contains(today)){
+                CheckBox checkBox = new CheckBox("Task" + tasknr);
+                taskBox.getChildren().add(checkBox);
+                checkBox.setText("Water " + plant.getName());
+                checkBox.setVisible(true);
+                tasknr+=1;
+
+                checkBox.setOnAction(event -> taskInteract(event));
+            }
+        }
+
+        if (tasknr == 1) {
+            Label noTasksLabel = new Label("No plants need watering today.");
+            taskPane.getChildren().add(noTasksLabel);
+        }
+    }
+
+    public void taskInteract(ActionEvent event){
+        CheckBox source = (CheckBox) event.getSource();
+        if (source.isSelected()) {
+            String name = source.getText().split(" ")[1];
+            source.setText(name + " has been watered!");
+        } else {
+            String name = source.getText().split(" ")[0];
+            source.setText("Water " + name);
+        }
     }
 
     /**
@@ -109,7 +178,6 @@ public class HomePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-      
     }
 
     /**

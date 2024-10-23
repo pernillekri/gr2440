@@ -1,9 +1,10 @@
 package ui;
 
+import java.io.IOException;
+
 import core.CurrentProfileInfo;
 import core.PlantTracker;
 import core.Profile;
-import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -143,8 +144,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the option for the user to log in.
-     * 
-     * <p>This method updates the UI to display login fields 
+     *
+     * <p>This method updates the UI to display login fields
      * where users can input their username and password.</p>
      */
     public void handleLoginOption() {
@@ -285,8 +286,8 @@ public class RegisterController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-
     }
+
 
     /**
      * Handles the back button action to reset the scene to its initial state.
@@ -294,6 +295,7 @@ public class RegisterController extends SceneController {
     public void handleBack() {
         initialize();
     }
+
 
     /**
      * Handles the back button action when navigating between profile creation steps.
