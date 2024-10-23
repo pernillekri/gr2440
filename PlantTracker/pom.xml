@@ -13,6 +13,13 @@
         <skipTests>false</skipTests>
     </properties>
 
+        <!-- Inherit defaults from Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+    </parent>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -42,8 +49,13 @@
                 <groupId>org.ow2.asm</groupId>
                 <artifactId>asm</artifactId>
                 <version>9.3</version>
-            </dependency>       
-            
+            </dependency>  
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-web</artifactId>
+                <version>3.3.4</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -113,6 +125,14 @@
                     </dependencies>
                 </plugin>
 
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>3.3.4</version>
+                    <configuration>
+                        <mainClass>restapi.PlantTrackerApp</mainClass>
+                    </configuration>
+                </plugin>
 
             </plugins>
         </pluginManagement>
@@ -139,5 +159,6 @@
         <module>core</module>
         <module>ui</module>
         <module>persistence</module>
+        <module>restapi</module>
     </modules>
 </project>

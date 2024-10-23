@@ -27,13 +27,11 @@ public class PlantTrackerSerializer extends JsonSerializer<PlantTracker> {
     public void serialize(PlantTracker tracker, JsonGenerator gen, SerializerProvider serializers) 
                         throws IOException {
         gen.writeStartObject();
-
-        gen.writeArrayFieldStart("profiles");
+        gen.writeObjectFieldStart("profiles");
         for (Profile p : tracker.getProfiles()) {
-            gen.writeObject(p);
+            gen.writeObjectField(p.getToken(),p);
         }
-        gen.writeEndArray();
-
+        gen.writeEndObject();
         gen.writeEndObject();
     }
 }
