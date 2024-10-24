@@ -16,7 +16,7 @@ import java.util.Objects;
  * is valid.
  * The class also includes managment of a user profiles inventory of plants, and
  * according methods for handling those plants.
- * 
+ *
  */
 public class Profile implements Comparable<Profile> {
 
@@ -30,13 +30,12 @@ public class Profile implements Comparable<Profile> {
     /**
      * Creates a new Profile {@see Profile} with the
      * a specified name, age, username, and password.
-     * 
-     * <li> @param name the full name of the user
-     * <li> @param age      the age of the user
-     * <li> @param username the username for the profile
-     * <li> @param password the password for the profile
-     * <li> @throws IllegalArgumentException
-     * if any of the arguments are invalid
+     *
+     * @param name the full name of the user
+     * @param age      the age of the user
+     * @param username the username for the profile
+     * @param password the password for the profile
+     * @throws IllegalArgumentException if any of the arguments are invalid
      */
     public Profile(String name, int age,
             String username, String password) {
@@ -52,10 +51,9 @@ public class Profile implements Comparable<Profile> {
      * The age is automatically calculated from the date of birth, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
      *
-     * <li> @param fullName    the full name of the user
-     * <li> @param dateOfBirth the date of birth of
-     * the user which is a {@see LocalDate} object
-     * <li> @throws IllegalArgumentException if the date of birth is invalid
+     * @param fullName    the full name of the user
+     * @param dateOfBirth the date of birth of the user which is a {@see LocalDate} object
+     * @throws IllegalArgumentException if the date of birth is invalid
      */
     public Profile(String fullName, LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
@@ -69,8 +67,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the first name of the user based on the provided full name.
      *
-     * <li> @param fullName the full name of the user
-     * <li> @throws IllegalArgumentException if the name is invalid
+     * @param fullName **the full name of the user**
+     * @throws IllegalArgumentException if the name is invalid
      */
     public void setFirstName(String fullName)
         throws IllegalArgumentException {
@@ -84,8 +82,8 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the last name of the user based on the provided full name.
      *
-     * <li> @param fullName the full name of the user
-     * <li> @throws IllegalArgumentException if the name is invalid
+     * @param fullName the full name of the user
+     * @throws IllegalArgumentException if the name is invalid
      */
     public void setLastName(String fullName) {
         if (!validateName(fullName)) {
@@ -99,11 +97,10 @@ public class Profile implements Comparable<Profile> {
      * Sets the full name (first and last name
      * separated with a space) of the user.
      *
-     * <li> @param fullName the full name of the user
-     * <li> @throws IllegalArgumentException
-     * if the name is not in the correct format
+     * @param fullName the full name of the user
+     * @throws IllegalArgumentException if the name is not in the correct format
      */
-    public void setFullName(String fullName) {
+    public final void setFullName(String fullName) {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -120,8 +117,8 @@ public class Profile implements Comparable<Profile> {
      * and is in the format "firstname lastname"
      * (a space separating the first and last name).
      *
-     * <li> @param name the name to validate
-     * <li> @return true if the name is valid, false otherwise
+     * @param name the name to validate
+     * @return true if the name is valid, false otherwise
      */
     public boolean validateName(String name) {
         List<String> nameArray = Arrays.asList(name.trim().split(" "));
@@ -139,10 +136,10 @@ public class Profile implements Comparable<Profile> {
     /**
      * Sets the age of the user.
      *
-     * <li> @param age an int representing the age of the user
-     * <li> @throws IllegalArgumentException if the age is below zero.
+     * @param age an int representing the age of the user
+     * @throws IllegalArgumentException if the age is below zero.
      */
-    public void setAge(int age) {
+    public final void setAge(int age) {
         if (age < 0) {
             throw new IllegalArgumentException("The profile's age"
                     + " can not be below zero.");
@@ -154,13 +151,13 @@ public class Profile implements Comparable<Profile> {
      * Sets the age of the user based on their birthdate, using the
      * {@link core.Profile#calculateAge(LocalDate)} method.
      *
-     * <li> @param age an {@see LocalDate}
-     *          object representing the date of birth of a user
-     * <li> @throws IllegalArgumentException
+     * @param dateOfBirth an {@see LocalDate}
+     *     object representing the date of birth of a user
+     * @throws IllegalArgumentException
      *                  if the {@see LocalDate} object is null, or if
      *                  the calculated age is unvalid.
      */
-    public void setAge(LocalDate dateOfBirth)
+    public final void setAge(LocalDate dateOfBirth)
         throws IllegalArgumentException {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("please choose a date");
@@ -173,12 +170,10 @@ public class Profile implements Comparable<Profile> {
     /**
      * Calculates the user's age based on their date of birth.
      *
-     * <li> @param dateOfBirth the date of
-     * birth of the user as a {@see LocalDate} object
-     * <li> @return the calculated age
+     * @param dateOfBirth the date of birth of the user as a {@see LocalDate} object
+     * @return the calculated age
      *
-     * <li> @throws IllegalArgumentException
-     * if the {@see LocalDate} object is null, or if
+     * @throws IllegalArgumentException if the {@see LocalDate} object is null, or if
      *                  the calculated age is unvalid.
      */
     public static int calculateAge(LocalDate dateOfBirth) {
@@ -225,7 +220,7 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException
      *          if the username is {@code null} or invalid.
      */
-    public void setUsername(String u) throws IllegalArgumentException {
+    public final void setUsername(String u) throws IllegalArgumentException {
         if (u == null) {
             throw new IllegalArgumentException("Username can not be null.");
         }
@@ -243,7 +238,7 @@ public class Profile implements Comparable<Profile> {
      * @param p the password to be set, a {@code String}.
      * @throws IllegalArgumentException if the password is null or invalid.
      */
-    public void setPassword(String p) throws IllegalArgumentException {
+    public final void setPassword(String p) throws IllegalArgumentException {
         if (p == null) {
             throw new IllegalArgumentException("Password can not be null.");
         }
@@ -480,7 +475,7 @@ public class Profile implements Comparable<Profile> {
      * This is based on the username, password, firstname, lastname,
      * age, and plants fields.
      *
-     * <li> @return a hash code value for this profile
+     * @return a hash code value for this profile
      */
     @Override
     public int hashCode() {
@@ -494,7 +489,7 @@ public class Profile implements Comparable<Profile> {
      *{@code password}, {@code firstName},
      * {@code lastName}, {@code age}, and {@code plants}.
      *
-     * <li> @return a string representation of the profile
+     * @return a string representation of the profile
      */
     @Override
     public String toString() {
