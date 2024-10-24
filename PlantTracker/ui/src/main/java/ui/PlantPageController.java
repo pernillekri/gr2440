@@ -1,9 +1,21 @@
 package ui;
 
 import java.io.IOException;
+
+import core.CurrentProfileInfo;
+import core.Plant;
+import core.PlantTracker;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the PlantPage view.
@@ -15,11 +27,27 @@ import javafx.scene.control.Button;
 public class PlantPageController extends SceneController {
 
     @FXML
-    private Button myPlantsButton;
+    private Button seeMoreButton, addPlantButton, editButton, myPlantsButton, profileButton, homeButton, saveButton, cancelButton, savePlantButton;
+
     @FXML
-    private Button profileButton;
+    private Label plantNameLabel, plantInfoLabel, plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel;
+
     @FXML
-    private Button homeButton;
+    private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
+
+    @FXML
+    private MenuButton daysDropdownMenu, newDaysDropdownMenu;
+
+    @FXML
+    private Pane listObjectPane, moreInfoPane;
+
+    @FXML
+    private AnchorPane newPlantAnchor, scrollPaneAnchor;
+
+    private int layoutY = 148;
+    private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
+
 
     /**
    * Initializes the plant page controller.
@@ -33,7 +61,185 @@ public class PlantPageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
+
+        CurrentProfileInfo.getProfile().getPlants().stream().forEach(plant -> addPlantGraphics(plant));
+
+        // plantNameLabel.setVisible(true);
+        // plantInfoLabel.setVisible(true);
+        // listObjectPane.setVisible(true);
+        // seeMoreButton.setVisible(true);
+        
+        // moreInfoPane.setVisible(false);
+        // plantNameLabel1.setVisible(false);
+        // scientificNameLabel.setVisible(false);
+        // waterDaysLabel.setVisible(false);
+        // daysLabel.setVisible(false);
+        // editButton.setVisible(false);
+        // NameLabel.setVisible(false);
+        // ageLabel.setVisible(false);
+        // plantAgeLabel.setVisible(false);
+
+        // changeNameField.setVisible(false);
+        // changeAgeField.setVisible(false);
+        // daysDropdownMenu.setVisible(false);
+        // saveButton.setVisible(false);
     }
+
+    @FXML
+    public void handleSeeMore(ActionEvent ae) {
+        
+
+        plantNameLabel.setVisible(false);
+        plantInfoLabel.setVisible(false);
+        listObjectPane.setVisible(false);
+        seeMoreButton.setVisible(false); 
+
+        moreInfoPane.setVisible(true);
+        plantNameLabel1.setVisible(true);
+        scientificNameLabel.setVisible(true);
+        waterDaysLabel.setVisible(true);
+        daysLabel.setVisible(true);
+        editButton.setVisible(true);
+        NameLabel.setVisible(true);
+        ageLabel.setVisible(true);
+        plantAgeLabel.setVisible(true);
+
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+        saveButton.setVisible(false);
+    }
+
+    @FXML
+    public void handleSeeLess() {
+        plantNameLabel.setVisible(true);
+        plantInfoLabel.setVisible(true);
+        listObjectPane.setVisible(true);
+        seeMoreButton.setVisible(true); 
+
+        moreInfoPane.setVisible(false);
+        plantNameLabel1.setVisible(false);
+        scientificNameLabel.setVisible(false);
+        waterDaysLabel.setVisible(false);
+        daysLabel.setVisible(false);
+        editButton.setVisible(false);
+        NameLabel.setVisible(false);
+        ageLabel.setVisible(false);
+        plantAgeLabel.setVisible(false);
+
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+        saveButton.setVisible(false);
+    }
+
+
+    @FXML
+    public void handleEditButton() {
+
+        changeNameField.setVisible(true);
+        changeAgeField.setVisible(true);
+        daysDropdownMenu.setVisible(true);
+
+        daysLabel.setVisible(false);
+        plantAgeLabel.setVisible(false);
+        plantNameLabel1.setVisible(false);
+
+        saveButton.setVisible(true);
+        editButton.setVisible(false);
+    }
+
+    @FXML
+    public void handleSaveButton() {
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+
+        daysLabel.setVisible(true);
+        plantAgeLabel.setVisible(true);
+        plantNameLabel1.setVisible(true);
+        
+        saveButton.setVisible(false);
+        editButton.setVisible(true);
+
+    }
+    
+    @FXML
+    public void handleAddPlant() {
+        newNameField.setText(null);
+        speciesNameField.setText(null);
+        newAgeField.setText(null);
+
+        newDaysDropdownMenu.getItems().stream().forEach(item -> {
+            ((CheckMenuItem) item).setSelected(false);
+        });
+
+        newPlantAnchor.setVisible(true);
+    }
+
+    @FXML
+    public void handleCancel() {
+        newPlantAnchor.setVisible(false);
+    }
+
+    @FXML
+    public void handleSavePlant() {
+        Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(), Integer.parseInt(newAgeField.getText()));
+
+        newDaysDropdownMenu.getItems().stream()
+                                    .filter(item -> ((CheckMenuItem) item)
+                                    .isSelected())
+                                    .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
+
+        System.out.println(plant.getWateringDays());
+
+        addPlantGraphics(plant);
+        
+        // TODO: Save plant to file
+        
+        newPlantAnchor.setVisible(false);
+
+    }
+
+    @FXML
+    public void addPlantGraphics(Plant plant) {
+
+        Pane listObjectPane = new Pane();
+        listObjectPane.setLayoutX(24);
+        listObjectPane.setLayoutY(layoutY);
+        listObjectPane.setPrefSize(275, 56);
+        listObjectPane.setStyle("-fx-background-radius: 50; -fx-background-color: white;");
+        scrollPaneAnchor.getChildren().add(listObjectPane);
+
+        layoutY += 66;
+
+        Label plantNameLabel = new Label(plant.getName());
+        Label plantInfoLabel = new Label(plant.getType());
+        Button seeMoreButton = new Button("See more");
+        listObjectPane.getChildren().addAll(plantNameLabel, plantInfoLabel, seeMoreButton);
+
+
+
+        plantNameLabel.setLayoutX(29);
+        plantNameLabel.setLayoutY(17);
+        plantNameLabel.setFont(new Font(15));
+        
+        plantInfoLabel.setLayoutX(85);
+        plantInfoLabel.setLayoutY(19);
+        plantInfoLabel.setPrefSize(98, 17);
+        plantInfoLabel.setFont(new Font(13));
+        
+        seeMoreButton.setLayoutX(198);
+        seeMoreButton.setLayoutY(13);
+        seeMoreButton.setPrefSize(74, 29);
+        seeMoreButton.setStyle("-fx-background-radius: 30; -fx-background-color: ffffff00; -fx-text-fill: #c4dea4;");
+        seeMoreButton.setFont(new Font(13));
+        
+        seeMoreButton.setOnAction(event -> handleSeeMore(event));
+    }
+
+    
+
 
     /**
      * Activates the "My Plants" button in the navigation pane.
