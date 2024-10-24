@@ -17,7 +17,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import json.PlantTrackerPersistence;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the HomePage view.
@@ -31,7 +31,7 @@ import json.PlantTrackerPersistence;
 public class HomePageController extends SceneController {
 
     private PlantTracker tracker;
-    private PlantTrackerPersistence storageWorker;
+    private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
 
@@ -98,7 +98,7 @@ public class HomePageController extends SceneController {
     }
 
     public void loadTracker(){
-        storageWorker = new PlantTrackerPersistence();
+        storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * The Plant class represents a plant {@see core.Plant} with specific
@@ -21,6 +22,7 @@ public class Plant implements Comparable<Plant> {
     private String name;
     private String type;
     private Integer age;
+    private String token;
 
     /**
      * Constructs a new {@see core.Plant} with 
@@ -34,6 +36,14 @@ public class Plant implements Comparable<Plant> {
         this.name = name;
         this.type = type;
         this.age = age;
+        setNewToken();
+    }
+
+    /**
+     * Sets a new token.
+     */
+    public void setNewToken(){
+        this.token = UUID.randomUUID().toString();
     }
 
     /**

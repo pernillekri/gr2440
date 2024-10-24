@@ -87,22 +87,10 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
-        
-
-        plantNameLabel.setVisible(false);
-        plantInfoLabel.setVisible(false);
-        listObjectPane.setVisible(false);
-        seeMoreButton.setVisible(false); 
 
         moreInfoPane.setVisible(true);
-        plantNameLabel1.setVisible(true);
-        scientificNameLabel.setVisible(true);
-        waterDaysLabel.setVisible(true);
-        daysLabel.setVisible(true);
-        editButton.setVisible(true);
-        NameLabel.setVisible(true);
-        ageLabel.setVisible(true);
-        plantAgeLabel.setVisible(true);
+    
+        listObjectPane.setVisible(false);
 
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
@@ -112,25 +100,10 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeLess() {
-        plantNameLabel.setVisible(true);
-        plantInfoLabel.setVisible(true);
         listObjectPane.setVisible(true);
-        seeMoreButton.setVisible(true); 
 
         moreInfoPane.setVisible(false);
-        plantNameLabel1.setVisible(false);
-        scientificNameLabel.setVisible(false);
-        waterDaysLabel.setVisible(false);
-        daysLabel.setVisible(false);
-        editButton.setVisible(false);
-        NameLabel.setVisible(false);
-        ageLabel.setVisible(false);
-        plantAgeLabel.setVisible(false);
 
-        changeNameField.setVisible(false);
-        changeAgeField.setVisible(false);
-        daysDropdownMenu.setVisible(false);
-        saveButton.setVisible(false);
     }
 
 
