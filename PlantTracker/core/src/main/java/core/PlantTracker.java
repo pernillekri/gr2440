@@ -1,14 +1,18 @@
 package core;
 
-import java.io.IOException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import core.PlantTrackerStorage.JSONPlantTrackerStorage;
 
-public class PlantTracker {
-    
+/**
+ * The {@see core.PlantTracker} class manages a collection of profiles
+ * {@see core.Profile}
+ * for a plant tracking application. It allows adding, checking for,
+ * and retrieving profiles, as well as clearing all stored profiles.
+ */
+public final class PlantTracker {
+
     private JSONPlantTrackerStorage storageWorker;
     private List<Profile> profiles = new ArrayList<>();
     private Profile currentProfile;
@@ -76,109 +80,74 @@ public class PlantTracker {
         } else if (currentYear - birthYear == 0 && currentMonth - birthMonth == 0 && currentDay - birthDay < 0) {
             throw new IllegalArgumentException("Invalid date");
         }
-
-        int age = currentYear - birthYear;
-
-        if (currentMonth < birthMonth) {
-            age--;
-        } else if (currentMonth == birthMonth) {
-            if (currentDay < birthDay) {
-                age--;
-            }
-        }
-
-        return age;
-    }
-
-    public void changeProfileAge(Integer age){
-        //TODO
-        //change age in Profile object
-        currentProfile.setAge(age);
-        try {
-            //change name in Profile.java
-            storageWorker.changeProfile(currentProfile, age);
-        } catch (Exception e) {
-            e.getStackTrace();
-            System.out.println("failed to change profile age");
-        }
-    }
-
-    public boolean profileExists(String name, Integer age){
-        Profile potentialProfile = new Profile(name, age);
-        return this.profiles.stream().anyMatch(s -> potentialProfile.nameIsEqual(s));
+        this.profiles.add(profile);
+        //System.out.println("PlantTracker.java: profile saved locally");
     }
 
 
-    public List<Profile> getProfiles(){
-        return profiles;
+    /**
+     * Sets the current profile {@see core.Profile} to
+     * the given profile if it exists in the tracker {@see core.PlantTracker}.
+     *
+     * @param profile the profile to set as the current profile
+     * @throws IllegalArgumentException if the profile does not exist in the tracker
+     */
+    public void setCurrentProfile(Profile profile) {
+        Profile cp = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+        if (cp == null) {
+            System.out.println("failed to set current profile.");
+            throw new IllegalArgumentException("failed to set current profile.");
+        }
+        currentProfile = cp;
     }
 
-    public void handleLogin(String string){
-        if(!nameIsValid(string)){
-            throw new IllegalArgumentException("invalid name");
-        }
-        boolean found = false;
-        for(Profile p : profiles){
-            if (p.nameIsEqual(string)){
-                found=true;
-                currentProfile=p;
-                CurrentProfileInfo.setProfile(p);
-            }
-        }
-        if(!found){
-            throw new IllegalArgumentException("User not found");
-        }
-        System.out.println("hello" + currentProfile.getFirstName());
-    }
-
-    
-    public void handleRegister(String name, int age){
-        if(!nameIsValid(name)){
-            throw new IllegalArgumentException("invalid name");
-        }
-        if(profileExists(name, age)){
-            throw new IllegalArgumentException("name already exists");
-        }
-        saveProfile(name, age);
-        System.out.println(currentProfile.getFirstName());
-    }
-
-    public boolean nameIsValid(String name) {
-        String regex = "^[A-ZÆØÅa-zæøåÉéÈèÜü]+([- ][A-ZÆØÅa-zæøåÉéÈèÜü]+)*$";
-
-        if(!name.matches(regex)){
-            return false;
-        }
-        return true;
-    }
-
-    public Profile getCurrentProfile(){
+    /**
+     *Returns the profile that is currently logged in.
+     *
+     *@return currentProfile field in PlantTracker object
+     */
+    public Profile getCurrentProfile() {
         return currentProfile;
     }
 
-    public static void main(String[] args){
-        PlantTracker tracker = new PlantTracker();
-        
-        tracker.saveProfile("Jessica Liu",21);
-        // tracker.saveProfile("Emma Ruhcheva",20);
-        // tracker.saveProfile("Pernille Kristensen",20);
-        System.out.println(tracker.getProfiles().size());
 
 
-        try {
-            System.out.println(tracker.storageWorker.loadAllProfiles());
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Error");
+    /**
+     * Checks if a given profile {@see core.Profile} exists in the PlantTracker
+     * {@see core.PlantTracker}.
+     *
+     * @param profile the profile {@see core.Profile} to check
+     * @return true if the profile exists and false otherwise
+     */
+    public boolean profileExists(Profile profile) {
+        if (profile == null) {
+            throw new IllegalArgumentException("Profile can not be null.");
         }
-       
-        ///METHOD CREATED FOR TESTING!!
-        // try {
-        //     tracker.storageWorker.clearFile();
-        // } catch (Exception e) {
-        //     e.printStackTrace();
-        //     System.out.println("Error");
-        // }
+        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
+    }
+
+    // public boolean profileExists(String username){
+    // return this.profiles.stream().anyMatch(s ->
+    // s.getUsername().equals(username));
+    // }
+
+    /**
+     * Returns list containing all profiles in the app system.
+     *
+     * @return the list containing all profiles in the system
+     */
+    public ArrayList<Profile> getProfiles() {
+        return new ArrayList<>(profiles);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("PlantTracker{");
+        sb.append(", profiles=").append(profiles);
+        sb.append('}');
+        return sb.toString();
     }
 
 }
+

@@ -1,45 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PlantPageController">
-   <center>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
-         <content>
-            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
-               <children>
-                  <Label layoutX="110.0" layoutY="41.0" text="My plants" textAlignment="CENTER">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Pane layoutX="24.0" layoutY="148.0" prefHeight="56.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
-                     <children>
-                        <Label layoutX="63.0" layoutY="18.0" text="Billy">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </Pane>
-               </children>
-            </AnchorPane>
-         </content>
-      </ScrollPane>
-   </center>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PlantPageController">
    <bottom>
-      <Pane prefHeight="50.0" prefWidth="335.0" style="-fx-background-color: #a0ad89;" BorderPane.alignment="CENTER">
+      <Pane id="navigationBar" prefHeight="50.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" textFill="WHITE" />
-            <Button layoutX="245.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToProfile" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Profile" textFill="WHITE" />
-            <Button layoutX="40.0" layoutY="7.0" mnemonicParsing="false" onAction="#switchToHome" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Home" textFill="WHITE" />
+            <Button fx:id="myPlantsButton" layoutX="131.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30;" styleClass="navigationButton" text="My plants" />
+            <Button fx:id="profileButton" layoutX="245.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToProfile" style="-fx-background-radius: 30;" styleClass="navigationButton" text="Profile" />
+            <Button fx:id="homeButton" layoutX="40.0" layoutY="7.0" mnemonicParsing="false" onAction="#switchToHome" style="-fx-background-radius: 30;" styleClass="navigationButton" text="Home" />
          </children>
       </Pane>
    </bottom>
+   <center>
+      <StackPane prefHeight="503.0" prefWidth="335.0" BorderPane.alignment="CENTER">
+         
+         <children>
+            <ScrollPane hbarPolicy="NEVER" prefHeight="627.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;">
+              <content>
+                  <AnchorPane fx:id="scrollPaneAnchor" minHeight="0.0" minWidth="0.0" prefHeight="656.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
+                     <children>
+                        <Label layoutX="110.0" layoutY="41.0" text="My plants" textAlignment="CENTER">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <!-- <Pane fx:id="listObjectPane" layoutX="24.0" layoutY="148.0" prefHeight="56.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
+                           <children>
+                              <Label fx:id="plantNameLabel" layoutX="29.0" layoutY="17.0" text="Billy">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="plantInfoLabel" layoutX="85.0" layoutY="19.0" prefHeight="17.0" prefWidth="98.0" text="plant info">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="seeMoreButton" layoutX="198.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleSeeMore" prefHeight="29.0" prefWidth="74.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="See more" textFill="#c4dea4">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane> -->
+                        <Pane fx:id="moreInfoPane" layoutX="24.0" layoutY="148.0" prefHeight="292.0" prefWidth="275.0" style="-fx-background-radius: 30; -fx-background-color: white;" visible="false">
+                           <children>
+                              <Label fx:id="plantNameLabel1" layoutX="137.0" layoutY="70.0" text="Billy" />
+                              <Label fx:id="scientificNameLabel" layoutX="29.0" layoutY="26.0" prefHeight="17.0" prefWidth="211.0" text="Dracaena trifasciata" textFill="#5f925f">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="waterDaysLabel" layoutX="29.0" layoutY="147.0" text="Watering days" />
+                              <Label fx:id="daysLabel" layoutX="136.0" layoutY="140.0" prefHeight="31.0" prefWidth="128.0" text="Monday, Tuesday" wrapText="true" />
+                              <Label fx:id="NameLabel" layoutX="29.0" layoutY="70.0" text="Name" />
+                              <Label fx:id="ageLabel" layoutX="29.0" layoutY="109.0" text="Age" />
+                              <Label fx:id="plantAgeLabel" layoutX="137.0" layoutY="109.0" text="3 years" />
+                              <TextField fx:id="changeNameField" layoutX="125.0" layoutY="66.0" opacity="0.7" prefHeight="25.0" prefWidth="135.0" promptText="Name" />
+                              <TextField fx:id="changeAgeField" layoutX="125.0" layoutY="105.0" opacity="0.7" prefHeight="25.0" prefWidth="46.0" promptText="Age" />
+                              <MenuButton fx:id="daysDropdownMenu" layoutX="125.0" layoutY="143.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="73.0" style="-fx-background-color: #ffffff; -fx-border-color: #00000027; -fx-border-radius: 3;" text="Days" textFill="#00000050">
+                                 <items>
+                                    <CheckMenuItem id="DayButton" mnemonicParsing="false" text="Monday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Tuesday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Wednesday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Thursday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Friday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Saturday" />
+                                    <CheckMenuItem mnemonicParsing="false" text="Sunday" />
+                                 </items>
+                              </MenuButton>
+                              <Button fx:id="saveButton" layoutY="254.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="30.0" prefWidth="144.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Save changes" textFill="#c4dea4">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="editButton" layoutX="9.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="25.0" prefWidth="65.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Edit" textFill="#c4dea4">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="seeLessButton" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleSeeLess" prefHeight="30.0" prefWidth="72.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="See less" textFill="#c4dea4">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
+            <AnchorPane fx:id="newPlantAnchor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="324.0" prefWidth="279.0" style="-fx-background-color: #ffffff; -fx-background-radius: 30;" visible="false">
+               <StackPane.margin>
+                  <Insets right="13.0" />
+               </StackPane.margin>
+               <children>
+                  <Button fx:id="cancelButton" layoutX="14.0" layoutY="281.0" mnemonicParsing="false" onAction="#handleCancel" prefHeight="29.0" prefWidth="74.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="savePlantButton" layoutX="181.0" layoutY="281.0" mnemonicParsing="false" onAction="#handleSavePlant" prefHeight="29.0" prefWidth="84.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Add Plant" textFill="#5f925f">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Label layoutX="89.0" layoutY="4.0" prefHeight="27.0" prefWidth="119.0" text="Make your plant" textFill="#5f925f">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="24.0" layoutY="55.0" text="Name" />
+                  <Label layoutX="22.0" layoutY="97.0" prefHeight="17.0" prefWidth="52.0" text="Species" />
+                  <Label layoutX="22.0" layoutY="139.0" text="Age" />
+                  <Label layoutX="20.0" layoutY="182.0" text="Watering days" />
+                  <TextField fx:id="newNameField" layoutX="128.0" layoutY="51.0" opacity="0.7" prefHeight="25.0" prefWidth="135.0" promptText="Name" />
+                  <TextField fx:id="speciesNameField" layoutX="128.0" layoutY="93.0" opacity="0.7" prefHeight="25.0" prefWidth="135.0" promptText="Scientific name" />
+                  <TextField fx:id="newAgeField" layoutX="128.0" layoutY="135.0" opacity="0.7" prefHeight="25.0" prefWidth="46.0" promptText="Age" />
+                  <MenuButton fx:id="newDaysDropdownMenu" layoutX="128.0" layoutY="177.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="73.0" style="-fx-background-color: #ffffff; -fx-border-color: #00000027; -fx-border-radius: 3;" text="Days" textFill="#00000050">
+                     <items>
+                        <CheckMenuItem id="DayButton" mnemonicParsing="false" text="Monday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Tuesday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Wednesday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Thursday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Friday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Saturday" />
+                        <CheckMenuItem mnemonicParsing="false" text="Sunday" />
+                     </items>
+                  </MenuButton>
+               </children>
+            </AnchorPane>
+            <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="49.0" style="-fx-padding: 0; -fx-border-width: 0;">
+               <children>
+                  <Button fx:id="addPlantButton" mnemonicParsing="false" onAction="#handleAddPlant" prefHeight="48.0" prefWidth="49.0" style="-fx-background-radius: 30; -fx-background-color: #224722;">
+                     <font>
+                        <Font size="22.0" />
+                     </font>
+                  </Button>
+                  <Line endX="93.0" endY="108.5" layoutX="-69.0" layoutY="-73.0" startX="93.0" startY="86.0" stroke="WHITE" />
+                  <Line endX="204.0" endY="378.0" layoutX="-168.0" layoutY="-353.0" startX="181.5" startY="378.0" stroke="WHITE" />
+               </children>
+               <StackPane.margin>
+                  <Insets left="240.0" top="480.0" />
+               </StackPane.margin>
+            </AnchorPane>
+         </children>
+      </StackPane>   
+   </center>
 </BorderPane>

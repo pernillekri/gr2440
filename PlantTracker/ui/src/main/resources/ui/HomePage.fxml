@@ -6,15 +6,16 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.HomePageController" >
    <center>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
+      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                <children>
-                  <Label fx:id="greetingLabel" alignment="CENTER" layoutX="6.0" layoutY="23.0" maxHeight="200.0" prefHeight="35.0" prefWidth="323.0" style="-fx-text-alignment: center;" text="Hello Name!" textAlignment="CENTER" wrapText="true">
+                  <Label fx:id="greetingLabel" alignment="CENTER" layoutX="6.0" layoutY="23.0" maxHeight="200.0" prefHeight="35.0" prefWidth="323.0" style="-fx-text-alignment: center;" text="Hello Name Namesen!" textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font size="22.0" />
                      </font>
@@ -24,18 +25,9 @@
                         <Font size="22.0" />
                      </font>
                   </Label>
-                  <Pane layoutX="30.0" layoutY="171.0" prefHeight="130.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
+                  <Pane fx:id="taskPane" layoutX="30.0" layoutY="203.0" prefHeight="328.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
                      <children>
-                        <Label layoutX="27.0" layoutY="19.0" text="Tasks of the day">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
-                        <Pane layoutX="27.0" layoutY="52.0" prefHeight="42.0" prefWidth="222.0">
-                           <children>
-                              <Label layoutY="12.0" text="Water Billy" />
-                           </children>
-                        </Pane>
+                        <VBox fx:id="taskBox" layoutX="48.0" layoutY="15.0" prefHeight="289.0" prefWidth="175.0" />
                      </children>
                   </Pane>
                   <Pane layoutX="104.0" layoutY="112.0" prefHeight="39.0" prefWidth="127.0" style="-fx-background-radius: 50; -fx-background-color: #d4e3ca;">
@@ -44,6 +36,11 @@
                         <Button layoutX="8.0" layoutY="6.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #3c5c3a80;" text="Today" />
                      </children>
                   </Pane>
+                  <Label layoutX="78.0" layoutY="176.0" text="Tasks of the day">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
                </children></AnchorPane>
         </content>
       </ScrollPane>

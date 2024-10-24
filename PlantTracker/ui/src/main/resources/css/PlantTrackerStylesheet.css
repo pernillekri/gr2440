@@ -25,3 +25,35 @@
 #navigationBar {
   -fx-background-color: var(--background-color);
 }
+.background {
+  -fx-background-color: #E7ECDE;
+  -fx-padding: 10px;
+}
+
+.navigationButton {
+  -fx-background-radius: 30px;
+  -fx-background-color: #ffffff00;
+  -fx-text-fill: #5f925f;
+}
+
+.navigationButton:hover {
+  -fx-background-color: #d4e4b6;
+  
+}
+
+.navigationButton:active {
+  -fx-background-color: #E7EDDE;
+  -fx-text-fill: #224722;
+
+}
+
+#activeNavigationButton {
+  -fx-background-color: #E7EDDE
+}
+
+
+#navigationBar {
+  -fx-background-color: #C4DEA4;
+  -fx-border-width: 0;
+  -fx-padding: 0; 
+}

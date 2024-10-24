@@ -1,43 +1,23 @@
-# PlantTracker 
+# PlantTracker
 
 This project is an application that helps the user keep track of plants and watering times, developed in Java 17, using JavaFX for the user interface.
 
-## Project Structure 
-The project is divided into two main modules: 
-- **core**: Contains the core functionality and logic of the application. Contains the code for the project. 
-- **ui**: Contains the user interface and controllers. 
-
-### "core" 
-This is the core of the project and contains the following files and classes: 
-- "PlantTrackerStorage": The storage system for user profiles. 
-- "PlantTracker": The main class for the plant tracker. 
-- "Plant": Plant class containing name, type, age, and watering days. 
-- "Profile": Profile class containing name, age, and a list of plants. 
-- "module-info.java": Module definition for the core component. 
-
-### "ui"
-This is the user interface for the project and includes: 
-- "App.java": The main entry point for the user interface. 
-- "ProfilePageController.java": Controller for profile viewing. 
-- "RegisterController.java": Controller for the registration function of the app. 
-
-### Resources 
-The resources folder ("resources") contains FXML files for the user interface: 
-- "ProfilePage.fxml": The interface for the profile page. 
-- "HomePage.fxml": The interface for the home page. 
-- "PlantPage.fxml": The interface for the plant page. 
-- "Register.fxml": The interface for the register page. 
-
 ### Build System 
-The project uses Maven 3.9.9 as the build system, with a "pom.xml" file that defines dependencies and build steps. 
+The project uses Maven 3.9.9 as the build system, with a "pom.xml" file that defines dependencies and build steps.
 
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
+Testing has been conducted using JUnit for unit testing, and JaCoCo for code coverage analysis, which verifies the extent of code executed during testing.
+
+## Codequality
+Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Google's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
 
 ## Open in eclipse che
+
 Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2440/gr2440/-/tree/master?ref_type=heads?new
 
 ## Run the project
+
 All projects can be tried out by cd-ing into the corresponding folder and using `mvn`:
 
 - compile with `mvn compile` (after `cd javafx-template` of course)

@@ -1,3 +1,5 @@
+// CHECKSTYLE:OFF
+
 module plant_tracker.core {
     requires com.fasterxml.jackson.databind;
     requires com.fasterxml.jackson.core;
@@ -5,3 +7,5 @@ module plant_tracker.core {
     exports core;
     
 }
+
+// CHECKSTYLE:ON

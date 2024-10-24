@@ -12,44 +12,55 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ProfilePageController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ProfilePageController">
    <center>
-      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" BorderPane.alignment="CENTER">
+      <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <content>
-            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;">
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                <children>
-                  <Circle fx:id="ProfilePictureCircle" fill="WHITE" layoutX="163.0" layoutY="130.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
+                  <Circle fx:id="ProfilePictureCircle" fill="WHITE" layoutX="163.0" layoutY="120.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
                   <Label layoutX="52.0" layoutY="44.0" text="Profile" textAlignment="CENTER">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Pane layoutX="34.0" layoutY="240.0" prefHeight="109.0" prefWidth="269.0" style="-fx-background-radius: 25; -fx-background-color: #ffffff;">
+                  <Pane layoutX="34.0" layoutY="233.0" prefHeight="237.0" prefWidth="269.0" style="-fx-background-radius: 25; -fx-background-color: #ffffff;">
                      <children>
-                        <Label layoutX="28.0" layoutY="23.0" text="Name" />
-                        <Label layoutX="28.0" layoutY="67.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
-                        <TextField fx:id="nameTextField" layoutX="87.0" layoutY="22.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
-                        <DatePicker fx:id="birthdayPicker" layoutX="86.0" layoutY="63.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Choose date" />
+                        <Label layoutX="28.0" layoutY="28.0" text="Name" />
+                        <Label layoutX="28.0" layoutY="64.0" prefHeight="20.0" prefWidth="41.0" text="Age" />
+                        <TextField fx:id="nameTextField" layoutX="87.0" layoutY="27.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <DatePicker fx:id="birthdayPicker" layoutX="87.0" layoutY="63.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Choose date" />
+                        <Label layoutX="20.0" layoutY="101.0" prefHeight="17.0" prefWidth="61.0" text="Username" />
+                        <TextField fx:id="usernameField" layoutX="87.0" layoutY="100.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <Label layoutX="21.0" layoutY="137.0" prefHeight="17.0" prefWidth="61.0" text="Password" />
+                        <TextField fx:id="passwordField" layoutX="88.0" layoutY="136.0" minHeight="-Infinity" minWidth="-Infinity" opacity="0.59" prefHeight="23.0" prefWidth="140.0" promptText="Name Nameson" />
+                        <Button fx:id="saveButton" layoutX="81.0" layoutY="174.0" mnemonicParsing="false" onAction="#handleSave" prefHeight="29.0" prefWidth="108.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Save Changes" textAlignment="CENTER" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Button>
+                        <Label fx:id="errorLabel" layoutX="29.0" layoutY="204.0" prefHeight="36.0" prefWidth="217.0" text="Error message" textFill="RED" wrapText="true" />
                      </children>
                   </Pane>
-                  <Label fx:id="nameLabel" layoutX="114.0" layoutY="201.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
-                  <Button fx:id="LogOutButton" layoutX="121.0" layoutY="427.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="94.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Log out" textAlignment="CENTER" textFill="WHITE">
+                  <Label fx:id="nameLabel" layoutX="114.0" layoutY="173.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
+                  <Button fx:id="LogOutButton" layoutX="121.0" layoutY="491.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="94.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Log out" textAlignment="CENTER" textFill="WHITE">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="120.0" layoutY="87.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="118.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label layoutX="80.0" layoutY="209.0" text="Make changes to your account:" />
                </children>
             </AnchorPane>
          </content>
       </ScrollPane>
    </center>
    <bottom>
-      <Pane prefHeight="50.0" prefWidth="335.0" style="-fx-background-color: #a0ad89;" BorderPane.alignment="CENTER">
+      <Pane id="navigationBar" prefHeight="50.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" textFill="WHITE" />
-            <Button layoutX="245.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Profile" textFill="WHITE" />
-            <Button fx:id="HomeButton" layoutX="40.0" layoutY="7.0" mnemonicParsing="false" onAction="#switchToHome" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Home" textFill="WHITE" />
+            <Button fx:id="myPlantsButton" layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" style="-fx-background-radius: 30;" styleClass="navigationButton" text="My plants" />
+            <Button fx:id="profileButton" layoutX="245.0" layoutY="8.0" mnemonicParsing="false" style="-fx-background-radius: 30;" styleClass="navigationButton" text="Profile" />
+            <Button fx:id="homeButton" layoutX="40.0" layoutY="7.0" mnemonicParsing="false" onAction="#switchToHome" style="-fx-background-radius: 30;" styleClass="navigationButton" text="Home" />
          </children>
       </Pane>
    </bottom>
