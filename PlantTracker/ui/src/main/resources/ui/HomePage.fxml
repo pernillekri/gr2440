@@ -48,21 +48,21 @@
    <bottom>
       <Pane prefHeight="50.0" prefWidth="335.0" id="navigationBar" BorderPane.alignment="CENTER">
          <children>
-            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" class="navigationButton" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" textFill="WHITE"> 
+            <Button layoutX="131.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToMyPlants" class="navigationButton" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="My plants" textFill="WHITE">
                <ImageView>
                   <Image url="house-solid.svg" />
                </ImageView>
-            </button>
+            </Button>
             <Button layoutX="245.0" layoutY="8.0" mnemonicParsing="false" onAction="#switchToProfile" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;" text="Profile" textFill="WHITE">
                <ImageView>
                   <Image url="person_24dp_5F6368_FILL0_wght400_GRAD0_opsz24.svg" />
                </ImageView>
-            </button>
+            </Button>
             <Button layoutX="40.0" layoutY="7.0" mnemonicParsing="false" style="-fx-background-radius: 30; -fx-background-color: #FFFFFF00;"  text="Home" textFill="WHITE">
                <ImageView>
                   <Image url="person_24dp_5F6368_FILL0_wght400_GRAD0_opsz24.svg" />
                </ImageView>
-            </button>
+            </Button>
          </children>
       </Pane>
    </bottom>
