@@ -1,8 +1,14 @@
 package core;
 
-public record UserToken(String token) {
-  
+public final class UserToken {
+
+    public static String token;
+
+    public void setToken(String token) {
+        UserToken.token = token;
+    }
+    
     public String getToken() {
-        return token;
+        return UserToken.token;
     }
 }
