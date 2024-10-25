@@ -4,11 +4,11 @@ public final class UserToken {
 
     public static String token;
 
-    public void setToken(String token) {
+    public static void setToken(String token) {
         UserToken.token = token;
     }
     
-    public String getToken() {
+    public static String getToken() {
         return UserToken.token;
     }
 }
