@@ -261,6 +261,8 @@ public class RegisterController extends SceneController {
 
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
+
+            System.out.println(tracker);
             
             Profile profile = tracker.getProfiles().stream()
                     .filter(p -> p.getUsername().equals(username))

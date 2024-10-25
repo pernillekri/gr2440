@@ -18,12 +18,12 @@ import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the profile page.
- * 
- * <p>This class manages the user's profile page, allowing the user 
+ *
+ * <p>This class manages the user's profile page, allowing the user
  * to view and edit their profile information.
- * It also provides navigation options to switch between different scenes, 
+ * It also provides navigation options to switch between different scenes,
  * such as the home page and the plant page.</p>
- * 
+ *
  */
 public class ProfilePageController extends SceneController {
 
@@ -64,14 +64,13 @@ public class ProfilePageController extends SceneController {
      * Default constructor for ProfilePageController.
      */
     public ProfilePageController() {
-        
     }
 
     /**
      * Initializes the profile page controller.
-     * 
+     *
      * <p>This method sets up the profile picture, loads profile data from the {@link PlantTracker},
-     * and displays the user's current profile information. It also sets the "Profile" button to be 
+     * and displays the user's current profile information. It also sets the "Profile" button to be
      * active in the navigation bar.</p>
      */
     @FXML
@@ -82,7 +81,7 @@ public class ProfilePageController extends SceneController {
 
         loadTracker();
 
-        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
+        if (CurrentProfileInfo.getProfile() != null && tracker.profileExists(CurrentProfileInfo.getProfile())) {
             tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
             currentProfile = tracker.getCurrentProfile();
 
@@ -93,7 +92,7 @@ public class ProfilePageController extends SceneController {
             usernameField.setText(currentProfile.getUsername());
             passwordField.setText(currentProfile.getPassword());
         }
-        else{
+        else {
             System.out.println("no current profile");
         }
         saveButton.setVisible(true);
@@ -107,15 +106,15 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
-    public void loadTracker(){
+    public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 
     /**
      * Handles the save operation for profile updates.
-     * 
-     * <p>This method validates and updates the user's profile information based on the 
+     *
+     * <p>This method validates and updates the user's profile information based on the
      * inputs in the text fields for name, username, and password.</p>
      */
     @FXML
@@ -125,22 +124,22 @@ public class ProfilePageController extends SceneController {
             try {
                 currentProfile.setFullName(nameTextField.getText());
             }
-            catch (IllegalArgumentException e){
+            catch (IllegalArgumentException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
-            
         }
 
-        if(birthdayPicker.getValue()!=null){
+        if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
             currentProfile.setAge(age);
         }
 
 
-        if (usernameField.getText() != currentProfile.getUsername()) {
+        if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
+                CurrentProfileInfo.getProfile().setUsername(usernameField.getText());
             }
             catch (IllegalArgumentException e) {
                 errorLabel.setText(e.getLocalizedMessage());
@@ -148,7 +147,7 @@ public class ProfilePageController extends SceneController {
             }
 
         }
-        if (passwordField.getText() != currentProfile.getPassword()) {
+        if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
             }

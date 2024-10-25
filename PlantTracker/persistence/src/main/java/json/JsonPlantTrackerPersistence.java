@@ -98,13 +98,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     try {
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
-        // System.out.println("loading new tracker:");
+         //System.out.println("loading new tracker:");
         return new PlantTracker();
       } else if (Files.size(this.getSaveFilePath()) == 0) {
-        // System.out.println("file found, but empty: loading new tracker");
+         //System.out.println("file found, but empty: loading new tracker");
         return new PlantTracker();
       } else {
-        // System.out.println("Fil funnet, leser PlantTracker fra fil");
+         //System.out.println("Fil funnet, leser PlantTracker fra fil");
         try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
           return mapper.readValue(reader, PlantTracker.class);
         }
