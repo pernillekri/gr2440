@@ -11,7 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import json.PlantTrackerPersistence;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for handling user registration and login in the application.
@@ -23,7 +23,7 @@ import json.PlantTrackerPersistence;
 public class RegisterController extends SceneController {
 
     private PlantTracker tracker;
-    private PlantTrackerPersistence storageWorker;
+    private JsonPlantTrackerPersistence storageWorker;
 
     /**
      * Sets the PlantTracker instance for this RegisterController.
@@ -85,7 +85,7 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        storageWorker = new PlantTrackerPersistence();
+        storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
         //System.out.println(tracker);
 

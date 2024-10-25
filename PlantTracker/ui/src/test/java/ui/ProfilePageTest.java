@@ -26,7 +26,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import json.PlantTrackerPersistence;
+import json.JsonPlantTrackerPersistence;
 
 
 /**
@@ -42,7 +42,7 @@ public class ProfilePageTest extends ApplicationTest {
   private ProfilePageController controller;
   private Parent root;
   private PlantTracker ctracker;
-  PlantTrackerPersistence setUpWorker;
+  JsonPlantTrackerPersistence setUpWorker;
 
   /**
    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
@@ -55,7 +55,7 @@ public class ProfilePageTest extends ApplicationTest {
   public void start(Stage stage) throws IOException {
 
     Profile testP = new Profile("Test Name", 0, "testUsername", "1");
-    setUpWorker = new PlantTrackerPersistence("testFile.json");
+    setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
       try {
         setUpWorker.saveProfile(testP);
       } catch (Exception e) {
@@ -77,7 +77,7 @@ public class ProfilePageTest extends ApplicationTest {
     Mockito.doAnswer(invocation -> {
       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
       storageWorkerField.setAccessible(true); 
-      PlantTrackerPersistence mockStorageWorker = new PlantTrackerPersistence("testFile.json");
+      JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
       storageWorkerField.set(mockController, mockStorageWorker);
         
       PlantTracker loadedTracker = mockStorageWorker.loadTracker();
