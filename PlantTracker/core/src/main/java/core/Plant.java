@@ -46,6 +46,10 @@ public class Plant implements Comparable<Plant> {
         this.token = UUID.randomUUID().toString();
     }
 
+    public String getToken() {
+        return this.token;
+    }
+
     /**
      * Checks if the given day is a valid watering day.
      *
