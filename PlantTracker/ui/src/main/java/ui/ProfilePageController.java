@@ -2,9 +2,9 @@ package ui;
 
 import java.io.IOException;
 
-import core.CurrentProfileInfo;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -64,14 +64,13 @@ public class ProfilePageController extends SceneController {
      * Default constructor for ProfilePageController.
      */
     public ProfilePageController() {
-        
     }
 
     /**
      * Initializes the profile page controller.
-     * 
+     *
      * <p>This method sets up the profile picture, loads profile data from the {@link PlantTracker},
-     * and displays the user's current profile information. It also sets the "Profile" button to be 
+     * and displays the user's current profile information. It also sets the "Profile" button to be
      * active in the navigation bar.</p>
      */
     @FXML
@@ -79,13 +78,11 @@ public class ProfilePageController extends SceneController {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
-
         loadTracker();
 
-        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
-            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())) {
+            tracker.setCurrentProfile(UserToken.getToken());
             currentProfile = tracker.getCurrentProfile();
-
             nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
             errorLabel.setVisible(false);
             nameLabel.setVisible(true);
@@ -93,7 +90,7 @@ public class ProfilePageController extends SceneController {
             usernameField.setText(currentProfile.getUsername());
             passwordField.setText(currentProfile.getPassword());
         }
-        else{
+        else {
             System.out.println("no current profile");
         }
         saveButton.setVisible(true);
@@ -107,38 +104,37 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
-    public void loadTracker(){
+    public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 
     /**
      * Handles the save operation for profile updates.
-     * 
-     * <p>This method validates and updates the user's profile information based on the 
+     *
+     * <p>This method validates and updates the user's profile information based on the
      * inputs in the text fields for name, username, and password.</p>
      */
     @FXML
     public void handleSave() {
         errorLabel.setVisible(false);
-        if (nameTextField.getText() != currentProfile.getFullName()) {
+        if (!nameTextField.getText().equals(currentProfile.getFullName())) {
             try {
                 currentProfile.setFullName(nameTextField.getText());
             }
-            catch (IllegalArgumentException e){
+            catch (IllegalArgumentException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
-            
         }
 
-        if(birthdayPicker.getValue()!=null){
+        if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
             currentProfile.setAge(age);
         }
 
 
-        if (usernameField.getText() != currentProfile.getUsername()) {
+        if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
             }
@@ -148,7 +144,7 @@ public class ProfilePageController extends SceneController {
             }
 
         }
-        if (passwordField.getText() != currentProfile.getPassword()) {
+        if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
             }
@@ -161,7 +157,8 @@ public class ProfilePageController extends SceneController {
             storageWorker.saveAllProfiles(tracker.getProfiles());
         }
         catch (Exception e) {
-            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
+            errorLabel.setText(("Failed to save to file, changes won't be saved when you leave the app. "
+            + "Please try again."));
             errorLabel.setVisible(true);
         }
         updateNameLabel();
@@ -176,10 +173,10 @@ public class ProfilePageController extends SceneController {
 
     /**
      * Switches the scene to the home page.
-     * 
-     * <p>This method is triggered when the user clicks the "Home" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "Home" button. It changes
      * the current scene to the home page ("HomePage.fxml").</p>
-     * 
+     *
      * <li> @param event the action event triggered by clicking the "Home" button
      */
     @FXML
@@ -195,10 +192,10 @@ public class ProfilePageController extends SceneController {
 
     /**
      * Switches the scene to the plant page.
-     * 
-     * <p>This method is triggered when the user clicks the "My Plants" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "My Plants" button. It changes
      * the current scene to the plant page ("PlantPage.fxml").</p>
-     * 
+     *
      * <li> @param event the action event triggered by clicking the "My Plants" button
      */
     @FXML

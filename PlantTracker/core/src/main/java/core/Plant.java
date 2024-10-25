@@ -25,7 +25,7 @@ public class Plant implements Comparable<Plant> {
     private String token;
 
     /**
-     * Constructs a new {@see core.Plant} with 
+     * Constructs a new {@see core.Plant} with
      * the specified name, type, and age.
      *
      * @param name the name of the plant.
@@ -128,8 +128,8 @@ public class Plant implements Comparable<Plant> {
     /**
      * Sets the type of the plant {@see core.Plant}.
      *
-     * <li> @param age the new type of the plant.
-     * <li> @throws IllegalArgumentException if the age is below zero.
+     * @param type the new type of the plant.
+     * @throws IllegalArgumentException if the age is below zero.
      */
     public void setType(String type) {
         this.type = type;
@@ -138,8 +138,8 @@ public class Plant implements Comparable<Plant> {
     /**
      * Sets the age of the plant {@see core.Plant}.
      *
-     * <li> @param age the new age of the plant.
-     * <li> @throws IllegalArgumentException if the age is below zero.
+     * @param age the new age of the plant.
+     * @throws IllegalArgumentException if the age is below zero.
      */
     public void setAge(int age) {
         if (age < 0) {
@@ -152,7 +152,7 @@ public class Plant implements Comparable<Plant> {
     /**
      * Gets the list of watering days for the plant.
      *
-     * <li> @return a list of days the plant needs to be watered.
+     * @return a list of days the plant needs to be watered.
      */
     public List<String> getWateringDays() {
         return this.wateringDays;
@@ -161,7 +161,7 @@ public class Plant implements Comparable<Plant> {
     /**
      * Gets the name of the plant.
      *
-     * <li> @return the name of the plant.
+     * @return the name of the plant.
      */
     public String getName() {
         return name;
@@ -213,7 +213,7 @@ public class Plant implements Comparable<Plant> {
         if (this == object) {
             return true;
         }
-        if (getClass() != object.getClass() || object == null) {
+        if (getClass() != object.getClass()) {
             return false;
         }
 

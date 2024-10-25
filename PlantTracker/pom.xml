@@ -125,35 +125,6 @@
                     </dependencies>
                 </plugin>
 
-                <plugin>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-maven-plugin</artifactId>
-                    <version>3.3.4</version>
-                    <configuration>
-                        <mainClass>controller.PlantTrackerApp</mainClass>
-                    </configuration>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>3.2.0</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>com.puppycrawl.tools</groupId>
-                            <artifactId>checkstyle</artifactId>
-                            <version>10.3.4</version>
-                        </dependency>
-                    </dependencies>
-                    <configuration>
-                        <configLocation>config/checkstyle/checkstyle.xml</configLocation>
-                        <suppressionsLocation>config/checkstyle/suppressions.xml</suppressionsLocation>
-                        <suppressionsFileExpression>checkstyle.suppressions.file</suppressionsFileExpression>
-                        <consoleOutput>true</consoleOutput>
-                        <failOnViolation>false</failOnViolation>
-                    </configuration>
-
-                </plugin>
 
             </plugins>
         </pluginManagement>

@@ -6,10 +6,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.CurrentProfileInfo;
 import core.Plant;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -21,12 +21,12 @@ import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the HomePage view.
- * 
- * <p>This class handles user interactions on the home page and manages 
+ *
+ * <p>This class handles user interactions on the home page and manages
  * navigation between different views.
- * It updates the greeting label with the current user's name and 
+ * It updates the greeting label with the current user's name and
  * allows the user to switch to the "My Plants" and "Profile" pages.</p>
- * 
+ *
  */
 public class HomePageController extends SceneController {
 
@@ -84,10 +84,13 @@ public class HomePageController extends SceneController {
         activateButton();
         loadTracker();
 
-        if(CurrentProfileInfo.getProfile()!=null && tracker.profileExists(CurrentProfileInfo.getProfile())){
-            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
-            currentProfile = tracker.getCurrentProfile();
-            String name = CurrentProfileInfo.getProfile().getFirstName();
+        
+
+        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
+            currentProfile = tracker.getProfiles().stream().filter(profile -> profile.getToken().equals(UserToken.getToken())).findFirst().get();
+            tracker.setCurrentProfile(currentProfile);
+            
+            String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
         }
@@ -128,6 +131,8 @@ public class HomePageController extends SceneController {
         if (tasknr == 1) {
             Label noTasksLabel = new Label("No plants need watering today.");
             taskPane.getChildren().add(noTasksLabel);
+            noTasksLabel.setTranslateX(40);
+            noTasksLabel.setTranslateY(20);
         }
     }
 
@@ -144,7 +149,7 @@ public class HomePageController extends SceneController {
 
     /**
      * Activates the "Home" button in the navigation pane.
-     * 
+     *
      * <p>Sets the ID of the home button to "activeNavigationButton".</p>
      */
     public void activateButton() {
@@ -153,7 +158,7 @@ public class HomePageController extends SceneController {
 
     /**
      * Deactivates the "Home" button in the navigation pane.
-     * 
+     *
      * <p>This method removes the ID from the home button.</p>
      */
     public void deactivateButton() {
@@ -162,11 +167,11 @@ public class HomePageController extends SceneController {
 
     /**
      * Switches the scene to the "My Plants" page.
-     * 
+     *
      * <p>When the user clicks the "My Plants" button, it changes the current scene to
      * the plant page ("PlantPage.fxml").</p>
-     * 
-     * <li> @param event the action event triggered by clicking 
+     *
+     * <li> @param event the action event triggered by clicking
      *                   the "My Plants" button
      */
     @FXML
