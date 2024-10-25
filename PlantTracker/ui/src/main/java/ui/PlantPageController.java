@@ -67,13 +67,15 @@ public class PlantPageController extends SceneController {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
         currentProfile = tracker.getProfiles().stream()
-                                              .filter(profile -> profile.getToken()
-                                              .equals(UserToken.getToken()))
-                                              .findFirst()
-                                              .get();
+            .filter(profile -> profile.getToken()
+            .equals(UserToken.getToken()))
+            .findFirst()
+            .get();
                                                   
 
-        currentProfile.getPlants().stream().forEach(plant -> addPlantGraphics(plant));
+        currentProfile.getPlants()
+            .stream()
+            .forEach(plant -> addPlantGraphics(plant));
 
         // plantNameLabel.setVisible(true);
         // plantInfoLabel.setVisible(true);
@@ -98,11 +100,28 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
-
-        moreInfoPane.setVisible(true);
-    
         listObjectPane.setVisible(false);
 
+        moreInfoPane.setLayoutX(listObjectPane.getLayoutX());
+        moreInfoPane.setLayoutY(listObjectPane.getLayoutY());
+
+        moreInfoPane.setVisible(true);
+
+        Plant plant;
+
+        try {
+            Profile profile = storageWorker.loadAllProfiles().stream().filter(p -> p.getToken().equals(currentProfile.getToken())).findFirst().orElseThrow();
+            plant = profile.getPlants().stream().filter(p -> p.getToken().equals(listObjectPane.getUserData())).findAny().orElseThrow();
+
+            System.out.println(plant);
+            
+        } catch (IOException ioe) {
+            System.out.println(ioe.getCause());
+        }
+        
+
+    
+        
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -189,6 +208,7 @@ public class PlantPageController extends SceneController {
     public void addPlantGraphics(Plant plant) {
 
         Pane listObjectPane = new Pane();
+        listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(layoutY);
         listObjectPane.setPrefSize(275, 56);
