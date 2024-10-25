@@ -130,7 +130,8 @@
                     <artifactId>spring-boot-maven-plugin</artifactId>
                     <version>3.3.4</version>
                     <configuration>
-                        <mainClass>restapi.PlantTrackerApp</mainClass>
+                    
+                        <mainClass>controller.PlantTrackerApp</mainClass>
                     </configuration>
                 </plugin>
 

@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "PlantTrackerApp",
+            "request": "launch",
+            "mainClass": "plant_tracker.restapi/restapi.PlantTrackerApp",
+            "projectName": "restapi"
+        },
+        {
+            "type": "java",
             "name": "JsonPlantTrackerPersistence",
             "request": "launch",
             "mainClass": "plant_tracker.persistence/json.JsonPlantTrackerPersistence",

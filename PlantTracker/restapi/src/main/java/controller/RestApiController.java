@@ -1,4 +1,4 @@
-package restapi;
+package controller;
 
 import core.Profile;
 import core.Plant;

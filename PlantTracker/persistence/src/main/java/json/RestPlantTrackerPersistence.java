@@ -2,11 +2,15 @@ package json;
 
 import core.Plant;
 import core.Profile;
+
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
@@ -20,76 +24,129 @@ public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
 
   @Override
   public boolean saveProfile(Profile profile) throws IOException {
-      ResponseEntity<String> response = restTemplate.postForEntity(BASE_URL + "/profile/create", profile, String.class);
-      return response.getBody();
+        ResponseEntity<String> response = restTemplate.postForEntity(BASE_URL + "/profile/create", profile, String.class);
+        return response.getStatusCode().is2xxSuccessful();
   }
 
   @Override
   public ArrayList<Profile> loadAllProfiles() throws IOException {
-      ResponseEntity<Profile[]> response = restTemplate.getForEntity(BASE_URL + "/profiles", Profile[].class);
-      return List.of(response.getBody());
+        ResponseEntity<Profile[]> response = restTemplate.getForEntity(BASE_URL + "/profile/loadAll", Profile[].class);
+        return new ArrayList<>(Arrays.asList(response.getBody()));
   }
 
   @Override
   public Profile loadProfile(String username, String password) throws IOException {
-      ResponceEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/login?username=" + username
-              + "&password=" + password, Profile.class);
-      return response.getBody();
+        
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\"}", username, password);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/login", entity, Profile.class);
+        return response.getBody();
   }
 
   @Override
   public Profile loadProfile(String token) throws IOException {
-      ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/{token}", Profile.class);
-      return response.getBody();
+        ResponseEntity<Profile> response = restTemplate.getForEntity(BASE_URL + "/profile/" + token, Profile.class);
+        return response.getBody();
   }
 
   @Override
   public boolean changeProfile(Profile profile, String newName) throws IOException {
-      ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/change/name?profile=" + profile
-          + "newName=" + newName, Profile.class);
-      return response.getBody();
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"newName\":\"%s\"}", profile, newName);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/profile/change/name", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean changeProfile(Profile profile, int newAge) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'changeProfile'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"newAge\":%d}", profile, newAge);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/profile/change/age", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean savePlantToProfile(Plant plant, Profile profile) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'savePlantToProfile'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"plant\":%s, \"profile\":%s}", plant, profile);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/add", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean changePlantName(Profile profile, Plant plant, String newName) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'changePlantName'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"newName\":\"%s\"}", profile, plant, newName);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/change/name", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'changePlantAge'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"newAge\":%d}", profile, plant, newAge);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/change/age", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'deletePlantFromProfile'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"plant\":%s}", profile, plant);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/delete", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'removeDayFromPlant'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"day\":\"%s\"}", profile, plant, day);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/remove/day", entity, Boolean.class);
+        return response.getBody();
   }
 
   @Override
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'addDayToPlant'");
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Content-Type", "application/json");
+
+        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"day\":\"%s\"}", profile, plant, day);
+        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/add/day", entity, Boolean.class);
+        return response.getBody();
   }
 
 }

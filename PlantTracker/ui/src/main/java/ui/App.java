@@ -51,7 +51,7 @@ public class App extends Application {
     //Set PlantTrackerPersistence as an interface that the two other files inherits
     //In UI-controllers: Use app.getPlantTrackerPersistence().*method*
 
-    // boolean localMode = false;
+    // public boolean localMode = false;
 
     // public PlantTrackerPersistence getPlantTrackerPersistence() { 
      
