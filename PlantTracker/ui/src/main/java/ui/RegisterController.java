@@ -227,7 +227,8 @@ public class RegisterController extends SceneController {
         try {
             //System.out.println(tracker);
             
-            CurrentProfileInfo.getProfile().setUsername(usernameTextField.getText());CurrentProfileInfo.getProfile().setPassword(passwordTextField.getText());
+            CurrentProfileInfo.getProfile().setUsername(usernameTextField.getText());
+            CurrentProfileInfo.getProfile().setPassword(passwordTextField.getText());
 
             tracker.localSaveProfile(CurrentProfileInfo.getProfile());
             storageWorker.saveProfile(CurrentProfileInfo.getProfile());
