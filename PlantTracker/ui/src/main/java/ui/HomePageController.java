@@ -87,7 +87,12 @@ public class HomePageController extends SceneController {
         
 
         if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
-            currentProfile = tracker.getProfiles().stream().filter(profile -> profile.getToken().equals(UserToken.getToken())).findFirst().get();
+            currentProfile = tracker.getProfiles().stream()
+                                                  .filter(profile -> profile.getToken()
+                                                  .equals(UserToken.getToken()))
+                                                  .findFirst()
+                                                  .get();
+                                                  
             tracker.setCurrentProfile(currentProfile);
             
             String name = currentProfile.getFirstName();
