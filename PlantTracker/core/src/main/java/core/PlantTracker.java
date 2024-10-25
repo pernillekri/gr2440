@@ -117,7 +117,12 @@ public final class PlantTracker {
      * @return true if the a profile with the token exists and false otherwise
      */
     public boolean profileExists(String token) {
-        return this.profiles.stream().anyMatch(s -> s.getToken().equals(token));
+        for (Profile profile : profiles) {
+            if (profile.getToken().equals(token)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

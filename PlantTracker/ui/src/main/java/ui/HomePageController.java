@@ -70,7 +70,7 @@ public class HomePageController extends SceneController {
 
     /**
      * Initializes the home page controller.
-     * 
+     *
      * <p>
      * This method is called automatically when the FXML is loaded. It sets up the
      * initial view,
@@ -83,34 +83,29 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadTracker();
-
-        
-
         if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
             currentProfile = tracker.getProfiles().stream()
                                                   .filter(profile -> profile.getToken()
                                                   .equals(UserToken.getToken()))
                                                   .findFirst()
                                                   .get();
-                                                  
             tracker.setCurrentProfile(currentProfile);
-            
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
         }
-        else{
+        else {
             System.out.println("no current profile");
             greetingLabel.setText("Hello,");
         }
     }
 
-    public void loadTracker(){
+    public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 
-    public void setUpTasks(){
+    public void setUpTasks() {
 
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();

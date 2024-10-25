@@ -254,18 +254,16 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the login process by validating the entered username and password.
-     * 
+     *
      * <p>If the credentials match an existing profile,
      * the user is logged in and redirected to the home page.</p>
-     * 
+     *
      * <li> @param event the event triggered by clicking the "Login" button.
      */
     public void handleLogin(ActionEvent event) {
         try {
-
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
-            
             Profile profile = tracker.getProfiles().stream()
                     .filter(p -> p.getUsername().equals(username))
                     .findAny()
@@ -278,10 +276,8 @@ public class RegisterController extends SceneController {
             } else {
                 profile.setUsername(username);
                 profile.setPassword(password);
-
                 UserToken.setToken(profile.getToken());
             }
-            
             switchToScene(event, "HomePage.fxml");
 
         } catch (IllegalArgumentException iae) {

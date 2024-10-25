@@ -1,21 +1,30 @@
 package ui;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import static org.junit.jupiter.api.Assertions.*;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
 import core.CurrentProfileInfo;
+import core.Plant;
+import core.PlantTracker;
 import core.Profile;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckBox;
 import javafx.stage.Stage;
-
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Test class for verifying the functionality of 
@@ -27,12 +36,14 @@ import javafx.stage.Stage;
  * <li> @author Jessica Liu
 */
 public class HomePageTest extends ApplicationTest {
-  
-    private Parent root;
 
     //Simulate a profile used in the tests
     private Profile profile = new Profile("Siri Skjørestad", 21, "siri", "hei123");
-
+    private HomePageController controller;
+    private PlantTracker ctracker;
+    private Parent root;
+    JsonPlantTrackerPersistence setUpWorker;
+    
     /**
      * Initializes and sets up the scene/GUI for testing.
      * This method is executed before each test.
@@ -42,11 +53,53 @@ public class HomePageTest extends ApplicationTest {
     */
     @Override
     public void start(Stage stage) throws IOException {
-        CurrentProfileInfo.setProfile(profile);
-        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("HomePage.fxml"));
-        root = fxmlLoader.load();
-        stage.setScene(new Scene(root));
-        stage.show();
+      Profile testP = new Profile("Test Name", 0, "testUsername", "1");
+      Plant testPlant = new Plant("Billy", "kaktus", 2);
+      DayOfWeek testDay = LocalDate.now().getDayOfWeek();
+      testPlant.addWateringDay(String.valueOf(testDay));
+      testP.addPlant(testPlant);
+
+      setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
+      try {
+        setUpWorker.saveProfile(testP);
+      } catch (Exception e) {
+      }
+      CurrentProfileInfo.setProfile(testP);
+
+      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("HomePage.fxml"));
+      HomePageController actualController = new HomePageController();
+      HomePageController mockController = Mockito.spy(actualController);
+      this.controller = mockController;
+
+      fxmlLoader.setControllerFactory(param -> {
+          if (param == ProfilePageController.class) {
+              return mockController;
+          }
+          return null;
+      });
+
+    Mockito.doAnswer(invocation -> {
+      Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
+      storageWorkerField.setAccessible(true);
+      JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+      storageWorkerField.set(mockController, mockStorageWorker);
+      PlantTracker loadedTracker = mockStorageWorker.loadTracker();
+      Field mockTrackerField = ProfilePageController.class.getDeclaredField("tracker");
+      mockTrackerField.setAccessible(true);
+      mockTrackerField.set(mockController, loadedTracker);
+      return null;
+    }).when(mockController).loadTracker();
+
+
+    Parent root = fxmlLoader.load();
+    stage.setScene(new Scene(root));
+    stage.show();
+    }
+
+    @Test
+    public void testTasks(){
+      CheckBox checkBox = lookup("#checkBox").queryAs(CheckBox.class);
+      assertTrue(checkBox.isVisible());
     }
 
     /**
