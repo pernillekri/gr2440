@@ -2,9 +2,9 @@ package ui;
 
 import java.io.IOException;
 
-import core.CurrentProfileInfo;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -24,6 +24,7 @@ public class RegisterController extends SceneController {
 
     private PlantTracker tracker;
     private JsonPlantTrackerPersistence storageWorker;
+    private Profile profileInProgress;
 
     /**
      * Sets the PlantTracker instance for this RegisterController.
@@ -183,9 +184,8 @@ public class RegisterController extends SceneController {
         boolean next = true;
 
         try {
-            Profile profile = new Profile(nameTextField.getText(), birthdayPicker.getValue());
-    
-            CurrentProfileInfo.setProfile(profile);
+            profileInProgress = new Profile(nameTextField.getText(), birthdayPicker.getValue());
+            UserToken.setToken(profileInProgress.getToken());
     
         } catch (IllegalArgumentException iae) {
             next = false;
@@ -227,13 +227,16 @@ public class RegisterController extends SceneController {
         try {
             //System.out.println(tracker);
             
-            CurrentProfileInfo.getProfile().setUsername(usernameTextField.getText());
-            CurrentProfileInfo.getProfile().setPassword(passwordTextField.getText());
+            profileInProgress.setUsername(usernameTextField.getText());
+            profileInProgress.setPassword(passwordTextField.getText());
 
-            tracker.localSaveProfile(CurrentProfileInfo.getProfile());
-            storageWorker.saveProfile(CurrentProfileInfo.getProfile());
+            tracker.localSaveProfile(profileInProgress);
+            storageWorker.saveProfile(profileInProgress);
+
+            System.out.println(UserToken.getToken());
 
             switchToScene(event, "HomePage.fxml");
+            
 
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
@@ -276,7 +279,7 @@ public class RegisterController extends SceneController {
                 profile.setUsername(username);
                 profile.setPassword(password);
 
-                CurrentProfileInfo.setProfile(profile);
+                UserToken.setToken(profile.getToken());
             }
             
             switchToScene(event, "HomePage.fxml");
@@ -340,9 +343,5 @@ public class RegisterController extends SceneController {
     public void setDescription(String text) {
         description.setText(text);
     }
-
-    // public void setErrorMessage(String text){
-    // errorMessageLabel.setText(text);
-    // }
 
 }
