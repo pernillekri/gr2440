@@ -11,7 +11,6 @@ import org.springframework.web.client.RestTemplate;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
   
@@ -24,8 +23,14 @@ public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
 
   @Override
   public boolean saveProfile(Profile profile) throws IOException {
-        ResponseEntity<String> response = restTemplate.postForEntity(BASE_URL + "/profile/create", profile, String.class);
-        return response.getStatusCode().is2xxSuccessful();
+      HttpHeaders headers = new HttpHeaders();
+      headers.set("Content-Type", "application/json");
+
+      String requestBody = String.format("{\"name\":\"%s\",\"age\":\"%s\", \"username\":\"%s\", \"password\":\"%s\"}", profile.getFullName(), profile.getAge(), profile.getUsername(), profile.getPassword());
+      HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+      ResponseEntity<Profile> response = restTemplate.postForEntity(BASE_URL + "/profile/login", entity, Profile.class);
+      return response.getStatusCode().is2xxSuccessful();
   }
 
   @Override
@@ -36,7 +41,6 @@ public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
 
   @Override
   public Profile loadProfile(String username, String password) throws IOException {
-        
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
@@ -58,7 +62,7 @@ public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
-        String requestBody = String.format("{\"profile\":%s, \"newName\":\"%s\"}", profile, newName);
+        String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\", \"newName\":\"%s\"}", profile.getUsername(), profile.getPassword(), newName);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
         ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/profile/change/name", entity, Boolean.class);
@@ -70,7 +74,7 @@ public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
-        String requestBody = String.format("{\"profile\":%s, \"newAge\":%d}", profile, newAge);
+        String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\", \"newAge\":%d}", profile.getUsername(), profile.getPassword(), newAge);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
         ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/profile/change/age", entity, Boolean.class);

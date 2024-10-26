@@ -4,6 +4,7 @@ import core.Profile;
 import core.Plant;
 import json.JsonPlantTrackerPersistence;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,11 +19,20 @@ import java.util.ArrayList;
  * <p>This controller provides endpoints for profile and plant operations.
  */
 @RestController
-@RequestMapping("/planttracker/api")
+@RequestMapping("/api")
 public class RestApiController {
 
-    @Autowired
     private JsonPlantTrackerPersistence plantTrackerPersistence;
+    
+    public RestApiController() {
+        this.plantTrackerPersistence = new JsonPlantTrackerPersistence();
+    }
+
+    // @GetMapping("/test") 
+    @RequestMapping("/test") 
+    public ResponseEntity<String> testResponse() {
+        return new ResponseEntity<>("OK from Siri", HttpStatus.OK);
+    }
 
     /**
      * Endpoint to create a new user profile.
@@ -35,11 +45,12 @@ public class RestApiController {
      *         or a conflict status if the username already exists.
      */
     @PostMapping("/profile/create")
-    public ResponseEntity<String> createProfile(@RequestBody Profile profile) {
+    public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age, @RequestParam("username") String username, @RequestParam("password") String password) {
         try {
-            boolean success = plantTrackerPersistence.saveProfile(profile);
+            Profile newProfile = new Profile(name, 0, username, password);
+            boolean success = plantTrackerPersistence.saveProfile(newProfile);
             if (success) {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.CREATED);
+                return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
             } else {
                 return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
             }
@@ -82,7 +93,7 @@ public class RestApiController {
      *         or an unauthorized status if the credentials are invalid.
      */
     @PostMapping("/profile/login")
-    public ResponseEntity<String> login(@RequestParam String username, @RequestParam String password) {
+    public ResponseEntity<String> login(@RequestParam("username") String username, @RequestParam("password") String password) {
         try {
             String token = plantTrackerPersistence.loadProfile(username, password).getToken();
             if (token == null) {
@@ -105,7 +116,7 @@ public class RestApiController {
      * @return A ResponseEntity containing the profile if found, or a not found status if the token is invalid.
      */
     @GetMapping("/profile/{token}")
-    public ResponseEntity<Profile> getProfileByToken(@PathVariable String token) {
+    public ResponseEntity<Profile> getProfileByToken(@PathVariable("token") String token) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(token);
             if (profile != null) {
@@ -129,8 +140,9 @@ public class RestApiController {
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/name")
-    public ResponseEntity<Profile> changeProfileName(Profile profile, String newName) {
-      try {
+    public ResponseEntity<Profile> changeProfileName(@RequestParam("username") String username, @RequestParam("password") String password, String newName) {
+        try {
+            Profile profile = plantTrackerPersistence.loadProfile(username, password);
             boolean success = plantTrackerPersistence.changeProfile(profile, newName);
             if (success) {
                 return new ResponseEntity<>(HttpStatus.OK);
@@ -152,17 +164,18 @@ public class RestApiController {
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/age")
-    public ResponseEntity<Profile> changeProfileAge(Profile profile, String newAge) {
+    public ResponseEntity<Profile> changeProfileAge(@RequestParam("username") String username, @RequestParam("password") String password, String newAge) {
       try {
-            boolean success = plantTrackerPersistence.changeProfile(profile, newAge);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
-            }
-        } catch (IOException e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        Profile profile = plantTrackerPersistence.loadProfile(username, password);
+        boolean success = plantTrackerPersistence.changeProfile(profile, newAge);
+        if (success) {
+            return new ResponseEntity<>(HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
+    } catch (IOException e) {
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    }
     }
     
     /**
