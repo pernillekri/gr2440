@@ -84,8 +84,8 @@ public class HomePageController extends SceneController {
         activateButton();
         loadTracker();
 
-        System.out.println("From homepage controller - tracker:" + tracker);
-        System.out.println("From homepage controller - currentProfileInfo:" + CurrentProfileInfo.getProfile());
+        //System.out.println("From homepage controller - tracker:" + tracker);
+        //System.out.println("From homepage controller - currentProfileInfo:" + CurrentProfileInfo.getProfile());
 
         if (CurrentProfileInfo.getProfile() != null && tracker.profileExists(CurrentProfileInfo.getProfile())) {
             tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
