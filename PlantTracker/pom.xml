@@ -142,6 +142,8 @@
                         <consoleOutput>true</consoleOutput>
                         <failsOnError>true</failsOnError>
                         <linkXRef>false</linkXRef>
+                    
+                        <mainClass>controller.PlantTrackerApp</mainClass>
                     </configuration>
                     <executions>
                         <execution>
