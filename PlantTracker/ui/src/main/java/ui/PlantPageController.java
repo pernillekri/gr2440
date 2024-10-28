@@ -82,7 +82,7 @@ public class PlantPageController extends SceneController {
         // listObjectPane.setVisible(true);
         // seeMoreButton.setVisible(true);
         
-        // moreInfoPane.setVisible(false);
+        moreInfoPane.setVisible(false);
         // plantNameLabel1.setVisible(false);
         // scientificNameLabel.setVisible(false);
         // waterDaysLabel.setVisible(false);
@@ -106,12 +106,25 @@ public class PlantPageController extends SceneController {
         moreInfoPane.setLayoutY(listObjectPane.getLayoutY());
 
         moreInfoPane.setVisible(true);
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+        saveButton.setVisible(false);
 
         Plant plant;
 
         try {
-            Profile profile = storageWorker.loadAllProfiles().stream().filter(p -> p.getToken().equals(currentProfile.getToken())).findFirst().orElseThrow();
-            plant = profile.getPlants().stream().filter(p -> p.getToken().equals(listObjectPane.getUserData())).findAny().orElseThrow();
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+
+            plant = profile.getPlants().stream().filter(p -> p.getToken().equals((String) listObjectPane.getUserData())).findAny().orElseThrow();
+
+            plantNameLabel1.setText(plant.getName());
+            scientificNameLabel.setText(plant.getType());
+            plant.getWateringDays().stream().forEach(day -> waterDaysLabel
+            .setText(waterDaysLabel.getText() + ", " + day));
+
+
+            
 
             System.out.println(plant);
             
@@ -150,6 +163,8 @@ public class PlantPageController extends SceneController {
 
         saveButton.setVisible(true);
         editButton.setVisible(false);
+
+
     }
 
     @FXML
@@ -193,8 +208,8 @@ public class PlantPageController extends SceneController {
                                     .filter(item -> ((CheckMenuItem) item)
                                     .isSelected())
                                     .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
-
-        System.out.println(plant.getWateringDays());
+        
+        
 
         addPlantGraphics(plant);
         
