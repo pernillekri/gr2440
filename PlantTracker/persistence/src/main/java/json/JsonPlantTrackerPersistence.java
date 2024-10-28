@@ -31,7 +31,6 @@ import json.internal.PlantTrackerModule;
  * It also manages the reading and writing of data to a specified
  * JSON file.
  * 
- * <li>@author Emma Ruhcheva
  */ 
 public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
@@ -473,6 +472,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     return saveAllProfiles(allProfiles);
   }
 
+  @SuppressWarnings("exports")
   @Override
   public Profile loadProfile(String username, String password) throws IOException {
     if (username == null || password == null) {
@@ -488,6 +488,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     return matchingProfile;
   }
  //TODO: JAVADOCS
+  @SuppressWarnings("exports")
   @Override
   public Profile loadProfile(String token) throws IOException {
     if (token == null) {
@@ -503,7 +504,27 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     return matchingProfile;
   }
 
+  @SuppressWarnings("exports")
+  @Override
+  public Plant loadPlant(Profile profile, String token) throws IOException {
+    if (token == null) {
+      throw new IllegalArgumentException("Token can not be null.");
+    }
 
+    List<Profile> allProfiles = loadAllProfiles();
+
+    Profile matchingProfile = allProfiles.stream()
+        .filter(p -> p.equals(profile))
+        .findFirst()
+        .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+
+    Plant matchingPlant = matchingProfile.getPlants().stream()
+                   .filter(n -> n.getToken().equals(token))
+                   .findFirst()
+                   .orElseThrow(() -> new IllegalArgumentException("The plant does not exist in the profile."));
+
+    return matchingPlant;
+  }
 
   /**
    * A method that is used to clear the existing JSON file's contents.
