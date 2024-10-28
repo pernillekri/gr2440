@@ -245,22 +245,31 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * @throws IllegalArgumentException if the profile does not exist or any input
    *                                  is invalid.
    */
-  public boolean savePlantToProfile(Plant plant, Profile profile) throws IOException {
+  public boolean savePlantToProfile(Plant plant, String token) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
 
-    if (profile == null || plant == null || allProfiles.isEmpty()) {
+    if (token == null || plant == null || allProfiles.isEmpty()) {
       throw new IllegalArgumentException("Invalid input");
     }
-    boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
-    if (!profileExists) {
-      throw new IllegalArgumentException("The provided profile does not exist.");
+    // boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
+    // if (!profileExists) {
+    //   throw new IllegalArgumentException("The provided profile does not exist.");
+    // }
+    
+    // for (Profile p : allProfiles) {
+    //   if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
+    //     p.addPlant(plant);
+    //   }
+    // }
+
+    Profile profile = allProfiles.stream().filter(p -> p.getToken().equals(token)).findFirst().orElseThrow(() -> new IllegalArgumentException("Profile does not exist"));
+
+    if (profile.hasPlant(plant)) {
+      throw new IllegalArgumentException("Profile already contains this plant");
+    } else {
+      profile.addPlant(plant);
     }
 
-    for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-        p.addPlant(plant);
-      }
-    }
     return saveAllProfiles(allProfiles);
   }
 
@@ -529,7 +538,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       storage.saveAllProfiles(oss);
       System.out.println(storage.loadAllProfiles());
 
-      storage.savePlantToProfile(p1, emma);
+      storage.savePlantToProfile(p1, emma.getToken());
       storage.addDayToPlant(emma, p1, "Monday");
       // storage.addDayToPlant(emma, p1, "Tuesday");
 

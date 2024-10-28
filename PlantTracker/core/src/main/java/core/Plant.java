@@ -206,7 +206,7 @@ public class Plant implements Comparable<Plant> {
      */
     @Override
     public int compareTo(Plant otherPlant) {
-        return this.getName().compareTo(otherPlant.getName());
+        return this.getToken().compareTo(otherPlant.getToken());
     }
 
     /**
