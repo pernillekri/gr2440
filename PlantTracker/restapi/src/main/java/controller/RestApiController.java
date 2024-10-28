@@ -190,9 +190,10 @@ public class RestApiController {
      * @return A ResponseEntity with a success message and status code, or an error message if the plant could not be added.
      */
     @PostMapping("/plant/add")
-    public ResponseEntity<String> addPlant(@RequestBody Plant plant, @RequestParam String token) {
+    public ResponseEntity<String> addPlant(@RequestBody String plantToken, @RequestParam String profileToken) {
         try {
-            boolean success = plantTrackerPersistence.savePlantToProfile(plant, plantTrackerPersistence.loadProfile(token));
+            Profile p = plantTrackerPersistence.loadProfile(profileToken)
+            boolean success = plantTrackerPersistence.savePlantToProfile(plantTrackerPersistence.loadPlant(p, plantToken), p);
     
             if (success) {
                 return new ResponseEntity<>(HttpStatus.OK);
