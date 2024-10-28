@@ -33,7 +33,7 @@ public class Profile implements Comparable<Profile> {
      * Creates a new Profile {@see Profile} with the
      * a specified name, age, username, and password.
      *
-     * @param name the full name of the user
+     * @param name     the full name of the user
      * @param age      the age of the user
      * @param username the username for the profile
      * @param password the password for the profile
@@ -55,7 +55,8 @@ public class Profile implements Comparable<Profile> {
      * {@link core.Profile#calculateAge(LocalDate)} method.
      *
      * @param fullName    the full name of the user
-     * @param dateOfBirth the date of birth of the user which is a {@see LocalDate} object
+     * @param dateOfBirth the date of birth of the user which is a {@see LocalDate}
+     *                    object
      * @throws IllegalArgumentException if the date of birth is invalid
      */
     public Profile(String fullName, LocalDate dateOfBirth) {
@@ -68,16 +69,31 @@ public class Profile implements Comparable<Profile> {
         setNewToken();
     }
 
-    public void setNewToken(){
+    /**
+     * Generates a new unique token using UUID and sets it to the token field of
+     * this class.
+     */
+    public void setNewToken() {
         this.token = UUID.randomUUID().toString();
     }
 
-    public String getToken(){
+    /**
+     * Retrieves the current token.
+     *
+     * @return the current token as a {@link String}.
+     */
+    public String getToken() {
         return this.token;
     }
 
-    public void setToken(String token){
-        if(token == null){
+    /**
+     * Sets the token to the specified value.
+     *
+     * @param token the new token to be set.
+     * @throws IllegalArgumentException if the provided token is null.
+     */
+    public void setToken(String token) {
+        if (token == null) {
             throw new IllegalArgumentException("token can not be null");
         }
         this.token = token;
@@ -90,7 +106,7 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException if the name is invalid
      */
     public void setFirstName(String fullName)
-        throws IllegalArgumentException {
+            throws IllegalArgumentException {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
@@ -171,13 +187,14 @@ public class Profile implements Comparable<Profile> {
      * {@link core.Profile#calculateAge(LocalDate)} method.
      *
      * @param dateOfBirth an {@see LocalDate}
-     *     object representing the date of birth of a user
+     *                    object representing the date of birth of a user
      * @throws IllegalArgumentException
-     *                  if the {@see LocalDate} object is null, or if
-     *                  the calculated age is unvalid.
+     *                                  if the {@see LocalDate} object is null, or
+     *                                  if
+     *                                  the calculated age is unvalid.
      */
     public final void setAge(LocalDate dateOfBirth)
-        throws IllegalArgumentException {
+            throws IllegalArgumentException {
         if (dateOfBirth == null) {
             throw new IllegalArgumentException("please choose a date");
         }
@@ -192,8 +209,9 @@ public class Profile implements Comparable<Profile> {
      * @param dateOfBirth the date of birth of the user as a {@see LocalDate} object
      * @return the calculated age
      *
-     * @throws IllegalArgumentException if the {@see LocalDate} object is null, or if
-     *                  the calculated age is unvalid.
+     * @throws IllegalArgumentException if the {@see LocalDate} object is null, or
+     *                                  if
+     *                                  the calculated age is unvalid.
      */
     public static int calculateAge(LocalDate dateOfBirth) {
         if (dateOfBirth == null) {
@@ -216,7 +234,7 @@ public class Profile implements Comparable<Profile> {
                 && currentMonth - birthMonth < 0) {
             throw new IllegalArgumentException("Invalid date");
         } else if (currentYear - birthYear == 0 && currentMonth
-               - birthMonth == 0 && currentDay - birthDay < 0) {
+                - birthMonth == 0 && currentDay - birthDay < 0) {
             throw new IllegalArgumentException("Invalid date");
         }
 
@@ -237,16 +255,15 @@ public class Profile implements Comparable<Profile> {
      *
      * @param u the username to set.
      * @throws IllegalArgumentException
-     *          if the username is {@code null} or invalid.
+     *                                  if the username is {@code null} or invalid.
      */
     public final void setUsername(String u) throws IllegalArgumentException {
         if (u == null) {
             throw new IllegalArgumentException("Username can not be null.");
         }
         if (!u.matches("^[a-zA-Z0-9_-]+$")) {
-            throw new
-                IllegalArgumentException("Username can only contain "
-                     + "letters, numbers, '-' and '_'");
+            throw new IllegalArgumentException("Username can only contain "
+                    + "letters, numbers, '-' and '_'");
         }
         this.username = u;
     }
@@ -265,8 +282,7 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("Please enter password");
         }
         if (p.contains(" ")) {
-            throw new
-            IllegalArgumentException("Password cannot contain spaces");
+            throw new IllegalArgumentException("Password cannot contain spaces");
         }
         this.password = p;
     }
@@ -312,7 +328,7 @@ public class Profile implements Comparable<Profile> {
      * by combining the first and last name.
      *
      * @return the full name as a {@code String},
-     *          which consists of the first name followed by the last name.
+     *         which consists of the first name followed by the last name.
      */
     public String getFullName() {
         return firstName + " " + lastName;
@@ -367,7 +383,7 @@ public class Profile implements Comparable<Profile> {
      */
     public boolean hasPlant(Plant plant) {
         return this.getPlants()
-                    .stream().anyMatch(p -> p.compareTo(plant) == 0);
+                .stream().anyMatch(p -> p.compareTo(plant) == 0);
     }
 
     /**
@@ -375,13 +391,13 @@ public class Profile implements Comparable<Profile> {
      * {@see core.Plant},
      * based on the name of the plant.
      *
-     * @param plantName the name of the plant
-     *          object {@see core.Plant} to check for.
+     * @param plantToken the name of the plant
+     *                   object {@see core.Plant} to check for.
      * @return true if the user has the plant, false otherwise.
      */
-    public boolean hasPlant(String plantName) {
+    public boolean hasPlant(String plantToken) {
         return this.getPlants().stream()
-                    .anyMatch(p -> p.getName().equals(plantName));
+                .anyMatch(p -> p.getToken().equals(plantToken));
     }
 
     /**
@@ -397,7 +413,7 @@ public class Profile implements Comparable<Profile> {
         }
         if (!hasPlant(plant)) {
             throw new IllegalArgumentException("The plant is not "
-            + "contained in this Profile.");
+                    + "contained in this Profile.");
         }
         this.plants.remove(plant);
     }
@@ -408,7 +424,7 @@ public class Profile implements Comparable<Profile> {
      * {@see core.Profile}.
      *
      * @param fullName the full name to compare,
-     *          formatted as "firstName lastName".
+     *                 formatted as "firstName lastName".
      * @return true if the provided name matches the first and last names
      *         of this profile, false otherwise.
      */
@@ -433,7 +449,7 @@ public class Profile implements Comparable<Profile> {
      */
     public boolean nameIsEqual(Profile p) {
         return (this.firstName.equals(p.getFirstName())
-            && this.lastName.equals(p.getLastName()));
+                && this.lastName.equals(p.getLastName()));
     }
 
     /**
@@ -452,7 +468,7 @@ public class Profile implements Comparable<Profile> {
      * {@see core.Profile}.
      *
      * @param otherProfile {@see core.Profile}
-     *          the other profile to compare with.
+     *                     the other profile to compare with.
      * @return a negative integer, zero, or a positive integer
      *         as this profile is
      *         less than, equal to, or greater than the specified profile.
@@ -482,11 +498,11 @@ public class Profile implements Comparable<Profile> {
 
         Profile profile = (Profile) o;
         return age == profile.age
-               && Objects.equals(username, profile.username)
-               && Objects.equals(password, profile.password)
-               && Objects.equals(firstName, profile.firstName)
-               && Objects.equals(lastName, profile.lastName)
-               && Objects.equals(plants, profile.plants);
+                && Objects.equals(username, profile.username)
+                && Objects.equals(password, profile.password)
+                && Objects.equals(firstName, profile.firstName)
+                && Objects.equals(lastName, profile.lastName)
+                && Objects.equals(plants, profile.plants);
     }
 
     /**
@@ -499,13 +515,13 @@ public class Profile implements Comparable<Profile> {
     @Override
     public int hashCode() {
         return Objects
-        .hash(username, password, firstName, lastName, age, plants);
+                .hash(username, password, firstName, lastName, age, plants);
     }
 
     /**
      * Returns a string representation of the {@code Profile} object.
      * The string includes the {@code username},
-     *{@code password}, {@code firstName},
+     * {@code password}, {@code firstName},
      * {@code lastName}, {@code age}, and {@code plants}.
      *
      * @return a string representation of the profile
@@ -513,7 +529,7 @@ public class Profile implements Comparable<Profile> {
     @Override
     public String toString() {
         return "Profile [username:" + username + ", password:" + password
-            + ", " + firstName + " "
+                + ", " + firstName + " "
                 + lastName + ", age:" + age + ", plants=" + plants + "]";
     }
 
