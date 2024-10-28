@@ -70,7 +70,7 @@ public class HomePageController extends SceneController {
 
     /**
      * Initializes the home page controller.
-     * 
+     *
      * <p>
      * This method is called automatically when the FXML is loaded. It sets up the
      * initial view,
@@ -99,18 +99,18 @@ public class HomePageController extends SceneController {
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
         }
-        else{
+        else {
             System.out.println("no current profile");
             greetingLabel.setText("Hello,");
         }
     }
 
-    public void loadTracker(){
+    public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 
-    public void setUpTasks(){
+    public void setUpTasks() {
 
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
@@ -121,13 +121,13 @@ public class HomePageController extends SceneController {
 
         int tasknr = 1;
 
-        for(Plant plant : plants){
-            if(plant.getWateringDays().contains(today)){
+        for (Plant plant : plants) {
+            if (plant.getWateringDays().contains(today)) {
                 CheckBox checkBox = new CheckBox("Task" + tasknr);
                 taskBox.getChildren().add(checkBox);
                 checkBox.setText("Water " + plant.getName());
                 checkBox.setVisible(true);
-                tasknr+=1;
+                tasknr += 1;
 
                 checkBox.setOnAction(event -> taskInteract(event));
             }
@@ -141,7 +141,7 @@ public class HomePageController extends SceneController {
         }
     }
 
-    public void taskInteract(ActionEvent event){
+    public void taskInteract(ActionEvent event) {
         CheckBox source = (CheckBox) event.getSource();
         if (source.isSelected()) {
             String name = source.getText().split(" ")[1];
@@ -155,7 +155,7 @@ public class HomePageController extends SceneController {
     /**
      * Activates the "Home" button in the navigation pane.
      *
-     * <p>Sets the ID of the home button to "activeNavigationButton".</p>
+     * Sets the ID of the home button to "activeNavigationButton".
      */
     public void activateButton() {
         homeButton.setId("activeNavigationButton");
@@ -164,7 +164,7 @@ public class HomePageController extends SceneController {
     /**
      * Deactivates the "Home" button in the navigation pane.
      *
-     * <p>This method removes the ID from the home button.</p>
+     * This method removes the ID from the home button.
      */
     public void deactivateButton() {
         homeButton.setId(null);
@@ -176,7 +176,7 @@ public class HomePageController extends SceneController {
      * <p>When the user clicks the "My Plants" button, it changes the current scene to
      * the plant page ("PlantPage.fxml").</p>
      *
-     * <li> @param event the action event triggered by clicking
+     * @param event the action event triggered by clicking
      *                   the "My Plants" button
      */
     @FXML
@@ -192,11 +192,11 @@ public class HomePageController extends SceneController {
 
     /**
      * Switches the scene to the "Profile" page.
-     * 
-     * <p>When the user clicks the "Profile" button, it changes the current scene to
-     * the user's profile page ("ProfilePage.fxml").</p>
-     * 
-     * <li> @param event the action event triggered by clicking the "Profile" button
+     *
+     * When the user clicks the "Profile" button, it changes the current scene to
+     * the user's profile page ("ProfilePage.fxml").
+     *
+     * @param event the action event triggered by clicking the "Profile" button
      */
     @FXML
     public void switchToProfile(ActionEvent event) {

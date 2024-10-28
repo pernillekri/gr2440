@@ -18,12 +18,12 @@ import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the profile page.
- * 
- * <p>This class manages the user's profile page, allowing the user 
+ *
+ * <p>This class manages the user's profile page, allowing the user
  * to view and edit their profile information.
- * It also provides navigation options to switch between different scenes, 
+ * It also provides navigation options to switch between different scenes,
  * such as the home page and the plant page.</p>
- * 
+ *
  */
 public class ProfilePageController extends SceneController {
 
@@ -137,6 +137,7 @@ public class ProfilePageController extends SceneController {
         if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
+                CurrentProfileInfo.getProfile().setUsername(usernameField.getText());
             }
             catch (IllegalArgumentException e) {
                 errorLabel.setText(e.getLocalizedMessage());

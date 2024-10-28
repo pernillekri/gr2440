@@ -53,7 +53,6 @@ public class ProfilePageTest extends ApplicationTest {
   */
   @Override
   public void start(Stage stage) throws IOException {
-
     Profile testP = new Profile("Test Name", 0, "testUsername", "1");
     setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
       try {
