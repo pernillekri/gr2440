@@ -325,6 +325,9 @@ public class RestApiController {
         }
     }
 
-
-
+    //TODO:
+    @GetMapping("/plant/load/{token}")
+    public ResponseEntity<Plant> getPlant(){
+        return null;
+    
 }

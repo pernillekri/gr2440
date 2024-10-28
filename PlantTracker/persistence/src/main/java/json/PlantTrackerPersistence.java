@@ -34,5 +34,5 @@ public interface PlantTrackerPersistence {
 
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException;
 
-  public Plant loadPlant(Profile profile,String token) throws IOException;
+  public Plant loadPlant(String plantToken) throws IOException;
 }

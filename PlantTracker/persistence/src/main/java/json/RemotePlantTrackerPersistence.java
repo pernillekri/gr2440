@@ -134,7 +134,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence{
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
-        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"day\":\"%s\"}", profile, plant, day);
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}", profile.getToken(), plant.getToken(), day);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
         ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/remove/day", entity, Boolean.class);
@@ -146,7 +146,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence{
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
-        String requestBody = String.format("{\"profile\":%s, \"plant\":%s, \"day\":\"%s\"}", profile, plant, day);
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}", profile.getToken(), plant.getToken(), day);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
         ResponseEntity<Boolean> response = restTemplate.postForEntity(BASE_URL + "/plant/add/day", entity, Boolean.class);
@@ -154,9 +154,10 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence{
   }
 
 @Override
-public Plant loadPlant(Profile profile, String token) throws IOException {
+public Plant loadPlant(String plantToken) throws IOException {
       // TODO Auto-generated method stub
       throw new UnsupportedOperationException("Unimplemented method 'loadPlant'");
 }
+
 
 }
