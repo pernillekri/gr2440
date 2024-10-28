@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.text.AbstractDocument;
+
 import core.Plant;
 import core.PlantTracker;
 import core.Profile;
@@ -48,6 +50,7 @@ public class PlantPageController extends SceneController {
     private AnchorPane newPlantAnchor, scrollPaneAnchor;
 
     private int layoutY = 148;
+    private int currentLayoutY;
     private String plantToken;
     private PlantTracker tracker;
     private JsonPlantTrackerPersistence storageWorker;
@@ -104,10 +107,11 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
+
         listObjectPane.setVisible(false);
 
-        moreInfoPane.setLayoutX(listObjectPane.getLayoutX());
-        moreInfoPane.setLayoutY(listObjectPane.getLayoutY());
+        moreInfoPane.setLayoutX(24);
+        moreInfoPane.setLayoutY(currentLayoutY);
 
         moreInfoPane.setVisible(true);
         changeNameField.setVisible(false);
@@ -115,15 +119,25 @@ public class PlantPageController extends SceneController {
         daysDropdownMenu.setVisible(false);
         saveChangesButton.setVisible(false);
 
+        
+
+        
+
         try {
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
-            
-            System.out.println(listObjectPane.getUserData());
 
             currentPlant = profile.getPlants().stream().filter(p -> p.getToken().equals(plantToken)).findAny().orElseThrow();
+            
+            scrollPaneAnchor.getChildren().stream().filter(e -> currentPlant.getToken().equals(e.getUserData().toString())).forEach(e -> e.setVisible(false));
+
+            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).forEach(e -> e.setLayoutY(e.getLayoutY() + 300));
+
+            
+
 
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
+            waterDaysLabel.setText("");
             currentPlant.getWateringDays().stream().forEach(day -> waterDaysLabel
             .setText(waterDaysLabel.getText() + ", " + day));
 
@@ -145,6 +159,7 @@ public class PlantPageController extends SceneController {
     @FXML
     public void handleSeeLess() {
         listObjectPane.setVisible(true);
+        scrollPaneAnchor.getChildren().stream().filter(e -> "listObject".equals(e.getId())).forEach(e -> e.setLayoutY(e.getLayoutY() - 300));
 
         moreInfoPane.setVisible(false);
 
@@ -240,7 +255,7 @@ public class PlantPageController extends SceneController {
 
         try {
             // TODO: change to token
-            storageWorker.savePlantToProfile(plant, currentProfile);
+            storageWorker.savePlantToProfile(plant, UserToken.getToken());
 
         } catch (Exception e) {
             System.out.println(e.getCause());
@@ -254,8 +269,10 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void addPlantGraphics(Plant plant) {
+        int yCoordinate = layoutY;
 
         Pane listObjectPane = new Pane();
+        listObjectPane.setId("listObject");
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(layoutY);
@@ -288,10 +305,12 @@ public class PlantPageController extends SceneController {
         seeMoreButton.setFont(new Font(13));
         
         seeMoreButton.setOnAction(event -> {
+            currentLayoutY = yCoordinate;
             plantToken = plant.getToken();
             handleSeeMore(event);
 
         });
+        
     }
 
     
