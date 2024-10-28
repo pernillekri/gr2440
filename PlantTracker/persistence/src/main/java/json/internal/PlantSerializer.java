@@ -1,10 +1,12 @@
 package json.internal;
 
+import java.io.IOException;
+
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
+
 import core.Plant;
-import java.io.IOException;
 
 /**
   * Custom serializer for the {@link Plant} class.
@@ -26,6 +28,7 @@ public class PlantSerializer extends JsonSerializer<Plant> {
         gen.writeStartObject();
 
         gen.writeStringField("name", plant.getName());
+        gen.writeStringField("token", plant.getToken());
         gen.writeStringField("type", plant.getType());
         gen.writeNumberField("age", plant.getAge());
 

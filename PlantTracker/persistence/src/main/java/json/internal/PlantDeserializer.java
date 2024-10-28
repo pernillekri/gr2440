@@ -1,5 +1,7 @@
 package json.internal;
 
+import java.io.IOException;
+
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.TreeNode;
@@ -8,8 +10,8 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import core.Plant;
-import java.io.IOException;
 
 /**
  * Custom deserializer for the {@link Plant} class.
@@ -41,10 +43,12 @@ public class PlantDeserializer extends JsonDeserializer<Plant> {
     Plant deserialize(JsonNode treeNode) {
         if (treeNode instanceof ObjectNode objectNode) {
             String name = treeNode.get("name").asText();
+            String token = treeNode.get("token").asText();
             String type = treeNode.get("type").asText();
             int age = treeNode.get("age").asInt();
 
             Plant plant = new Plant(name, type, age);
+            plant.setToken(token);
 
             JsonNode daysNode = objectNode.get("watering_days");
 

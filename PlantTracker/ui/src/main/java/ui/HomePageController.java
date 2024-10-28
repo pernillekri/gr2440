@@ -6,10 +6,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import core.CurrentProfileInfo;
 import core.Plant;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -84,13 +84,18 @@ public class HomePageController extends SceneController {
         activateButton();
         loadTracker();
 
-        System.out.println("From homepage controller - tracker:" + tracker);
-        System.out.println("From homepage controller - currentProfileInfo:" + CurrentProfileInfo.getProfile());
+        
 
-        if (CurrentProfileInfo.getProfile() != null && tracker.profileExists(CurrentProfileInfo.getProfile())) {
-            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
-            currentProfile = tracker.getCurrentProfile();
-            String name = CurrentProfileInfo.getProfile().getFirstName();
+        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
+            currentProfile = tracker.getProfiles().stream()
+                                                  .filter(profile -> profile.getToken()
+                                                  .equals(UserToken.getToken()))
+                                                  .findFirst()
+                                                  .get();
+                                                  
+            tracker.setCurrentProfile(currentProfile);
+            
+            String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
         }
