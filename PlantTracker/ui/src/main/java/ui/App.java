@@ -8,7 +8,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
-import json.RestPlantTrackerPersistence;
+import json.RemotePlantTrackerPersistence;
 
 /**
  * Main application class for launching the JavaFX application.
@@ -58,7 +58,7 @@ public class App extends Application {
      
         if (localMode == false) {
 	        // REST app
-	     	return new RestPlantTrackerPersistence(); 
+	     	return new RemotePlantTrackerPersistence(); 
         } else {
 	        // Change to this to make app operate locally without REST API. 
   		    return new JsonPlantTrackerPersistence();

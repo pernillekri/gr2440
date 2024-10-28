@@ -8,6 +8,7 @@ import core.Plant;
 import core.Profile;
 
 public interface PlantTrackerPersistence {
+  //TODO: JAVADOCS for this class
   
   public boolean saveProfile(Profile profile) throws IOException;
 

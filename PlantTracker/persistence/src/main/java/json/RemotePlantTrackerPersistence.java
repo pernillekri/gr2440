@@ -12,12 +12,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class RestPlantTrackerPersistence implements PlantTrackerPersistence{
+public class RemotePlantTrackerPersistence implements PlantTrackerPersistence{
   
   private final String BASE_URL = "http://localhost:8080/planttracker/api";
   private final RestTemplate restTemplate;
 
-  public RestPlantTrackerPersistence() {
+  public RemotePlantTrackerPersistence() {
         this.restTemplate = new RestTemplate();
   }
 
