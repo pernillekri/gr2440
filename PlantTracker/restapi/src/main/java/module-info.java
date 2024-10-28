@@ -6,5 +6,5 @@ module plant_tracker.restapi {
   requires spring.boot;
   requires spring.boot.autoconfigure;
   
-  exports restapi;
+  exports controller;
 }

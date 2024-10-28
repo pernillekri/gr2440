@@ -8,7 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
-import json.RestPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
+import json.RemotePlantTrackerPersistence;
 
 /**
  * Main application class for launching the JavaFX application.
@@ -52,18 +53,18 @@ public class App extends Application {
     //Set PlantTrackerPersistence as an interface that the two other files inherits
     //In UI-controllers: Use app.getPlantTrackerPersistence().*method*
 
-    // boolean localMode = false;
+    public boolean localMode = false;
 
-    // public PlantTrackerPersistence getPlantTrackerPersistence() { 
+    public PlantTrackerPersistence getPlantTrackerPersistence() { 
      
-    //     if (localMode == false) {
-	//         // REST app
-	//      	return new RestPlantTrackerPersistence(); 
-    //     } else {
-	//         // Change to this to make app operate locally without REST API. 
-  	// 	    return new JsonPlantTrackerPersistence();
-	//     }
+        if (localMode == false) {
+	        // REST app
+	     	return new RemotePlantTrackerPersistence(); 
+        } else {
+	        // Change to this to make app operate locally without REST API. 
+  		    return new JsonPlantTrackerPersistence();
+	    }
      	
-    // }
+    }
 }
     
