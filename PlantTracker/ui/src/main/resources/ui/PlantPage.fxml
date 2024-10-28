@@ -82,7 +82,7 @@
                                     <CheckMenuItem mnemonicParsing="false" text="Sunday" />
                                  </items>
                               </MenuButton>
-                              <Button fx:id="saveButton" layoutY="254.0" mnemonicParsing="false" onAction="#handleSaveButton" prefHeight="30.0" prefWidth="144.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Save changes" textFill="#c4dea4">
+                              <Button fx:id="saveChangesButton" layoutY="254.0" mnemonicParsing="false" onAction="#handleSaveChangesButton" prefHeight="30.0" prefWidth="144.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Save changes" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
