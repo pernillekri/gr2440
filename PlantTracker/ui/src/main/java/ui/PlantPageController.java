@@ -2,9 +2,10 @@ package ui;
 
 import java.io.IOException;
 
-import core.CurrentProfileInfo;
 import core.Plant;
 import core.PlantTracker;
+import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -15,7 +16,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
-import json.PlantTrackerPersistence;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the PlantPage view.
@@ -46,7 +47,8 @@ public class PlantPageController extends SceneController {
 
     private int layoutY = 148;
     private PlantTracker tracker;
-    private PlantTrackerPersistence storageWorker;
+    private JsonPlantTrackerPersistence storageWorker;
+    private Profile currentProfile;
 
 
     /**
@@ -62,14 +64,25 @@ public class PlantPageController extends SceneController {
     public void initialize() {
         activateButton();
 
-        CurrentProfileInfo.getProfile().getPlants().stream().forEach(plant -> addPlantGraphics(plant));
+        storageWorker = new JsonPlantTrackerPersistence();
+        tracker = storageWorker.loadTracker();
+        currentProfile = tracker.getProfiles().stream()
+            .filter(profile -> profile.getToken()
+            .equals(UserToken.getToken()))
+            .findFirst()
+            .get();
+                                                  
+
+        currentProfile.getPlants()
+            .stream()
+            .forEach(plant -> addPlantGraphics(plant));
 
         // plantNameLabel.setVisible(true);
         // plantInfoLabel.setVisible(true);
         // listObjectPane.setVisible(true);
         // seeMoreButton.setVisible(true);
         
-        // moreInfoPane.setVisible(false);
+        moreInfoPane.setVisible(false);
         // plantNameLabel1.setVisible(false);
         // scientificNameLabel.setVisible(false);
         // waterDaysLabel.setVisible(false);
@@ -87,11 +100,41 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
-
-        moreInfoPane.setVisible(true);
-    
         listObjectPane.setVisible(false);
 
+        moreInfoPane.setLayoutX(listObjectPane.getLayoutX());
+        moreInfoPane.setLayoutY(listObjectPane.getLayoutY());
+
+        moreInfoPane.setVisible(true);
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+        saveButton.setVisible(false);
+
+        Plant plant;
+
+        try {
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+
+            plant = profile.getPlants().stream().filter(p -> p.getToken().equals((String) listObjectPane.getUserData())).findAny().orElseThrow();
+
+            plantNameLabel1.setText(plant.getName());
+            scientificNameLabel.setText(plant.getType());
+            plant.getWateringDays().stream().forEach(day -> waterDaysLabel
+            .setText(waterDaysLabel.getText() + ", " + day));
+
+
+            
+
+            System.out.println(plant);
+            
+        } catch (IOException ioe) {
+            System.out.println(ioe.getCause());
+        }
+        
+
+    
+        
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -120,6 +163,8 @@ public class PlantPageController extends SceneController {
 
         saveButton.setVisible(true);
         editButton.setVisible(false);
+
+
     }
 
     @FXML
@@ -163,8 +208,8 @@ public class PlantPageController extends SceneController {
                                     .filter(item -> ((CheckMenuItem) item)
                                     .isSelected())
                                     .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
-
-        System.out.println(plant.getWateringDays());
+        
+        
 
         addPlantGraphics(plant);
         
@@ -178,6 +223,7 @@ public class PlantPageController extends SceneController {
     public void addPlantGraphics(Plant plant) {
 
         Pane listObjectPane = new Pane();
+        listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(layoutY);
         listObjectPane.setPrefSize(275, 56);

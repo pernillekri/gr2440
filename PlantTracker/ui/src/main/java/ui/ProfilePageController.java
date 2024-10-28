@@ -2,9 +2,9 @@ package ui;
 
 import java.io.IOException;
 
-import core.CurrentProfileInfo;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -78,13 +78,11 @@ public class ProfilePageController extends SceneController {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
-
         loadTracker();
 
-        if (CurrentProfileInfo.getProfile() != null && tracker.profileExists(CurrentProfileInfo.getProfile())) {
-            tracker.setCurrentProfile(CurrentProfileInfo.getProfile());
+        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())) {
+            tracker.setCurrentProfile(UserToken.getToken());
             currentProfile = tracker.getCurrentProfile();
-
             nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
             errorLabel.setVisible(false);
             nameLabel.setVisible(true);
@@ -120,7 +118,7 @@ public class ProfilePageController extends SceneController {
     @FXML
     public void handleSave() {
         errorLabel.setVisible(false);
-        if (nameTextField.getText() != currentProfile.getFullName()) {
+        if (!nameTextField.getText().equals(currentProfile.getFullName())) {
             try {
                 currentProfile.setFullName(nameTextField.getText());
             }
@@ -160,7 +158,8 @@ public class ProfilePageController extends SceneController {
             storageWorker.saveAllProfiles(tracker.getProfiles());
         }
         catch (Exception e) {
-            errorLabel.setText("Failed to save to file, changes won't be saved when you leave the app. Please try again.");
+            errorLabel.setText(("Failed to save to file, changes won't be saved when you leave the app. "
+            + "Please try again."));
             errorLabel.setVisible(true);
         }
         updateNameLabel();
@@ -175,10 +174,10 @@ public class ProfilePageController extends SceneController {
 
     /**
      * Switches the scene to the home page.
-     * 
-     * <p>This method is triggered when the user clicks the "Home" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "Home" button. It changes
      * the current scene to the home page ("HomePage.fxml").</p>
-     * 
+     *
      * <li> @param event the action event triggered by clicking the "Home" button
      */
     @FXML
@@ -194,10 +193,10 @@ public class ProfilePageController extends SceneController {
 
     /**
      * Switches the scene to the plant page.
-     * 
-     * <p>This method is triggered when the user clicks the "My Plants" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "My Plants" button. It changes
      * the current scene to the plant page ("PlantPage.fxml").</p>
-     * 
+     *
      * <li> @param event the action event triggered by clicking the "My Plants" button
      */
     @FXML
