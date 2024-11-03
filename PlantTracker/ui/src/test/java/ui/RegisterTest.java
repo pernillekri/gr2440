@@ -6,6 +6,8 @@ import core.PlantTracker;
 import core.Profile;
 import java.io.IOException;
 import java.time.LocalDate;
+
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -312,12 +314,13 @@ public class RegisterTest extends ApplicationTest {
     */
     @Test
     public void testLogInFailiure() throws IOException {
-        clickOn("#LogInButton1");
-        
-        clickOn("#LogInButton2");
+        Platform.runLater(() -> {
+            clickOn("#LogInButton1");
+            clickOn("#LogInButton2");
+      });
+        WaitForAsyncUtils.waitForFxEvents();
         
         verifyThat("#errorMessageLabel", (label) -> label.isVisible());
-
     }
 
 

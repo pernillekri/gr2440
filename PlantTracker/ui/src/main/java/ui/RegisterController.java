@@ -88,7 +88,7 @@ public class RegisterController extends SceneController {
     void initialize() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
-        //System.out.println(tracker);
+        System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);

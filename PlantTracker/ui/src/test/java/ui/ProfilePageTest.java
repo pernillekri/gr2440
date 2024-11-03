@@ -19,6 +19,7 @@ import org.testfx.util.WaitForAsyncUtils;
 import core.CurrentProfileInfo;
 import core.PlantTracker;
 import core.Profile;
+import core.UserToken;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -59,7 +60,8 @@ public class ProfilePageTest extends ApplicationTest {
         setUpWorker.saveProfile(testP);
       } catch (Exception e) {
       }
-    CurrentProfileInfo.setProfile(testP);
+    
+    UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
 
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
     ProfilePageController actualController = new ProfilePageController();
@@ -165,7 +167,7 @@ public class ProfilePageTest extends ApplicationTest {
   /**
    * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
    * Tests if correct labels and buttons are showing when the user switches to the home view by clicking the "Home" button.
-   * 
+   *
    * @throws IOException if an error occurs during scene switching.
   */
   @Test
