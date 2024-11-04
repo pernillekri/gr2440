@@ -1,0 +1,50 @@
+{
+    "profiles" : {
+      "22bd3647-6572-485e-9ec7-e53243ed5e27" : {
+        "first_name" : "Pernille",
+        "last_name" : "Kristensen",
+        "username" : "per",
+        "password" : "p",
+        "age" : 20,
+        "plants" : [ ]
+      },
+      "9a8cdb3f-a81c-469e-8b24-1ca295fad58d" : {
+        "first_name" : "Emma",
+        "last_name" : "Ruhcheva",
+        "username" : "emm",
+        "password" : "e",
+        "age" : 21,
+        "plants" : [ {
+          "name" : "Sussy",
+          "token" : "c25da12d-c9a9-4fe5-8956-7762f2e07652",
+          "type" : "orkide",
+          "age" : 1,
+          "watering_days" : [ ]
+        } ]
+      },
+      "10967a6d-c968-46b0-900a-abc9b12f6cf9" : {
+        "first_name" : "Siri",
+        "last_name" : "Skjørestad",
+        "username" : "sir",
+        "password" : "s",
+        "age" : 21,
+        "plants" : [ ]
+      },
+      "469ee650-6a47-4d1b-84a5-e13aba12acd7" : {
+        "first_name" : "Jessica",
+        "last_name" : "Liu",
+        "username" : "jes",
+        "password" : "j",
+        "age" : 21,
+        "plants" : [ ]
+      },
+      "3390c158-b33b-4e9d-adca-69a0d58dff10" : {
+        "first_name" : "Mari",
+        "last_name" : "Høne",
+        "username" : "Ole",
+        "password" : "o",
+        "age" : 23,
+        "plants" : [ ]
+      }
+    }
+  }

@@ -15,6 +15,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import json.JsonPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the profile page.
@@ -27,8 +28,9 @@ import json.JsonPlantTrackerPersistence;
  */
 public class ProfilePageController extends SceneController {
 
-
-    private JsonPlantTrackerPersistence storageWorker;
+    //TODO
+    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
+    // private JsonPlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
     private Profile currentProfile;
 
@@ -106,7 +108,12 @@ public class ProfilePageController extends SceneController {
 
     public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     /**

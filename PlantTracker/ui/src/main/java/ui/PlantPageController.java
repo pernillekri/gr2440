@@ -25,7 +25,10 @@ import json.JsonPlantTrackerPersistence;
  * Controller class for the PlantPage view.
  *
  * <p>This class handles user interactions on the plant page and manages navigation
+ *
+ * <p>This class handles user interactions on the plant page and manages navigation
  * between different views such as the home page and the profile page.</p>
+ *
  *
  */
 public class PlantPageController extends SceneController {
@@ -53,12 +56,16 @@ public class PlantPageController extends SceneController {
     private int plantNumber;
     private String plantToken;
     private PlantTracker tracker;
+
+    //TODO
+    //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
     private JsonPlantTrackerPersistence storageWorker;
     private Plant currentPlant;
     private Profile currentProfile;
 
     /**
    * Initializes the plant page controller.
+   *
    *
    * <p>
    * This method is called automatically when the app is loaded. It activates the
