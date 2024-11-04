@@ -459,7 +459,7 @@ public class Profile implements Comparable<Profile> {
      */
     @Override
     public int compareTo(Profile otherProfile) {
-        return this.username.compareTo(otherProfile.getUsername());
+        return this.token.compareTo(otherProfile.getToken());
     }
 
     /**

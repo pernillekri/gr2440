@@ -4,14 +4,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.text.AbstractDocument;
-
 import core.Plant;
 import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.Label;
@@ -32,7 +31,7 @@ import json.JsonPlantTrackerPersistence;
 public class PlantPageController extends SceneController {
 
     @FXML
-    private Button seeMoreButton, addPlantButton, editButton, myPlantsButton, profileButton, homeButton, saveChangesButton, cancelButton, savePlantButton;
+    private Button seeMoreButton, addPlantButton, editButton, myPlantsButton, profileButton, homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
 
     @FXML
     private Label plantNameLabel, plantInfoLabel, plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel;
@@ -51,10 +50,10 @@ public class PlantPageController extends SceneController {
 
     private int layoutY = 148;
     private int currentLayoutY;
+    private int plantNumber;
     private String plantToken;
     private PlantTracker tracker;
     private JsonPlantTrackerPersistence storageWorker;
-    private Profile currentProfile;
     private Plant currentPlant;
 
 
@@ -71,100 +70,111 @@ public class PlantPageController extends SceneController {
     public void initialize() {
         activateButton();
 
-        storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
-        currentProfile = tracker.getProfiles().stream()
-            .filter(profile -> profile.getToken()
-            .equals(UserToken.getToken()))
-            .findFirst()
-            .get();
-                                                  
+        try {
+            storageWorker = new JsonPlantTrackerPersistence();
+            tracker = storageWorker.loadTracker();
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+                                                    
 
-        currentProfile.getPlants()
-            .stream()
-            .forEach(plant -> addPlantGraphics(plant));
+            profile.getPlants()
+                .stream()
+                .forEach(plant -> addPlantGraphics(plant));
 
-        // plantNameLabel.setVisible(true);
-        // plantInfoLabel.setVisible(true);
-        // listObjectPane.setVisible(true);
-        // seeMoreButton.setVisible(true);
+        } catch (IOException ioe) {
+            System.out.println(ioe.getCause());
+        }
         
         moreInfoPane.setVisible(false);
-        // plantNameLabel1.setVisible(false);
-        // scientificNameLabel.setVisible(false);
-        // waterDaysLabel.setVisible(false);
-        // daysLabel.setVisible(false);
-        // editButton.setVisible(false);
-        // NameLabel.setVisible(false);
-        // ageLabel.setVisible(false);
-        // plantAgeLabel.setVisible(false);
-
-        // changeNameField.setVisible(false);
-        // changeAgeField.setVisible(false);
-        // daysDropdownMenu.setVisible(false);
-        // saveChangesButton.setVisible(false);
     }
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
 
-        listObjectPane.setVisible(false);
+        if (layoutY + 56 + 236 > 551) {
+            scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getPrefHeight() + 242);
+        }
+        
 
         moreInfoPane.setLayoutX(24);
         moreInfoPane.setLayoutY(currentLayoutY);
 
         moreInfoPane.setVisible(true);
-        changeNameField.setVisible(false);
-        changeAgeField.setVisible(false);
-        daysDropdownMenu.setVisible(false);
-        saveChangesButton.setVisible(false);
-
-        
-
-        
 
         try {
+            scrollPaneAnchor.getChildren().stream()
+                .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
+                .forEach(e -> {
+                    e.setLayoutY(e.getLayoutY() - 236);
+                    e.getProperties().put("moved", false);
+            });
+
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
 
             currentPlant = profile.getPlants().stream().filter(p -> p.getToken().equals(plantToken)).findAny().orElseThrow();
-            
-            scrollPaneAnchor.getChildren().stream().filter(e -> currentPlant.getToken().equals(e.getUserData().toString())).forEach(e -> e.setVisible(false));
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).forEach(e -> e.setLayoutY(e.getLayoutY() + 300));
+            plantNumber = 0;
+            for (Node elem : scrollPaneAnchor.getChildren()) {
+                if (elem.getId().equals("listObject")) {
+                    plantNumber += 1;
+                }
+                if (currentPlant.getToken().equals((String) elem.getUserData())) {
+                    break;
+                }
+            }    
+
+            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber).forEach(e -> {
+                e.setLayoutY(e.getLayoutY() + 236);
+                e.getProperties().put("moved", true);
+            });
 
             
+            changeNameField.setVisible(false);
+            changeAgeField.setVisible(false);
+            daysDropdownMenu.setVisible(false);
+            saveChangesButton.setVisible(false);
+            cancelButton2.setVisible(false);
 
 
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
-            waterDaysLabel.setText("");
-            currentPlant.getWateringDays().stream().forEach(day -> waterDaysLabel
-            .setText(waterDaysLabel.getText() + ", " + day));
-
-            System.out.println(currentPlant);
+            daysLabel.setText("");
+            currentPlant.getWateringDays().stream().forEach(day -> daysLabel
+            .setText(daysLabel.getText() + ", " + day));
             
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
-        
-
-    
-        
-        changeNameField.setVisible(false);
-        changeAgeField.setVisible(false);
-        daysDropdownMenu.setVisible(false);
-        saveChangesButton.setVisible(false);
     }
 
     @FXML
     public void handleSeeLess() {
-        listObjectPane.setVisible(true);
-        scrollPaneAnchor.getChildren().stream().filter(e -> "listObject".equals(e.getId())).forEach(e -> e.setLayoutY(e.getLayoutY() - 300));
+        scrollPaneAnchor.getChildren().stream()
+        .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
+        .forEach(e -> {
+            e.setLayoutY(e.getLayoutY() - 236);
+            e.getProperties().put("moved", false);
+        });
+
+        if (scrollPaneAnchor.getHeight() > 551 + 242) {
+            scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getHeight() - 242);
+        }
+        
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+
+        daysLabel.setVisible(true);
+        plantAgeLabel.setVisible(true);
+        plantNameLabel1.setVisible(true);
+        
+        saveChangesButton.setVisible(false);
+        editButton.setVisible(true);
 
         moreInfoPane.setVisible(false);
+        
+
 
     }
-
 
     @FXML
     public void handleEditButton() {
@@ -177,8 +187,54 @@ public class PlantPageController extends SceneController {
         plantAgeLabel.setVisible(false);
         plantNameLabel1.setVisible(false);
 
+        seeLessButton.setVisible(false);
+        cancelButton2.setVisible(true);
+
         saveChangesButton.setVisible(true);
         editButton.setVisible(false);
+        deleteButton.setVisible(true);
+
+    }
+
+    @FXML
+    public void handleCancel2() {
+        changeNameField.setVisible(false);
+        changeAgeField.setVisible(false);
+        daysDropdownMenu.setVisible(false);
+
+        daysLabel.setVisible(true);
+        plantAgeLabel.setVisible(true);
+        plantNameLabel1.setVisible(true);
+
+        seeLessButton.setVisible(true);
+        cancelButton2.setVisible(false);
+        
+        saveChangesButton.setVisible(false);
+        editButton.setVisible(true);
+    }
+
+    @FXML
+    public void handleDelete() {
+        try {
+            handleSeeLess();
+
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+            storageWorker.deletePlantFromProfile(profile, currentPlant);
+
+            Node element = scrollPaneAnchor.getChildren().stream().filter(p -> plantToken.equals((String) p.getUserData())).findAny().get();
+
+            scrollPaneAnchor.getChildren().remove(element);
+
+            layoutY -= 66;
+
+            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber - 1).forEach(e -> {
+                System.out.println(1);
+                e.setLayoutY(e.getLayoutY() - 66);
+            });
+        } catch (IOException ioe) {
+            ioe.getCause();
+        }
+       
 
     }
 
@@ -186,8 +242,10 @@ public class PlantPageController extends SceneController {
     public void handleSaveChangesButton() {
 
         try {
-            storageWorker.changePlantName(currentProfile, currentPlant, changeNameField.getText());
-            storageWorker.changePlantAge(currentProfile, currentPlant, Integer.parseInt(changeAgeField.getText()));
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+
+            storageWorker.changePlantName(profile, currentPlant, changeNameField.getText());
+            storageWorker.changePlantAge(profile, currentPlant, Integer.parseInt(changeAgeField.getText()));
             List<String> newDays = new ArrayList<String>();
             
             daysDropdownMenu.getItems().stream()
@@ -197,7 +255,7 @@ public class PlantPageController extends SceneController {
             
             newDays.stream().forEach(day -> {
                 try {
-                    storageWorker.addDayToPlant(currentProfile, currentPlant, day);
+                    storageWorker.addDayToPlant(profile, currentPlant, day);
                 } catch (IOException ioe) {
                     ioe.printStackTrace();
                 }
@@ -206,8 +264,6 @@ public class PlantPageController extends SceneController {
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
-
-        
 
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
@@ -254,7 +310,6 @@ public class PlantPageController extends SceneController {
         addPlantGraphics(plant);
 
         try {
-            // TODO: change to token
             storageWorker.savePlantToProfile(plant, UserToken.getToken());
 
         } catch (Exception e) {
@@ -271,11 +326,16 @@ public class PlantPageController extends SceneController {
     public void addPlantGraphics(Plant plant) {
         int yCoordinate = layoutY;
 
+        if (yCoordinate > 494) {
+            scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
+            
+        }
+
         Pane listObjectPane = new Pane();
         listObjectPane.setId("listObject");
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
-        listObjectPane.setLayoutY(layoutY);
+        listObjectPane.setLayoutY(yCoordinate);
         listObjectPane.setPrefSize(275, 56);
         listObjectPane.setStyle("-fx-background-radius: 50; -fx-background-color: white;");
         scrollPaneAnchor.getChildren().add(listObjectPane);
