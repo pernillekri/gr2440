@@ -40,14 +40,14 @@ public class Plant implements Comparable<Plant> {
     }
 
     /**
-     * Sets a new token.
+     * Sets a new token to the plant object.
      */
-    public void setNewToken(){
+    public void setNewToken() {
         this.token = UUID.randomUUID().toString();
     }
 
-    public void setToken(String token){
-        if(token == null){
+    public void setToken(String token) {
+        if(token == null) {
             throw new IllegalArgumentException("token can not be null");
         }
         this.token = token;
@@ -157,7 +157,6 @@ public class Plant implements Comparable<Plant> {
             throw new IllegalArgumentException("Invalid age");
         }
         this.age = age;
-        this.age = age;
     }
 
     /**
@@ -213,7 +212,7 @@ public class Plant implements Comparable<Plant> {
      * Compares this {@see core.Plant} instance to the specified object for
      * equality.
      * Two {@see core.Plant} instances are considered equal if they have the same
-     * name, type, age, and watering days.
+     * name, type, age, watering days and token.
      *
      * @param object the object to compare with this {@see core.Plant} instance.
      * @return true if the specified object is equal to this {@code Plant};
@@ -230,7 +229,7 @@ public class Plant implements Comparable<Plant> {
 
         Plant p = (Plant) object;
         return (Objects.equals(age, p.age) && Objects.equals(type, p.type) && Objects.equals(name, p.name)
-                && Objects.equals(wateringDays, p.wateringDays));
+                && Objects.equals(wateringDays, p.wateringDays) && Objects.equals(token, p.token));
     }
 
     /**

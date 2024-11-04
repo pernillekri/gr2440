@@ -30,6 +30,8 @@ import json.internal.PlantTrackerModule;
  * It uses the Jackson library for JSON serialization and deserialization.
  * It also manages the reading and writing of data to a specified
  * JSON file.
+ * @author Emma Ruhcheva
+ * @author Pernille Kristensen
  */
 public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
@@ -612,33 +614,35 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     }
   }
 
-  // public static void main(String[] args) {
-  //   JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
+  public static void main(String[] args) {
+    JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
 
-  //   // Instansiering og lagring av profiler:
-  //   Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-  //   Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-  //   Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-  //   Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-  //   ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
-  //       jessica));
+    // Instansiering og lagring av profiler:
+    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
+        jessica));
 
-  //   // Instansiering av planter:
-  //   Plant p1 = new Plant("Sussy", "orkide", 1);
-  //   Plant p2 = new Plant("Ingebord", "kantarell", 2);
-  //   Plant p3 = new Plant("Askeladden", "kantarell", 3);
+    // Instansiering av planter:
+    Plant p1 = new Plant("Sussy", "orkide", 1);
+    Plant p2 = new Plant("Ingebord", "kantarell", 2);
+    Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-  //   try {
-  //     storage.saveAllProfiles(oss);
-  //     System.out.println(storage.loadAllProfiles());
+    try {
+      storage.saveAllProfiles(oss);
+      System.out.println(storage.loadAllProfiles());
 
-  //     storage.savePlantToProfile(p1, emma.getToken());
-  //     storage.addDayToPlant(emma, p1, "Monday");
-  //     // storage.addDayToPlant(emma, p1, "Tuesday");
+      storage.savePlantToProfile(p3, emma.getToken());
+      // storage.addDayToPlant(emma, p1, "Monday");
+      // storage.changePlantName(emma, p1, "Planten");
+      // storage.changePlantAge(emma, p1, 50);
+      // storage.addDayToPlant(emma, p1, "Tuesday");
 
-  //   } catch (IOException ioe) {
-  //     System.out.println("feil");
-  //   }
-  //   // storage.clearFile();
-  // }
+    } catch (IOException ioe) {
+      System.out.println("feil");
+    }
+    // storage.clearFile();
+  }
 }
