@@ -1,16 +1,17 @@
 package ui;
 
-import static org.testfx.api.FxAssert.verifyThat;
-
 import java.io.IOException;
+
+import org.junit.jupiter.api.Test;
+import static org.testfx.api.FxAssert.verifyThat;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.matcher.base.NodeMatchers;
+import org.testfx.util.WaitForAsyncUtils;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.Test;
-import org.testfx.framework.junit5.ApplicationTest;
-import org.testfx.matcher.base.NodeMatchers;
-import org.testfx.util.WaitForAsyncUtils;
 
 /**
  * Test class for the PlantPageController {@see ui.PlantPageController}.
@@ -76,7 +77,7 @@ public class PlantPageTest extends ApplicationTest {
     
     /**
      * {@link PlantPageController#switchToProfile(javafx.event.ActionEvent)}
-     * Tests if correct labels and buttons are showing when the user switches 
+     * Tests if correct labels and buttons are showing when the user switches
      * to the profile view by clicking the "Profile" button.
      * 
      * <li> @throws IOException if an error occurs during scene switching.
@@ -87,7 +88,7 @@ public class PlantPageTest extends ApplicationTest {
         clickOn("#profileButton");
       
         //Change the button to a more specific one when possible
-        verifyThat("#homeButton", NodeMatchers.isVisible()); 
+        verifyThat("#homeButton", NodeMatchers.isVisible());
     }
 
 
