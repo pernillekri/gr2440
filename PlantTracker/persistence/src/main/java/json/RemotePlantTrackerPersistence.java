@@ -5,6 +5,7 @@ import core.Profile;
 
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
@@ -19,7 +20,7 @@ import java.util.Arrays;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
-  private final String baseUrl = "http://localhost:8080/planttracker/api";
+  private final String baseUrl = "http://10.22.23.86:8080/planttracker/api";
   private final RestTemplate restTemplate;
 
  /**
@@ -80,7 +81,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\"}", username, password);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/login",
+        ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/login", HttpMethod.GET,
                                                             entity, Profile.class);
         return response.getBody();
   }
@@ -115,7 +116,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         String requestBody = String.format("{\"userToken\":\"%s\", \"newName\":\"%s\"}", profile.getToken(), newName);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/name", HttpMethod.PUT,
                         entity, Boolean.class);
         return response.getBody();
   }
@@ -136,7 +137,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         String requestBody = String.format("{\"userToken\":\"%s\", \"newAge\":%d}", profile.getToken(), newAge);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/age",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/age", HttpMethod.PUT,
                               entity, Boolean.class);
         return response.getBody();
   }
@@ -180,7 +181,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                                     profile.getToken(), plant.getToken(), newName);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/change/name",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/name", HttpMethod.PUT,
                                     entity, Boolean.class);
         return response.getBody();
   }
@@ -203,7 +204,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                         profile.getToken(), plant.getToken(), newAge);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/change/age",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/age", HttpMethod.PUT,
                         entity, Boolean.class);
         return response.getBody();
   }
@@ -226,7 +227,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                               plant.getToken());
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/delete",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/delete", HttpMethod.DELETE,
                               entity, Boolean.class);
         return response.getBody();
   }
@@ -249,7 +250,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                                                 profile.getToken(), plant.getToken(), day);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/remove/day",
+        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/remove/day", HttpMethod.DELETE,
                                                       entity, Boolean.class);
         return response.getBody();
   }
@@ -286,9 +287,16 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public Plant loadPlant(String plantToken) throws IOException {
-       ResponseEntity<Plant> response = restTemplate.getForEntity(baseUrl + "/plant/load/" + plantToken, Plant.class);
-       return response.getBody();
+       HttpHeaders headers = new HttpHeaders();
+       headers.set("Content-Type", "application/json");
+
+       String requestBody = String.format("{\"plantToken\":%s}",
+       plantToken);
+
+       HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+       ResponseEntity<Plant> response = restTemplate.exchange(baseUrl + "/plant/load/{token}", HttpMethod.GET,
+                                                            entity, Plant.class);
+      return response.getBody();
   }
-
-
 }
