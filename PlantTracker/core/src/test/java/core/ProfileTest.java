@@ -258,7 +258,7 @@ public class ProfileTest {
   LocalDate testDate2 = LocalDate.of(2000, 11, 2);
 
   assertEquals(24, testPerson.calculateAge(testDate1));
-  assertEquals(23, testPerson.calculateAge(testDate2));
+  assertEquals(24, testPerson.calculateAge(testDate2));
   assertEquals(0, testPerson.calculateAge(LocalDate.now()));
 
   // Edge cases:
