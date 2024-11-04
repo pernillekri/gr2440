@@ -116,7 +116,6 @@ public class RegisterController extends SceneController {
         nameTextField.setVisible(false);
 
         description.setVisible(false);
-
     }
 
     /**

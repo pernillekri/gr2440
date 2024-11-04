@@ -218,4 +218,3 @@ public class ProfilePageController extends SceneController {
     // private
 
 }
-    
