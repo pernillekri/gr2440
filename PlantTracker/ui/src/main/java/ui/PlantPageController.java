@@ -240,7 +240,7 @@ public class PlantPageController extends SceneController {
 
         try {
             // TODO: change to token
-            storageWorker.savePlantToProfile(plant, currentProfile);
+            // storageWorker.savePlantToProfile(plant, currentProfile);
 
         } catch (Exception e) {
             System.out.println(e.getCause());

@@ -184,7 +184,7 @@ public class RestApiController {
      * @param newName      The new name for the profile.
      * @return A ResponseEntity indicating the result of the update operation.
      */
-    @PostMapping("/profile/change/name")
+    @PutMapping("/profile/change/name")
     public ResponseEntity<Profile> changeProfileName(@RequestParam String profileToken, String newName) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
@@ -209,8 +209,8 @@ public class RestApiController {
      * @param newAge       The new age for the profile.
      * @return A ResponseEntity indicating the result of the update operation.
      */
-    @PostMapping("/profile/change/age")
-    public ResponseEntity<Profile> changeProfileAge(@RequestParam String profileToken, Integer newAge) {
+    @PutMapping("/profile/change/age")
+    public ResponseEntity<Profile> changeProfileAge(@RequestParam String profileToken, String newAge) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfile(profile, newAge);
@@ -241,7 +241,7 @@ public class RestApiController {
      * @return A ResponseEntity with a success message and status code, or an error
      *         message if the plant could not be added.
      */
-    @PostMapping("/plant/add")
+    @PutMapping("/plant/add")
     public ResponseEntity<String> addPlant(@RequestBody String plantToken, @RequestParam String profileToken) {
         try {
             boolean success = plantTrackerPersistence.savePlantToProfile(plantTrackerPersistence.loadPlant(plantToken),
@@ -271,7 +271,7 @@ public class RestApiController {
      * @param newName      The new name for the plant.
      * @return A ResponseEntity indicating the result of the update operation.
      */
-    @PostMapping("/plant/change/name")
+    @PutMapping("/plant/change/name")
     public ResponseEntity<Plant> changePlantName(String profileToken, String plantToken, String newName) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
@@ -300,7 +300,7 @@ public class RestApiController {
      * @param newAge       The new age for the plant.
      * @return A ResponseEntity indicating the result of the update operation.
      */
-    @PostMapping("/plant/change/age")
+    @PutMapping("/plant/change/age")
     public ResponseEntity<Plant> changePlantAge(String profileToken, String plantToken, int newAge) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
@@ -327,7 +327,7 @@ public class RestApiController {
      * @param plantToken   The token of the plant {@see Plant} to be deleted.
      * @return A ResponseEntity indicating the result of the delete operation.
      */
-    @PostMapping("/plant/delete")
+    @DeleteMapping("/plant/delete")
     public ResponseEntity<Plant> deletePlantFromProfile(String profileToken, String plantToken) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
@@ -356,7 +356,7 @@ public class RestApiController {
      * @param day          The day to remove.
      * @return A ResponseEntity indicating the result of the operation.
      */
-    @PostMapping("/plant/remove/day")
+    @DeleteMapping("/plant/remove/day")
     public ResponseEntity<Plant> removeDayFromPlant(String profileToken, String plantToken, String day) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
@@ -385,7 +385,7 @@ public class RestApiController {
      * @param day          The day to add.
      * @return A ResponseEntity indicating the result of the operation.
      */
-    @PostMapping("/plant/add/day")
+    @PutMapping("/plant/add/day")
     public ResponseEntity<Plant> addDayToPlant(String profileToken, String plantToken, String day) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
