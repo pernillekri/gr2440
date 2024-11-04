@@ -10,8 +10,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import json.JsonPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for handling user registration and login in the application.
@@ -23,7 +25,7 @@ import json.JsonPlantTrackerPersistence;
 public class RegisterController extends SceneController {
 
     private PlantTracker tracker;
-    private JsonPlantTrackerPersistence storageWorker;
+    private PlantTrackerPersistence storageWorker;
     private Profile profileInProgress;
 
     /**
@@ -76,6 +78,8 @@ public class RegisterController extends SceneController {
     private Button Back;
     @FXML
     private Button Back2;
+    @FXML
+    private RadioButton enableRemote;
 
     /**
      * Initializes the register and login scene components.
@@ -86,8 +90,6 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
         //System.out.println(tracker);
 
         nameLabel.setVisible(false);
@@ -119,6 +121,16 @@ public class RegisterController extends SceneController {
 
     }
 
+    @FXML
+    public void setLocalMode() {
+        App.localMode = !enableRemote.isSelected();
+    }
+
+    @FXML
+    public PlantTrackerPersistence setStorage() {
+        return App.getPlantTrackerPersistence();
+    }
+
     /**
      * Handles the option for the user to register a new account.
      * 
@@ -126,6 +138,11 @@ public class RegisterController extends SceneController {
      * their name, birthday, and to set a username and password.</p>
      */
     public void handleRegisterOption() {
+        setLocalMode();
+        storageWorker = setStorage();
+        tracker = storageWorker.loadTracker();
+
+
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
@@ -150,6 +167,9 @@ public class RegisterController extends SceneController {
      * where users can input their username and password.</p>
      */
     public void handleLoginOption() {
+        setLocalMode();
+        storageWorker = setStorage();
+        tracker = storageWorker.loadTracker();
 
         errorMessageLabel.setVisible(false);
         RegisterButton1.setVisible(false);
