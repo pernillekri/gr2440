@@ -210,7 +210,7 @@ public class RestApiController {
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/age")
-    public ResponseEntity<Profile> changeProfileAge(@RequestParam String profileToken, String newAge) {
+    public ResponseEntity<Profile> changeProfileAge(@RequestParam String profileToken, Integer newAge) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfile(profile, newAge);

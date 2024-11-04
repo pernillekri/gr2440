@@ -48,23 +48,14 @@ public class App extends Application {
         launch();
     }
 
+    private static boolean localMode = false;
 
-    //Choose if you want to use the app locally with JsonPlantTrackerPersistence or with rest api using RestPlantTrackerPersistence
-    //Set PlantTrackerPersistence as an interface that the two other files inherits
-    //In UI-controllers: Use app.getPlantTrackerPersistence().*method*
+    public static PlantTrackerPersistence getPlantTrackerPersistence() {
 
-    public boolean localMode = false;
-
-    public PlantTrackerPersistence getPlantTrackerPersistence() { 
-     
         if (localMode == false) {
-	        // REST app
-	     	return new RemotePlantTrackerPersistence(); 
+            return new RemotePlantTrackerPersistence();
         } else {
-	        // Change to this to make app operate locally without REST API. 
-  		    return new JsonPlantTrackerPersistence();
-	    }
-     	
+            return new JsonPlantTrackerPersistence();
+        }
     }
 }
-    
