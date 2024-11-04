@@ -23,3 +23,7 @@ All projects can be tried out by cd-ing into the corresponding folder and using 
 - compile with `mvn compile` (after `cd javafx-template` of course)
 - test with `mvn test` (it should fail until you complete the RPN calculator)
 - run with `mvn javafx:run` (it should open, but not work properly)
+
+//TODO: how to use example files etc.
+//TODO: ENDRE NAVM PÅ example.json FILA TIL PlantTracker.json i RELEASE 3 MAPPA.
+//TODO: Skriv oppskrift for å starte app, inkludert at PlantTracker.jason MÅ flyttes fra release3-mappa til user.home før de bruker appen

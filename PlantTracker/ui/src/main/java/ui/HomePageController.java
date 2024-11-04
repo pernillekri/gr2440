@@ -18,6 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import json.JsonPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the HomePage view.
@@ -31,7 +32,9 @@ import json.JsonPlantTrackerPersistence;
 public class HomePageController extends SceneController {
 
     private PlantTracker tracker;
-    private JsonPlantTrackerPersistence storageWorker;
+    //TODO
+    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
+    // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
 
@@ -107,7 +110,12 @@ public class HomePageController extends SceneController {
 
     public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     public void setUpTasks() {

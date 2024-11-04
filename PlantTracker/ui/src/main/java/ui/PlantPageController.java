@@ -22,10 +22,10 @@ import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for the PlantPage view.
- * 
- * <p>This class handles user interactions on the plant page and manages navigation 
+ *
+ * <p>This class handles user interactions on the plant page and manages navigation
  * between different views such as the home page and the profile page.</p>
- * 
+ *
  */
 public class PlantPageController extends SceneController {
 
@@ -50,6 +50,9 @@ public class PlantPageController extends SceneController {
     private int layoutY = 148;
     private String plantToken;
     private PlantTracker tracker;
+
+    //TODO
+    //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
     private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
     private Plant currentPlant;
@@ -57,7 +60,7 @@ public class PlantPageController extends SceneController {
 
     /**
    * Initializes the plant page controller.
-   * 
+   *
    * <p>
    * This method is called automatically when the app is loaded. It activates the
    * "My Plants" button to visually indicate that the user is currently on the
@@ -69,7 +72,12 @@ public class PlantPageController extends SceneController {
         activateButton();
 
         storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         currentProfile = tracker.getProfiles().stream()
             .filter(profile -> profile.getToken()
             .equals(UserToken.getToken()))
@@ -132,9 +140,7 @@ public class PlantPageController extends SceneController {
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
-        
 
-    
         
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);

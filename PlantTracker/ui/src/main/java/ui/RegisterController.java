@@ -15,23 +15,25 @@ import json.JsonPlantTrackerPersistence;
 
 /**
  * Controller class for handling user registration and login in the application.
- * 
- * <p>This class manages the registration and login process for new and existing users. 
- * It allows users to create a profile by providing their name and birthday, and later setting 
+ *
+ * <p>This class manages the registration and login process for new and existing users.
+ * It allows users to create a profile by providing their name and birthday, and later setting
  * a username and password.</p>
  */
 public class RegisterController extends SceneController {
 
     private PlantTracker tracker;
+    //TODO
+    //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
     private JsonPlantTrackerPersistence storageWorker;
     private Profile profileInProgress;
 
     /**
      * Sets the PlantTracker instance for this RegisterController.
      * Only used for testing to be able to make dummy-controllers.
-     * 
+     *
      * <li>@param tracker the PlantTracker instance to be set.
-     * 
+     *
      * <li>@throws IllegalArgumentException if the provided tracker is null.
     */
     public void setTracker(PlantTracker tracker) {
@@ -79,15 +81,20 @@ public class RegisterController extends SceneController {
 
     /**
      * Initializes the register and login scene components.
-     * 
-     * <p>This method sets the visibility of various UI elements to present 
+     *
+     * <p>This method sets the visibility of various UI elements to present
      * the registration or login options to the user.
      * It also initializes the PlantTracker and loads stored profiles if available.</p>
      */
     @FXML
     void initialize() {
         storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         //System.out.println(tracker);
 
         nameLabel.setVisible(false);
@@ -121,7 +128,7 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the option for the user to register a new account.
-     * 
+     *
      * <p>This method updates the UI to present the registration form where users can enter
      * their name, birthday, and to set a username and password.</p>
      */
@@ -175,7 +182,7 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the next button click after entering basic profile information.
-     * 
+     *
      * <p>This method validates the user's name and birthday input,
      * and if valid, proceeds to the next step
      * where the user can set their username and password.</p>
@@ -186,7 +193,7 @@ public class RegisterController extends SceneController {
         try {
             profileInProgress = new Profile(nameTextField.getText(), birthdayPicker.getValue());
             UserToken.setToken(profileInProgress.getToken());
-    
+
         } catch (IllegalArgumentException iae) {
             next = false;
             errorMessageLabel.setText(iae.getLocalizedMessage());
@@ -220,13 +227,13 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the registration process after the user has entered their username and password.
-     * 
+     *
      * <li> @param event the event triggered by clicking the "Register" button.
      */
     public void handleRegister(ActionEvent event) {
         try {
             //System.out.println(tracker);
-            
+
             profileInProgress.setUsername(usernameTextField.getText());
             profileInProgress.setPassword(passwordTextField.getText());
 
@@ -236,7 +243,7 @@ public class RegisterController extends SceneController {
             System.out.println(UserToken.getToken());
 
             switchToScene(event, "HomePage.fxml");
-            
+
 
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
@@ -254,10 +261,10 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the login process by validating the entered username and password.
-     * 
+     *
      * <p>If the credentials match an existing profile,
      * the user is logged in and redirected to the home page.</p>
-     * 
+     *
      * <li> @param event the event triggered by clicking the "Login" button.
      */
     public void handleLogin(ActionEvent event) {
@@ -267,7 +274,7 @@ public class RegisterController extends SceneController {
             String password = passwordTextField.getText();
 
             System.out.println(tracker);
-            
+
             Profile profile = tracker.getProfiles().stream()
                     .filter(p -> p.getUsername().equals(username))
                     .findAny()
