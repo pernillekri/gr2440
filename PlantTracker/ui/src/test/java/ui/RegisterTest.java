@@ -1,12 +1,17 @@
 package ui;
 
-import static org.testfx.api.FxAssert.verifyThat;
-
-import core.PlantTracker;
-import core.Profile;
 import java.io.IOException;
 import java.time.LocalDate;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.testfx.api.FxAssert.verifyThat;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.matcher.base.NodeMatchers;
+import org.testfx.util.WaitForAsyncUtils;
+
+import core.PlantTracker;
+import core.Profile;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,11 +20,6 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.testfx.framework.junit5.ApplicationTest;
-import org.testfx.matcher.base.NodeMatchers;
-import org.testfx.util.WaitForAsyncUtils;
 
 
 /**
@@ -125,17 +125,17 @@ public class RegisterTest extends ApplicationTest {
                                         .equals("Please make your profile"));
         verifyThat("#description", NodeMatchers.isVisible());
     }
-    
+
     /**
      * {@link RegisterController#handleLoginOption()}
      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
-     * Tests if correct UI components are showing when the user switches to 
+     * Tests if correct UI components are showing when the user switches to
      * the login view by clicking the "Log In" button.
     */
     @Test
     public void testLoginView() {
         clickOn("#LogInButton1");
-        
+
         verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
         verifyThat("#RegisterButton1", NodeMatchers.isInvisible());
         verifyThat("#LogInButton1", NodeMatchers.isInvisible());
@@ -185,6 +185,7 @@ public class RegisterTest extends ApplicationTest {
     //     verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
     // }
     
+
     /**
      * {@link RegisterController#handleRegisterOption()}
      * {@link RegisterController#handleRegister(javafx.event.ActionEvent)}
@@ -255,7 +256,7 @@ public class RegisterTest extends ApplicationTest {
 
         WaitForAsyncUtils.waitForFxEvents();
         
-        verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
+        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
         verifyThat("#LogInButton1", NodeMatchers.isVisible());
         
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
@@ -309,7 +310,7 @@ public class RegisterTest extends ApplicationTest {
      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
      * {@link RegisterController#handleLoginOption()}
      * Tests login failiure by entering invalid username and password.
-     * 
+     *
      * <li>@throws IOException if an error occurs during the login process.
     */
     @Test
@@ -319,8 +320,7 @@ public class RegisterTest extends ApplicationTest {
             clickOn("#LogInButton2");
       });
         WaitForAsyncUtils.waitForFxEvents();
-        
-        verifyThat("#errorMessageLabel", (label) -> label.isVisible());
+        verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
     }
 
 

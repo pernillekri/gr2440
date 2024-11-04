@@ -84,32 +84,41 @@ public class HomePageController extends SceneController {
         activateButton();
         loadTracker();
 
-        
-
         if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
             currentProfile = tracker.getProfiles().stream()
                                                   .filter(profile -> profile.getToken()
                                                   .equals(UserToken.getToken()))
                                                   .findFirst()
                                                   .get();
-                                                  
             tracker.setCurrentProfile(currentProfile);
-            
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
-        }
-        else {
+        } else {
             System.out.println("no current profile");
             greetingLabel.setText("Hello,");
         }
     }
 
+    /**
+     * Loads PlantTracker object when controller is initialised.
+     *
+     * <p>This method is called within the initialize method and is needed
+     * in order for the controller to have access to the user's information
+     * about their daily tasks</p>
+     */
     public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
         tracker = storageWorker.loadTracker();
     }
 
+    /**
+     * Sets up daily tasks when controller is initialised.
+     *
+     * <p>This method is called within the initialize method and uses
+     * the user's information from the loaded PlantTracker object to
+     * setup their daily tasks as checkboxes</p>
+     */
     public void setUpTasks() {
 
         LocalDate currentDate = LocalDate.now();
@@ -141,6 +150,14 @@ public class HomePageController extends SceneController {
         }
     }
 
+
+    /**
+     * Response to user checking off a task.
+     *
+     * <p>When the user clicks on their checkbox tasks, this method will change the
+     * text representing task from water (plant name) to (plant name) has been watered!
+     * </p>
+     */
     public void taskInteract(ActionEvent event) {
         CheckBox source = (CheckBox) event.getSource();
         if (source.isSelected()) {
@@ -207,11 +224,15 @@ public class HomePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-      
     }
 
-  public PlantTracker getTracker(){
-    return tracker;
+    /**
+     *Return the PlantTracker object saved in controller.
+     *
+     * @return tracker the PlantTracker object saved in controller
+     */
+    public PlantTracker getTracker() {
+        return tracker;
 }
 
 

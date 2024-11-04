@@ -25,6 +25,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
@@ -48,7 +49,7 @@ public class ProfilePageTest extends ApplicationTest {
   /**
    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
    * This method is executed before each test.
-   * 
+   *
    * @param stage The JavaFX Stage used to set up the application scene.
    * @throws IOException if an error occurs during the loading of the FXML file.
   */
@@ -77,19 +78,17 @@ public class ProfilePageTest extends ApplicationTest {
 
     Mockito.doAnswer(invocation -> {
       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
-      storageWorkerField.setAccessible(true); 
+      storageWorkerField.setAccessible(true);
       JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
       storageWorkerField.set(mockController, mockStorageWorker);
-        
       PlantTracker loadedTracker = mockStorageWorker.loadTracker();
       Field mockTrackerField = ProfilePageController.class.getDeclaredField("tracker");
-      mockTrackerField.setAccessible(true); 
+      mockTrackerField.setAccessible(true);
       mockTrackerField.set(mockController, loadedTracker);
       return null;
     }).when(mockController).loadTracker();
 
-
-    Parent root = fxmlLoader.load();
+    root = fxmlLoader.load();
     stage.setScene(new Scene(root));
     stage.show();
 }
@@ -189,10 +188,16 @@ public class ProfilePageTest extends ApplicationTest {
   public void switchToMyPlantsTest() throws IOException{
     Platform.runLater(() -> {
       clickOn("#myPlantsButton");
+
     });
     WaitForAsyncUtils.waitForFxEvents();
+
+    ScrollPane borderPane = lookup("#borderPane").query();
+    ScrollPane stackPane = lookup("#stackPane").query();
+    ScrollPane scrollPaneAnchor = lookup("#scrollPaneAnchor").query();
   
-    verifyThat("#plantNameLabel", NodeMatchers.isVisible());
+    verifyThat("#stackPane", NodeMatchers.isVisible());
+    verifyThat("#scrollPaneAnchor", NodeMatchers.isVisible());
   }
 
   @AfterEach
