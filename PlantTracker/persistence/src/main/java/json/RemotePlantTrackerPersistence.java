@@ -20,6 +20,14 @@ import java.util.Arrays;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
+  private final String baseUrl = "http://localhost:8080/planttracker/api";
+/**
+ * RemotePlantTrackerPersistence class provides an implementation of the
+ * PlantTrackerPersistence interface for handling profile and plant data
+ * persistence through remote HTTP requests to a RESTful API.
+ */
+public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
+
   private final String baseUrl = "http://10.22.23.86:8080/planttracker/api";
   private final RestTemplate restTemplate;
 
@@ -40,13 +48,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean saveProfile(@SuppressWarnings("exports") Profile profile) throws IOException {
+  public boolean saveProfile(@SuppressWarnings("exports") Profile profile) throws IOException {
       HttpHeaders headers = new HttpHeaders();
       headers.set("Content-Type", "application/json");
 
       String requestBody = String.format("{\"name\":\"%s\",\"age\":\"%s\", \"username\":\"%s\", \"password\":\"%s\"}",
                            profile.getFullName(), profile.getAge(), profile.getUsername(), profile.getPassword());
+      String requestBody = String.format("{\"name\":\"%s\",\"age\":\"%s\", \"username\":\"%s\", \"password\":\"%s\"}",
+                           profile.getFullName(), profile.getAge(), profile.getUsername(), profile.getPassword());
       HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
+      ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/login", entity, Profile.class);
       ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/login", entity, Profile.class);
       return response.getStatusCode().is2xxSuccessful();
   }
@@ -59,11 +71,30 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @SuppressWarnings("exports")
 @Override
+   /**
+     * Loads all {@link core.Profile} objects from the server.
+     *
+     * @return an ArrayList of Profile objects.
+     * @throws IOException if there is an error during the HTTP request.
+     */
+  @SuppressWarnings("exports")
+@Override
   public ArrayList<Profile> loadAllProfiles() throws IOException {
+        ResponseEntity<Profile[]> response = restTemplate.getForEntity(baseUrl + "/profile/loadAll", Profile[].class);
         ResponseEntity<Profile[]> response = restTemplate.getForEntity(baseUrl + "/profile/loadAll", Profile[].class);
         return new ArrayList<>(Arrays.asList(response.getBody()));
   }
 
+   /**
+     * Loads a {@link core.Profile} by username and password.
+     *
+     * @param username the username of the Profile to load.
+     * @param password the password of the Profile to load.
+     * @return the loaded Profile, or null if not found.
+     * @throws IOException if there is an error during the HTTP request.
+     */
+  @SuppressWarnings("exports")
+@Override
    /**
      * Loads a {@link core.Profile} by username and password.
      *
@@ -95,11 +126,29 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @SuppressWarnings("exports")
 @Override
+  /**
+     * Loads a {@link core.Profile} by token.
+     *
+     * @param token the token associated with the Profile.
+     * @return the loaded Profile, or null if not found.
+     * @throws IOException if there is an error during the HTTP request.
+     */
+  @SuppressWarnings("exports")
+@Override
   public Profile loadProfile(String token) throws IOException {
+        ResponseEntity<Profile> response = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
         ResponseEntity<Profile> response = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
         return response.getBody();
   }
 
+   /**
+     * Updates a {@link core.Profile}'s name on the server.
+     *
+     * @param profile the Profile to update.
+     * @param newName the new name to set for the Profile.
+     * @return true if the update was successful, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
    /**
      * Updates a {@link core.Profile}'s name on the server.
      *
@@ -129,6 +178,14 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the update was successful, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+    /**
+     * Updates a {@link core.Profile}'s age on the server.
+     *
+     * @param profile the Profile to update.
+     * @param newAge the new age to set for the Profile.
+     * @return true if the update was successful, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
   public boolean changeProfile(Profile profile, int newAge) throws IOException {
         HttpHeaders headers = new HttpHeaders();
@@ -150,19 +207,40 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the plant was added successfully, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+/**
+     * Adds a {@link Plant} to a {@link Profile} on the server.
+     *
+     * @param plant the Plant to add.
+     * @param profileToken the token of the Profile to associate the Plant with.
+     * @return true if the plant was added successfully, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
+  public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
   public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
         String requestBody = String.format("{\"plantToken\":%s,\"userToken\":\"%s\"}", plant.getToken(),
                                                        profileToken);
+        String requestBody = String.format("{\"plantToken\":%s,\"userToken\":\"%s\"}", plant.getToken(),
+                                                       profileToken);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
         ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
         return response.getBody();
   }
 
+   /**
+     * Changes the name of a {@link core.Plant} associated with a {@link Profile} on the server.
+     *
+     * @param profile the Profile to which the plant belongs.
+     * @param plant the Plant to update.
+     * @param newName the new name for the Plant.
+     * @return true if the update was successful, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
    /**
      * Changes the name of a {@link core.Plant} associated with a {@link Profile} on the server.
      *
@@ -177,6 +255,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newName\":\"%s\"}",
+                                    profile.getToken(), plant.getToken(), newName);
         String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newName\":\"%s\"}",
                                     profile.getToken(), plant.getToken(), newName);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
@@ -195,11 +275,22 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the update was successful, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+   /**
+     * Changes the age of a {@link core.Plant} associated with a {@link Profile} on the server.
+     *
+     * @param profile the Profile to which the plant belongs.
+     * @param plant the Plant to update.
+     * @param newAge the new age for the Plant.
+     * @return true if the update was successful, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
   public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newAge\":%d}",
+                        profile.getToken(), plant.getToken(), newAge);
         String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newAge\":%d}",
                         profile.getToken(), plant.getToken(), newAge);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
@@ -218,11 +309,22 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the plant was deleted successfully, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+
+   /**
+     * Deletes a {@link core.Plant} from a {@link core.Profile} on the server.
+     *
+     * @param profile the Profile to which the plant belongs.
+     * @param plant the Plant to delete.
+     * @return true if the plant was deleted successfully, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
   public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s}", profile.getToken(),
+                              plant.getToken());
         String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s}", profile.getToken(),
                               plant.getToken());
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
@@ -241,11 +343,22 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the day was removed successfully, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+    /**
+     * Removes a specified watering day from a {@link core.Plant}'s schedule.
+     *
+     * @param profile the {@link core.Profile} to which the plant belongs.
+     * @param plant the Plant to update.
+     * @param day the day to remove from the watering schedule.
+     * @return true if the day was removed successfully, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
   public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
         HttpHeaders headers = new HttpHeaders();
         headers.set("Content-Type", "application/json");
 
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
+                                                profile.getToken(), plant.getToken(), day);
         String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
                                                 profile.getToken(), plant.getToken(), day);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
@@ -264,6 +377,15 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the day was added successfully, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
+/**
+     * Adds a specified watering day to a {@link core.Plant}'s schedule.
+     *
+     * @param profile the {@link core.Profile} to which the plant belongs.
+     * @param plant the Plant to update.
+     * @param day the day to add to the watering schedule.
+     * @return true if the day was added successfully, false otherwise.
+     * @throws IOException if there is an error during the HTTP request.
+     */
   @Override
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
         HttpHeaders headers = new HttpHeaders();
@@ -271,8 +393,12 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
         String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
                                                       profile.getToken(), plant.getToken(), day);
+        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
+                                                      profile.getToken(), plant.getToken(), day);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
+        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day",
+                                                            entity, Boolean.class);
         ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day",
                                                             entity, Boolean.class);
         return response.getBody();

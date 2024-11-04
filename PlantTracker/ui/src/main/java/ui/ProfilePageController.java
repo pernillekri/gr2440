@@ -137,7 +137,6 @@ public class ProfilePageController extends SceneController {
         if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
-                // CurrentProfileInfo.getProfile().setUsername(usernameField.getText());
             }
             catch (IllegalArgumentException e) {
                 errorLabel.setText(e.getLocalizedMessage());

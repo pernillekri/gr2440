@@ -26,12 +26,11 @@ import json.internal.PlantTrackerModule;
  * plants {@see core.Plant} for the Plant Tracker {@see core.PlantTracker}
  * application.
  *
+ *
  * <p>
  * It uses the Jackson library for JSON serialization and deserialization.
  * It also manages the reading and writing of data to a specified
  * JSON file.
- * @author Emma Ruhcheva
- * @author Pernille Kristensen
  */
 public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
@@ -44,12 +43,23 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
  * Initializes the JSON mapper, sets the filename to "PlantTracker.json",
  * and sets the save file path.
  */
+/**
+ * Default constructor for the JsonPlantTrackerPersistence class.
+ * Initializes the JSON mapper, sets the filename to "PlantTracker.json",
+ * and sets the save file path.
+ */
   public JsonPlantTrackerPersistence() {
     this.mapper = createObjectMapper();
     this.filename = "PlantTracker.json";
     this.saveFilePath = setSaveFile(filename);
   }
 
+/**
+ * Constructor for the JsonPlantTrackerPersistence class that allows
+ * specifying a custom filename for the JSON file.
+ *
+ * @param testFilename the name of the file to be used for saving data.
+ */
 /**
  * Constructor for the JsonPlantTrackerPersistence class that allows
  * specifying a custom filename for the JSON file.
@@ -68,10 +78,22 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
  *
  * @return a new instance of {@link SimpleModule}.
  */
+/**
+ * Creates and returns a new Jackson {@link SimpleModule} instance
+ * specifically for the PlantTracker application.
+ *
+ * @return a new instance of {@link SimpleModule}.
+ */
   public static SimpleModule createJacksonModule() {
     return new PlantTrackerModule();
   }
 
+/**
+ * Creates and returns a configured {@link ObjectMapper} instance
+ * with the necessary modules registered for the PlantTracker application.
+ *
+ * @return a configured {@link ObjectMapper} instance.
+ */
 /**
  * Creates and returns a configured {@link ObjectMapper} instance
  * with the necessary modules registered for the PlantTracker application.
@@ -87,11 +109,19 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *
    * @param saveFile the name of the file to be saved.
    * @return a Path object for the file path.
+   *
+   * @param saveFile the name of the file to be saved.
+   * @return a Path object for the file path.
    */
   public Path setSaveFile(String saveFile) {
     return Paths.get(System.getProperty("user.home"), saveFile);
   }
 
+/**
+ * Retrieves the file path where data is saved.
+ *
+ * @return a {@link Path} object representing the file path.
+ */
 /**
  * Retrieves the file path where data is saved.
  *
@@ -104,6 +134,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Creates the necessary directories and save file if it does not already
    * exist.
+   *
    *
    * <li>@throws IOException if an I/O error occurs.
    */
@@ -119,6 +150,8 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * existing in the users computer.
    * If there is no file it creates a new, empty PlantTracker object
    * {@see core.PlantTracker}.
+   *
+   * @return a PlantTracker {@see core.PlantTracker}
    *
    * @return a PlantTracker {@see core.PlantTracker}
    */
@@ -147,9 +180,11 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Saves the specified Profile object {@see core.Profile} to the JSON file.
    *
+   *
    * @param profile the Profile object to save.
    * @throws IOException              if an I/O error occurs.
    * @throws IllegalArgumentException if the profile is null.
+   * @return true if the profile was successfully saved to the file; false otherwise.
    * @return true if the profile was successfully saved to the file; false otherwise.
    */
   public boolean saveProfile(Profile profile) throws IOException {
@@ -165,6 +200,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Deletes the test file if it exists.
    *
+   *
    * @throws IOException if an I/O error occurs.
    */
   public void deleteTestFile() throws IOException {
@@ -174,6 +210,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
   /**
    * Loads all profiles from the JSON file in a list.
+   *
    *
    * @return a list of Profile objects {@see core.Profile} loaded from the file.
    * @throws IOException if an I/O error occurs.
@@ -199,8 +236,10 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Saves all profiles in the list to the JSON file.
    *
+   *
    * @param profiles the list of Profile {@see core.Profile} objects to save.
    * @throws IOException if an I/O error occurs.
+   * @return true if the profiles were successfully saved to the file; false otherwise.
    * @return true if the profiles were successfully saved to the file; false otherwise.
    */
   public boolean saveAllProfiles(List<Profile> profiles) throws IOException {
@@ -224,10 +263,12 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * Changes the full name of the specified profile {@see core.Profile} to a new
    * name.
    *
+   *
    * @param profile the Profile object {@see core.Profile} whose name is to be
    *                changed.
    * @param newName the new full name to set.
    * @throws IOException if an I/O error occurs.
+   *  @return true if the profile's name was succesfully changed; false otherwise.
    *  @return true if the profile's name was succesfully changed; false otherwise.
    */
   public boolean changeProfile(Profile profile, String newName) throws IOException {
@@ -246,10 +287,12 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Changes the age of the specified profile {@see core.Profile} to a new age.
    *
+   *
    * @param profile the Profile {@see core.Profile} object whose age is to be
    *                changed.
    * @param newAge  the new age to set.
    * @throws IOException if an I/O error occurs.
+   * @return true if the profile's age was succesfully changed; false otherwise.
    * @return true if the profile's age was succesfully changed; false otherwise.
    */
   public boolean changeProfile(Profile profile, int newAge) throws IOException {
@@ -269,6 +312,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   /**
    * Saves a plant {@see core.Plant} to the specified profile {@see core.Profile}.
    *
+   *
    * @param plant   the Plant {@see core.Plant} object to save.
    * @param profileToken the Profile's token {@see core.Profile} to which the plant is
    *                to be added.
@@ -276,10 +320,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * @throws IllegalArgumentException if the profile does not exist or any input
    *                                  is invalid.
    * @return true if the plant was successfully saved to the profile; false otherwise.
+   * @return true if the plant was successfully saved to the profile; false otherwise.
    */
+  public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
   public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
     List<Profile> allProfiles = loadAllProfiles();
 
+    if (profileToken == null || plant == null || allProfiles.isEmpty()) {
     if (profileToken == null || plant == null || allProfiles.isEmpty()) {
       throw new IllegalArgumentException("Invalid input");
     }
@@ -292,6 +339,11 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     //     p.addPlant(plant);
     //   }
     // }
+    Profile profile = allProfiles.stream()
+                                  .filter(p -> p.getToken()
+                                  .equals(profileToken))
+                                  .findFirst()
+                                  .orElseThrow(() -> new IllegalArgumentException("Profile does not exist"));
     Profile profile = allProfiles.stream()
                                   .filter(p -> p.getToken()
                                   .equals(profileToken))
@@ -311,12 +363,14 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * Changes the name of a plant {@see core.Plant} in the specified profile
    * {@see core.Profile} to a new name.
    *
+   *
    * @param profile the Profile object {@see core.Profile}containing the plant.
    * @param plant   the Plant {@see core.Plant} object to rename.
    * @param newName the new name for the plant.
    * @throws IOException              if an I/O error occurs.
    * @throws IllegalArgumentException if the profile does not exist or any input
    *                                  is invalid.
+   * @return true if the profile's name was changed successfully; false otherwise.
    * @return true if the profile's name was changed successfully; false otherwise.
    */
   public boolean changePlantName(Profile profile, Plant plant, String newName) throws IOException {
@@ -349,6 +403,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * Changes the age of a plant {@see core.Plant} in the specified profile
    * {@see core.Profile} to a new age.
    *
+   *
    * @param profile the Profile {@see core.Profile} object that contains the
    *                plant.
    * @param plant   the Plant {@see core.Plant} object whose age is to be changed.
@@ -358,6 +413,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *                                  any input is
    *                                  invalid, or the provided profile does not
    *                                  contain the provided plant.
+   * @return true if the profile's age was changed succesfully, false otherwise.
    * @return true if the profile's age was changed succesfully, false otherwise.
    */
   public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
@@ -394,6 +450,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * A method that is used to delete a saved plant object {@see core.Plant} from a
    * saved profile {@see core.Profile}.
    *
+   *
    * @param profile the Profile {@see core.Profile} object that contains the
    *                plant.
    * @param plant   the Plant {@see core.Plant} object that will be deleted from
@@ -404,6 +461,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *                                  input is invalid.
    * @throws IllegalArgumentException if the provided plant does not exist in the
    *                                  given profile
+   * @return true if the plant was successfully deleted; false otherwise.
    * @return true if the plant was successfully deleted; false otherwise.
    */
   public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
@@ -432,6 +490,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * A method that is used to remove a saved watering day from a plant object
    * {@see core.Plant} in a saved profile {@see core.Profile}.
    *
+   *
    * @param profile the Profile {@see core.Profile} object that contains the
    *                plant.
    * @param plant   the Plant {@see core.Plant} object that contains the watering
@@ -441,6 +500,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *                                  any input is invalid.
    * @throws IllegalArgumentException if the provided plant does not exist in the
    *                                  given profile
+   *  @return true if the watering day was successfully removed; false otherwise.
    *  @return true if the watering day was successfully removed; false otherwise.
    */
   public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
@@ -475,9 +535,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * file).
    *
    * @param profile the Profile {@see core.Profile} object that contains the
+   *
+   * @param profile the Profile {@see core.Profile} object that contains the
    * plant.
    * @param plant the Plant {@see core.Plant} object that the watering day
+   * @param plant the Plant {@see core.Plant} object that the watering day
    * will be added to.
+   * @param day the day to be added to the profile.
    * @param day the day to be added to the profile.
    * <li>@throws IOException if an I/O error occurs.
    * <li>@throws IllegalArgumentException if the profile does not exist in the
@@ -486,6 +550,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * <li>@throws IllegalArgumentException if the provided plant does not exist in
    * the
    * given profile
+   * @return true if the day was succesfully saved to the profile; false otherwise.
    * @return true if the day was succesfully saved to the profile; false otherwise.
    */
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
@@ -512,6 +577,19 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     return saveAllProfiles(allProfiles);
   }
 
+/**
+ * Loads a Profile {@see core.Profile} by the provided username and password.
+ *
+ * Searches for a matching Profile among all saved profiles,
+ * and returns it if it is found.
+ *
+ * @param username the username of the Profile
+ * @param password the password of the Profile
+ * @return the matching Profile if found
+ * @throws IllegalArgumentException if the username or password is null,
+ *                                  or if no matching Profile exists
+ * @throws IOException if there is an error during loading profiles
+ */
 /**
  * Loads a Profile {@see core.Profile} by the provided username and password.
  *
@@ -553,6 +631,19 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
  * @throws IllegalArgumentException if the token is null or if no matching Profile exists
  * @throws IOException if there is an error during loading profiles
  */
+
+
+/**
+ * Loads a Profile {@see core.Profile} by the provided token.
+ *
+ * Searches for a Profile that matches the specified token.
+ * Throws an exception if the token is null or if no matching Profile is found.
+ *
+ * @param token the token of the Profile
+ * @return the matching Profile if found
+ * @throws IllegalArgumentException if the token is null or if no matching Profile exists
+ * @throws IOException if there is an error during loading profiles
+ */
   @SuppressWarnings("exports")
   @Override
   public Profile loadProfile(String token) throws IOException {
@@ -581,6 +672,18 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
  *                                  plant does not exist in any profile
  * @throws IOException if there is an error during loading profiles
  */
+/**
+ * Loads a Plant {@see core.Plant} by the provided token.
+ *
+ * Searches for and returns a Plant among all saved profiles associated with the specified token.
+ * Throws an exception if the token is null or if the Plant does not exist.
+ *
+ * @param plantToken the token of the Plant
+ * @return the matching Plant if found
+ * @throws IllegalArgumentException if the plant token is null or if the
+ *                                  plant does not exist in any profile
+ * @throws IOException if there is an error during loading profiles
+ */
   @Override
   public Plant loadPlant(String plantToken) throws IOException {
     if (plantToken == null) {
@@ -593,7 +696,17 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
                                 .filter(p -> p.hasPlant(plantToken))
                                 .findFirst().orElseThrow(() ->
                                  new IllegalArgumentException("The plant does not exist in any profile."));
+      Profile matchingProfile = allProfiles.stream()
+                                .filter(p -> p.hasPlant(plantToken))
+                                .findFirst().orElseThrow(() ->
+                                 new IllegalArgumentException("The plant does not exist in any profile."));
 
+      Plant plant = matchingProfile.getPlants().stream()
+                                  .filter(p -> p.getToken().equals(plantToken))
+                                  .findFirst().orElseThrow(() ->
+                                  new IllegalArgumentException("The plant does not exist in any profile."));
+      return plant;
+  }
       Plant plant = matchingProfile.getPlants().stream()
                                   .filter(p -> p.getToken().equals(plantToken))
                                   .findFirst().orElseThrow(() ->
@@ -603,6 +716,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
   /**
    * A method that is used to clear the existing JSON file's contents.
+   *
    *
    * <li>@throws IOException if the file was not found, ioException occurs.
    */
@@ -614,25 +728,25 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     }
   }
 
-  public static void main(String[] args) {
-    JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
+  // public static void main(String[] args) {
+  //   JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
 
-    // Instansiering og lagring av profiler:
-    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
-        jessica));
+  //   // Instansiering og lagring av profiler:
+  //   Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+  //   Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+  //   Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+  //   Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+  //   ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
+  //       jessica));
 
-    // Instansiering av planter:
-    Plant p1 = new Plant("Sussy", "orkide", 1);
-    Plant p2 = new Plant("Ingebord", "kantarell", 2);
-    Plant p3 = new Plant("Askeladden", "kantarell", 3);
+  //   // Instansiering av planter:
+  //   Plant p1 = new Plant("Sussy", "orkide", 1);
+  //   Plant p2 = new Plant("Ingebord", "kantarell", 2);
+  //   Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-    try {
-      storage.saveAllProfiles(oss);
-      System.out.println(storage.loadAllProfiles());
+  //   try {
+  //     storage.saveAllProfiles(oss);
+  //     System.out.println(storage.loadAllProfiles());
 
       storage.savePlantToProfile(p3, emma.getToken());
       // storage.addDayToPlant(emma, p1, "Monday");

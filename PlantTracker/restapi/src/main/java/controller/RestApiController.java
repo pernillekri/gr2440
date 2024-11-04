@@ -15,12 +15,21 @@ import java.util.ArrayList;
  *
  * <p>
  * This controller provides endpoints for profile and plant operations.
+ *
+ * <p>
+ * This controller provides endpoints for profile and plant operations.
  */
 @RestController
 @RequestMapping("/api")
 public class RestApiController {
 
     private JsonPlantTrackerPersistence plantTrackerPersistence;
+
+     /**
+     * Initializes a new instance of the RestApiController class.
+     * This constructor creates a new instance of {@link JsonPlantTrackerPersistence}
+     * for managing profile data.
+     */
 
      /**
      * Initializes a new instance of the RestApiController class.
@@ -36,13 +45,28 @@ public class RestApiController {
     // public ResponseEntity<String> testResponse() {
     //     return new ResponseEntity<>("OK from Siri", HttpStatus.OK);
     // }
+    // @GetMapping("/test")
+    // @RequestMapping("/test")
+    // public ResponseEntity<String> testResponse() {
+    //     return new ResponseEntity<>("OK from Siri", HttpStatus.OK);
+    // }
 
     /**
      * Endpoint to create a new user profile.
      *
      * <p>
      * This method accepts a profile in the request body, adds it to the system,
+     *
+     * <p>
+     * This method accepts a profile in the request body, adds it to the system,
      * generates a token for the profile, and returns the token to the client.
+     *
+     * @param name     The name of the user.
+     * @param age      The age of the user.
+     * @param username The username of the user.
+     * @param password The password of the user.
+     * @return A ResponseEntity containing the user's token if the profile is
+     *         created successfully,
      *
      * @param name     The name of the user.
      * @param age      The age of the user.
@@ -56,7 +80,11 @@ public class RestApiController {
     public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age,
             @RequestParam("username") String username,
             @RequestParam("password") String password) {
+    public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age,
+            @RequestParam("username") String username,
+            @RequestParam("password") String password) {
         try {
+            Profile newProfile = new Profile(name, age, username, password);
             Profile newProfile = new Profile(name, age, username, password);
             boolean success = plantTrackerPersistence.saveProfile(newProfile);
             if (success) {
@@ -74,13 +102,20 @@ public class RestApiController {
      *
      * <p>
      * This method fetches all user profiles from the JSON file.
+     *
+     * <p>
+     * This method fetches all user profiles from the JSON file.
      * If no profiles are found, it returns a 404 (Not Found) response.
+     *
+     * @return A ResponseEntity containing the list of profiles or an appropriate
+     *         HTTP status.
      *
      * @return A ResponseEntity containing the list of profiles or an appropriate
      *         HTTP status.
      */
     @GetMapping("/profile/loadAll")
     public ResponseEntity<ArrayList<Profile>> getAllProfiles() {
+        try {
         try {
             List<Profile> profiles = plantTrackerPersistence.loadAllProfiles();
             if (profiles.isEmpty()) {
@@ -98,15 +133,23 @@ public class RestApiController {
      *
      * <p>
      * This method accepts a username and password, verifies the credentials,
+     *
+     * <p>
+     * This method accepts a username and password, verifies the credentials,
      * and returns the user's token if the login is successful.
+     *
      *
      * @param username The username of the user trying to log in.
      * @param password The password of the user trying to log in.
      * @return A ResponseEntity containing the user's token if the login is
      *         successful,
+     * @return A ResponseEntity containing the user's token if the login is
+     *         successful,
      *         or an unauthorized status if the credentials are invalid.
      */
     @PostMapping("/profile/login")
+    public ResponseEntity<String> login(@RequestParam("username") String username,
+            @RequestParam("password") String password) {
     public ResponseEntity<String> login(@RequestParam("username") String username,
             @RequestParam("password") String password) {
         try {
@@ -148,14 +191,47 @@ public class RestApiController {
     }
 
     /**
+     * Endpoint for retrieving a Plant object {@see Plant}.
+     *
+     * <p>
+     * This method accepts a string of the token of the plant,
+     * and returns the plant object if it is found.
+     *
+     * @param plantToken the unique token (a string) for the plant
+     * @return ResponseEntity containing the Plant (HTTP 200), a not found message
+     *         (HTTP 404),
+     *         or an internal server error (HTTP 500) if an exception occurs.
+     */
+    @GetMapping("/plant/load/{token}")
+    public ResponseEntity<Plant> getPlant(@PathVariable("token") String plantToken) {
+        try {
+            Plant plant = plantTrackerPersistence.loadPlant(plantToken);
+            if (plant == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            } else {
+                return new ResponseEntity<>(plant, HttpStatus.OK);
+            }
+        } catch (IOException ioe) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
      * Endpoint to retrieve a profile by its token.
+     *
+     * <p>
+     * This method accepts a token in the URL path, retrieves the associated
+     * profile,
      *
      * <p>
      * This method accepts a token in the URL path, retrieves the associated
      * profile,
      * and returns the profile data if the token is valid.
      *
+     *
      * @param token The token associated with the user profile.
+     * @return A ResponseEntity containing the profile if found, or a not found
+     *         status if the token is invalid.
      * @return A ResponseEntity containing the profile if found, or a not found
      *         status if the token is invalid.
      */
@@ -182,11 +258,18 @@ public class RestApiController {
      *
      * @param profileToken The token of profile {@see core.Profile} to update.
      * @param newName      The new name for the profile.
+     *
+     * <p>
+     * This method allows the client to update the name of a profile.
+     *
+     * @param profileToken The token of profile {@see core.Profile} to update.
+     * @param newName      The new name for the profile.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PutMapping("/profile/change/name")
     public ResponseEntity<Profile> changeProfileName(@RequestParam String profileToken, String newName) {
         try {
+            Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfile(profile, newName);
             if (success) {
@@ -201,6 +284,12 @@ public class RestApiController {
 
     /**
      * Endpoint to change the age of an existing user profile.
+     *
+     * <p>
+     * This method allows the client to update the age of a profile.
+     *
+     * @param profileToken The token of the profile to change
+     * @param newAge       The new age for the profile.
      *
      * <p>
      * This method allows the client to update the age of a profile.
@@ -224,8 +313,15 @@ public class RestApiController {
         }
     }
 
+
     /**
      * Endpoint to add a plant to a user's profile.
+     *
+     * <p>
+     * This method accepts a plant object in the request body and a user token as a
+     * request parameter.
+     * If the token is valid and the plant is added successfully to the user's
+     * profile, it returns an OK status.
      *
      * <p>
      * This method accepts a plant object in the request body and a user token as a
@@ -240,10 +336,20 @@ public class RestApiController {
      *                     {@see core.Profile}.
      * @return A ResponseEntity with a success message and status code, or an error
      *         message if the plant could not be added.
+     *
+     * @param plantToken   The token of the plant {@see core.Plant} object to be
+     *                     added to the profile.
+     * @param profileToken The token that identifies the user profile
+     *                     {@see core.Profile}.
+     * @return A ResponseEntity with a success message and status code, or an error
+     *         message if the plant could not be added.
      */
     @PutMapping("/plant/add")
     public ResponseEntity<String> addPlant(@RequestBody String plantToken, @RequestParam String profileToken) {
         try {
+            boolean success = plantTrackerPersistence.savePlantToProfile(plantTrackerPersistence.loadPlant(plantToken),
+                    profileToken);
+
             boolean success = plantTrackerPersistence.savePlantToProfile(plantTrackerPersistence.loadPlant(plantToken),
                     profileToken);
 
@@ -260,6 +366,15 @@ public class RestApiController {
 
     /**
      * Endpoint to change the name of a plant in a user's profile.
+     *
+     * <p>
+     * This method allows the client to update the name of a plant associated with a
+     * user's profile.
+     *
+     * @param profileToken The token of the profile {@see Profile} containing the
+     *                     plant.
+     * @param plantToken   The token of the plant {@see Plant} to update.
+     * @param newName      The new name for the plant.
      *
      * <p>
      * This method allows the client to update the name of a plant associated with a
@@ -287,8 +402,18 @@ public class RestApiController {
         }
     }
 
+
     /**
      * Endpoint to change the age of a plant in a user's profile.
+     *
+     * <p>
+     * This method allows the client to update the age of a plant associated with a
+     * user's profile.
+     *
+     * @param profileToken The token of the profile {@see Profile} containing the
+     *                     plant.
+     * @param plantToken   The token of the plant {@see Plant} to update.
+     * @param newAge       The new age for the plant.
      *
      * <p>
      * This method allows the client to update the age of a plant associated with a
@@ -316,8 +441,16 @@ public class RestApiController {
         }
     }
 
+
     /**
      * Endpoint to delete a plant from a user's profile.
+     *
+     * <p>
+     * This method allows the client to remove a plant from the user's profile.
+     *
+     * @param profileToken The token of the profile {@see Profile} containing the
+     *                     plant.
+     * @param plantToken   The token of the plant {@see Plant} to be deleted.
      *
      * <p>
      * This method allows the client to remove a plant from the user's profile.
@@ -354,6 +487,15 @@ public class RestApiController {
      *                     plant.
      * @param plantToken   The token of the plant {@see Plant} to update.
      * @param day          The day to remove.
+     *
+     * <p>
+     * This method allows the client to remove a specific watering day from a plant
+     * associated with a user's profile.
+     *
+     * @param profileToken The token of the profile {@see Profile} containing the
+     *                     plant.
+     * @param plantToken   The token of the plant {@see Plant} to update.
+     * @param day          The day to remove.
      * @return A ResponseEntity indicating the result of the operation.
      */
     @DeleteMapping("/plant/remove/day")
@@ -371,6 +513,7 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
     /**
      * Endpoint to add a watering day to a plant in a user's profile.
@@ -400,4 +543,5 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+}
 }
