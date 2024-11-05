@@ -65,7 +65,7 @@
                                  </font>
                               </Label>
                               <Label fx:id="waterDaysLabel" layoutX="29.0" layoutY="147.0" text="Watering days" />
-                              <Label fx:id="daysLabel" layoutX="136.0" layoutY="140.0" prefHeight="31.0" prefWidth="128.0" text="Monday, Tuesday" wrapText="true" />
+                              <Label fx:id="daysLabel" alignment="TOP_CENTER" layoutX="136.0" layoutY="140.0" prefHeight="80.0" prefWidth="128.0" text="Monday, Tuesday" wrapText="true" />
                               <Label fx:id="NameLabel" layoutX="29.0" layoutY="70.0" text="Name" />
                               <Label fx:id="ageLabel" layoutX="29.0" layoutY="109.0" text="Age" />
                               <Label fx:id="plantAgeLabel" layoutX="137.0" layoutY="109.0" text="3 years" />

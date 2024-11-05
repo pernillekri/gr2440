@@ -74,8 +74,6 @@ public class PlantPageController extends SceneController {
             storageWorker = new JsonPlantTrackerPersistence();
             tracker = storageWorker.loadTracker();
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
-                                                    
-
             profile.getPlants()
                 .stream()
                 .forEach(plant -> addPlantGraphics(plant));
@@ -103,8 +101,8 @@ public class PlantPageController extends SceneController {
                     e.getProperties().put("moved", false);
             });
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
-            currentPlant = profile.getPlants().stream().filter(p -> p.getToken().equals(plantToken)).findAny().orElseThrow();
-
+            currentPlant = profile.getPlants().stream().filter(p -> p.getToken().equals(plantToken))
+            .findAny().orElseThrow();
             plantNumber = 0;
             for (Node elem : scrollPaneAnchor.getChildren()) {
                 if (elem.getId().equals("listObject")) {
@@ -115,7 +113,8 @@ public class PlantPageController extends SceneController {
                 }
             }
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber).forEach(e -> {
+            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId())))
+            .skip(plantNumber).forEach(e -> {
                 e.setLayoutY(e.getLayoutY() + 236);
                 e.getProperties().put("moved", true);
             });
@@ -130,9 +129,11 @@ public class PlantPageController extends SceneController {
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
             daysLabel.setText("");
-            currentPlant.getWateringDays().stream().forEach(day -> daysLabel
+            currentPlant.getWateringDays().stream().skip(currentPlant.getWateringDays().size() - 1)
+            .forEach(day -> daysLabel
             .setText(daysLabel.getText() + day + ", "));
-            
+            daysLabel.setText(daysLabel.getText()
+            + currentPlant.getWateringDays().get(currentPlant.getWateringDays().size() - 1));
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
@@ -151,7 +152,7 @@ public class PlantPageController extends SceneController {
         if (scrollPaneAnchor.getHeight() > 551 + 242) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getHeight() - 242);
         }
-        
+
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -175,9 +176,9 @@ public class PlantPageController extends SceneController {
         changeAgeField.setText(String.valueOf(currentPlant.getAge()));
         daysDropdownMenu.setVisible(true);
 
-        List<String> oldWateringDays=currentPlant.getWateringDays();
+        List<String> oldWateringDays = currentPlant.getWateringDays();
         daysDropdownMenu.getItems().stream().filter(s -> oldWateringDays.contains(s.getText())).forEach(item -> {
-            ((CheckMenuItem) item).setSelected(false);
+            ((CheckMenuItem) item).setSelected(true);
         });
 
         daysLabel.setVisible(false);
@@ -205,7 +206,7 @@ public class PlantPageController extends SceneController {
 
         seeLessButton.setVisible(true);
         cancelButton2.setVisible(false);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
@@ -243,20 +244,19 @@ public class PlantPageController extends SceneController {
             
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
 
-            if(!changeNameField.getText().equals(currentPlant.getName())){
-                System.out.println("name changed");
+            if (!changeNameField.getText().equals(currentPlant.getName())) {
                 currentPlant.setName(changeNameField.getText());
                 storageWorker.changePlantName(profile, currentPlant, currentPlant.getName());
                 plantNameLabel1.setText(currentPlant.getName());
             }
             
-            if(!changeAgeField.getText().equals(currentPlant.getName())){
+            if (!changeAgeField.getText().equals(currentPlant.getName())) {
                 currentPlant.setAge(Integer.parseInt(changeAgeField.getText()));
                 storageWorker.changePlantAge(profile, currentPlant, Integer.parseInt(changeAgeField.getText()));
                 plantAgeLabel.setText(changeAgeField.getText());
             }
 
-            if(daysDropdownMenu.getItems()!=null){
+            if (daysDropdownMenu.getItems() != null) {
                 List<String> newDays = new ArrayList<String>();
 
                 daysDropdownMenu.getItems().stream()
