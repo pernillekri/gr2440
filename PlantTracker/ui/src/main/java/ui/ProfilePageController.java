@@ -15,6 +15,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import json.JsonPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the profile page.
@@ -27,8 +28,9 @@ import json.JsonPlantTrackerPersistence;
  */
 public class ProfilePageController extends SceneController {
 
-
-    private JsonPlantTrackerPersistence storageWorker;
+    //TODO
+    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
+    // private JsonPlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
     private Profile currentProfile;
 
@@ -106,7 +108,11 @@ public class ProfilePageController extends SceneController {
 
     public void loadTracker() {
         storageWorker = new JsonPlantTrackerPersistence();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -121,8 +127,8 @@ public class ProfilePageController extends SceneController {
         if (!nameTextField.getText().equals(currentProfile.getFullName())) {
             try {
                 currentProfile.setFullName(nameTextField.getText());
-            }
-            catch (IllegalArgumentException e) {
+                storageWorker.changeProfileName(currentProfile, nameTextField.getText());
+            } catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
@@ -130,39 +136,39 @@ public class ProfilePageController extends SceneController {
 
         if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
-            currentProfile.setAge(age);
+            try {
+                currentProfile.setAge(age);
+                storageWorker.changeProfileAge(currentProfile, age);
+            } catch (IllegalArgumentException | IOException e) {
+                errorLabel.setText(e.getLocalizedMessage());
+                errorLabel.setVisible(true);
+            }
         }
-
 
         if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
+                storageWorker.changeProfileUsername(currentProfile, usernameField.getText());
             }
-            catch (IllegalArgumentException e) {
+            catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
-
         }
+
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
+                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
             }
-            catch (IllegalArgumentException e) {
+            catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
         }
-        try {
-            storageWorker.saveAllProfiles(tracker.getProfiles());
-        }
-        catch (Exception e) {
-            errorLabel.setText(("Failed to save to file, changes won't be saved when you leave the app. "
-            + "Please try again."));
-            errorLabel.setVisible(true);
-        }
         updateNameLabel();
     }
+
 
     /**
      * Updates the label displaying the user's full name and age.
