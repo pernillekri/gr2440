@@ -14,7 +14,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
-import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
 
 /**
@@ -29,8 +28,7 @@ import json.PlantTrackerPersistence;
 public class ProfilePageController extends SceneController {
 
     //TODO
-    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
-    // private JsonPlantTrackerPersistence storageWorker;
+    private PlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
     private Profile currentProfile;
 
@@ -107,7 +105,7 @@ public class ProfilePageController extends SceneController {
     }
 
     public void loadTracker() {
-        storageWorker = new JsonPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
         try {
             tracker = storageWorker.loadTracker();
         } catch (IOException e) {

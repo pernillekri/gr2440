@@ -12,7 +12,6 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
-import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
 
 /**
@@ -25,9 +24,7 @@ import json.PlantTrackerPersistence;
 public class RegisterController extends SceneController {
 
     private PlantTracker tracker;
-    //TODO
-    //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
-    private JsonPlantTrackerPersistence storageWorker;
+    private PlantTrackerPersistence storageWorker;
     private Profile profileInProgress;
 
     /**
@@ -92,14 +89,14 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        storageWorker = new JsonPlantTrackerPersistence();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        //System.out.println(tracker);
+        // storageWorker = new JsonPlantTrackerPersistence();
+        // try {
+        //     tracker = storageWorker.loadTracker();
+        // } catch (IOException e) {
+        //     // TODO Auto-generated catch block
+        //     e.printStackTrace();
+        // }
+        // //System.out.println(tracker);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -149,9 +146,14 @@ public class RegisterController extends SceneController {
     public void handleRegisterOption() {
         setLocalMode();
         storageWorker = setStorage();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-
+        enableRemote.setVisible(false);
+        
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
@@ -164,6 +166,8 @@ public class RegisterController extends SceneController {
         ageLabel.setVisible(true);
 
         NextButton.setVisible(true);
+
+
 
         setDescription("Please make your profile");
         description.setVisible(true);
@@ -178,7 +182,13 @@ public class RegisterController extends SceneController {
     public void handleLoginOption() {
         setLocalMode();
         storageWorker = setStorage();
-        tracker = storageWorker.loadTracker();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
         RegisterButton1.setVisible(false);

@@ -17,7 +17,6 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
 
 /**
@@ -109,11 +108,11 @@ public class HomePageController extends SceneController {
     }
 
     public void loadTracker() {
-        storageWorker = new JsonPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
+
         try {
             tracker = storageWorker.loadTracker();
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
     }
