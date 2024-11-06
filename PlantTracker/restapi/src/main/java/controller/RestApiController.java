@@ -32,12 +32,6 @@ public class RestApiController {
         this.plantTrackerPersistence = new JsonPlantTrackerPersistence();
     }
 
-    // @GetMapping("/test")
-    // @RequestMapping("/test")
-    // public ResponseEntity<String> testResponse() {
-    //     return new ResponseEntity<>("OK from Siri", HttpStatus.OK);
-    // }
-
     /**
      * Endpoint to create a new user profile.
      *

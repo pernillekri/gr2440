@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -19,7 +18,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
-import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
 
 /**
@@ -56,10 +54,8 @@ public class PlantPageController extends SceneController {
     private int currentLayoutY;
     private int plantNumber;
     private String plantToken;
-    private PlantTracker tracker;
+    // private PlantTracker tracker;
 
-    //TODO
-    //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
     private PlantTrackerPersistence storageWorker;
     private Plant currentPlant;
     private Profile currentProfile;
@@ -80,7 +76,9 @@ public class PlantPageController extends SceneController {
         loadTracker();
 
         try {
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());
+            loadStorageWorker();
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());                               
+
             profile.getPlants()
                 .stream()
                 .forEach(plant -> addPlantGraphics(plant));
@@ -88,20 +86,12 @@ public class PlantPageController extends SceneController {
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
-        
         moreInfoPane.setVisible(false);
     }
 
-    public void loadTracker() {
-        App app = new App();
-        storageWorker = app.getPlantTrackerPersistence();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void loadStorageWorker(){
+        storageWorker=App.getPlantTrackerPersistence();
     }
-    
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {

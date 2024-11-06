@@ -1,8 +1,8 @@
 package json;
 
-import core.Plant;
-import core.PlantTracker;
-import core.Profile;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -10,11 +10,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
-import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
+import core.Plant;
+import core.PlantTracker;
+import core.Profile;
 
 /**
  * RemotePlantTrackerPersistence class provides an implementation of the
@@ -23,7 +21,7 @@ import java.util.Arrays;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
-  private final String baseUrl = "http://10.22.23.86:8080/api";
+  private final String baseUrl = "http://localhost:8080/api";
   private final RestTemplate restTemplate;
 
  /**
@@ -187,6 +185,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                               entity, Boolean.class);
         return response.getBody();
   }
+
+
+      //TODO: Make method addPlant
 
     /**
      * Adds a {@link Plant} to a {@link Profile} on the server.
