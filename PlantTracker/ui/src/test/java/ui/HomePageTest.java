@@ -18,11 +18,11 @@ import javafx.stage.Stage;
 
 
 /**
- * Test class for verifying the functionality of 
+ * Test class for verifying the functionality of
  * the HomePage Controller {@see ui.HomePageController}.
- * This class uses the TestFX framework to simulate user 
+ * This class uses the TestFX framework to simulate user
  * interaction with GUI elements and JUnit 5 to run the tests.
- * 
+ *
  * <li> @author Siri Skjørestad
  * <li> @author Jessica Liu
 */
@@ -64,7 +64,7 @@ public class HomePageTest extends ApplicationTest {
      * {@link HomePageController#switchToProfile()}
      * Tests the switch to the profile.
      * Simulates clicking on the "profile" button and verifies that the switch is successfull.
-     * 
+     *
      * <li> @throws IOException if an error occurs
     */
     @Test
@@ -83,7 +83,7 @@ public class HomePageTest extends ApplicationTest {
      * {@link HomePageController#switchToMyPlants()}
      * Tests the switch to my plants.
      * Simulates clicking on the "myPlants" button and verifies that the switch is successfull.
-     * 
+     *
      * <li> @throws IOException if an error occurs
     */
     @Test
