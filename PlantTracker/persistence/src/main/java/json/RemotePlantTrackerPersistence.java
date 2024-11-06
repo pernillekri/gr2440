@@ -48,7 +48,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                            profile.getFullName(), profile.getAge(), profile.getUsername(), profile.getPassword());
       HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-      ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/login", entity, Profile.class);
+      System.out.println("Sending JSON to server: " + requestBody);
+
+      ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/create", entity, Profile.class);
       return response.getStatusCode().is2xxSuccessful();
   }
 

@@ -29,6 +29,10 @@ public class Profile implements Comparable<Profile> {
     private List<Plant> plants;
     private String token;
 
+    public Profile() {
+        // Parameterless constructor required for Jackson deserialization
+    }
+
     /**
      * Creates a new Profile {@see Profile} with the
      * a specified name, age, username, and password.
@@ -43,7 +47,10 @@ public class Profile implements Comparable<Profile> {
             String username, String password) {
         this.plants = new ArrayList<>();
         setAge(age);
-        setFullName(name);
+        System.out.println("vil sette navn");
+        // setFullName(name);
+        firstName = "hans";
+        lastName =  "hansen";
         setUsername(username);
         setPassword(password);
         setNewToken();
@@ -64,8 +71,10 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
+        firstName = "hans";
+        lastName =  "hansen";
         setAge(dateOfBirth);
-        setFullName(fullName);
+        // setFullName(fullName);
         setNewToken();
     }
 
@@ -110,6 +119,7 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
+        System.out.println("lhuolh");
         String[] splitName = fullName.split(" ");
         this.firstName = splitName[0];
     }
@@ -124,6 +134,7 @@ public class Profile implements Comparable<Profile> {
         if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
+        System.out.println("j,ljgbljkv");
         String[] splitName = fullName.split(" ");
         this.lastName = splitName[1];
     }
@@ -137,8 +148,10 @@ public class Profile implements Comparable<Profile> {
      */
     public final void setFullName(String fullName) {
         if (!validateName(fullName)) {
+            System.out.println("invalid name");
             throw new IllegalArgumentException("Invalid name");
         }
+        System.out.println("skfdnsip");
 
         String[] splitName = fullName.split(" ");
 

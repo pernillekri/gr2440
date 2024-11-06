@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Map;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -47,15 +48,29 @@ public class RestApiController {
      *         created successfully,
      *         or a conflict status if the username already exists.
      */
+    // @PostMapping("/profile/create")
+    // public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age,
+    //         @RequestParam("username") String username,
+    //         @RequestParam("password") String password) {
+    //     try {
+    //         Profile newProfile = new Profile(name, age, username, password);
+    //         boolean success = plantTrackerPersistence.saveProfile(newProfile);
+    //         if (success) {
+    //             return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
+    //         } else {
+    //             return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
+    //         }
+    //     } catch (IOException e) {
+    //         return new ResponseEntity<>("Error saving profile", HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
+
     @PostMapping("/profile/create")
-    public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age,
-            @RequestParam("username") String username,
-            @RequestParam("password") String password) {
+    public ResponseEntity<String> createProfile(@RequestBody Profile profile) {
         try {
-            Profile newProfile = new Profile(name, age, username, password);
-            boolean success = plantTrackerPersistence.saveProfile(newProfile);
+            boolean success = plantTrackerPersistence.saveProfile(profile);
             if (success) {
-                return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
+                return new ResponseEntity<>(profile.getToken(), HttpStatus.CREATED);
             } else {
                 return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
             }
@@ -63,6 +78,7 @@ public class RestApiController {
             return new ResponseEntity<>("Error saving profile", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
     /**
      * Endpoint to retrieve all profiles.
@@ -101,35 +117,49 @@ public class RestApiController {
      *         successful,
      *         or an unauthorized status if the credentials are invalid.
      */
+    // @PostMapping("/profile/login")
+    // public ResponseEntity<String> login(@RequestParam("username") String username,
+    //         @RequestParam("password") String password) {
+    //     try {
+    //         String token = plantTrackerPersistence.loadProfile(username, password).getToken();
+    //         if (token == null) {
+    //             return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
+    //         } else {
+    //             return new ResponseEntity<>(token, HttpStatus.OK);
+    //         }
+    //     } catch (IOException e) {
+    //         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
+
+
     @PostMapping("/profile/login")
-    public ResponseEntity<String> login(@RequestParam("username") String username,
-            @RequestParam("password") String password) {
-        try {
-            String token = plantTrackerPersistence.loadProfile(username, password).getToken();
-            if (token == null) {
-                return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
-            } else {
-                return new ResponseEntity<>(token, HttpStatus.OK);
-            }
-        } catch (IOException e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+public ResponseEntity<String> login(@RequestBody Map<String, String> credentials) {
+    String username = credentials.get("username");
+    String password = credentials.get("password");
+    
+    try {
+        String token = plantTrackerPersistence.loadProfile(username, password).getToken();
+        if (token == null) {
+            return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
+        } else {
+            return new ResponseEntity<>(token, HttpStatus.OK);
         }
+    } catch (IOException e) {
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
+}
 
     @GetMapping("/profileExist/{username}")
-    public ResponseEntity<String> profileExists(@PathVariable String username) {
+    public ResponseEntity<Boolean> profileExists(@PathVariable String username) {
         try {
             Boolean exists = plantTrackerPersistence.profileExists(username);
-            if (exists) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-            }
+            return new ResponseEntity<>(exists, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
+    
     /**
      * Endpoint for retrieving a Plant object {@see Plant}.
      *
