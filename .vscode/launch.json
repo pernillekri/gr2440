@@ -8,6 +8,13 @@
             "type": "java",
             "name": "PlantTrackerApp",
             "request": "launch",
+            "mainClass": "plant_tracker.restapi/controller.PlantTrackerApp",
+            "projectName": "restapi"
+        },
+        {
+            "type": "java",
+            "name": "PlantTrackerApp",
+            "request": "launch",
             "mainClass": "plant_tracker.restapi/restapi.PlantTrackerApp",
             "projectName": "restapi"
         },

@@ -30,14 +30,14 @@
          <children>
             <ScrollPane hbarPolicy="NEVER" prefHeight="627.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;">
               <content>
-                  <AnchorPane fx:id="scrollPaneAnchor" minHeight="0.0" minWidth="0.0" prefHeight="656.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
+                  <AnchorPane fx:id="scrollPaneAnchor" minHeight="0.0" minWidth="0.0" prefHeight="551.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                      <children>
-                        <Label layoutX="110.0" layoutY="41.0" text="My plants" textAlignment="CENTER">
+                        <Label fx:id="myPlantsTitle" layoutX="110.0" layoutY="41.0" text="My plants" textAlignment="CENTER">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Pane fx:id="listObjectPane" layoutX="24.0" layoutY="148.0" prefHeight="56.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
+                        <Pane fx:id="listObjectPane" disable="true" layoutX="24.0" layoutY="148.0" prefHeight="56.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
                            <children>
                               <Label fx:id="plantNameLabel" layoutX="29.0" layoutY="17.0" text="Billy">
                                  <font>
@@ -93,6 +93,16 @@
                                  </font>
                               </Button>
                               <Button fx:id="seeLessButton" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleSeeLess" prefHeight="30.0" prefWidth="72.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="See less" textFill="#c4dea4">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="deleteButton" layoutX="81.0" layoutY="215.0" mnemonicParsing="false" onAction="#handleDelete" prefHeight="30.0" prefWidth="112.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Delete plant" textFill="RED">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="cancelButton2" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleCancel2" prefHeight="30.0" prefWidth="72.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
