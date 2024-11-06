@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
@@ -608,8 +609,28 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     return matchingProfile;
   }
 
+    /**
+   * Checks if a profile exists in the file for the PlantTracker based on a username.
+   *
+   * @param username The username of the profile to check if exists
+   * @return The {@link Profile} object corresponding to the username and
+   *         password.
+   * @throws IOException if an I/O error occurs during the load operation.
+   */
+  public boolean profileExists(String username) throws IOException {
+
+     List<Profile> allProfiles = loadAllProfiles();
+
+     Profile matchingProfile = allProfiles.stream()
+        .filter(p -> p.getUsername().equals(username))
+        .findFirst().orElse(null);
+
+        return matchingProfile != null;
+  }
+
 /**
- * Loads a Plant {@see core.Plant} by the provided token, and the token for the {@link core.Profile} to which it belongs.
+ * Loads a Plant {@see core.Plant} by the provided token,
+ * and the token for the {@link core.Profile} to which it belongs.
  *
  * Searches for and returns a Plant among all saved profiles associated with the specified token.
  * Throws an exception if the token is null or if the Plant does not exist.
