@@ -20,6 +20,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import json.JsonPlantTrackerPersistence;
+import json.PlantTrackerPersistence;
 
 /**
  * Controller class for the PlantPage view.
@@ -59,7 +60,7 @@ public class PlantPageController extends SceneController {
 
     //TODO
     //private plantTrackerPersistence storageWorker = App.getPlantTrackerPersistence()
-    private JsonPlantTrackerPersistence storageWorker;
+    private PlantTrackerPersistence storageWorker;
     private Plant currentPlant;
     private Profile currentProfile;
 
@@ -76,10 +77,9 @@ public class PlantPageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
+        loadTracker();
 
         try {
-            storageWorker = new JsonPlantTrackerPersistence();
-            tracker = storageWorker.loadTracker();
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
             profile.getPlants()
                 .stream()
@@ -91,6 +91,17 @@ public class PlantPageController extends SceneController {
         
         moreInfoPane.setVisible(false);
     }
+
+    public void loadTracker() {
+        App app = new App();
+        storageWorker = app.getPlantTrackerPersistence();
+        try {
+            tracker = storageWorker.loadTracker();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
