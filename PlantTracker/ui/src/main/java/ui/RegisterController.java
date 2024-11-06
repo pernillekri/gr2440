@@ -2,7 +2,6 @@ package ui;
 
 import java.io.IOException;
 
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -23,24 +22,8 @@ import json.PlantTrackerPersistence;
  */
 public class RegisterController extends SceneController {
 
-    private PlantTracker tracker;
     private PlantTrackerPersistence storageWorker;
     private Profile profileInProgress;
-
-    /**
-     * Sets the PlantTracker instance for this RegisterController.
-     * Only used for testing to be able to make dummy-controllers.
-     *
-     * <li>@param tracker the PlantTracker instance to be set.
-     *
-     * <li>@throws IllegalArgumentException if the provided tracker is null.
-    */
-    public void setTracker(PlantTracker tracker) {
-        if (tracker == null) {
-            throw new IllegalArgumentException("Tracker cannot be null");
-        }
-        this.tracker = tracker;
-    }
 
     @FXML
     private Label description;
@@ -89,14 +72,11 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        // storageWorker = new JsonPlantTrackerPersistence();
-        // try {
-        //     tracker = storageWorker.loadTracker();
-        // } catch (IOException e) {
-        //     // TODO Auto-generated catch block
-        //     e.printStackTrace();
-        // }
-        // //System.out.println(tracker);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -127,14 +107,13 @@ public class RegisterController extends SceneController {
 
     }
 
-    @FXML
-    public void setLocalMode() {
-        App.localMode = !enableRemote.isSelected();
+    public void loadStorageWorker(){
+        storageWorker=App.getPlantTrackerPersistence();
     }
 
     @FXML
-    public PlantTrackerPersistence setStorage() {
-        return App.getPlantTrackerPersistence();
+    public void setLocalMode() {
+        App.localMode = !enableRemote.isSelected();
     }
 
     /**
@@ -145,12 +124,6 @@ public class RegisterController extends SceneController {
      */
     public void handleRegisterOption() {
         setLocalMode();
-        storageWorker = setStorage();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
         enableRemote.setVisible(false);
         
@@ -167,8 +140,6 @@ public class RegisterController extends SceneController {
 
         NextButton.setVisible(true);
 
-
-
         setDescription("Please make your profile");
         description.setVisible(true);
     }
@@ -181,12 +152,6 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
-        storageWorker = setStorage();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
         enableRemote.setVisible(false);
 
@@ -264,19 +229,18 @@ public class RegisterController extends SceneController {
      */
     public void handleRegister(ActionEvent event) {
         try {
-            //System.out.println(tracker);
-
-            profileInProgress.setUsername(usernameTextField.getText());
-            profileInProgress.setPassword(passwordTextField.getText());
-
-            tracker.localSaveProfile(profileInProgress);
-            storageWorker.saveProfile(profileInProgress);
-
-            System.out.println(UserToken.getToken());
-
-            switchToScene(event, "HomePage.fxml");
-
-
+            if (storageWorker.profileExists(usernameTextField.getText())){
+                errorMessageLabel.setText("Username is taken");
+                errorMessageLabel.setVisible(true);
+            }
+            else{
+                profileInProgress.setUsername(usernameTextField.getText());
+                profileInProgress.setPassword(passwordTextField.getText());
+            
+                storageWorker.saveProfile(profileInProgress);
+                // System.out.println(UserToken.getToken());
+                switchToScene(event, "HomePage.fxml");
+            }
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
@@ -301,25 +265,16 @@ public class RegisterController extends SceneController {
      */
     public void handleLogin(ActionEvent event) {
         try {
-
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
 
-            System.out.println(tracker);
+            Profile profile = storageWorker.loadProfile(username);
 
-            Profile profile = tracker.getProfiles().stream()
-                    .filter(p -> p.getUsername().equals(username))
-                    .findAny()
-                    .orElse(null);
-
-            if (profile == null) {
+            if (storageWorker.profileExists(username)) {
                 throw new IllegalArgumentException("User not found");
             } else if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
-                profile.setUsername(username);
-                profile.setPassword(password);
-
                 UserToken.setToken(profile.getToken());
             }
 
