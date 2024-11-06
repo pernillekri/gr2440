@@ -243,7 +243,10 @@ public class RegisterController extends SceneController {
             }
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
+            System.out.println(iae.getCause());
+            System.out.println(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
+            System.out.println("Feilmelding");
 
         } catch (IOException ioe) {
             ioe.printStackTrace();

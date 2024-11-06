@@ -621,11 +621,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
      List<Profile> allProfiles = loadAllProfiles();
 
-     Profile matchingProfile = allProfiles.stream()
+     Optional<Profile> matchingProfile = allProfiles.stream()
         .filter(p -> p.getUsername().equals(username))
-        .findFirst().orElse(null);
+        .findFirst();
 
-        return matchingProfile != null;
+      System.out.println("Hei");
+
+        return matchingProfile.isPresent();
   }
 
 /**

@@ -97,18 +97,26 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
    * @throws IllegalArgumentException if the username is null
    * @throws IOException if there is an error while making the HTTP request
    */
-  @SuppressWarnings("exports")
+  @SuppressWarnings({ "null" })
 @Override
   public boolean profileExists(String username) throws IOException {
          HttpHeaders headers = new HttpHeaders();
          headers.set("Content-Type", "application/json");
 
-         String requestBody = String.format("{\"username\":%s", username);
+         String requestBody = String.format("{\"username\":\"%s\"}", username);
 
-       HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/{username}", HttpMethod.GET,
-                                                            entity, Boolean.class);
+      //    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/{username}", HttpMethod.GET,
+      //                                                       entity, Boolean.class);
+
+      System.out.println("hallo");
+      ResponseEntity<Boolean> response = restTemplate.exchange(
+                  baseUrl + "/profileExist/" + username,
+                  HttpMethod.GET,
+                  null,
+                  Boolean.class
+            );
          return response.getBody();
   }
 
