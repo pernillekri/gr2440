@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import core.Plant;
+import core.PlantTracker;
 import core.Profile;
 
 /**
@@ -66,7 +67,7 @@ public interface PlantTrackerPersistence {
    * @return true if the profile name was changed successfully, false otherwise.
    * @throws IOException if an I/O error occurs during the change operation.
    */
-  boolean changeProfile(Profile profile, String newName) throws IOException;
+  boolean changeProfileName(Profile profile, String newName) throws IOException;
 
   /**
    * Changes the age of a user profile.
@@ -76,7 +77,28 @@ public interface PlantTrackerPersistence {
    * @return true if the profile age was changed successfully, false otherwise.
    * @throws IOException if an I/O error occurs during the change operation.
    */
-  boolean changeProfile(Profile profile, int newAge) throws IOException;
+  boolean changeProfileAge(Profile profile, int newAge) throws IOException;
+
+  /**
+   * Changes the username of a user profile.
+   *
+   * @param profile The {@link Profile} object to modify.
+   * @param newUsername  The new username to set for the profile.
+   * @return true if the profile age was changed successfully, false otherwise.
+   * @throws IOException if an I/O error occurs during the change operation.
+   */
+  boolean changeProfileUsername(Profile profile, String newUsername) throws IOException;
+
+   /**
+   * Changes the password of a user profile.
+   *
+   * @param profile The {@link Profile} object to modify.
+   * @param newPassword  The new password to set for the profile.
+   * @return true if the profile age was changed successfully, false otherwise.
+   * @throws IOException if an I/O error occurs during the change operation.
+   */
+  boolean changeProfilePassword(Profile profile, String newPassword) throws IOException;
+
 
   /**
    * Saves a plant to a specified user profile.
@@ -146,11 +168,20 @@ public interface PlantTrackerPersistence {
   boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException;
 
   /**
-   * Loads a plant based on its token.
+   * Loads a {@link core.Plant} based on its token, and the {@link core.Profile} token to which it belongs.
    *
    * @param plantToken The token of the plant to load.
+   * @param profileToken The token of the profile to load from.
    * @return The {@link Plant} object corresponding to the provided token.
    * @throws IOException if an I/O error occurs during the load operation.
    */
-  Plant loadPlant(String plantToken) throws IOException;
+  Plant loadPlant(String profileToken, String plantToken) throws IOException;
+
+  /**
+   * Loads a PlantTracker object {@see core.PlantTracker} if there are profiles
+   * existing in the users computer or a new empty one PlantTracker object if there are none.
+   *
+   * @return a PlantTracker {@see core.PlantTracker}
+   */
+  PlantTracker loadTracker() throws IOException;
 }

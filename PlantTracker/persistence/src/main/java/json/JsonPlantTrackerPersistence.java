@@ -31,6 +31,8 @@ import json.internal.PlantTrackerModule;
  * It uses the Jackson library for JSON serialization and deserialization.
  * It also manages the reading and writing of data to a specified
  * JSON file.
+ * @author Emma Ruhcheva
+ * @author Pernille Kristensen
  */
 public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
@@ -155,8 +157,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *
    * @return a PlantTracker {@see core.PlantTracker}
    */
-  public PlantTracker loadTracker() {
-    try {
+  public PlantTracker loadTracker() throws IOException {
       Files.createDirectories(this.getSaveFilePath().getParent());
       if (!Files.exists(this.getSaveFilePath())) {
          //System.out.println("loading new tracker:");
@@ -170,11 +171,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
           return mapper.readValue(reader, PlantTracker.class);
         }
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      return null;
-    }
-
   }
 
   /**
@@ -242,7 +238,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * @return true if the profiles were successfully saved to the file; false otherwise.
    * @return true if the profiles were successfully saved to the file; false otherwise.
    */
-  public boolean saveAllProfiles(List<Profile> profiles) throws IOException {
+  private boolean saveAllProfiles(List<Profile> profiles) throws IOException {
     PlantTracker plantTracker = new PlantTracker();
     try {
       createFileIfNotExists();
@@ -271,7 +267,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *  @return true if the profile's name was succesfully changed; false otherwise.
    *  @return true if the profile's name was succesfully changed; false otherwise.
    */
-  public boolean changeProfile(Profile profile, String newName) throws IOException {
+  public boolean changeProfileName(Profile profile, String newName) throws IOException {
     if (profile == null || newName == null) {
       throw new IllegalArgumentException("Inputs can not be null.");
     }
@@ -295,7 +291,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * @return true if the profile's age was succesfully changed; false otherwise.
    * @return true if the profile's age was succesfully changed; false otherwise.
    */
-  public boolean changeProfile(Profile profile, int newAge) throws IOException {
+  public boolean changeProfileAge(Profile profile, int newAge) throws IOException {
     if (profile == null || newAge < 0) {
       throw new IllegalArgumentException("Invalid inputs.");
     }
@@ -304,6 +300,51 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     for (Profile p : allProfiles) {
       if (p.equalsProfile(profile)) {
         p.setAge(newAge);
+      }
+    }
+    return saveAllProfiles(allProfiles);
+  }
+
+
+    /**
+   * Changes the username of the specified profile {@see core.Profile} to a new username.
+   *
+   * @param profile the Profile {@see core.Profile} object whose username is to be
+   *                changed.
+   * @param newUsername  the new username to set.
+   * @throws IOException if an I/O error occurs.
+   * @return true if the profile's username was succesfully changed; false otherwise.
+   */
+  public boolean changeProfileUsername(Profile profile, String newUsername) throws IOException {
+    if (profile == null || newUsername == null) {
+      throw new IllegalArgumentException("Invalid inputs");
+    }
+    List<Profile> allProfiles = loadAllProfiles();
+    for (Profile p : allProfiles) {
+      if (p.equalsProfile(profile)) {
+        p.setUsername(newUsername);
+      }
+    }
+    return saveAllProfiles(allProfiles);
+  }
+
+    /**
+   * Changes the pa swordof the specified profile {@see core.Profile} to a new password.
+   *
+   * @param profile the Profile {@see core.Profile} object whose password is to be
+   *                changed.
+   * @param newPassword the new apasswordto set.
+   * @throws IOException if an I/O error occurs.
+   * @return true if the profile's password was succesfully changed; false otherwise.
+   */
+  public boolean changeProfilePassword(Profile profile, String newPassword) throws IOException {
+    if (profile == null || newPassword == null) {
+      throw new IllegalArgumentException("Invalid inputs.");
+    }
+    List<Profile> allProfiles = loadAllProfiles();
+    for (Profile p : allProfiles) {
+      if (p.equalsProfile(profile)) {
+        p.setPassword(newPassword);
       }
     }
     return saveAllProfiles(allProfiles);
@@ -661,31 +702,20 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   }
 
 /**
- * Loads a Plant {@see core.Plant} by the provided token.
+ * Loads a Plant {@see core.Plant} by the provided token, and the token for the {@link core.Profile} to which it belongs.
  *
  * Searches for and returns a Plant among all saved profiles associated with the specified token.
  * Throws an exception if the token is null or if the Plant does not exist.
  *
  * @param plantToken the token of the Plant
- * @return the matching Plant if found
- * @throws IllegalArgumentException if the plant token is null or if the
- *                                  plant does not exist in any profile
- * @throws IOException if there is an error during loading profiles
- */
-/**
- * Loads a Plant {@see core.Plant} by the provided token.
- *
- * Searches for and returns a Plant among all saved profiles associated with the specified token.
- * Throws an exception if the token is null or if the Plant does not exist.
- *
- * @param plantToken the token of the Plant
+ * @param profileToken the token of the Profile
  * @return the matching Plant if found
  * @throws IllegalArgumentException if the plant token is null or if the
  *                                  plant does not exist in any profile
  * @throws IOException if there is an error during loading profiles
  */
   @Override
-  public Plant loadPlant(String plantToken) throws IOException {
+  public Plant loadPlant(String profileToken, String plantToken) throws IOException {
     if (plantToken == null) {
           throw new IllegalArgumentException("Token can not be null.");
         }
@@ -748,15 +778,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
   //     storage.saveAllProfiles(oss);
   //     System.out.println(storage.loadAllProfiles());
 
-      storage.savePlantToProfile(p3, emma.getToken());
-      // storage.addDayToPlant(emma, p1, "Monday");
-      // storage.changePlantName(emma, p1, "Planten");
-      // storage.changePlantAge(emma, p1, 50);
-      // storage.addDayToPlant(emma, p1, "Tuesday");
+  //     storage.savePlantToProfile(p1, emma.getToken());
+  //     storage.addDayToPlant(emma, p1, "Monday");
+  //     // storage.addDayToPlant(emma, p1, "Tuesday");
 
-    } catch (IOException ioe) {
-      System.out.println("feil");
-    }
-    // storage.clearFile();
-  }
+  //   } catch (IOException ioe) {
+  //     System.out.println("feil");
+  //   }
+  //   // storage.clearFile();
+  // }
 }
