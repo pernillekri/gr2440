@@ -1,8 +1,5 @@
 package ui;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.testfx.api.FxAssert.*;
-
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -10,14 +7,14 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
-import core.CurrentProfileInfo;
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.application.Platform;
@@ -42,7 +39,6 @@ public class ProfilePageTest extends ApplicationTest {
   
   private ProfilePageController controller;
   private Parent root;
-  private PlantTracker ctracker;
   JsonPlantTrackerPersistence setUpWorker;
 
   /**
@@ -61,7 +57,7 @@ public class ProfilePageTest extends ApplicationTest {
       } catch (Exception e) {
       }
     
-    UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
+      UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
 
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
     ProfilePageController actualController = new ProfilePageController();
@@ -77,16 +73,11 @@ public class ProfilePageTest extends ApplicationTest {
 
     Mockito.doAnswer(invocation -> {
       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
-      storageWorkerField.setAccessible(true); 
+      storageWorkerField.setAccessible(true);
       JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
       storageWorkerField.set(mockController, mockStorageWorker);
-        
-      PlantTracker loadedTracker = mockStorageWorker.loadTracker();
-      Field mockTrackerField = ProfilePageController.class.getDeclaredField("tracker");
-      mockTrackerField.setAccessible(true); 
-      mockTrackerField.set(mockController, loadedTracker);
       return null;
-    }).when(mockController).loadTracker();
+    }).when(mockController).loadStorageWorker();
 
 
     Parent root = fxmlLoader.load();
@@ -113,9 +104,9 @@ public class ProfilePageTest extends ApplicationTest {
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name"));
-
-      clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
+      
       Platform.runLater(() -> {
+        clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
         clickOn("#saveButton");
       });
       WaitForAsyncUtils.waitForFxEvents();
@@ -166,7 +157,8 @@ public class ProfilePageTest extends ApplicationTest {
 
   /**
    * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-   * Tests if correct labels and buttons are showing when the user switches to the home view by clicking the "Home" button.
+   * Tests if correct labels and buttons are showing when the user
+   * switches to the home view by clicking the "Home" button.
    *
    * @throws IOException if an error occurs during scene switching.
   */

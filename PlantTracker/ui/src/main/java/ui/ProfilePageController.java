@@ -28,7 +28,6 @@ import json.PlantTrackerPersistence;
 public class ProfilePageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
-    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -93,7 +92,7 @@ public class ProfilePageController extends SceneController {
             errorLabel.setVisible(true);
         }
     }
-        
+
     public void loadStorageWorker(){
         storageWorker=App.getPlantTrackerPersistence();
     }
@@ -104,15 +103,6 @@ public class ProfilePageController extends SceneController {
      */
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
-    }
-
-    public void loadTracker() {
-        storageWorker = App.getPlantTrackerPersistence();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     /**
@@ -213,10 +203,6 @@ public class ProfilePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-    }
-
-    public PlantTracker getTracker(){
-        return tracker;
     }
 
 }
