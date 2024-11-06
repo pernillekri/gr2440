@@ -88,6 +88,31 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   }
 
   /**
+   * Checks if a profile exists for the given username by sending a request to the
+   * remote server. The method constructs an HTTP GET request to check the existence
+   * of the profile and expects the server to return a Boolean value in the response.
+   *
+   * @param username the username to check for profile existence; must not be null
+   * @return {@code true} if the profile exists, {@code false} otherwise
+   * @throws IllegalArgumentException if the username is null
+   * @throws IOException if there is an error while making the HTTP request
+   */
+  @SuppressWarnings("exports")
+@Override
+  public boolean profileExists(String username) throws IOException {
+         HttpHeaders headers = new HttpHeaders();
+         headers.set("Content-Type", "application/json");
+
+         String requestBody = String.format("{\"username\":%s", username);
+
+       HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+
+       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/{username}", HttpMethod.GET,
+                                                            entity, Boolean.class);
+         return response.getBody();
+  }
+
+  /**
      * Loads a {@link core.Profile} by token.
      *
      * @param token the token associated with the Profile.
