@@ -26,4 +26,4 @@ All projects can be tried out by cd-ing into the corresponding folder and using 
 
 //TODO: how to use example files etc.
 //TODO: ENDRE NAVM PÅ example.json FILA TIL PlantTracker.json i RELEASE 3 MAPPA.
-//TODO: Skriv oppskrift for å starte app, inkludert at PlantTracker.jason MÅ flyttes fra release3-mappa til user.home før de bruker appen
+//TODO: Skriv oppskrift for å starte app, inkludert at PlantTracker.json MÅ flyttes fra release3-mappa til user.home før de bruker appen
