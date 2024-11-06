@@ -84,37 +84,23 @@ public class HomePageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
-        loadTracker();
-
-        
-
-        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())){
-            currentProfile = tracker.getProfiles().stream()
-                                                  .filter(profile -> profile.getToken()
-                                                  .equals(UserToken.getToken()))
-                                                  .findFirst()
-                                                  .get();
-                                                  
-            tracker.setCurrentProfile(currentProfile);
-            
+        try {
+            loadStorageWorker();
+            currentProfile = storageWorker.loadProfile(UserToken.getToken());
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
-        }
-        else {
-            System.out.println("no current profile");
+        } catch (IOException e) {
             greetingLabel.setText("Hello,");
+            System.out.println("no current profile");
+        } catch (IllegalArgumentException iae) {
+            greetingLabel.setText("Hello,");
+            System.out.println("Failed to load profile");
         }
     }
 
-    public void loadTracker() {
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
-
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     public void setUpTasks() {
@@ -216,10 +202,5 @@ public class HomePageController extends SceneController {
         }
       
     }
-
-  public PlantTracker getTracker(){
-    return tracker;
-}
-
 
 }

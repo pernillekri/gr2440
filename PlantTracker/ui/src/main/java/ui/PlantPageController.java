@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -19,7 +18,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
-import json.JsonPlantTrackerPersistence;
 import json.PlantTrackerPersistence;
 
 /**
@@ -56,7 +54,7 @@ public class PlantPageController extends SceneController {
     private int currentLayoutY;
     private int plantNumber;
     private String plantToken;
-    private PlantTracker tracker;
+    // private PlantTracker tracker;
 
     private PlantTrackerPersistence storageWorker;
     private Plant currentPlant;
@@ -77,10 +75,8 @@ public class PlantPageController extends SceneController {
         activateButton();
 
         try {
-            storageWorker = App.getPlantTrackerPersistence();
-            tracker = storageWorker.loadTracker();
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());
-                                                    
+            loadStorageWorker();
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());                               
 
             profile.getPlants()
                 .stream()
@@ -89,8 +85,11 @@ public class PlantPageController extends SceneController {
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
-        
         moreInfoPane.setVisible(false);
+    }
+
+    public void loadStorageWorker(){
+        storageWorker=App.getPlantTrackerPersistence();
     }
 
     @FXML

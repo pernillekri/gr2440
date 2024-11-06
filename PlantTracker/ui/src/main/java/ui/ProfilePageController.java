@@ -27,7 +27,6 @@ import json.PlantTrackerPersistence;
  */
 public class ProfilePageController extends SceneController {
 
-    //TODO
     private PlantTrackerPersistence storageWorker;
     private PlantTracker tracker;
     private Profile currentProfile;
@@ -78,22 +77,25 @@ public class ProfilePageController extends SceneController {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
-        loadTracker();
-
-        if (UserToken.getToken() != null && tracker.profileExists(UserToken.getToken())) {
-            tracker.setCurrentProfile(UserToken.getToken());
-            currentProfile = tracker.getCurrentProfile();
+        
+        try {
+            loadStorageWorker();
+            currentProfile = storageWorker.loadProfile(UserToken.getToken());
             nameLabel.setText(currentProfile.getFullName() + ", " + currentProfile.getAge());
             errorLabel.setVisible(false);
             nameLabel.setVisible(true);
             nameTextField.setText(currentProfile.getFullName());
             usernameField.setText(currentProfile.getUsername());
             passwordField.setText(currentProfile.getPassword());
+
+        } catch (Exception e) {
+            errorLabel.setText("Failed to load user profile");
+            errorLabel.setVisible(true);
         }
-        else {
-            System.out.println("no current profile");
-        }
-        saveButton.setVisible(true);
+    }
+        
+    public void loadStorageWorker(){
+        storageWorker=App.getPlantTrackerPersistence();
     }
 
     /**
@@ -216,9 +218,5 @@ public class ProfilePageController extends SceneController {
     public PlantTracker getTracker(){
         return tracker;
     }
-
-
-    // @FXML
-    // private
 
 }
