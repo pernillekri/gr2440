@@ -23,7 +23,7 @@ import java.util.Arrays;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
-  private final String baseUrl = "http://10.22.23.86:8080/api";
+  private final String baseUrl = "http://localhost:8080/api";
   private final RestTemplate restTemplate;
 
  /**
@@ -187,6 +187,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                               entity, Boolean.class);
         return response.getBody();
   }
+
+
+      //TODO: Make method addPlant
 
     /**
      * Adds a {@link Plant} to a {@link Profile} on the server.
