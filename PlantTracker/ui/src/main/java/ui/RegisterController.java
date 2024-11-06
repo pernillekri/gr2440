@@ -72,11 +72,11 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        try {
-            loadStorageWorker();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     loadStorageWorker();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -124,6 +124,11 @@ public class RegisterController extends SceneController {
      */
     public void handleRegisterOption() {
         setLocalMode();
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         enableRemote.setVisible(false);
         
@@ -152,6 +157,11 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         enableRemote.setVisible(false);
 
