@@ -72,11 +72,11 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        try {
-            loadStorageWorker();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     loadStorageWorker();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -125,6 +125,10 @@ public class RegisterController extends SceneController {
     public void handleRegisterOption() {
         setLocalMode();
 
+        try {loadStorageWorker();}
+        catch(Exception e) {e.printStackTrace();}
+
+        
         enableRemote.setVisible(false);
         
         RegisterButton1.setVisible(false);
@@ -152,7 +156,9 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
-
+        try {loadStorageWorker();}
+        catch(Exception e) {e.printStackTrace();}
+        System.out.println(storageWorker);
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
@@ -268,9 +274,11 @@ public class RegisterController extends SceneController {
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
 
-            Profile profile = storageWorker.loadProfile(username);
+            Profile profile = storageWorker.loadProfile(username, password);
 
-            if (storageWorker.profileExists(username)) {
+            System.out.println(profile);
+
+            if (!storageWorker.profileExists(username)) {
                 throw new IllegalArgumentException("User not found");
             } else if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
