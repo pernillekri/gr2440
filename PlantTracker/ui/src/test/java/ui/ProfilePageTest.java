@@ -56,6 +56,7 @@ public class ProfilePageTest extends ApplicationTest {
         setUpWorker.saveProfile(testP);
         UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
       } catch (Exception e) {
+        System.out.println("failed to set test user token");
       }
     
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));

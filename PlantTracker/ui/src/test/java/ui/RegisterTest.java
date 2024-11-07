@@ -4,16 +4,13 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.time.LocalDate;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.application.Platform;
@@ -65,7 +62,7 @@ public class RegisterTest extends ApplicationTest {
     this.controller = mockController;
 
     fxmlLoader.setControllerFactory(param -> {
-        if (param == ProfilePageController.class) {
+        if (param == RegisterController.class) {
             return mockController;
         }
         return null;

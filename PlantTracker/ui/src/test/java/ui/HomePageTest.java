@@ -5,7 +5,6 @@ import java.lang.reflect.Field;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
@@ -60,7 +59,7 @@ public class HomePageTest extends ApplicationTest {
       this.controller = mockController;
 
       fxmlLoader.setControllerFactory(param -> {
-        if (param == ProfilePageController.class) {
+        if (param == HomePageController.class) {
             return mockController;
         }
         return null;

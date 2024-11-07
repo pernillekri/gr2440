@@ -103,6 +103,15 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
+    // public void loadTracker() {
+    //     storageWorker = App.getPlantTrackerPersistence();
+    //     try {
+    //         tracker = storageWorker.loadTracker();
+    //     } catch (IOException e) {
+    //         e.printStackTrace();
+    //     }
+    // }
+
     /**
      * Handles the save operation for profile updates.
      *
@@ -144,7 +153,7 @@ public class ProfilePageController extends SceneController {
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
-                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
+                storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
             }
             catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
