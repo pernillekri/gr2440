@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
@@ -617,6 +616,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *         password.
    * @throws IOException if an I/O error occurs during the load operation.
    */
+  @Override
   public boolean profileExists(String username) throws IOException {
 
      List<Profile> allProfiles = loadAllProfiles();
