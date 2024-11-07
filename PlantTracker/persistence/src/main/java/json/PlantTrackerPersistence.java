@@ -58,7 +58,7 @@ public interface PlantTrackerPersistence {
    *         password.
    * @throws IOException if an I/O error occurs during the load operation.
    */
-  public boolean profileExists(String username) throws IOException;
+  boolean profileExists(String username) throws IOException;
 
   /**
    * Loads a user profile based on the provided token.

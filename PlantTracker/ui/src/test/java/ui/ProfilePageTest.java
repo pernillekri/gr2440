@@ -44,7 +44,7 @@ public class ProfilePageTest extends ApplicationTest {
   /**
    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
    * This method is executed before each test.
-   * 
+   *
    * @param stage The JavaFX Stage used to set up the application scene.
    * @throws IOException if an error occurs during the loading of the FXML file.
   */
@@ -54,11 +54,10 @@ public class ProfilePageTest extends ApplicationTest {
     setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
       try {
         setUpWorker.saveProfile(testP);
+        UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
       } catch (Exception e) {
       }
     
-      UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
-
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
     ProfilePageController actualController = new ProfilePageController();
     ProfilePageController mockController = Mockito.spy(actualController);
@@ -98,15 +97,15 @@ public class ProfilePageTest extends ApplicationTest {
     }
 
     @Test
-    public void testSave(){
+    public void testSave() throws IOException {
       //test name
       clickOn("#nameTextField").doubleClickOn("#nameTextField").write("!");
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name"));
       
+      clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
       Platform.runLater(() -> {
-        clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
         clickOn("#saveButton");
       });
       WaitForAsyncUtils.waitForFxEvents();
@@ -129,7 +128,7 @@ public class ProfilePageTest extends ApplicationTest {
         clickOn("#saveButton");
       });
       WaitForAsyncUtils.waitForFxEvents();
-      assertEquals("newusername", controller.getTracker().getCurrentProfile().getUsername());
+      assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
 
 
       // test password
@@ -148,7 +147,7 @@ public class ProfilePageTest extends ApplicationTest {
       clickOn("#passwordField").doubleClickOn("#passwordField").write("newpassword");
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
-      assertEquals("newpassword", controller.getTracker().getCurrentProfile().getPassword());
+      assertEquals("newpassword", setUpWorker.loadProfile(UserToken.getToken()).getPassword());
 
       
       //clickOn("#birthdayPicker").type(KeyCode.ENTER);

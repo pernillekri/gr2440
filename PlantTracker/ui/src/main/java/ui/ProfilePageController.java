@@ -53,8 +53,6 @@ public class ProfilePageController extends SceneController {
     private Circle profilePictureCircle;
     @FXML
     private DatePicker birthdayPicker;
-
-
     @FXML
     private ImageView profilePicture;
 
@@ -123,7 +121,6 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
-
         if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
             try {
@@ -134,7 +131,6 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
-
         if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
@@ -145,7 +141,6 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
-
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
