@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -30,8 +29,8 @@ import json.PlantTrackerPersistence;
  */
 public class HomePageController extends SceneController {
 
-    private PlantTracker tracker;
-    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
+    //private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
     // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
@@ -83,11 +82,13 @@ public class HomePageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
+        loadStorageWorker();
         try {
-            loadStorageWorker();
             System.out.println("teeest");
+            System.out.println("homepagecontroller currenttoken: " + UserToken.getToken());
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
-            System.out.println(currentProfile);
+            // currentProfile = new Profile("bob dylan", 4, "bobd", "jessica");
+            System.out.println("homepageprofile: " + currentProfile);
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
