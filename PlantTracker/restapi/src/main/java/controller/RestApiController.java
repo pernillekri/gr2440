@@ -137,8 +137,9 @@ public class RestApiController {
 
 
 @GetMapping("/profile/getProfile")
-    public ResponseEntity<Profile> getProfile(@RequestParam("username") String username,
-            @RequestParam("password") String password) {
+    public ResponseEntity<Profile> getProfile(@RequestBody Map<String, String> credentials) {
+        String username = credentials.get("username");
+        String password = credentials.get("password");
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
             if (profile == null) {
@@ -206,11 +207,10 @@ public class RestApiController {
             System.out.println("dette er tokenet: " + token);
             Profile profile = plantTrackerPersistence.loadProfile(token);
             System.out.println("dette er profilen: " + profile);
-            if (profile != null) {
-                return new ResponseEntity<>(profile, HttpStatus.OK);
-            } else {
+            if (profile == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
+            return new ResponseEntity<Profile>(profile, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

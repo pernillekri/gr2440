@@ -185,7 +185,6 @@
       try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
         PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
-        System.out.println(plantTracker);
         return plantTracker.getProfiles();
 
       } catch (Exception e) {
@@ -611,12 +610,15 @@
         throw new IllegalArgumentException("Token can not be null.");
       }
 
+      System.out.println("Dette er en test");
       List<Profile> allProfiles = loadAllProfiles();
 
       Profile matchingProfile = allProfiles.stream()
           .filter(p -> p.getToken().equals(token))
           .findFirst()
           .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+
+      System.out.println("Jsonpersistence: " + matchingProfile);
       return matchingProfile;
     }
 
