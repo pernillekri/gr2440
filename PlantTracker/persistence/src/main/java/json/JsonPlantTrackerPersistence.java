@@ -185,6 +185,7 @@
       try (Reader reader = new FileReader(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
 
         PlantTracker plantTracker = mapper.readValue(reader, PlantTracker.class);
+        System.out.println(plantTracker);
         return plantTracker.getProfiles();
 
       } catch (Exception e) {

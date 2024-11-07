@@ -51,14 +51,14 @@ public interface PlantTrackerPersistence {
   Profile loadProfile(String username, String password) throws IOException;
 
   /**
-   * Checks if a profile exists in the file based on a username
+   * Checks if a profile exists in the file for the PlantTracker based on a username.
    *
    * @param username The username of the profile to check if exists
    * @return The {@link Profile} object corresponding to the username and
    *         password.
    * @throws IOException if an I/O error occurs during the load operation.
    */
-  public boolean profileExists(String username) throws IOException;
+  boolean profileExists(String username) throws IOException;
 
   /**
    * Loads a user profile based on the provided token.

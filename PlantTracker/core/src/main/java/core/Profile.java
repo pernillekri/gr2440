@@ -48,9 +48,9 @@ public class Profile implements Comparable<Profile> {
         this.plants = new ArrayList<>();
         setAge(age);
         System.out.println("vil sette navn");
-        // setFullName(name);
-        firstName = "hans";
-        lastName =  "hansen";
+        setFullName(name);
+        // firstName = "hans";
+        // lastName =  "hansen";
         setUsername(username);
         setPassword(password);
         setNewToken();
@@ -71,10 +71,10 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
-        firstName = "hans";
-        lastName =  "hansen";
+        // firstName = "hans";
+        // lastName =  "hansen";
         setAge(dateOfBirth);
-        // setFullName(fullName);
+        setFullName(fullName);
         setNewToken();
     }
 
@@ -542,7 +542,7 @@ public class Profile implements Comparable<Profile> {
     @Override
     public String toString() {
         return "Profile [username:" + username + ", password:" + password
-                + ", " + firstName + " "
+                + ", name: " + firstName + " "
                 + lastName + ", age:" + age + ", plants=" + plants + "]";
     }
 
