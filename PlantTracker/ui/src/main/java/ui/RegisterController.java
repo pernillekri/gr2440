@@ -282,6 +282,7 @@ public class RegisterController extends SceneController {
             String password = passwordTextField.getText();
 
             Profile profile = storageWorker.loadProfile(username);
+            UserToken.setToken(profile.getToken());
 
             if (storageWorker.profileExists(username)) {
                 throw new IllegalArgumentException("User not found");
