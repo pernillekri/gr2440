@@ -131,7 +131,7 @@ public class RegisterController extends SceneController {
         }
 
         enableRemote.setVisible(false);
-        
+
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
@@ -235,20 +235,19 @@ public class RegisterController extends SceneController {
     /**
      * Handles the registration process after the user has entered their username and password.
      *
-     * <li> @param event the event triggered by clicking the "Register" button.
+     * @param event the event triggered by clicking the "Register" button.
      */
     public void handleRegister(ActionEvent event) {
         try {
-            if (storageWorker.profileExists(usernameTextField.getText())){
+            if (storageWorker.profileExists(usernameTextField.getText())) {
                 errorMessageLabel.setText("Username is taken");
                 errorMessageLabel.setVisible(true);
-            }
-            else{
+            } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
-            
+
                 storageWorker.saveProfile(profileInProgress);
-                // System.out.println(UserToken.getToken());
+                System.out.println(UserToken.getToken());
                 switchToScene(event, "HomePage.fxml");
             }
         } catch (IllegalArgumentException iae) {
@@ -312,8 +311,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the back button action when navigating between profile creation steps.
-     * 
-     * <p>Allows the user to return to the profile creation 
+     *
+     * <p>Allows the user to return to the profile creation
      * step from the username and password entry step.</p>
      */
     public void handleBack2() {

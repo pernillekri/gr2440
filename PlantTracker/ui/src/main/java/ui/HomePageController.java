@@ -31,7 +31,6 @@ import json.PlantTrackerPersistence;
 public class HomePageController extends SceneController {
 
     private PlantTracker tracker;
-    //TODO
     private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
     // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
@@ -86,7 +85,9 @@ public class HomePageController extends SceneController {
         activateButton();
         try {
             loadStorageWorker();
+            System.out.println("teeest");
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
+            System.out.println(currentProfile);
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
@@ -107,7 +108,8 @@ public class HomePageController extends SceneController {
 
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
-        String today = dayOfWeek.toString().substring(0,1) + dayOfWeek.toString().substring(1).toLowerCase();
+        String today = dayOfWeek.toString().substring(0, 1)
+                        + dayOfWeek.toString().substring(1).toLowerCase();
 
         List<Plant> plants = currentProfile.getPlants();
         List<String> needWatering = new ArrayList<>();
