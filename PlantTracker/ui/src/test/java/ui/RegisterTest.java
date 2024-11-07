@@ -49,26 +49,25 @@ public class RegisterTest extends ApplicationTest {
     @Override
     public void start(Stage stage) throws IOException {
         Profile testP = new Profile("Test Name", 0, "testUsername", "1");
-    setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
-      try {
-        setUpWorker.saveProfile(testP);
-        UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
-      } catch (Exception e) {
+        setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
+        try {
+            setUpWorker.saveProfile(testP);
+            UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
+        } catch (Exception e) {
       }
-      
-    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
-    RegisterController actualController = new RegisterController();
-    RegisterController mockController = Mockito.spy(actualController);
-    this.controller = mockController;
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
+        RegisterController actualController = new RegisterController();
+        RegisterController mockController = Mockito.spy(actualController);
+        this.controller = mockController;
 
-    fxmlLoader.setControllerFactory(param -> {
-        if (param == RegisterController.class) {
-            return mockController;
-        }
-        return null;
+        fxmlLoader.setControllerFactory(param -> {
+            if (param == RegisterController.class) {
+                return mockController;
+            }
+            return null;
     });
 
-    Mockito.doAnswer(invocation -> {
+      Mockito.doAnswer(invocation -> {
       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
       storageWorkerField.setAccessible(true);
       JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
@@ -250,7 +249,7 @@ public class RegisterTest extends ApplicationTest {
         verifyThat("#RegisterButton2", NodeMatchers.isVisible());
         
     }
-    
+
     /**
      * {@link RegisterController#handleBack}
      * Tests the behavior of the "Back" button during the registration process.
@@ -259,24 +258,23 @@ public class RegisterTest extends ApplicationTest {
     @Test
     public void testHandleBack() {
         clickOn("#RegisterButton1");
-        
+
         WaitForAsyncUtils.waitForFxEvents();
-        
+
         clickOn("#Back");
         clickOn("#Back");
         WaitForAsyncUtils.waitForFxEvents();
 
         WaitForAsyncUtils.waitForFxEvents();
-        
-        verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
+
+        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
         verifyThat("#LogInButton1", NodeMatchers.isVisible());
-        
+
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
-
     }
-        
-        
+
+
     /**
      * {@link RegisterController#handleBack2}
      * Tests the behavior of the other "Back" button during the registration process.
@@ -301,7 +299,7 @@ public class RegisterTest extends ApplicationTest {
      * {@link RegisterController#handleLoginOption()}
      * Tests a successful login by entering valid username and password.
      * Currently fails if user credentials are not found.
-     * 
+     *
      * <li>@throws IOException if an error occurs during the login process.
     */
     // @Test
@@ -317,24 +315,25 @@ public class RegisterTest extends ApplicationTest {
     //     // verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
 
     // }
-    
+
     /**
      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
      * {@link RegisterController#handleLoginOption()}
      * Tests login failiure by entering invalid username and password.
-     * 
+     *
      * <li>@throws IOException if an error occurs during the login process.
     */
     @Test
     public void testLogInFailiure() throws IOException {
         Platform.runLater(() -> {
             clickOn("#LogInButton1");
-            clickOn("#LogInButton2");
       });
+      WaitForAsyncUtils.waitForFxEvents();
+        Platform.runLater(() -> {
+        clickOn("#LogInButton2");
+  });
         WaitForAsyncUtils.waitForFxEvents();
-        
-        verifyThat("#errorMessageLabel", (label) -> label.isVisible());
+      verifyThat("#errorMessageLabel", (Label label) -> label.getText()
+        .equals("please write your username and password"));
     }
-
-
 }
