@@ -84,7 +84,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\"}", username, password);
         HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-        ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/login", HttpMethod.GET,
+        ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/getProfile", HttpMethod.GET,
                                                             entity, Profile.class);
         return response.getBody();
   }

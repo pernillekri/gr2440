@@ -1,16 +1,26 @@
 package controller;
 
-import core.Profile;
-import core.Plant;
-import core.PlantTracker;
-import json.JsonPlantTrackerPersistence;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
-import java.util.Map;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import core.Plant;
+import core.PlantTracker;
+import core.Profile;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * REST controller.
@@ -149,6 +159,23 @@ public ResponseEntity<String> login(@RequestBody Map<String, String> credentials
         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
+
+
+@GetMapping("/profile/getProfile")
+    public ResponseEntity<Profile> getProfile(@RequestParam("username") String username,
+            @RequestParam("password") String password) {
+        try {
+            Profile profile = plantTrackerPersistence.loadProfile(username, password);
+            if (profile == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            } else {
+                return new ResponseEntity<>(profile, HttpStatus.OK);
+            }
+        } catch (IOException e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
     @GetMapping("/profileExist/{username}")
     public ResponseEntity<Boolean> profileExists(@PathVariable String username) {
