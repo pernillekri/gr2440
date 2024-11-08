@@ -322,15 +322,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     if (profileToken == null || plant == null || allProfiles.isEmpty()) {
       throw new IllegalArgumentException("Invalid input");
     }
-    // boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
-    // if (!profileExists) {
-    //   throw new IllegalArgumentException("The provided profile does not exist.");
-    // }
-    // for (Profile p : allProfiles) {
-    //   if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-    //     p.addPlant(plant);
-    //   }
-    // }
     Profile profile = allProfiles.stream()
                                   .filter(p -> p.getToken()
                                   .equals(profileToken))
@@ -406,26 +397,20 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       throw new IllegalArgumentException("Invalid input");
     }
 
-    boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
-    if (!profileExists) {
-      throw new IllegalArgumentException("The provided profile does not exist.");
-    }
+    Profile matchingProfile = loadProfile(profile.getToken());
+    Plant plantToChange = loadPlant(matchingProfile.getToken(), plant.getToken());
 
-    for (Profile profile2 : allProfiles) {
-      if (profile2.equalsProfile(profile)) {
-        if (profile2.hasPlant(plant)) {
 
-          profile2.getPlants().stream()
-              .filter(p -> p.compareTo(plant) == 0)
-              .findFirst()
-              .orElseThrow(() -> new IllegalArgumentException("The provided plant does not exist in the profile."))
-              .setAge(newAge);
-          break;
-        } else {
-          throw new IllegalArgumentException("The provived profile does not contain the provided plant");
-        }
-      }
-    }
+    // Profile matchingProfile = allProfiles.stream()
+    //                           .filter(p -> p.equalsProfile(profile))
+    //                           .findFirst()
+    //                           .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+    // Plant plantTochange = matchingProfile.getPlants().stream()
+    //                     .filter(p -> p.compareTo(plant) == 0)
+    //                     .findFirst()
+    //                     .orElseThrow(()
+    //                     -> new IllegalArgumentException("The provived profile does not contain the provided plant."));
+          plantToChange.setAge(newAge);
     return saveAllProfiles(allProfiles);
   }
 
@@ -654,11 +639,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
                                 .filter(p -> p.hasPlant(plantToken))
                                 .findFirst().orElseThrow(() ->
                                  new IllegalArgumentException("The plant does not exist in any profile."));
+      //TODO: se om vi trenger: matchingProfile.setToken(profileToken);
 
       Plant plant = matchingProfile.getPlants().stream()
                                   .filter(p -> p.getToken().equals(plantToken))
                                   .findFirst().orElseThrow(() ->
                                   new IllegalArgumentException("The plant does not exist in any profile."));
+      plant.setToken(plantToken);
       return plant;
   }
 
@@ -675,33 +662,37 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     }
   }
 
-  // public static void main(String[] args) {
-  //   JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
+  public static void main(String[] args) {
+    JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
 
-  //   // Instansiering og lagring av profiler:
-  //   Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-  //   Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-  //   Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-  //   Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-  //   ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
-  //       jessica));
+    // Instansiering og lagring av profiler:
+    Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+    Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+    Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+    Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+    ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
+        jessica));
 
-  //   // Instansiering av planter:
-  //   Plant p1 = new Plant("Sussy", "orkide", 1);
-  //   Plant p2 = new Plant("Ingebord", "kantarell", 2);
-  //   Plant p3 = new Plant("Askeladden", "kantarell", 3);
+    // Instansiering av planter:
+    Plant p1 = new Plant("Sussy", "orkide", 1);
+    Plant p2 = new Plant("Ingebord", "kantarell", 2);
+    Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-  //   try {
-  //     storage.saveAllProfiles(oss);
-  //     System.out.println(storage.loadAllProfiles());
+    try {
+      storage.saveAllProfiles(oss);
+      // System.out.println(storage.loadAllProfiles());
+      System.out.println("Profiles saved succesfully");
 
-  //     storage.savePlantToProfile(p1, emma.getToken());
-  //     storage.addDayToPlant(emma, p1, "Monday");
-  //     // storage.addDayToPlant(emma, p1, "Tuesday");
+      storage.savePlantToProfile(p1, emma.getToken());
+      storage.addDayToPlant(emma, p1, "Monday");
+      storage.changePlantAge(emma, p1, 66);
+      Plant changed = storage.loadPlant(emma.getToken(), p1.getToken());
 
-  //   } catch (IOException ioe) {
-  //     System.out.println("feil");
-  //   }
-  //   // storage.clearFile();
-  // }
+      // System.out.println(p1.getToken() == changed.getToken());
+
+    } catch (IOException ioe) {
+      System.out.println("feil");
+    }
+    // storage.clearFile();
+  }
 }
