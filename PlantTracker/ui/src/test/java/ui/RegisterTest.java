@@ -39,42 +39,41 @@
 //     private Parent root;
 //     JsonPlantTrackerPersistence setUpWorker;
 
-//     /**
-//      * Starts the application by loading the "Register.fxml" file and setting up the stage.
-//      * This method is executed before each test.
-//      *
-//      * <li>@param stage The JavaFX Stage used to set up the application scene.
-//      * <li>@throws IOException if an error occurs during the loading of the FXML file.
-//     */
-//     @Override
-//     public void start(Stage stage) throws IOException {
-//         Profile testP = new Profile("Test Name", 0, "testUsername", "1");
-//     setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
-//       try {
-//         setUpWorker.saveProfile(testP);
-//         UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
-//       } catch (Exception e) {
-//       }
-      
-//     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
-//     RegisterController actualController = new RegisterController();
-//     RegisterController mockController = Mockito.spy(actualController);
-//     this.controller = mockController;
+    /**
+     * Starts the application by loading the "Register.fxml" file and setting up the stage.
+     * This method is executed before each test.
+     *
+     * <li>@param stage The JavaFX Stage used to set up the application scene.
+     * <li>@throws IOException if an error occurs during the loading of the FXML file.
+    */
+    @Override
+    public void start(Stage stage) throws IOException {
+        Profile testP = new Profile("Test Name", 0, "testUsername", "1");
+        setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
+        try {
+            setUpWorker.saveProfile(testP);
+            UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
+        } catch (Exception e) {
+      }
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
+        RegisterController actualController = new RegisterController();
+        RegisterController mockController = Mockito.spy(actualController);
+        this.controller = mockController;
 
-//     fxmlLoader.setControllerFactory(param -> {
-//         if (param == RegisterController.class) {
-//             return mockController;
-//         }
-//         return null;
-//     });
+        fxmlLoader.setControllerFactory(param -> {
+            if (param == RegisterController.class) {
+                return mockController;
+            }
+            return null;
+    });
 
-//     Mockito.doAnswer(invocation -> {
-//       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
-//       storageWorkerField.setAccessible(true);
-//       JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
-//       storageWorkerField.set(mockController, mockStorageWorker);
-//       return null;
-//     }).when(mockController).loadStorageWorker();
+      Mockito.doAnswer(invocation -> {
+      Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
+      storageWorkerField.setAccessible(true);
+      JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+      storageWorkerField.set(mockController, mockStorageWorker);
+      return null;
+    }).when(mockController).loadStorageWorker();
 
 
 //     Parent root = fxmlLoader.load();
@@ -249,42 +248,41 @@
         
 //         verifyThat("#RegisterButton2", NodeMatchers.isVisible());
         
-//     }
-    
-//     /**
-//      * {@link RegisterController#handleBack}
-//      * Tests the behavior of the "Back" button during the registration process.
-//      * Verifies the transition from entering the name and date of birth to the register screen.
-//      */
-//     @Test
-//     public void testHandleBack() {
-//         clickOn("#RegisterButton1");
-        
-//         WaitForAsyncUtils.waitForFxEvents();
-        
-//         clickOn("#Back");
-//         clickOn("#Back");
-//         WaitForAsyncUtils.waitForFxEvents();
+    }
 
-//         WaitForAsyncUtils.waitForFxEvents();
-        
-//         verifyThat("#RegisterButton1", NodeMatchers.isVisible()); 
-//         verifyThat("#LogInButton1", NodeMatchers.isVisible());
-        
-//         verifyThat("#nameTextField", NodeMatchers.isInvisible());
-//         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
+    /**
+     * {@link RegisterController#handleBack}
+     * Tests the behavior of the "Back" button during the registration process.
+     * Verifies the transition from entering the name and date of birth to the register screen.
+     */
+    @Test
+    public void testHandleBack() {
+        clickOn("#RegisterButton1");
 
-//     }
-        
-        
-//     /**
-//      * {@link RegisterController#handleBack2}
-//      * Tests the behavior of the other "Back" button during the registration process.
-//      * Verifies the transition from the username and password to the name and birthdate view.
-//     */
-//     @Test
-//     public void testHandleBack2() {
-//         clickOn("#LogInButton1");
+        WaitForAsyncUtils.waitForFxEvents();
+
+        clickOn("#Back");
+        clickOn("#Back");
+        WaitForAsyncUtils.waitForFxEvents();
+
+        WaitForAsyncUtils.waitForFxEvents();
+
+        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
+        verifyThat("#LogInButton1", NodeMatchers.isVisible());
+
+        verifyThat("#nameTextField", NodeMatchers.isInvisible());
+        verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
+    }
+
+
+    /**
+     * {@link RegisterController#handleBack2}
+     * Tests the behavior of the other "Back" button during the registration process.
+     * Verifies the transition from the username and password to the name and birthdate view.
+    */
+    @Test
+    public void testHandleBack2() {
+        clickOn("#LogInButton1");
 
 //         clickOn("#usernameTextField").write("KariO");
 //         clickOn("#passwordTextField").write("hei123");
@@ -296,17 +294,17 @@
 //     }
 
 
-//     /**
-//      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
-//      * {@link RegisterController#handleLoginOption()}
-//      * Tests a successful login by entering valid username and password.
-//      * Currently fails if user credentials are not found.
-//      * 
-//      * <li>@throws IOException if an error occurs during the login process.
-//     */
-//     // @Test
-//     // public void testLogInSuccess() throws IOException {
-//     //     clickOn("#LogInButton1");
+    /**
+     * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
+     * {@link RegisterController#handleLoginOption()}
+     * Tests a successful login by entering valid username and password.
+     * Currently fails if user credentials are not found.
+     *
+     * <li>@throws IOException if an error occurs during the login process.
+    */
+    // @Test
+    // public void testLogInSuccess() throws IOException {
+    //     clickOn("#LogInButton1");
         
 //     //     clickOn("#usernameTextField").write("KariO");
 //     //     clickOn("#passwordTextField").write("hei123");
@@ -316,24 +314,26 @@
 //     //     //Errormessage when running test: user not found
 //     //     // verifyThat("#errorMessageLabel", (label) -> !label.isVisible());
 
-//     // }
-    
-//     /**
-//      * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
-//      * {@link RegisterController#handleLoginOption()}
-//      * Tests login failiure by entering invalid username and password.
-//      * 
-//      * <li>@throws IOException if an error occurs during the login process.
-//     */
-//     @Test
-//     public void testLogInFailiure() throws IOException {
-//         Platform.runLater(() -> {
-//             clickOn("#LogInButton1");
-//             clickOn("#LogInButton2");
-//       });
-//         WaitForAsyncUtils.waitForFxEvents();
-//         verifyThat("#errorMessageLabel", (label) -> label.isVisible());
-//     }
+    // }
 
-
-// }
+    /**
+     * {@link RegisterController#handleLogin(javafx.event.ActionEvent)}
+     * {@link RegisterController#handleLoginOption()}
+     * Tests login failiure by entering invalid username and password.
+     *
+     * <li>@throws IOException if an error occurs during the login process.
+    */
+    @Test
+    public void testLogInFailiure() throws IOException {
+        Platform.runLater(() -> {
+            clickOn("#LogInButton1");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+        Platform.runLater(() -> {
+        clickOn("#LogInButton2");
+  });
+        WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorMessageLabel", (Label label) -> label.getText()
+        .equals("please write your username and password"));
+    }
+}

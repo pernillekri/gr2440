@@ -119,17 +119,16 @@
 //         clickOn("#saveButton");
 //       });
 
-//       WaitForAsyncUtils.waitForFxEvents();
-//       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
-//                      + "letters, numbers, '-' and '_'"));
-      
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
+                     + "letters, numbers, '-' and '_'"));
 
-//       clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
-//       Platform.runLater(() -> {
-//         clickOn("#saveButton");
-//       });
-//       WaitForAsyncUtils.waitForFxEvents();
-//       assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
+      clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
 
 
 //       // test password
