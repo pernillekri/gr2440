@@ -30,3 +30,15 @@
   -fx-border-width: 0;
   -fx-padding: 0; 
 }
+
+.genericButton {
+  -fx-background-radius: 30px;
+  -fx-background-color: transparent;
+
+}
+
+.genericButton:hover {
+  -fx-cursor: hand;
+  -fx-background-color: rgba(138, 138, 138, 0.096);
+  
+}

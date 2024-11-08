@@ -37,7 +37,7 @@ public class PlantPageController extends SceneController {
     homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
 
     @FXML
-    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1;
+    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel;
 
     @FXML
     private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
@@ -80,9 +80,15 @@ public class PlantPageController extends SceneController {
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
             currentProfile = profile;
 
-            profile.getPlants()
+            if (profile.getNumberOfPlants() == 0) {
+                noPlantsLabel.setVisible(true);
+            } else {
+                profile.getPlants()
                 .stream()
                 .forEach(plant -> addPlantGraphics(plant));
+            }
+
+            
 
         } catch (IOException ioe) {
             ioe.printStackTrace();
@@ -97,6 +103,7 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSeeMore(ActionEvent ae) {
+        handleCancel();
         if (layoutY + 56 + 236 > 551) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getPrefHeight() + 242);
         }
@@ -140,6 +147,7 @@ public class PlantPageController extends SceneController {
 
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
+            plantAgeLabel.setText(String.valueOf(currentPlant.getAge()));
             daysLabel.setText("");
             currentPlant.getWateringDays().stream().forEach(day -> daysLabel.setText(daysLabel.getText() + day + ", "));
             daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
@@ -223,6 +231,7 @@ public class PlantPageController extends SceneController {
     @FXML
     public void handleDelete() {
         try {
+            handleCancel2();
             handleSeeLess();
 
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
@@ -317,9 +326,12 @@ public class PlantPageController extends SceneController {
     
     @FXML
     public void handleAddPlant() {
-        newNameField.setText(null);
-        speciesNameField.setText(null);
-        newAgeField.setText(null);
+        handleCancel2();
+        handleSeeLess();
+
+        newNameField.setText("");
+        speciesNameField.setText("");
+        newAgeField.setText("");
         errorLabel1.setVisible(false);
 
         newDaysDropdownMenu.getItems().stream().forEach(item -> {
@@ -336,21 +348,29 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSavePlant() {
-        Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(), Integer.parseInt(newAgeField.getText()));
-        newDaysDropdownMenu.getItems().stream()
-                                    .filter(item -> ((CheckMenuItem) item)
-                                    .isSelected())
-                                    .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
-        addPlantGraphics(plant);
 
         try {
+            if (newNameField.getText().equals("") || speciesNameField.getText().equals("") || newAgeField.getText().equals("")) {
+                throw new IllegalArgumentException("Please fill in all fields");
+            }
+
+            Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(), Integer.parseInt(newAgeField.getText()));
+            
+            newDaysDropdownMenu.getItems().stream()
+                                        .filter(item -> ((CheckMenuItem) item)
+                                        .isSelected())
+                                        .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
+            addPlantGraphics(plant);
             storageWorker.savePlantToProfile(plant, UserToken.getToken());
+            newPlantAnchor.setVisible(false);
+        } catch (NumberFormatException nfe) {
+            errorLabel1.setText("Please enter the age as a number");
+            errorLabel1.setVisible(true);
         } catch (Exception e) {
-            System.out.println(e.getCause());
             errorLabel1.setText(e.getLocalizedMessage());
-            errorLabel1.setVisible(false);
+            errorLabel1.setVisible(true);
         }
-        newPlantAnchor.setVisible(false);
+        
     }
 
     @FXML
@@ -392,6 +412,12 @@ public class PlantPageController extends SceneController {
         seeMoreButton.setPrefSize(74, 29);
         seeMoreButton.setStyle("-fx-background-radius: 30; -fx-background-color: ffffff00; -fx-text-fill: #c4dea4;");
         seeMoreButton.setFont(new Font(13));
+        seeMoreButton.getStyleClass().add("genericButton");
+
+        if (noPlantsLabel.isVisible()) {
+            noPlantsLabel.setVisible(false);
+        }
+        
 
         seeMoreButton.setOnAction(event -> {
             currentLayoutY = yCoordinate;
