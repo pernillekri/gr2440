@@ -135,12 +135,13 @@ public class RestApiController {
         }
     }
 
+    @GetMapping("/profile/getProfile")
+    public ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+        System.out.println("Dette er brukernavn og passord: " + username + " " + password);
 
-@GetMapping("/profile/getProfile")
-    public ResponseEntity<Profile> getProfile(@RequestParam("username") String username,
-            @RequestParam("password") String password) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
+            System.out.println("Dette er profilen jeg logger inn med: " + profile);
             if (profile == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             } else {
@@ -150,6 +151,7 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
 
     @GetMapping("/profileExist/{username}")
@@ -206,11 +208,10 @@ public class RestApiController {
             System.out.println("dette er tokenet: " + token);
             Profile profile = plantTrackerPersistence.loadProfile(token);
             System.out.println("dette er profilen: " + profile);
-            if (profile != null) {
-                return new ResponseEntity<>(profile, HttpStatus.OK);
-            } else {
+            if (profile == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
+            return new ResponseEntity<Profile>(profile, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -228,14 +229,19 @@ public class RestApiController {
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/name")
-    public ResponseEntity<String> changeProfileName(@RequestBody Map<String, Object> data) {
+    public ResponseEntity<Boolean> changeProfileName(@RequestBody Map<String, Object> data) {
         String profileToken = (String) data.get("profileToken");
         String newName = (String) data.get("newName");
 
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
+            System.out.println("Rest: dette er profilen som blir hentet: " + profile);
             boolean success = plantTrackerPersistence.changeProfileName(profile, newName);
-            return success ? new ResponseEntity<>(HttpStatus.OK) : new ResponseEntity<>(HttpStatus.CONFLICT);
+            System.out.println("Rest: her er profilen med nytt navn: " + profile);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
+            }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }

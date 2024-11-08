@@ -343,8 +343,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Sets the description label text on the registration or login screen.
-     * 
-     * <li> @param text the description text to be displayed.
+     *
+     * @param text the description text to be displayed.
      */
     public void setDescription(String text) {
         description.setText(text);

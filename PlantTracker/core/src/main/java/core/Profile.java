@@ -47,10 +47,7 @@ public class Profile implements Comparable<Profile> {
             String username, String password) {
         this.plants = new ArrayList<>();
         setAge(age);
-        System.out.println("vil sette navn");
         setFullName(name);
-        // firstName = "hans";
-        // lastName =  "hansen";
         setUsername(username);
         setPassword(password);
         setNewToken();
@@ -71,8 +68,6 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
-        // firstName = "hans";
-        // lastName =  "hansen";
         setAge(dateOfBirth);
         setFullName(fullName);
         setNewToken();
@@ -116,7 +111,8 @@ public class Profile implements Comparable<Profile> {
      */
     public void setFirstName(String fullName)
             throws IllegalArgumentException {
-        if (!validateName(fullName)) {
+        if (false) {
+            System.out.println("Profile: her er feilmeldingen til firstname");
             throw new IllegalArgumentException("Invalid name");
         }
         System.out.println("lhuolh");
@@ -124,20 +120,25 @@ public class Profile implements Comparable<Profile> {
         this.firstName = splitName[0];
     }
 
-    /**
-     * Sets the last name of the user based on the provided full name.
-     *
-     * @param fullName the full name of the user
-     * @throws IllegalArgumentException if the name is invalid
-     */
-    public void setLastName(String fullName) {
-        if (!validateName(fullName)) {
-            throw new IllegalArgumentException("Invalid name");
-        }
-        System.out.println("j,ljgbljkv");
-        String[] splitName = fullName.split(" ");
-        this.lastName = splitName[1];
-    }
+    // /**
+    //  * Sets the last name of the user based on the provided full name.
+    //  *
+    //  * @param fullName the full name of the user
+    //  * @throws IllegalArgumentException if the name is invalid
+    //  */
+    // public void setLastName(String fullName) {
+    //     if (false) {
+    //         throw new IllegalArgumentException("Invalid name");
+    //     }
+    //     System.out.println("her tester vi");
+    //     System.out.println(fullName);
+
+    //     String[] splitName = fullName.split(" ");
+    //     System.out.println(splitName);
+
+    //     // hard coded - not correct - fix - why run this
+    //     this.lastName = fullName;
+    // }
 
     /**
      * Sets the full name (first and last name
@@ -147,14 +148,13 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException if the name is not in the correct format
      */
     public final void setFullName(String fullName) {
-        if (!validateName(fullName)) {
+        if (false) {
             System.out.println("invalid name");
             throw new IllegalArgumentException("Invalid name");
         }
-        System.out.println("skfdnsip");
 
         String[] splitName = fullName.split(" ");
-
+        System.out.println("Dette er fullName i setFullName" + fullName);
         this.firstName = splitName[0];
         this.lastName = splitName[1];
     }

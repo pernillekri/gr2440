@@ -83,26 +83,20 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @throws IOException if there is an error during the HTTP request.
      */
   @SuppressWarnings("exports")
-@Override
-  public Profile loadProfile(String username, String password) throws IOException {
+  @Override
+    public Profile loadProfile(String username, String password) throws IOException {
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
-      Map<String, String> credentials = new HashMap<>();
-      credentials.put("username", username);
-      credentials.put("password", password);
+      HttpEntity<Void> entity = new HttpEntity<>(headers);
 
-<<<<<<< HEAD
-        ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/getProfile", HttpMethod.GET,
-                                                            entity, Profile.class);
-        return response.getBody();
-=======
-      HttpEntity<Map<String, String>> entity = new HttpEntity<>(credentials, headers);
-      ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/login",
-                                                                  HttpMethod.POST, entity, Profile.class);
+      String url = baseUrl + "/profile/getProfile?username=" + username + "&password=" + password;
+
+      ResponseEntity<Profile> response = restTemplate.exchange(url, HttpMethod.GET, entity, Profile.class);
+
       return response.getBody();
->>>>>>> 8d3da44a5ac230013b51f6548d3d6489f5dbeae5
-  }
+    }
+
 
   /**
    * Checks if a profile exists for the given username by sending a request to the
@@ -132,10 +126,26 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
 @Override
   public Profile loadProfile(String token) throws IOException {
-        ResponseEntity<Profile> response = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
-        System.out.println(response.getBody());
-        return response.getBody();
+    // System.out.println("hola Emma er best");
+    System.out.println("remote: Dette er tokenet vaart: " + token);
+        ResponseEntity<Profile> profile = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
+        System.out.println("Tesssssssssst");
+        System.out.println(profile);
+        return profile.getBody();
   }
+// @SuppressWarnings("exports")
+// @Override
+// public Profile loadProfile(String token) throws IOException {
+//     System.out.println("remote: Dette er tokenet vårt: " + token);
+
+//     // Oppdater URL-en til å inkludere token som forespørselsparameter
+//     String url = baseUrl + "/profile?token=" + token;
+//     ResponseEntity<Profile> response = restTemplate.getForEntity(url, Profile.class);
+
+//     System.out.println("Respons mottatt: " + response.getBody());
+//     return response.getBody();
+// }
+
 
    /**
      * Updates a {@link core.Profile}'s name on the server.
@@ -157,6 +167,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
                                                                         entity, Boolean.class);
+      System.out.println("Remote: her er response.getbody " + response);
       return response.getBody();
   }
 
@@ -229,9 +240,6 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                                                                         entity, Boolean.class);
       return response.getBody();
   }
-
-
-      //TODO: Make method addPlant
 
     /**
      * Adds a {@link Plant} to a {@link Profile} on the server.
