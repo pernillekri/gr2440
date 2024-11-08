@@ -269,6 +269,11 @@ public class RegisterController extends SceneController {
      * <li> @param event the event triggered by clicking the "Login" button.
      */
     public void handleLogin(ActionEvent event) {
+        if (usernameTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()){
+            System.out.println("her har vi kommet");
+            errorMessageLabel.setText("please write your username and password");
+            errorMessageLabel.setVisible(true);
+        } else {
         try {
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
@@ -291,6 +296,7 @@ public class RegisterController extends SceneController {
             errorMessageLabel.setVisible(true);
         } catch (IOException ioe) {
             ioe.printStackTrace();
+        }
         }
     }
 

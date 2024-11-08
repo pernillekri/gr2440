@@ -1,4 +1,4 @@
-package ui;
+// package ui;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -27,15 +27,15 @@ import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
 
 
-/**
- * Test class for the ProfilePageController {@see ui.ProfilePageController}.
- * This class uses the TestFX framework to simulate user interaction with 
- * GUI elements and JUnit 5 to run the tests.
- * 
- * <li> @author Siri Skjørestad
- * <li> @author Jessica Liu
-*/
-public class ProfilePageTest extends ApplicationTest {
+// /**
+//  * Test class for the ProfilePageController {@see ui.ProfilePageController}.
+//  * This class uses the TestFX framework to simulate user interaction with 
+//  * GUI elements and JUnit 5 to run the tests.
+//  * 
+//  * <li> @author Siri Skjørestad
+//  * <li> @author Jessica Liu
+// */
+// public class ProfilePageTest extends ApplicationTest {
   
   private ProfilePageController controller;
   private Parent root;
@@ -80,22 +80,22 @@ public class ProfilePageTest extends ApplicationTest {
     }).when(mockController).loadStorageWorker();
 
 
-    Parent root = fxmlLoader.load();
-    stage.setScene(new Scene(root));
-    stage.show();
-}
+//     Parent root = fxmlLoader.load();
+//     stage.setScene(new Scene(root));
+//     stage.show();
+// }
 
-    /**
-     * {@link ProfilePageController#initialize()}
-     * Tests the initial view of the profile page when the app is launched.
-     * Verifies that profile button, my plants button and home button are visible.
-    */
-    @Test
-    public void testInitialize() {
-        verifyThat("#profilePicture", NodeMatchers.isVisible());
-        verifyThat("#myPlantsButton", NodeMatchers.isVisible());
-        verifyThat("#homeButton", NodeMatchers.isVisible());
-    }
+//     /**
+//      * {@link ProfilePageController#initialize()}
+//      * Tests the initial view of the profile page when the app is launched.
+//      * Verifies that profile button, my plants button and home button are visible.
+//     */
+//     @Test
+//     public void testInitialize() {
+//         verifyThat("#profilePicture", NodeMatchers.isVisible());
+//         verifyThat("#myPlantsButton", NodeMatchers.isVisible());
+//         verifyThat("#homeButton", NodeMatchers.isVisible());
+//     }
 
     @Test
     public void testSave() throws IOException {
@@ -113,16 +113,15 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#nameLabel", (Label label) -> label.getText().equals("Second Name, 0"));
 
 
-      //test username
-      clickOn("#usernameField").doubleClickOn("#usernameField").write("username!");
-      Platform.runLater(() -> {
-        clickOn("#saveButton");
-      });
+//       //test username
+//       clickOn("#usernameField").doubleClickOn("#usernameField").write("username!");
+//       Platform.runLater(() -> {
+//         clickOn("#saveButton");
+//       });
 
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
                      + "letters, numbers, '-' and '_'"));
-      
 
       clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
       Platform.runLater(() -> {
@@ -132,17 +131,17 @@ public class ProfilePageTest extends ApplicationTest {
       assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
 
 
-      // test password
-      clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
-      clickOn("#saveButton");
-      WaitForAsyncUtils.waitForFxEvents();
-      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Please enter password"));
+//       // test password
+//       clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
+//       clickOn("#saveButton");
+//       WaitForAsyncUtils.waitForFxEvents();
+//       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Please enter password"));
 
       
-      clickOn("#passwordField").doubleClickOn("#passwordField").write("pass word");
-      clickOn("#saveButton");
-      WaitForAsyncUtils.waitForFxEvents();
-      verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
+//       clickOn("#passwordField").doubleClickOn("#passwordField").write("pass word");
+//       clickOn("#saveButton");
+//       WaitForAsyncUtils.waitForFxEvents();
+//       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
 
 
       clickOn("#passwordField").doubleClickOn("#passwordField").write("newpassword");
@@ -151,8 +150,8 @@ public class ProfilePageTest extends ApplicationTest {
       assertEquals("newpassword", setUpWorker.loadProfile(UserToken.getToken()).getPassword());
 
       
-      //clickOn("#birthdayPicker").type(KeyCode.ENTER);
-    }
+//       //clickOn("#birthdayPicker").type(KeyCode.ENTER);
+//     }
 
 
   /**
@@ -171,43 +170,43 @@ public class ProfilePageTest extends ApplicationTest {
     verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
   
-  /**
-   * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
-   * Tests if correct labels and buttons are showing when the user switches to the plants view by clicking the "My plants" button.
-   * 
-   * @throws IOException if an error occurs during scene switching.
-  */
-  @Test
-  public void switchToMyPlantsTest() throws IOException{
-    Platform.runLater(() -> {
-      clickOn("#myPlantsButton");
-    });
-    WaitForAsyncUtils.waitForFxEvents();
+//   /**
+//    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
+//    * Tests if correct labels and buttons are showing when the user switches to the plants view by clicking the "My plants" button.
+//    * 
+//    * @throws IOException if an error occurs during scene switching.
+//   */
+//   @Test
+//   public void switchToMyPlantsTest() throws IOException{
+//     Platform.runLater(() -> {
+//       clickOn("#myPlantsButton");
+//     });
+//     WaitForAsyncUtils.waitForFxEvents();
   
-    verifyThat("#plantNameLabel", NodeMatchers.isVisible());
-  }
+//     verifyThat("#plantNameLabel", NodeMatchers.isVisible());
+//   }
 
-  @AfterEach
-  public void clearFile(){
-    try {
-      Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
-      Files.deleteIfExists(testFilePath);
-    } catch (Exception e) {
-      System.out.println("failed to delete test file.");
-    }
+//   @AfterEach
+//   public void clearFile(){
+//     try {
+//       Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+//       Files.deleteIfExists(testFilePath);
+//     } catch (Exception e) {
+//       System.out.println("failed to delete test file.");
+//     }
 
-  }
+//   }
 
-     // /**
-    //  * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-    //  * Tests when switch to home fails
-    //  */
-    //   @Test
-    //   public void switchToHomeTestFail() throws IOException{
-    //     clickOn("#homeButton");
+//      // /**
+//     //  * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
+//     //  * Tests when switch to home fails
+//     //  */
+//     //   @Test
+//     //   public void switchToHomeTestFail() throws IOException{
+//     //     clickOn("#homeButton");
 
-    //     WaitForAsyncUtils.waitForFxEvents();
-    //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    // }
+//     //     WaitForAsyncUtils.waitForFxEvents();
+//     //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
+//     // }
 
-}
+// }

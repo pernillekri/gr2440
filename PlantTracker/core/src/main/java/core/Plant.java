@@ -40,7 +40,7 @@ public class Plant implements Comparable<Plant> {
     }
 
     /**
-     * Sets a new token to the plant object.
+     * Sets a new token to the {@link Plant} object.
      */
     public void setNewToken() {
         this.token = UUID.randomUUID().toString();
