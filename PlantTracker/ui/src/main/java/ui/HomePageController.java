@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -30,9 +29,8 @@ import json.PlantTrackerPersistence;
  */
 public class HomePageController extends SceneController {
 
-    private PlantTracker tracker;
-    //TODO
-    private PlantTrackerPersistence storageWorker = App.getPlantTrackerPersistence();
+    //private PlantTracker tracker;
+    private PlantTrackerPersistence storageWorker;
     // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
@@ -84,8 +82,8 @@ public class HomePageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
+        loadStorageWorker();
         try {
-            loadStorageWorker();
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
@@ -107,7 +105,8 @@ public class HomePageController extends SceneController {
 
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
-        String today = dayOfWeek.toString().substring(0,1) + dayOfWeek.toString().substring(1).toLowerCase();
+        String today = dayOfWeek.toString().substring(0, 1)
+                        + dayOfWeek.toString().substring(1).toLowerCase();
 
         List<Plant> plants = currentProfile.getPlants();
         List<String> needWatering = new ArrayList<>();
@@ -200,7 +199,6 @@ public class HomePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-      
     }
 
 }

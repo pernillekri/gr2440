@@ -106,14 +106,6 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
-    public void loadTracker() {
-        storageWorker = App.getPlantTrackerPersistence();
-        try {
-            tracker = storageWorker.loadTracker();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
     /**
      * Handles the save operation for profile updates.

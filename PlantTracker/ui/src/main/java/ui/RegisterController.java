@@ -72,11 +72,11 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        try {
-            loadStorageWorker();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     loadStorageWorker();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -108,7 +108,7 @@ public class RegisterController extends SceneController {
     }
 
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
@@ -124,9 +124,13 @@ public class RegisterController extends SceneController {
      */
     public void handleRegisterOption() {
         setLocalMode();
-
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         enableRemote.setVisible(false);
-        
+
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
@@ -152,7 +156,11 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
-
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+            }
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
@@ -225,20 +233,18 @@ public class RegisterController extends SceneController {
     /**
      * Handles the registration process after the user has entered their username and password.
      *
-     * <li> @param event the event triggered by clicking the "Register" button.
+     * @param event the event triggered by clicking the "Register" button.
      */
     public void handleRegister(ActionEvent event) {
         try {
-            if (storageWorker.profileExists(usernameTextField.getText())){
+            if (storageWorker.profileExists(usernameTextField.getText())) {
                 errorMessageLabel.setText("Username is taken");
                 errorMessageLabel.setVisible(true);
-            }
-            else{
+            } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
-            
+
                 storageWorker.saveProfile(profileInProgress);
-                // System.out.println(UserToken.getToken());
                 switchToScene(event, "HomePage.fxml");
             }
         } catch (IllegalArgumentException iae) {
@@ -249,7 +255,6 @@ public class RegisterController extends SceneController {
             ioe.printStackTrace();
 
         } catch (NullPointerException npe) {
-            System.out.println(npe.getMessage());
             errorMessageLabel.setText("Please enter username and password");
             errorMessageLabel.setVisible(true);
         }
@@ -268,9 +273,10 @@ public class RegisterController extends SceneController {
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
 
-            Profile profile = storageWorker.loadProfile(username);
+            Profile profile = storageWorker.loadProfile(username, password);
+            UserToken.setToken(profile.getToken());
 
-            if (storageWorker.profileExists(username)) {
+            if (!storageWorker.profileExists(username)) {
                 throw new IllegalArgumentException("User not found");
             } else if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
@@ -299,8 +305,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the back button action when navigating between profile creation steps.
-     * 
-     * <p>Allows the user to return to the profile creation 
+     *
+     * <p>Allows the user to return to the profile creation
      * step from the username and password entry step.</p>
      */
     public void handleBack2() {
@@ -333,8 +339,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Sets the description label text on the registration or login screen.
-     * 
-     * <li> @param text the description text to be displayed.
+     *
+     * @param text the description text to be displayed.
      */
     public void setDescription(String text) {
         description.setText(text);

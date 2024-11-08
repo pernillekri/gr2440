@@ -1,15 +1,25 @@
 package controller;
 
-import core.Profile;
-import core.Plant;
-import core.PlantTracker;
-import json.JsonPlantTrackerPersistence;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import core.Plant;
+import core.Profile;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * REST controller.
@@ -48,18 +58,24 @@ public class RestApiController {
      *         or a conflict status if the username already exists.
      */
     @PostMapping("/profile/create")
-    public ResponseEntity<String> createProfile(@RequestParam("name") String name, @RequestParam("age") Integer age,
-            @RequestParam("username") String username,
-            @RequestParam("password") String password) {
+    public ResponseEntity<String> createProfile(@RequestBody Map<String, Object> profileData) {
         try {
+            String name = (String) profileData.get("name");
+            Integer age = (Integer) profileData.get("age");
+            String username = (String) profileData.get("username");
+            String password = (String) profileData.get("password");
+            String token = (String) profileData.get("token");
+
             Profile newProfile = new Profile(name, age, username, password);
+            newProfile.setToken(token);
             boolean success = plantTrackerPersistence.saveProfile(newProfile);
+
             if (success) {
                 return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
             } else {
                 return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             return new ResponseEntity<>("Error saving profile", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -102,20 +118,49 @@ public class RestApiController {
      *         or an unauthorized status if the credentials are invalid.
      */
     @PostMapping("/profile/login")
-    public ResponseEntity<String> login(@RequestParam("username") String username,
-            @RequestParam("password") String password) {
+    public ResponseEntity<String> login(@RequestBody Map<String, String> credentials) {
+        String username = credentials.get("username");
+        String password = credentials.get("password");
+
         try {
-            String token = plantTrackerPersistence.loadProfile(username, password).getToken();
-            if (token == null) {
+            Profile profile = plantTrackerPersistence.loadProfile(username, password);
+            if (profile == null) {
                 return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
             } else {
-                return new ResponseEntity<>(token, HttpStatus.OK);
+                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
             }
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
+    @GetMapping("/profile/getProfile")
+    public ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+
+        try {
+            Profile profile = plantTrackerPersistence.loadProfile(username, password);
+            if (profile == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            } else {
+                return new ResponseEntity<>(profile, HttpStatus.OK);
+            }
+        } catch (IOException e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+
+
+    @GetMapping("/profileExist/{username}")
+    public ResponseEntity<Boolean> profileExists(@PathVariable String username) {
+        try {
+            Boolean exists = plantTrackerPersistence.profileExists(username);
+            return new ResponseEntity<>(exists, HttpStatus.OK);
+        } catch (IOException e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    
     /**
      * Endpoint for retrieving a Plant object {@see Plant}.
      *
@@ -129,7 +174,8 @@ public class RestApiController {
      *         or an internal server error (HTTP 500) if an exception occurs.
      */
     @GetMapping("/plant/load/{plantToken}/{profileToken}")
-    public ResponseEntity<Plant> getPlant(@PathVariable("plantToken") String plantToken, @PathVariable("profileToken") String profileToken) {
+    public ResponseEntity<Plant> getPlant(@PathVariable("plantToken") String plantToken,
+                                            @PathVariable("profileToken") String profileToken) {
         try {
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             if (plant == null) {
@@ -158,11 +204,10 @@ public class RestApiController {
     public ResponseEntity<Profile> getProfileByToken(@PathVariable("token") String token) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(token);
-            if (profile != null) {
-                return new ResponseEntity<>(profile, HttpStatus.OK);
-            } else {
+            if (profile == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
+            return new ResponseEntity<Profile>(profile, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -175,20 +220,22 @@ public class RestApiController {
      * <p>
      * This method allows the client to update the name of a profile.
      *
-     * @param profileToken The token of profile {@see core.Profile} to update.
-     * @param newName      The new name for the profile.
+     * @param data The Map containing the information needed to change the age of the plant:
+     *              - profile token, new name.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/name")
-    public ResponseEntity<Profile> changeProfileName(@RequestParam String profileToken, String newName) {
+    public ResponseEntity<Boolean> changeProfileName(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String newName = (String) data.get("newName");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileName(profile, newName);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -200,20 +247,22 @@ public class RestApiController {
      * <p>
      * This method allows the client to update the age of a profile.
      *
-     * @param profileToken The token of the profile to change
-     * @param newAge       The new age for the profile.
+     * @param data The Map containing the information needed to change the age of the plant:
+     *              - profile token, new username.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/age")
-    public ResponseEntity<Profile> changeProfileAge(@RequestParam String profileToken, int newAge) {
+    public ResponseEntity<Boolean> changeProfileAge(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        Integer newAge = (Integer) data.get("newAge");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileAge(profile, newAge);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -225,24 +274,27 @@ public class RestApiController {
      * <p>
      * This method allows the client to update the username of a profile.
      *
-     * @param profileToken The token of the profile to change
-     * @param newUsername  The new username for the profile.
+     * @param data The Map containing the information needed to change the age of the plant:
+     *              - profile token, new username.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/username")
-    public ResponseEntity<Profile> changeProfileUsername(@RequestParam String profileToken, String newUsername) {
+    public ResponseEntity<Boolean> changeProfileUsername(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String newUsername = (String) data.get("newUsername");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileUsername(profile, newUsername);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
     /**
      * Endpoint to change the password of an existing user profile.
@@ -250,20 +302,22 @@ public class RestApiController {
      * <p>
      * This method allows the client to update the password of a profile.
      *
-     * @param profileToken The token of the profile to change
-     * @param newPassword  The new password for the profile.
+     * @param data The Map containing the information needed to change the password of the profile:
+     *              - profile token, new password.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PostMapping("/profile/change/password")
-    public ResponseEntity<Profile> changeProfilePassword(@RequestParam String profileToken, String newPassword) {
+    public ResponseEntity<Boolean> changeProfilePassword(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String newPassword = (String) data.get("newPassword");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfilePassword(profile, newPassword);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -278,27 +332,30 @@ public class RestApiController {
      * If the token is valid and the plant is added successfully to the user's
      * profile, it returns an OK status.
      * Otherwise, it returns a BAD REQUEST status.
+     * @param data The Map containing the information needed to change the age of the plant:
+     *              - plantToken, profile token, plant name, plant type, plant ageken, new age.
      *
-     * @param plantToken   The token of the plant {@see core.Plant} object to be
-     *                     added to the profile.
-     * @param profileToken The token that identifies the user profile
-     *                     {@see core.Profile}.
      * @return A ResponseEntity with a success message and status code, or an error
      *         message if the plant could not be added.
      */
     @PostMapping("/plant/add")
-    public ResponseEntity<String> addPlant(@RequestParam String plantToken, @RequestParam String profileToken) {
-        try {
-            boolean success = plantTrackerPersistence.savePlantToProfile(plantTrackerPersistence.loadPlant(profileToken, plantToken),
-                    profileToken);
+    public ResponseEntity<Boolean> addPlant(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("userToken");
+        String plantToken = (String) data.get("plantToken");
+        String plantName = (String) data.get("plantName");
+        String plantType = (String) data.get("plantType");
+        int plantAge = (int) data.get("plantAge");
 
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        Plant plant = new Plant(plantName, plantType, plantAge);
+        plant.setToken(plantToken);
+        try {
+            // Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
+            boolean success = plantTrackerPersistence.savePlantToProfile(plant, profileToken);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
-            e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -306,27 +363,26 @@ public class RestApiController {
     /**
      * Endpoint to change the name of a plant in a user's profile.
      *
-     * <p>
      * This method allows the client to update the name of a plant associated with a
-     * user's profile.
+     * user's profile: plantToken, profileToken, new name.
      *
-     * @param profileToken The token of the profile {@see Profile} containing the
-     *                     plant.
-     * @param plantToken   The token of the plant {@see Plant} to update.
-     * @param newName      The new name for the plant.
+     * @param data The Map containing the information needed to change the name of the plant.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PutMapping("/plant/change/name")
-    public ResponseEntity<Plant> changePlantName(String profileToken, String plantToken, String newName) {
+    public ResponseEntity<Boolean> changePlantName(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String plantToken = (String) data.get("plantToken");
+        String newName = (String) data.get("newName");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.changePlantName(profile, plant, newName);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -339,23 +395,24 @@ public class RestApiController {
      * This method allows the client to update the age of a plant associated with a
      * user's profile.
      *
-     * @param profileToken The token of the profile {@see Profile} containing the
-     *                     plant.
-     * @param plantToken   The token of the plant {@see Plant} to update.
-     * @param newAge       The new age for the plant.
+     * @param data The Map containing the information needed to change the age of the plant:
+     *              - plantToken, profileToken, new age.
      * @return A ResponseEntity indicating the result of the update operation.
      */
     @PutMapping("/plant/change/age")
-    public ResponseEntity<Plant> changePlantAge(String profileToken, String plantToken, int newAge) {
+    public ResponseEntity<Boolean> changePlantAge(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String plantToken = (String) data.get("plantToken");
+        Integer newAge = (Integer) data.get("newAge");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.changePlantAge(profile, plant, newAge);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -367,22 +424,24 @@ public class RestApiController {
      * <p>
      * This method allows the client to remove a plant from the user's profile.
      *
-     * @param profileToken The token of the profile {@see Profile} containing the
-     *                     plant.
-     * @param plantToken   The token of the plant {@see Plant} to be deleted.
+     * @param data a map containing the following keys:
+     *            - "profileToken" (String): the identifier for the user's profile
+     *            - "plantToken" (String): the identifier for the plant to be deleted
      * @return A ResponseEntity indicating the result of the delete operation.
      */
     @DeleteMapping("/plant/delete")
-    public ResponseEntity<Plant> deletePlantFromProfile(String profileToken, String plantToken) {
+    public ResponseEntity<Boolean> deletePlantFromProfile(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String plantToken = (String) data.get("plantToken");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.deletePlantFromProfile(profile, plant);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -395,23 +454,26 @@ public class RestApiController {
      * This method allows the client to remove a specific watering day from a plant
      * associated with a user's profile.
      *
-     * @param profileToken The token of the profile {@see Profile} containing the
-     *                     plant.
-     * @param plantToken   The token of the plant {@see Plant} to update.
-     * @param day          The day to remove.
+     * @param data a map containing the following keys:
+ *             - "profileToken" (String): identifier for the user's profile
+ *             - "plantToken" (String): identifier for the plant within the profile
+ *             - "day" (String): the day to remove from the plant's watering schedule
      * @return A ResponseEntity indicating the result of the operation.
      */
     @DeleteMapping("/plant/remove/day")
-    public ResponseEntity<Plant> removeDayFromPlant(String profileToken, String plantToken, String day) {
+    public ResponseEntity<Boolean> removeDayFromPlant(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String plantToken = (String) data.get("plantToken");
+        String day = (String) data.get("day");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.removeDayFromPlant(profile, plant, day);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -424,36 +486,28 @@ public class RestApiController {
      * This method allows the client to add a specific watering day to a plant
      * associated with a user's profile.
      *
-     * @param profileToken The token of the profile {@see Profile} containing the
-     *                     plant.
-     * @param plantToken   The token of the plant {@see Plant} to update.
-     * @param day          The day to add.
+     * @param data a map containing the following keys:
+ *             - "profileToken" (String): identifier for the user's profile
+ *             - "plantToken" (String): identifier for the plant within the profile
+ *             - "day" (String): the day to add to the plant's watering list
      * @return A ResponseEntity indicating the result of the operation.
      */
-    @PutMapping("/plant/add/day")
-    public ResponseEntity<Plant> addDayToPlant(String profileToken, String plantToken, String day) {
+    @PostMapping("/plant/add/day")
+    public ResponseEntity<Boolean> addDayToPlant(@RequestBody Map<String, Object> data) {
+        String profileToken = (String) data.get("profileToken");
+        String plantToken = (String) data.get("plantToken");
+        String day = (String) data.get("day");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.addDayToPlant(profile, plant, day);
-            if (success) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            if (!success) {
+                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
             }
+            return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
-    }
-
-    @GetMapping("/loadTracker")
-    public ResponseEntity<PlantTracker> getTracker() {
-
-        try {
-            return new ResponseEntity<>(plantTrackerPersistence.loadTracker(), HttpStatus.OK);
-        } catch (IOException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
     }
 }

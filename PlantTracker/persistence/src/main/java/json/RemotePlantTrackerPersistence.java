@@ -3,15 +3,17 @@ package json;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 
 /**
@@ -39,18 +41,24 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @return true if the profile was saved successfully, false otherwise.
      * @throws IOException if there is an error during the HTTP request.
      */
-  @Override
-  public boolean saveProfile(@SuppressWarnings("exports") Profile profile) throws IOException {
-      HttpHeaders headers = new HttpHeaders();
-      headers.set("Content-Type", "application/json");
+      @Override
+          public boolean saveProfile(Profile profile) throws IOException {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
 
-      String requestBody = String.format("{\"name\":\"%s\",\"age\":\"%s\", \"username\":\"%s\", \"password\":\"%s\"}",
-                           profile.getFullName(), profile.getAge(), profile.getUsername(), profile.getPassword());
-      HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+            Map<String, Object> profileData = new HashMap<>();
+            profileData.put("name", profile.getFullName());
+            profileData.put("age", profile.getAge());
+            profileData.put("username", profile.getUsername());
+            profileData.put("password", profile.getPassword());
+            profileData.put("token", profile.getToken());
 
-      ResponseEntity<Profile> response = restTemplate.postForEntity(baseUrl + "/profile/login", entity, Profile.class);
-      return response.getStatusCode().is2xxSuccessful();
-  }
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(profileData, headers);
+
+            ResponseEntity<String> response = restTemplate.postForEntity(baseUrl + "/profile/create",
+                                                            entity, String.class);
+            return response.getStatusCode().is2xxSuccessful();
+      }
 
    /**
      * Loads all {@link core.Profile} objects from the server.
@@ -74,17 +82,37 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      * @throws IOException if there is an error during the HTTP request.
      */
   @SuppressWarnings("exports")
+  @Override
+    public Profile loadProfile(String username, String password) throws IOException {
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
+
+      HttpEntity<Void> entity = new HttpEntity<>(headers);
+
+      String url = baseUrl + "/profile/getProfile?username=" + username + "&password=" + password;
+
+      ResponseEntity<Profile> response = restTemplate.exchange(url, HttpMethod.GET, entity, Profile.class);
+
+      return response.getBody();
+    }
+
+
+  /**
+   * Checks if a profile exists for the given username by sending a request to the
+   * remote server. The method constructs an HTTP GET request to check the existence
+   * of the profile and expects the server to return a Boolean value in the response.
+   *
+   * @param username the username to check for profile existence; must not be null
+   * @return {@code true} if the profile exists, {@code false} otherwise
+   * @throws IllegalArgumentException if the username is null
+   * @throws IOException if there is an error while making the HTTP request
+   */
+  @SuppressWarnings({ "null" })
 @Override
-  public Profile loadProfile(String username, String password) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
-
-        String requestBody = String.format("{\"username\":\"%s\", \"password\":\"%s\"}", username, password);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
-
-        ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/login", HttpMethod.GET,
-                                                            entity, Profile.class);
-        return response.getBody();
+  public boolean profileExists(String username) throws IOException {
+         ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/" + username,
+                                                HttpMethod.GET, null, Boolean.class);
+         return response.getBody();
   }
 
   /**
@@ -97,9 +125,10 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
 @Override
   public Profile loadProfile(String token) throws IOException {
-        ResponseEntity<Profile> response = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
-        return response.getBody();
+        ResponseEntity<Profile> profile = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
+        return profile.getBody();
   }
+
 
    /**
      * Updates a {@link core.Profile}'s name on the server.
@@ -111,15 +140,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileName(Profile profile, String newName) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"userToken\":\"%s\", \"newName\":\"%s\"}", profile.getToken(), newName);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("newName", newName);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/name", HttpMethod.POST,
-                        entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
+                                                                        entity, Boolean.class);
+      return response.getBody();
   }
 
     /**
@@ -132,16 +163,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileAge(Profile profile, int newAge) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"userToken\":\"%s\", \"newAge\":%d}", profile.getToken(), newAge);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("newAge", newAge);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/age", HttpMethod.POST,
-                              entity, Boolean.class);
-        return response.getBody();
-  
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/age",
+                                                                        entity, Boolean.class);
+      return response.getBody();
   }
 
     /**
@@ -154,15 +186,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileUsername(Profile profile, String newUsername) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"userToken\":\"%s\", \"newUsername\":%d}", profile.getToken(), newUsername);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("newUsername", newUsername);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/username", HttpMethod.POST,
-                              entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/username",
+                                                                        entity, Boolean.class);
+      return response.getBody();
   }
 
     /**
@@ -175,19 +209,18 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfilePassword(Profile profile, String newPassword) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"userToken\":\"%s\", \"newPassword\":%d}", profile.getToken(), newPassword);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("newPassword", newPassword);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profile/change/password", HttpMethod.POST,
-                              entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/password",
+                                                                        entity, Boolean.class);
+      return response.getBody();
   }
-
-
-      //TODO: Make method addPlant
 
     /**
      * Adds a {@link Plant} to a {@link Profile} on the server.
@@ -199,15 +232,19 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"plantToken\":%s,\"userToken\":\"%s\"}", plant.getToken(),
-                                                       profileToken);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("plantName", plant.getName());
+      requestData.put("plantType", plant.getType());
+      requestData.put("plantAge", plant.getAge());
+      requestData.put("plantToken", plant.getToken());
+      requestData.put("userToken", profileToken);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
+      return response.getBody();
   }
 
    /**
@@ -221,16 +258,18 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changePlantName(Profile profile, Plant plant, String newName) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newName\":\"%s\"}",
-                                    profile.getToken(), plant.getToken(), newName);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("plantToken", plant.getToken());
+      requestData.put("newName", newName);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/name", HttpMethod.PUT,
-                                    entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/name", HttpMethod.PUT,
+                                                                  entity, Boolean.class);
+      return response.getBody();
   }
 
    /**
@@ -244,16 +283,18 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"newAge\":%d}",
-                        profile.getToken(), plant.getToken(), newAge);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("plantToken", plant.getToken());
+      requestData.put("newAge", newAge);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/age", HttpMethod.PUT,
-                        entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/age", HttpMethod.PUT,
+                                                                  entity, Boolean.class);
+      return response.getBody();
   }
 
 
@@ -267,16 +308,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s}", profile.getToken(),
-                              plant.getToken());
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("plantToken", plant.getToken());
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/delete", HttpMethod.DELETE,
-                              entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/delete", HttpMethod.DELETE,
+                                                                  entity, Boolean.class);
+      return response.getBody();
   }
 
     /**
@@ -290,16 +332,18 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
-                                                profile.getToken(), plant.getToken(), day);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("plantToken", plant.getToken());
+      requestData.put("day", day);
 
-        ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/remove/day", HttpMethod.DELETE,
-                                                      entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/remove/day", HttpMethod.DELETE,
+                                                                  entity, Boolean.class);
+      return response.getBody();
   }
 
 /**
@@ -313,16 +357,17 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String requestBody = String.format("{\"profileToken\":%s, \"plantToken\":%s, \"day\":\"%s\"}",
-                                                      profile.getToken(), plant.getToken(), day);
-        HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
+      Map<String, Object> requestData = new HashMap<>();
+      requestData.put("profileToken", profile.getToken());
+      requestData.put("plantToken", plant.getToken());
+      requestData.put("day", day);
 
-        ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day",
-                                                            entity, Boolean.class);
-        return response.getBody();
+      HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
+      ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day", entity, Boolean.class);
+      return response.getBody();
   }
 
    /**
@@ -347,17 +392,5 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                                                             entity, Plant.class);
       return response.getBody();
   }
-
-
-  @Override
-  public PlantTracker loadTracker() throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
-
-        ResponseEntity<PlantTracker> response = restTemplate.getForEntity(baseUrl + "/loadTracker", PlantTracker.class);
-        
-        return response.getBody();
- }
-
 
 }

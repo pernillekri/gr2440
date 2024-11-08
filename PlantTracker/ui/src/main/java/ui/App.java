@@ -48,7 +48,7 @@ public class App extends Application {
         launch();
     }
 
-    public static boolean localMode = false;
+    public static boolean localMode = true;
 
     public static PlantTrackerPersistence getPlantTrackerPersistence() {
 
