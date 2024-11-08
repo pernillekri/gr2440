@@ -154,7 +154,7 @@ public class Profile implements Comparable<Profile> {
         }
 
         String[] splitName = fullName.split(" ");
-
+        System.out.println("Dette er fullName i setFullName" + fullName);
         this.firstName = splitName[0];
         this.lastName = splitName[1];
     }
