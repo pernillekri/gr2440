@@ -104,43 +104,6 @@ public class Profile implements Comparable<Profile> {
     }
 
     /**
-     * Sets the first name of the user based on the provided full name.
-     *
-     * @param fullName **the full name of the user**
-     * @throws IllegalArgumentException if the name is invalid
-     */
-    public void setFirstName(String fullName)
-            throws IllegalArgumentException {
-        if (false) {
-            System.out.println("Profile: her er feilmeldingen til firstname");
-            throw new IllegalArgumentException("Invalid name");
-        }
-        System.out.println("lhuolh");
-        String[] splitName = fullName.split(" ");
-        this.firstName = splitName[0];
-    }
-
-    // /**
-    //  * Sets the last name of the user based on the provided full name.
-    //  *
-    //  * @param fullName the full name of the user
-    //  * @throws IllegalArgumentException if the name is invalid
-    //  */
-    // public void setLastName(String fullName) {
-    //     if (false) {
-    //         throw new IllegalArgumentException("Invalid name");
-    //     }
-    //     System.out.println("her tester vi");
-    //     System.out.println(fullName);
-
-    //     String[] splitName = fullName.split(" ");
-    //     System.out.println(splitName);
-
-    //     // hard coded - not correct - fix - why run this
-    //     this.lastName = fullName;
-    // }
-
-    /**
      * Sets the full name (first and last name
      * separated with a space) of the user.
      *
@@ -148,13 +111,10 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException if the name is not in the correct format
      */
     public final void setFullName(String fullName) {
-        if (false) {
-            System.out.println("invalid name");
+        if (!validateName(fullName)) {
             throw new IllegalArgumentException("Invalid name");
         }
-
         String[] splitName = fullName.split(" ");
-        System.out.println("Dette er fullName i setFullName" + fullName);
         this.firstName = splitName[0];
         this.lastName = splitName[1];
     }

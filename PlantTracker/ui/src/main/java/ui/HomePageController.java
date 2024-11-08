@@ -84,11 +84,7 @@ public class HomePageController extends SceneController {
         activateButton();
         loadStorageWorker();
         try {
-            System.out.println("teeest");
-            System.out.println("homepagecontroller currenttoken: " + UserToken.getToken());
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
-            // currentProfile = new Profile("bob dylan", 4, "bobd", "jessica");
-            System.out.println("homepageprofile: " + currentProfile);
             String name = currentProfile.getFirstName();
             greetingLabel.setText("Hello " + name + ",");
             setUpTasks();
@@ -203,7 +199,6 @@ public class HomePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-      
     }
 
 }
