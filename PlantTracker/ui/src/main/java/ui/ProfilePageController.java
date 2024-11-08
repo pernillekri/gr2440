@@ -28,6 +28,7 @@ import json.PlantTrackerPersistence;
 public class ProfilePageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
+    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -53,6 +54,8 @@ public class ProfilePageController extends SceneController {
     private Circle profilePictureCircle;
     @FXML
     private DatePicker birthdayPicker;
+
+
     @FXML
     private ImageView profilePicture;
 
@@ -90,7 +93,7 @@ public class ProfilePageController extends SceneController {
             errorLabel.setVisible(true);
         }
     }
-
+        
     public void loadStorageWorker(){
         storageWorker=App.getPlantTrackerPersistence();
     }
@@ -122,6 +125,7 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
+
         if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
             try {
@@ -132,6 +136,7 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
+
         if (!usernameField.getText().equals(currentProfile.getUsername())) {
             try {
                 currentProfile.setUsername(usernameField.getText());
@@ -142,10 +147,11 @@ public class ProfilePageController extends SceneController {
                 errorLabel.setVisible(true);
             }
         }
+
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
-                storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
+                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
             }
             catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
@@ -199,6 +205,10 @@ public class ProfilePageController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
+    }
+
+    public PlantTracker getTracker(){
+        return tracker;
     }
 
 }
