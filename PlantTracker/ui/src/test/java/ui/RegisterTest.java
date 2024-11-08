@@ -27,7 +27,7 @@
 //  * {@link ui.RegisterController}.
 //  * This class uses the TestFX framework to simulate user interaction with 
 //  * GUI elements and JUnit 5 to run the tests.
-//  * 
+//  *
 //  * <li> @author Siri Skjørestad
 //  * <li> @author Jessica Liu
 // */

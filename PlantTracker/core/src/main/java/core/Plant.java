@@ -220,6 +220,9 @@ public class Plant implements Comparable<Plant> {
      */
     @Override
     public boolean equals(Object object) {
+        if (object ==  null) {
+            throw new IllegalArgumentException("Invalid input");
+        }
         if (this == object) {
             return true;
         }

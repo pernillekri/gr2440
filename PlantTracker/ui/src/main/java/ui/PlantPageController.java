@@ -33,10 +33,12 @@ import json.PlantTrackerPersistence;
 public class PlantPageController extends SceneController {
 
     @FXML
-    private Button seeMoreButton, addPlantButton, editButton, myPlantsButton, profileButton, homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
+    private Button seeMoreButton, addPlantButton, editButton, myPlantsButton, profileButton,
+        homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
 
     @FXML
-    private Label plantNameLabel, plantInfoLabel, plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel;
+    private Label plantNameLabel, plantInfoLabel, plantNameLabel1, scientificNameLabel, waterDaysLabel,
+                                    nameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel;
 
     @FXML
     private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
@@ -58,7 +60,6 @@ public class PlantPageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
     private Plant currentPlant;
-    private Profile currentProfile;
 
     /**
    * Initializes the plant page controller.
@@ -76,7 +77,7 @@ public class PlantPageController extends SceneController {
 
         try {
             loadStorageWorker();
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());                               
+            Profile profile = storageWorker.loadProfile(UserToken.getToken());
 
             profile.getPlants()
                 .stream()
@@ -89,7 +90,7 @@ public class PlantPageController extends SceneController {
     }
 
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
@@ -108,7 +109,8 @@ public class PlantPageController extends SceneController {
                     e.getProperties().put("moved", false);
             });
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
-            currentPlant = profile.getPlants().stream().filter(p -> p.getToken().equals(plantToken)).findAny().orElseThrow();
+            currentPlant = profile.getPlants().stream()
+                        .filter(p -> p.getToken().equals(plantToken)).findAny().orElseThrow();
 
             plantNumber = 0;
             for (Node elem : scrollPaneAnchor.getChildren()) {
@@ -120,7 +122,8 @@ public class PlantPageController extends SceneController {
                 }
             }
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber).forEach(e -> {
+            scrollPaneAnchor.getChildren().stream()
+                .filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber).forEach(e -> {
                 e.setLayoutY(e.getLayoutY() + 236);
                 e.getProperties().put("moved", true);
             });
@@ -137,7 +140,7 @@ public class PlantPageController extends SceneController {
             daysLabel.setText("");
             currentPlant.getWateringDays().stream().forEach(day -> daysLabel
             .setText(daysLabel.getText() + day + ", "));
-            
+
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         }
@@ -156,7 +159,7 @@ public class PlantPageController extends SceneController {
         if (scrollPaneAnchor.getHeight() > 551 + 242) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getHeight() - 242);
         }
-        
+
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -165,7 +168,7 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
 
@@ -180,7 +183,7 @@ public class PlantPageController extends SceneController {
         changeAgeField.setText(String.valueOf(currentPlant.getAge()));
         daysDropdownMenu.setVisible(true);
 
-        List<String> oldWateringDays=currentPlant.getWateringDays();
+        List<String> oldWateringDays = currentPlant.getWateringDays();
         daysDropdownMenu.getItems().stream().filter(s -> oldWateringDays.contains(s.getText())).forEach(item -> {
             ((CheckMenuItem) item).setSelected(false);
         });
@@ -210,7 +213,7 @@ public class PlantPageController extends SceneController {
 
         seeLessButton.setVisible(true);
         cancelButton2.setVisible(false);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
@@ -223,20 +226,22 @@ public class PlantPageController extends SceneController {
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
             storageWorker.deletePlantFromProfile(profile, currentPlant);
 
-            Node element = scrollPaneAnchor.getChildren().stream().filter(p -> plantToken.equals((String) p.getUserData())).findAny().get();
+            Node element = scrollPaneAnchor.getChildren().stream()
+                    .filter(p -> plantToken.equals((String) p.getUserData())).findAny().get();
 
             scrollPaneAnchor.getChildren().remove(element);
 
             layoutY -= 66;
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber - 1).forEach(e -> {
+            scrollPaneAnchor.getChildren().stream()
+                    .filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber - 1).forEach(e -> {
                 System.out.println(1);
                 e.setLayoutY(e.getLayoutY() - 66);
             });
         } catch (IOException ioe) {
             ioe.getCause();
         }
-       
+
 
     }
 
@@ -245,23 +250,23 @@ public class PlantPageController extends SceneController {
         errorLabel.setVisible(false);
         try {
             daysLabel.setText("");
-            
+
             Profile profile = storageWorker.loadProfile(UserToken.getToken());
 
-            if(!changeNameField.getText().equals(currentPlant.getName())){
+            if (!changeNameField.getText().equals(currentPlant.getName())) {
                 System.out.println("name changed");
                 currentPlant.setName(changeNameField.getText());
                 storageWorker.changePlantName(profile, currentPlant, currentPlant.getName());
                 plantNameLabel1.setText(currentPlant.getName());
             }
-            
-            if(!changeAgeField.getText().equals(currentPlant.getName())){
+
+            if (!changeAgeField.getText().equals(currentPlant.getName())) {
                 currentPlant.setAge(Integer.parseInt(changeAgeField.getText()));
                 storageWorker.changePlantAge(profile, currentPlant, Integer.parseInt(changeAgeField.getText()));
                 plantAgeLabel.setText(changeAgeField.getText());
             }
 
-            if(daysDropdownMenu.getItems()!=null){
+            if (daysDropdownMenu.getItems()!=null) {
                 List<String> newDays = new ArrayList<String>();
 
                 daysDropdownMenu.getItems().stream()
@@ -295,11 +300,11 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
-    
+
     @FXML
     public void handleAddPlant() {
         newNameField.setText(null);
@@ -320,7 +325,9 @@ public class PlantPageController extends SceneController {
 
     @FXML
     public void handleSavePlant() {
-        Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(), Integer.parseInt(newAgeField.getText()));
+        Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(),
+                                    Integer.parseInt(newAgeField.getText()));
+
         newDaysDropdownMenu.getItems().stream()
                                     .filter(item -> ((CheckMenuItem) item)
                                     .isSelected())
@@ -341,7 +348,7 @@ public class PlantPageController extends SceneController {
 
         if (yCoordinate > 494) {
             scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
-            
+
         }
 
         Pane listObjectPane = new Pane();
@@ -363,33 +370,33 @@ public class PlantPageController extends SceneController {
         plantNameLabel.setLayoutX(29);
         plantNameLabel.setLayoutY(17);
         plantNameLabel.setFont(new Font(15));
-        
+
         plantInfoLabel.setLayoutX(85);
         plantInfoLabel.setLayoutY(19);
         plantInfoLabel.setPrefSize(98, 17);
         plantInfoLabel.setFont(new Font(13));
-        
+
         seeMoreButton.setLayoutX(198);
         seeMoreButton.setLayoutY(13);
         seeMoreButton.setPrefSize(74, 29);
         seeMoreButton.setStyle("-fx-background-radius: 30; -fx-background-color: ffffff00; -fx-text-fill: #c4dea4;");
         seeMoreButton.setFont(new Font(13));
-        
+
         seeMoreButton.setOnAction(event -> {
             currentLayoutY = yCoordinate;
             plantToken = plant.getToken();
             handleSeeMore(event);
 
         });
-        
+
     }
 
-    
+
 
 
     /**
      * Activates the "My Plants" button in the navigation pane.
-     * 
+     *
      * <p>This method sets the ID of the "My Plants" button to "activeNavigationButton".</p>
      */
     public void activateButton() {
@@ -398,11 +405,11 @@ public class PlantPageController extends SceneController {
 
     /**
      * Switches the scene to the "Home" page.
-     * 
-     * <p>This method is triggered when the user clicks the "Home" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "Home" button. It changes
      * the current scene to the home page ("HomePage.fxml").</p>
-     * 
-     * <li> @param event the action event triggered by clicking the "Home" button
+     *
+     * @param event the action event triggered by clicking the "Home" button
      */
     @FXML
     public void switchToHome(ActionEvent event) {
@@ -416,10 +423,10 @@ public class PlantPageController extends SceneController {
 
     /**
      * Switches the scene to the "Profile" page.
-     * 
-     * <p>This method is triggered when the user clicks the "Profile" button. It changes 
+     *
+     * <p>This method is triggered when the user clicks the "Profile" button. It changes
      * the current scene to the user's profile page ("ProfilePage.fxml").</p>
-     * 
+     *
      * <li> @param event the action event triggered by clicking the "Profile" button
      */
     @FXML

@@ -109,7 +109,6 @@ public class HomePageController extends SceneController {
                         + dayOfWeek.toString().substring(1).toLowerCase();
 
         List<Plant> plants = currentProfile.getPlants();
-        List<String> needWatering = new ArrayList<>();
 
         int tasknr = 1;
 
