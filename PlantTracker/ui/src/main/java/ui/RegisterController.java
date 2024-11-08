@@ -108,7 +108,7 @@ public class RegisterController extends SceneController {
     }
 
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
@@ -129,7 +129,6 @@ public class RegisterController extends SceneController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        
         enableRemote.setVisible(false);
 
         RegisterButton1.setVisible(false);
@@ -157,9 +156,11 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
-        try {loadStorageWorker();}
-        catch(Exception e) {e.printStackTrace();}
-        System.out.println(storageWorker);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+            }
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
@@ -244,21 +245,16 @@ public class RegisterController extends SceneController {
                 profileInProgress.setPassword(passwordTextField.getText());
 
                 storageWorker.saveProfile(profileInProgress);
-                System.out.println(UserToken.getToken());
                 switchToScene(event, "HomePage.fxml");
             }
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
-            System.out.println(iae.getCause());
-            System.out.println(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
-            System.out.println("Feilmelding");
 
         } catch (IOException ioe) {
             ioe.printStackTrace();
 
         } catch (NullPointerException npe) {
-            System.out.println(npe.getMessage());
             errorMessageLabel.setText("Please enter username and password");
             errorMessageLabel.setVisible(true);
         }

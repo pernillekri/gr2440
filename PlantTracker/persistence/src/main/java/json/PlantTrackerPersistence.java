@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 
 /**
@@ -187,11 +186,4 @@ public interface PlantTrackerPersistence {
    */
   Plant loadPlant(String profileToken, String plantToken) throws IOException;
 
-  /**
-   * Loads a PlantTracker object {@see core.PlantTracker} if there are profiles
-   * existing in the users computer or a new empty one PlantTracker object if there are none.
-   *
-   * @return a PlantTracker {@see core.PlantTracker}
-   */
-  PlantTracker loadTracker() throws IOException;
 }

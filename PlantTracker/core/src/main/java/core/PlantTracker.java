@@ -47,7 +47,6 @@ public final class PlantTracker {
             throw new IllegalArgumentException("feil med profileDeserializer");
         }
         this.profiles.add(profile);
-        //System.out.println("PlantTracker.java: profile saved locally");
     }
 
 

@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 
 /**
@@ -126,25 +125,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
 @Override
   public Profile loadProfile(String token) throws IOException {
-    // System.out.println("hola Emma er best");
-    System.out.println("remote: Dette er tokenet vaart: " + token);
         ResponseEntity<Profile> profile = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
-        System.out.println("Tesssssssssst");
-        System.out.println(profile);
         return profile.getBody();
   }
-// @SuppressWarnings("exports")
-// @Override
-// public Profile loadProfile(String token) throws IOException {
-//     System.out.println("remote: Dette er tokenet vårt: " + token);
-
-//     // Oppdater URL-en til å inkludere token som forespørselsparameter
-//     String url = baseUrl + "/profile?token=" + token;
-//     ResponseEntity<Profile> response = restTemplate.getForEntity(url, Profile.class);
-
-//     System.out.println("Respons mottatt: " + response.getBody());
-//     return response.getBody();
-// }
 
 
    /**
@@ -167,7 +150,6 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
                                                                         entity, Boolean.class);
-      System.out.println("Remote: her er response.getbody " + response);
       return response.getBody();
   }
 
@@ -192,7 +174,6 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/age",
                                                                         entity, Boolean.class);
       return response.getBody();
-  
   }
 
     /**
@@ -255,6 +236,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       headers.setContentType(MediaType.APPLICATION_JSON);
 
       Map<String, Object> requestData = new HashMap<>();
+      requestData.put("plantName", plant.getName());
+      requestData.put("plantType", plant.getType());
+      requestData.put("plantAge", plant.getAge());
       requestData.put("plantToken", plant.getToken());
       requestData.put("userToken", profileToken);
 
@@ -408,17 +392,5 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
                                                             entity, Plant.class);
       return response.getBody();
   }
-
-
-  @Override
-  public PlantTracker loadTracker() throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Content-Type", "application/json");
-
-        ResponseEntity<PlantTracker> response = restTemplate.getForEntity(baseUrl + "/loadTracker", PlantTracker.class);
-        
-        return response.getBody();
- }
-
 
 }

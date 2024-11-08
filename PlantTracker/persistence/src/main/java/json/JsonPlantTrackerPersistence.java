@@ -1,25 +1,25 @@
   package json;
 
   import java.io.FileReader;
-  import java.io.FileWriter;
-  import java.io.IOException;
-  import java.io.Reader;
-  import java.io.Writer;
-  import java.nio.charset.StandardCharsets;
-  import java.nio.file.Files;
-  import java.nio.file.Path;
-  import java.nio.file.Paths;
-  import java.util.ArrayList;
-  import java.util.List;
-  import java.util.Optional;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
-  import com.fasterxml.jackson.databind.ObjectMapper;
-  import com.fasterxml.jackson.databind.module.SimpleModule;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 
-  import core.Plant;
-  import core.PlantTracker;
-  import core.Profile;
-  import json.internal.PlantTrackerModule;
+import core.Plant;
+import core.PlantTracker;
+import core.Profile;
+import json.internal.PlantTrackerModule;
 
   /**
    * The PlantTrackerPersistence class handles the persistence of profiles
@@ -126,10 +126,10 @@
     public PlantTracker loadTracker() throws IOException {
         Files.createDirectories(this.getSaveFilePath().getParent());
         if (!Files.exists(this.getSaveFilePath())) {
-          //System.out.println("loading new tracker:");
+          
           return new PlantTracker();
         } else if (Files.size(this.getSaveFilePath()) == 0) {
-          //System.out.println("file found, but empty: loading new tracker");
+    
           return new PlantTracker();
         } else {
           //System.out.println("Fil funnet, leser PlantTracker fra fil");
@@ -149,13 +149,11 @@
      */
     public boolean saveProfile(Profile profile) throws IOException {
       if (profile == null) {
-        System.out.println("pernille");
         throw new IllegalArgumentException("Profile can not be null");
       }
       createFileIfNotExists();
       List<Profile> allProfiles = loadAllProfiles();
       allProfiles.add(profile);
-      System.out.println("Siri");
       return saveAllProfiles(allProfiles);
     }
 
@@ -203,23 +201,15 @@
     private boolean saveAllProfiles(List<Profile> profiles) throws IOException {
       PlantTracker plantTracker = new PlantTracker();
       try {
-        System.out.println("1");
         createFileIfNotExists();
-        System.out.println("2");
         clearFile();
-        System.out.println("3");
         profiles.stream().forEach(p -> plantTracker.localSaveProfile(p));
-        System.out.println("4");
-        System.out.println(profiles);
 
         try (Writer writer = new FileWriter(saveFilePath.toFile(), StandardCharsets.UTF_8)) {
           mapper.writerWithDefaultPrettyPrinter().writeValue(writer, plantTracker);
-          System.out.println("5");
         }
-        System.out.println("test");
         return true;
       } catch (Exception e) {
-        System.out.println("hei");
         e.printStackTrace();
         return false;
       }
@@ -343,10 +333,10 @@
       //   }
       // }
       Profile profile = allProfiles.stream()
-                                    .filter(p -> p.getToken()
-                                    .equals(profileToken))
-                                    .findFirst()
-                                    .orElseThrow(() -> new IllegalArgumentException("Profile does not exist"));
+          .filter(p -> p.getToken()
+          .equals(profileToken))
+          .findFirst()
+          .orElseThrow(() -> new IllegalArgumentException("Profile does not exist"));
 
       if (profile.hasPlant(plant)) {
         throw new IllegalArgumentException("Profile already contains this plant");
@@ -610,7 +600,6 @@
         throw new IllegalArgumentException("Token can not be null.");
       }
 
-      System.out.println("Dette er en test");
       List<Profile> allProfiles = loadAllProfiles();
 
       Profile matchingProfile = allProfiles.stream()
@@ -618,7 +607,6 @@
           .findFirst()
           .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
 
-      System.out.println("Jsonpersistence: " + matchingProfile);
       return matchingProfile;
     }
 
@@ -688,33 +676,32 @@
       }
     }
 
-    // public static void main(String[] args) {
-    //   JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
+    public static void main(String[] args) {
+      JsonPlantTrackerPersistence storage = new JsonPlantTrackerPersistence();
 
-    //   // Instansiering og lagring av profiler:
-    //   Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
-    //   Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
-    //   Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
-    //   Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
-    //   ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
-    //       jessica));
+      // Instansiering og lagring av profiler:
+      Profile pernille = new Profile("Pernille Kristensen", 20, "per", "p");
+      Profile emma = new Profile("Emma Ruhcheva", 21, "emm", "e");
+      Profile siri = new Profile("Siri Skjørestad", 21, "sir", "s");
+      Profile jessica = new Profile("Jessica Liu", 21, "jes", "j");
+      ArrayList<Profile> oss = new ArrayList<Profile>(List.of(pernille, emma, siri,
+          jessica));
 
-    //   // Instansiering av planter:
-    //   Plant p1 = new Plant("Sussy", "orkide", 1);
-    //   Plant p2 = new Plant("Ingebord", "kantarell", 2);
-    //   Plant p3 = new Plant("Askeladden", "kantarell", 3);
+      // Instansiering av planter:
+      Plant p1 = new Plant("Sussy", "orkide", 1);
+      Plant p2 = new Plant("Ingebord", "kantarell", 2);
+      Plant p3 = new Plant("Askeladden", "kantarell", 3);
 
-    //   try {
-    //     storage.saveAllProfiles(oss);
-    //     System.out.println(storage.loadAllProfiles());
+      try {
+        storage.saveAllProfiles(oss);
+        System.out.println(storage.loadAllProfiles());
 
-    //     storage.savePlantToProfile(p1, emma.getToken());
-    //     storage.addDayToPlant(emma, p1, "Monday");
-    //     // storage.addDayToPlant(emma, p1, "Tuesday");
+        storage.savePlantToProfile(p1, emma.getToken());
+        // storage.addDayToPlant(emma, p1, "Tuesday");
 
-    //   } catch (IOException ioe) {
-    //     System.out.println("feil");
-    //   }
-    //   // storage.clearFile();
-    // }
+      } catch (IOException ioe) {
+        System.out.println("feil");
+      }
+      // storage.clearFile();
+    }
   }
