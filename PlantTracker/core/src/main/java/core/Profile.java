@@ -120,25 +120,25 @@ public class Profile implements Comparable<Profile> {
         this.firstName = splitName[0];
     }
 
-    /**
-     * Sets the last name of the user based on the provided full name.
-     *
-     * @param fullName the full name of the user
-     * @throws IllegalArgumentException if the name is invalid
-     */
-    public void setLastName(String fullName) {
-        if (false) {
-            throw new IllegalArgumentException("Invalid name");
-        }
-        System.out.println("her tester vi");
-        System.out.println(fullName);
+    // /**
+    //  * Sets the last name of the user based on the provided full name.
+    //  *
+    //  * @param fullName the full name of the user
+    //  * @throws IllegalArgumentException if the name is invalid
+    //  */
+    // public void setLastName(String fullName) {
+    //     if (false) {
+    //         throw new IllegalArgumentException("Invalid name");
+    //     }
+    //     System.out.println("her tester vi");
+    //     System.out.println(fullName);
 
-        String[] splitName = fullName.split(" ");
-        System.out.println(splitName);
+    //     String[] splitName = fullName.split(" ");
+    //     System.out.println(splitName);
 
-        // hard coded - not correct - fix - why run this 
-        this.lastName = fullName;
-    }
+    //     // hard coded - not correct - fix - why run this
+    //     this.lastName = fullName;
+    // }
 
     /**
      * Sets the full name (first and last name
