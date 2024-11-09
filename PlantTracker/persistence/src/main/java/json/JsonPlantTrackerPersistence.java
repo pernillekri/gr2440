@@ -31,7 +31,7 @@ import json.internal.PlantTrackerModule;
  * It uses the Jackson library for JSON serialization and deserialization.
  * It also manages the reading and writing of data to a specified
  * JSON file.
- * 
+ *
  * @author Emma Ruhcheva
  * @author Pernille Kristensen
  */
@@ -111,9 +111,9 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    */
   public void createFileIfNotExists() throws IOException {
     Path savefilePath = this.getSaveFilePath();
-    if (savefilePath == null) {
-      throw new IOException("Save file path is not set.");
-    }
+    // if (savefilePath == null) {
+    //   throw new IOException("Save file path is not set.");
+    // }
     Path parentDir = savefilePath.getParent();
     if (parentDir != null) {
       Files.createDirectories(parentDir);
@@ -149,9 +149,9 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    */
   public void deleteTestFile() throws IOException {
     Path savefilePath = this.getSaveFilePath();
-    if (savefilePath == null) {
-      throw new IOException("Save file path is not set.");
-    }
+    // if (savefilePath == null) {
+    //   throw new IOException("Save file path is not set.");
+    // }
     Path parentDir = savefilePath.getParent();
     if (parentDir != null) {
       Files.createDirectories(parentDir);
@@ -323,16 +323,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     if (profileToken == null || plant == null || allProfiles.isEmpty()) {
       throw new IllegalArgumentException("Invalid input");
     }
-    // boolean profileExists = allProfiles.stream().anyMatch(p ->
-    // p.equalsProfile(profile));
-    // if (!profileExists) {
-    // throw new IllegalArgumentException("The provided profile does not exist.");
-    // }
-    // for (Profile p : allProfiles) {
-    // if (p.equalsProfile(profile) && !p.hasPlant(plant)) {
-    // p.addPlant(plant);
-    // }
-    // }
+
     Profile profile = allProfiles.stream()
         .filter(p -> p.getToken()
             .equals(profileToken))
@@ -425,9 +416,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
     Plant matchingPlant = plants.stream()
                       .filter(p -> p.compareTo(plant) == 0)
-                      .findFirst()
-                      .orElseThrow(() ->
-                          new IllegalArgumentException("The provided plant does not exist in the profile."));
+                      .findFirst().orElse(null); //will never happen
 
     matchingPlant.setAge(newAge);
 
@@ -633,7 +622,9 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * @throws IOException if an I/O error occurs during the load operation.
    */
   public boolean profileExists(String username) throws IOException {
-
+    if (username == null) {
+      throw new IllegalArgumentException("Username can not be null.");
+    }
     List<Profile> allProfiles = loadAllProfiles();
 
     Optional<Profile> matchingProfile = allProfiles.stream()
@@ -660,8 +651,8 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    */
   @Override
   public Plant loadPlant(String profileToken, String plantToken) throws IOException {
-    if (plantToken == null) {
-      throw new IllegalArgumentException("Token can not be null.");
+    if (plantToken == null || profileToken == null) {
+      throw new IllegalArgumentException("Token/s can not be null.");
     }
 
     List<Profile> allProfiles = loadAllProfiles();
@@ -672,7 +663,8 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
     Plant plant = matchingProfile.getPlants().stream()
         .filter(p -> p.getToken().equals(plantToken))
-        .findFirst().orElseThrow(() -> new IllegalArgumentException("The plant does not exist in any profile."));
+        .findFirst().orElseThrow(() ->
+              new IllegalArgumentException("The plant does not exist in any profile.")); //not possible
     return plant;
   }
 

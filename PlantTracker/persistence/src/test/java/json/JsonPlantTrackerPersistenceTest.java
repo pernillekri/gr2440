@@ -105,10 +105,39 @@ public class JsonPlantTrackerPersistenceTest {
     storage.deleteTestFile();
     // Check that file does not exists.
     assertFalse(Files.exists(storage.getSaveFilePath()));
+
+    // IOException e1 = assertThrows(IOException.class, () -> {
+    // Files.createFile(null);
+    // });
+    // assertEquals("Save file path is not set.", e1.getMessage());
   }
 
   /**
-   * Tests the {@link JsonPlantTrackerPersistence#loadAllProfiles()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#createFileIfNotExists()} method
+   * for the
+   * {@see PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   * 
+   * @throws IOException
+   */
+  @Test
+  public void testCreateFileIfNotExists() throws IOException {
+    Files.deleteIfExists(testFilePath);
+    assertFalse(Files.exists(testFilePath));
+    storage.createFileIfNotExists();
+    assertTrue(Files.exists(testFilePath));
+
+    // storage.setSaveFile(null); // Assuming a setter exists for testing purposes
+    // IOException exception = assertThrows(IOException.class, () ->
+    // storage.createFileIfNotExists());
+
+    // assertEquals("Save file path is not set.", exception.getMessage());
+  }
+
+  /**
+   * Tests the {@link JsonPlantTrackerPersistence#loadAllProfiles()} method for
+   * the
    * {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
@@ -131,7 +160,8 @@ public class JsonPlantTrackerPersistenceTest {
   }
 
   /**
-   * One of the tests for the {@link JsonPlantTrackerPersistence#changeProfile()}
+   * One of the tests for the
+   * {@link JsonPlantTrackerPersistence#changeProfileName(Profile profile, String newName)}
    * method for the {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
@@ -140,24 +170,25 @@ public class JsonPlantTrackerPersistenceTest {
   public void testChangeProfileName() throws IOException {
     storage.saveProfile(testP1);
 
-    storage.changeProfile(testP1, "Bob Bobsen");
+    storage.changeProfileName(testP1, "Bob Bobsen");
     Profile bob = new Profile("Bob Bobsen", 20, "per", "p");
+    bob.setToken(testP1.getToken());
     assertEquals(true, storage.loadAllProfiles().contains(bob));
 
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(nullProfile, "Berit Beritsen");
+      storage.changeProfileName(null, "Berit Beritsen");
     });
     assertEquals("Inputs can not be null.", e1.getMessage());
 
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(testP4, null);
+      storage.changeProfileName(testP4, null);
     });
     assertEquals("Inputs can not be null.", e2.getMessage());
   }
 
   /**
    * The second of the tests for the
-   * {@link JsonPlantTrackerPersistence#changeProfile()}
+   * {@link JsonPlantTrackerPersistence#changeProfileAge(Profile profile, int newAge)}
    * method for the {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
@@ -165,24 +196,76 @@ public class JsonPlantTrackerPersistenceTest {
   @Test
   public void testChangeProfileAge() throws IOException {
     storage.saveProfile(testP1);
-
-    storage.changeProfile(testP1, 1);
+    storage.changeProfileAge(testP1, 1);
     Profile newAgeP = new Profile("Pernille Kristensen", 1, "per", "p");
     assertEquals(true, storage.loadAllProfiles().contains(newAgeP));
 
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(nullProfile, 1);
+      storage.changeProfileAge(null, 1);
     });
     assertEquals("Invalid inputs.", e1.getMessage());
 
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfile(testP1, -1000);
+      storage.changeProfileAge(testP1, -1000);
     });
     assertEquals("Invalid inputs.", e2.getMessage());
   }
 
   /**
-   * Tests the {@link JsonPlantTrackerPersistence#savePlantToProfile()} method for the
+   * The second of the tests for the
+   * {@link JsonPlantTrackerPersistence#changeProfileUsername(Profile profile, String newUsername)}
+   * method for the {@see PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   */
+  @Test
+  public void testChangeProfileUsername() throws IOException {
+    storage.saveProfile(testP1);
+    storage.changeProfileUsername(testP1, "betterUsername");
+    Profile test = new Profile("Pernille Kristensen", 20, "betterUsername", "p");
+    test.setToken(testP1.getToken());
+    assertEquals(true, storage.loadAllProfiles().contains(test));
+
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfileUsername(testP2, null);
+    });
+    assertEquals("Invalid inputs", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfileUsername(null, "superiourUser");
+    });
+    assertEquals("Invalid inputs", e2.getMessage());
+  }
+
+  /**
+   * The second of the tests for the
+   * {@link JsonPlantTrackerPersistence#changeProfilePassword(Profile profile, String newPassword)}
+   * method for the {@see PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   */
+  @Test
+  public void testChangeProfilePassword() throws IOException {
+    storage.saveProfile(testP1);
+    storage.changeProfilePassword(testP1, "topSecret");
+    Profile test = new Profile(testP1.getFullName(), testP1.getAge(), testP1.getUsername(), "topSecret");
+    test.setToken(testP1.getToken());
+    assertEquals(true, storage.loadAllProfiles().contains(test));
+
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfilePassword(testP2, null);
+    });
+    assertEquals("Invalid inputs.", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.changeProfilePassword(null, "shhhh");
+    });
+    assertEquals("Invalid inputs.", e2.getMessage());
+  }
+
+  /**
+   * Tests the {@link JsonPlantTrackerPersistence#savePlantToProfile()} method for
+   * the
    * {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
@@ -218,6 +301,11 @@ public class JsonPlantTrackerPersistenceTest {
     });
     assertEquals("Invalid input", e3.getMessage());
 
+    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.savePlantToProfile(p1, testP3.getToken());
+    });
+    assertEquals("Profile already contains this plant", e4.getMessage());
+
   }
 
   /**
@@ -231,7 +319,6 @@ public class JsonPlantTrackerPersistenceTest {
    */
   @Test
   public void testSavePlantWhenNoProfilesExist() {
-
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
       storage.savePlantToProfile(p1, testP3.getToken());
     });
@@ -239,66 +326,56 @@ public class JsonPlantTrackerPersistenceTest {
   }
 
   /**
-   * Tests the {@link JsonPlantTrackerPersistence#changePlantName()} method for the
+   * Tests the {@link JsonPlantTrackerPersistence#changePlantName()} method for
+   * the
    * {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
    */
   @Test
   public void testChangePlantName() throws IOException {
-    Plant newPlant = new Plant("Peter", "orkide", 1);
-
     storage.saveProfile(testP1);
     storage.savePlantToProfile(p1, testP1.getToken());
     storage.changePlantName(testP1, p1, "Peter");
 
-    List<Profile> loadedProfiles = storage.loadAllProfiles();
-    assertFalse(loadedProfiles.isEmpty());
+    Profile matchingProfile = storage.loadProfile(testP1.getToken());
+    System.out.println(matchingProfile);
+    assertNotNull(matchingProfile);
+    Plant changedPlant = storage.loadPlant(testP1.getToken(), p1.getToken());
+    assertNotNull(changedPlant);
 
-    Profile newProfile = loadedProfiles.stream()
-        .filter(p -> p.equalsProfile(testP1))
-        .findFirst()
-        .orElse(null);
-    assertNotNull(newProfile);
+    assertEquals("Peter", changedPlant.getName());
 
-    Plant newPlant2 = newProfile.getPlants().stream()
-        .filter(p -> p.equals(newPlant))
-        .findFirst()
-        .orElse(null);
-    assertNotNull(newPlant2);
-    assertEquals("Peter", newPlant2.getName());
-
-    // Edge cases:
-    // Null Profile:
+    // // Edge cases:
+    // // Null Profile:
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changePlantName(nullProfile, p1, "NewName");
+      storage.changePlantName(null, p1, "NewName");
     });
     assertEquals("Invalid input", e1.getMessage());
 
-    // Null Name:
+    // // Null Name:
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantName(testP1, p1, null);
     });
     assertEquals("Invalid input", e2.getMessage());
 
-    // Null Plant:
+    // // Null Plant:
     IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantName(testP1, null, "NewName");
     });
     assertEquals("Invalid input", e3.getMessage());
 
-    // Not exiting profile:
+    // // Not exiting profile:
     IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantName(testP3, p1, "NewName");
     });
     assertEquals("The provided profile does not exist.", e4.getMessage());
 
-    // Profile does not own the plant:
+    // // Profile does not own the plant:
     IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantName(testP1, p2, "NewName");
     });
     assertEquals("The provided plant does not exist in the profile.", e5.getMessage());
-
   }
 
   /**
@@ -309,26 +386,18 @@ public class JsonPlantTrackerPersistenceTest {
    */
   @Test
   public void testChangePlantAge() throws IOException {
-    Plant newPlant = new Plant("Sussy", "orkide", 5);
 
     storage.saveProfile(testP1);
     storage.savePlantToProfile(p1, testP1.getToken());
     storage.changePlantAge(testP1, p1, 5);
 
     List<Profile> loadedProfiles = storage.loadAllProfiles();
-
     assertEquals(false, loadedProfiles.isEmpty());
 
-    Profile newProfile = loadedProfiles.stream()
-        .filter(p -> p.equalsProfile(testP1))
-        .findFirst()
-        .orElse(null);
+    Profile newProfile = storage.loadProfile(testP1.getToken());
     assertNotNull(newProfile);
 
-    Plant newPlant2 = newProfile.getPlants().stream()
-        .filter(p -> p.equals(newPlant))
-        .findFirst()
-        .orElse(null);
+    Plant newPlant2 = storage.loadPlant(testP1.getToken(), p1.getToken());
     assertNotNull(newPlant2);
 
     // Test that changing works:
@@ -337,7 +406,7 @@ public class JsonPlantTrackerPersistenceTest {
     // Test edge cases:
     // Profile is null:
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changePlantAge(nullProfile, p1, 6);
+      storage.changePlantAge(null, p1, 6);
     });
     assertEquals("Invalid input", e1.getMessage());
 
@@ -363,11 +432,12 @@ public class JsonPlantTrackerPersistenceTest {
     IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
       storage.changePlantAge(testP1, p2, 10);
     });
-    assertEquals("The provived profile does not contain the provided plant", e5.getMessage());
+    assertEquals("The provided profile does not contain the specified plant.", e5.getMessage());
   }
 
   /**
-   * Tests the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()} method for
+   * Tests the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()} method
+   * for
    * the
    * {@see PlantTrackerPersistence}class.
    *
@@ -408,7 +478,8 @@ public class JsonPlantTrackerPersistenceTest {
   }
 
   /**
-   * Another test the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()} method in
+   * Another test the {@link JsonPlantTrackerPersistence#deletePlantFromProfile()}
+   * method in
    * the
    * {@see PlantTrackerPersistence}class.
    *
@@ -521,9 +592,10 @@ public class JsonPlantTrackerPersistenceTest {
   }
 
   /**
-   * Another test for the {@link JsonPlantTrackerPersistence#addDayToPlant()} method in
+   * Another test for the {@link JsonPlantTrackerPersistence#addDayToPlant()}
+   * method in
    * the
-   * {@see PlantTrackerPersistence}class.
+   * {@link PlantTrackerPersistence}class.
    *
    * This method tests the edge case where a wateringDay is to be added
    * to a user, when there are no users present in the file.
@@ -532,7 +604,6 @@ public class JsonPlantTrackerPersistenceTest {
    */
   @Test
   public void testAddDayToPlantEmptyList() throws IOException {
-
     List<Profile> loadedProfiles = storage.loadAllProfiles();
     assertNotNull(loadedProfiles);
 
@@ -541,50 +612,37 @@ public class JsonPlantTrackerPersistenceTest {
     });
     assertEquals("Invalid input", e1.getMessage());
 
+    storage.saveProfile(testP3);
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.addDayToPlant(testP3, p2, "Monday");
+    });
+    assertEquals("No plants available in the profile.", e2.getMessage());
   }
 
-   /**
+  /**
    * Tests the {@link JsonPlantTrackerPersistence#removeDayFromPlant()} method for
    * the
-   * {@see PlantTrackerPersistence}class.
+   * {@link PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
    */
   @Test
   public void testRemoveDayFromPlant() throws IOException {
-    Plant newPlant = p3;
-    newPlant.addWateringDay("Monday");
-
     storage.saveProfile(testP3);
     storage.savePlantToProfile(p3, testP3.getToken());
     storage.addDayToPlant(testP3, p3, "Monday");
 
-    List<Profile> loadedProfiles = storage.loadAllProfiles();
-    assertNotNull(loadedProfiles);
-    assertEquals(false, loadedProfiles.isEmpty());
-
-    Profile newProfile = loadedProfiles.stream()
-        .filter(p -> p.equalsProfile(testP3))
-        .findFirst()
-        .orElse(null);
-    assertNotNull(newProfile);
-
-    Plant newP = newProfile.getPlants().stream()
-        .filter(p -> p.equals(newPlant))
-        .findFirst()
-        .orElse(null);
-    assertNotNull(newP);
-
     // Test Edge cases:
     // Null profile:
     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.addDayToPlant(null, p2, "Monday");
+      storage.removeDayFromPlant(null, p3, "Monday");
     });
     assertEquals("Invalid input", e1.getMessage());
 
     // Null plant:
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.addDayToPlant(testP3, null, "Monday");
+      storage.removeDayFromPlant(testP3, null, "Monday");
     });
     assertEquals("Invalid input", e2.getMessage());
 
@@ -593,6 +651,159 @@ public class JsonPlantTrackerPersistenceTest {
       storage.removeDayFromPlant(testP3, p3, null);
     });
     assertEquals("Invalid input", e3.getMessage());
+
+    // Provided profile does not exist:
+    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.removeDayFromPlant(testP4, p3, "Friday");
+    });
+    assertEquals("The provided profile does not exist.", e4.getMessage());
+    // Plant does not exist in profile
+    IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.removeDayFromPlant(testP3, p1, "Friday");
+    });
+    assertEquals("The provided plant does not exist in the profile.", e5.getMessage());
+
+    storage.removeDayFromPlant(testP3, p3, "Monday");
+
+    List<Profile> loadedProfiles = storage.loadAllProfiles();
+    assertNotNull(loadedProfiles);
+    assertEquals(false, loadedProfiles.isEmpty());
+
+    Profile newProfile = storage.loadProfile(testP3.getToken());
+    assertNotNull(newProfile);
+
+    Plant newP = storage.loadPlant(testP3.getToken(), p3.getToken());
+    assertNotNull(newP);
+    assertFalse(newP.hasWateringDays());
   }
 
+  /**
+   * Tests the
+   * {@link JsonPlantTrackerPersistence#loadProfile(String username, String password)}
+   * method for
+   * the
+   * {@link PlantTrackerPersistence}class.
+   *
+   * {@link PlantTrackerPersistence}
+   *
+   * @throws IOException
+   */
+  @Test
+  public void testLoadProfile() throws IOException {
+    storage.saveProfile(testP1);
+
+    Profile p = storage.loadProfile(testP1.getUsername(), testP1.getPassword());
+    assertTrue(p.equals(testP1));
+
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile(testP3.getUsername(), testP3.getPassword());
+    });
+    assertEquals("The provided profile does not exist.", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile(null, "password");
+    });
+    assertEquals("Username and/or password can not be null.", e2.getMessage());
+
+    IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile("username", null);
+    });
+    assertEquals("Username and/or password can not be null.", e3.getMessage());
+
+    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile(null, null);
+    });
+    assertEquals("Username and/or password can not be null.", e4.getMessage());
+  }
+
+  /**
+   * Tests the {@link JsonPlantTrackerPersistence#loadProfile(String token)}
+   * method for
+   * the
+   * {@link PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   *
+   * @throws IOException
+   */
+  @Test
+  public void testLoadProfileToken() throws IOException {
+    storage.saveProfile(testP1);
+
+    Profile p = storage.loadProfile(testP1.getToken());
+    assertTrue(p.equals(testP1));
+
+    IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile(testP3.getToken());
+    });
+    assertEquals("The provided profile does not exist.", e1.getMessage());
+
+    IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+      storage.loadProfile(null);
+    });
+    assertEquals("Token can not be null.", e2.getMessage());
+  }
+
+  /**
+   * Tests the {@link JsonPlantTrackerPersistence#profileExists(String username)}
+   * method for
+   * the
+   * {@link PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   *
+   * @throws IOException
+   */
+    @Test
+    public void testProfileExists() throws IOException {
+      storage.saveProfile(testP4);
+      assertTrue(storage.profileExists(testP4.getUsername()));
+      assertFalse(storage.profileExists(testP2.getUsername()));
+
+      IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+        storage.profileExists(null);
+      });
+      assertEquals("Username can not be null.", e1.getMessage());
+    }
+
+     /**
+   * Tests the {@link JsonPlantTrackerPersistence#loadPlant(String profileToken, String plantToken)}
+   * method for
+   * the
+   * {@link PlantTrackerPersistence}class.
+   *
+   * {@see PlantTrackerPersistence}
+   *
+   * @throws IOException
+   */
+    @Test
+    public void testLoadPlant() throws IOException {
+      storage.saveProfile(testP1);
+      storage.savePlantToProfile(p1, testP1.getToken());
+      storage.savePlantToProfile(p2, testP1.getToken());
+
+      Plant loadedPlant = storage.loadPlant(testP1.getToken(), p1.getToken());
+      assertTrue(loadedPlant.equals(p1));
+
+      //Null checks:
+      IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+        storage.loadPlant(null, null);
+      });
+      assertEquals("Token/s can not be null.", e1.getMessage());
+
+      IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
+        storage.loadPlant(null, p2.getToken());
+      });
+      assertEquals("Token/s can not be null.", e2.getMessage());
+
+      IllegalArgumentException e3 = assertThrows(IllegalArgumentException.class, () -> {
+        storage.loadPlant(testP1.getToken(), null);
+      });
+      assertEquals("Token/s can not be null.", e3.getMessage());
+
+      IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+        storage.loadPlant(testP1.getToken(), p3.getToken());
+      });
+      assertEquals("The plant does not exist in any profile.", e4.getMessage());
+    }
 }
