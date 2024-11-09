@@ -27,7 +27,7 @@
 //  * <li> @author Jessica Liu
 // */
 // public class HomePageTest extends ApplicationTest {
-  
+
 //     private Parent root;
 
 //     //Simulate a profile used in the tests
@@ -36,7 +36,7 @@
 //     /**
 //      * Initializes and sets up the scene/GUI for testing.
 //      * This method is executed before each test.
-//      * 
+
 //      * <li>@param stage The JavaFX Stage used to set up the GUI
 //      * <li>@throws IOException if an error occurs while loading the FXML file
 //     */
@@ -72,13 +72,12 @@
 //       Platform.runLater(() -> {
 //         clickOn("#profileButton");
 //       });
-  
+
 //           WaitForAsyncUtils.waitForFxEvents();
-        
+
 //           //Change the button to a more specific one when possible
 //           verifyThat("#saveButton", NodeMatchers.isVisible());
 //     }
-    
 //     /**
 //      * {@link HomePageController#switchToMyPlants()}
 //      * Tests the switch to my plants.
@@ -93,7 +92,7 @@
 //     });
 
 //         WaitForAsyncUtils.waitForFxEvents();
-      
+
 //         //Change the button to a more specific one when possible
 //         verifyThat("#plantNameLabel", NodeMatchers.isVisible());
 //     }
