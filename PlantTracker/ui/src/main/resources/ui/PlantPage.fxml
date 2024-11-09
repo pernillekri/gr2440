@@ -143,7 +143,7 @@
             </AnchorPane>
             <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="49.0" style="-fx-padding: 0; -fx-border-width: 0;">
                <children>
-                  <Button id="addPlantButton" fx:id="addPlantButton" mnemonicParsing="false" onAction="#handleAddPlant" prefHeight="48.0" prefWidth="49.0" style="-fx-background-radius: 30; -fx-background-color: #224722;">
+                  <Button id="addPlantButton" fx:id="addPlantButton" mnemonicParsing="false" onAction="#handleAddPlant" prefHeight="48.0" prefWidth="49.0">
                      <font>
                         <Font size="22.0" />
                      </font>

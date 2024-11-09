@@ -104,7 +104,7 @@ public class PlantPageController extends SceneController {
     @FXML
     public void handleSeeMore(ActionEvent ae) {
         handleCancel();
-        if (layoutY + 56 + 236 > 551) {
+        if (layoutY + 56 + 236 > 551 && !moreInfoPane.isVisible()) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getPrefHeight() + 242);
         }
         moreInfoPane.setLayoutX(24);
@@ -144,6 +144,11 @@ public class PlantPageController extends SceneController {
             cancelButton2.setVisible(false);
             errorLabel.setVisible(false);
             deleteButton.setVisible(false);
+
+            daysLabel.setVisible(true);
+            plantAgeLabel.setVisible(true);
+            plantNameLabel1.setVisible(true);seeLessButton.setVisible(true);
+            editButton.setVisible(true);
 
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
@@ -244,7 +249,6 @@ public class PlantPageController extends SceneController {
             layoutY -= 66;
 
             scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId()))).skip(plantNumber - 1).forEach(e -> {
-                System.out.println(1);
                 e.setLayoutY(e.getLayoutY() - 66);
             });
         } catch (IOException ioe) {
@@ -410,7 +414,7 @@ public class PlantPageController extends SceneController {
         seeMoreButton.setLayoutX(198);
         seeMoreButton.setLayoutY(13);
         seeMoreButton.setPrefSize(74, 29);
-        seeMoreButton.setStyle("-fx-background-radius: 30; -fx-background-color: ffffff00; -fx-text-fill: #c4dea4;");
+        seeMoreButton.setStyle("-fx-text-fill: #c4dea4;");
         seeMoreButton.setFont(new Font(13));
         seeMoreButton.getStyleClass().add("genericButton");
 
