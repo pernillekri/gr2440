@@ -49,10 +49,8 @@ public class RestApiController {
      * This method accepts a profile in the request body, adds it to the system,
      * generates a token for the profile, and returns the token to the client.
      *
-     * @param name     The name of the user.
-     * @param age      The age of the user.
-     * @param username The username of the user.
-     * @param password The password of the user.
+     * @param profileData a map containing the profile information required to create a user,
+ *                    with keys: name (String), age (Integer), username (String), password (String), token (String).
      * @return A ResponseEntity containing the user's token if the profile is
      *         created successfully,
      *         or a conflict status if the username already exists.
@@ -160,7 +158,7 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-    
+
     /**
      * Endpoint for retrieving a Plant object {@see Plant}.
      *

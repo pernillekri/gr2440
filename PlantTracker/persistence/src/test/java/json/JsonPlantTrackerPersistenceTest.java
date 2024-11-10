@@ -105,11 +105,6 @@ public class JsonPlantTrackerPersistenceTest {
     storage.deleteTestFile();
     // Check that file does not exists.
     assertFalse(Files.exists(storage.getSaveFilePath()));
-
-    // IOException e1 = assertThrows(IOException.class, () -> {
-    // Files.createFile(null);
-    // });
-    // assertEquals("Save file path is not set.", e1.getMessage());
   }
 
   /**
@@ -118,7 +113,7 @@ public class JsonPlantTrackerPersistenceTest {
    * {@see PlantTrackerPersistence}class.
    *
    * {@see PlantTrackerPersistence}
-   * 
+   *
    * @throws IOException
    */
   @Test
@@ -127,12 +122,6 @@ public class JsonPlantTrackerPersistenceTest {
     assertFalse(Files.exists(testFilePath));
     storage.createFileIfNotExists();
     assertTrue(Files.exists(testFilePath));
-
-    // storage.setSaveFile(null); // Assuming a setter exists for testing purposes
-    // IOException exception = assertThrows(IOException.class, () ->
-    // storage.createFileIfNotExists());
-
-    // assertEquals("Save file path is not set.", exception.getMessage());
   }
 
   /**
