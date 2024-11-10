@@ -23,7 +23,7 @@ import core.Profile;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
-  private final String baseUrl = "http://localhost:8080/api";
+  private static final String baseUrl = "http://localhost:8080/api";
   private final RestTemplate restTemplate;
 
  /**
@@ -43,6 +43,10 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
       @Override
           public boolean saveProfile(Profile profile) throws IOException {
+            if (profile == null) {
+              throw new IllegalArgumentException("Profile can not be null");
+            }
+
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -70,7 +74,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 @Override
   public ArrayList<Profile> loadAllProfiles() throws IOException {
         ResponseEntity<Profile[]> response = restTemplate.getForEntity(baseUrl + "/profile/loadAll", Profile[].class);
-        return new ArrayList<>(Arrays.asList(response.getBody()));
+        Profile[] profiles = response.getBody();
+        return profiles != null ? new ArrayList<>(Arrays.asList(profiles)) : new ArrayList<>();
   }
 
    /**
@@ -84,6 +89,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
   @Override
     public Profile loadProfile(String username, String password) throws IOException {
+      if (username == null || password == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -110,9 +118,13 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings({ "null" })
 @Override
   public boolean profileExists(String username) throws IOException {
-         ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/" + username,
+      if (username == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
+      ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/" + username,
                                                 HttpMethod.GET, null, Boolean.class);
-         return response.getBody();
+      Boolean exists = response.getBody();
+      return exists != null && exists;
   }
 
   /**
@@ -125,6 +137,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
 @Override
   public Profile loadProfile(String token) throws IOException {
+        if (token == null) {
+          throw new IllegalArgumentException("Input data can not be null");
+        }
         ResponseEntity<Profile> profile = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
         return profile.getBody();
   }
@@ -140,6 +155,10 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileName(Profile profile, String newName) throws IOException {
+      if (profile == null || newName == null) {
+        throw new IllegalArgumentException("Input data con not be null");
+      }
+
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -150,7 +169,11 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
                                                                         entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      if (response != null && responseBody != null) {
+          return responseBody;
+      }
+      return false;
   }
 
     /**
@@ -163,6 +186,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileAge(Profile profile, int newAge) throws IOException {
+      if (profile == null || newAge <= 0) { //TODO: skal vi ha newAge <= null
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -173,7 +199,11 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/age",
                                                                         entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      if (response != null && responseBody != null) {
+          return responseBody;
+      }
+      return false;
   }
 
     /**
@@ -186,6 +216,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfileUsername(Profile profile, String newUsername) throws IOException {
+      if (profile == null || newUsername == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -195,8 +228,12 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/username",
-                                                                        entity, Boolean.class);
-      return response.getBody();
+                                                                     entity, Boolean.class);
+      Boolean responseBody = response.getBody();
+      if (response != null && responseBody != null) {
+          return responseBody;
+      }
+      return false;
   }
 
     /**
@@ -209,6 +246,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changeProfilePassword(Profile profile, String newPassword) throws IOException {
+      if (profile == null || newPassword == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -219,7 +259,11 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/password",
                                                                         entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      if (response != null && responseBody != null) {
+          return responseBody;
+      }
+      return false;
   }
 
     /**
@@ -232,6 +276,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean savePlantToProfile(Plant plant, String profileToken) throws IOException {
+      if (plant == null || profileToken == null) {
+      throw new IllegalArgumentException("Input data can not be null");
+     }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -244,7 +291,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
    /**
@@ -258,6 +306,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changePlantName(Profile profile, Plant plant, String newName) throws IOException {
+      if (profile == null || plant == null || newName == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -269,7 +320,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/name", HttpMethod.PUT,
                                                                   entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
    /**
@@ -283,6 +335,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean changePlantAge(Profile profile, Plant plant, int newAge) throws IOException {
+      if (profile == null || plant == null || newAge <= 0) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -294,7 +349,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/age", HttpMethod.PUT,
                                                                   entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
 
@@ -308,6 +364,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean deletePlantFromProfile(Profile profile, Plant plant) throws IOException {
+      if (profile == null || plant == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -318,7 +377,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/delete", HttpMethod.DELETE,
                                                                   entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
     /**
@@ -332,6 +392,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean removeDayFromPlant(Profile profile, Plant plant, String day) throws IOException {
+      if (profile == null || plant == null || day == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -343,7 +406,8 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/remove/day", HttpMethod.DELETE,
                                                                   entity, Boolean.class);
-      return response.getBody();
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
 /**
@@ -357,6 +421,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public boolean addDayToPlant(Profile profile, Plant plant, String day) throws IOException {
+      if (profile == null || plant == null || day == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+      }
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -367,7 +434,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
       HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
       ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day", entity, Boolean.class);
-      return response.getBody();
+
+      Boolean responseBody = response.getBody();
+      return responseBody != null && responseBody;
   }
 
    /**
@@ -380,6 +449,9 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
      */
   @Override
   public Plant loadPlant(String profileToken, String plantToken) throws IOException {
+       if (profileToken == null || plantToken == null) {
+        throw new IllegalArgumentException("Input data can not be null");
+       }
        HttpHeaders headers = new HttpHeaders();
        headers.set("Content-Type", "application/json");
 
