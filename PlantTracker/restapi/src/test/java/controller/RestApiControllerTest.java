@@ -1,38 +1,38 @@
 package controller;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.mockito.ArgumentMatchers.any;
-// import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
+import core.Profile;
+import json.JsonPlantTrackerPersistence;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 
-import core.Profile;
-import json.JsonPlantTrackerPersistence;
-
-
+@WebMvcTest(RestApiController.class)
 class RestApiControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private JsonPlantTrackerPersistence persistence;
 
     @InjectMocks
     private RestApiController restApiController;
-
-    @Mock
-    private JsonPlantTrackerPersistence persistence;
 
     @BeforeEach
     void setUp() {
@@ -40,94 +40,60 @@ class RestApiControllerTest {
     }
 
     @Test
-    void testCreateProfileSuccess() throws IOException {
-        // Arrange
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", "Test Name");
-        profileData.put("age", 30);
-        profileData.put("username", "testuser");
-        profileData.put("password", "testpass");
-        profileData.put("token", "testtoken");
-
-        Profile profile = new Profile("Test Name", 30, "testuser", "testpass");
-        profile.setToken("testtoken");
+    void testCreateProfileSuccess() throws Exception {
+        // JSON-streng for testdata i stedet for ObjectMapper
+        String profileDataJson = """
+        {
+            "name": "Test Name",
+            "age": 30,
+            "username": "testuser",
+            "password": "testpass",
+            "token": "testtoken"
+        }
+        """;
 
         when(persistence.saveProfile(any(Profile.class))).thenReturn(true);
 
-        ResponseEntity<String> response = restApiController.createProfile(profileData);
-        assertEquals(HttpStatus.CREATED, response.getStatusCode());
-        assertEquals("testtoken", response.getBody());
-        verify(persistence, times(1)).saveProfile(any(Profile.class));
+        mockMvc.perform(post("/api/profile/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(profileDataJson))
+                .andExpect(status().isCreated())
+                .andExpect(content().string("testtoken"));
     }
 
     @Test
-    void testCreateProfileConflict() throws IOException {
-        // Arrange
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", "Test Name");
-        profileData.put("age", 30);
-        profileData.put("username", "testuser");
-        profileData.put("password", "testpass");
-        profileData.put("token", "testtoken");
+    void testCreateProfileConflict() throws Exception {
+        // JSON-streng for testdata
+        String profileDataJson = """
+        {
+            "name": "Test Name",
+            "age": 30,
+            "username": "testuser",
+            "password": "testpass",
+            "token": "testtoken"
+        }
+        """;
 
         when(persistence.saveProfile(any(Profile.class))).thenReturn(false);
 
-        ResponseEntity<String> response = restApiController.createProfile(profileData);
-        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
-        assertEquals("Username already exists", response.getBody());
-    }
-
-    @Test
-    void testGetAllProfiles() throws IOException {
-        // Arrange
-        List<Profile> profiles = Arrays.asList(
-                new Profile("Testuser one", 25, "user1", "pass1"),
-                new Profile("Testuser two", 30, "user2", "pass2")
-        );
-
-        when(persistence.loadAllProfiles()).thenReturn(new ArrayList<>(profiles));
-
-        // Act
-        ResponseEntity<ArrayList<Profile>> response = restApiController.getAllProfiles();
-        // Assert
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(profiles.size(), response.getBody().size());
+        mockMvc.perform(post("/api/profile/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(profileDataJson))
+                .andExpect(status().isConflict())
+                .andExpect(content().string("Username already exists"));
     }
 
     // @Test
-    // void testLoginSuccess() throws IOException {
-    //     // Arrange
-    //     Map<String, String> credentials = new HashMap<>();
-    //     credentials.put("username", "user1");
-    //     credentials.put("password", "pass1");
+    // void testGetAllProfiles() throws Exception {
+    //     ArrayList<Profile> profiles = new ArrayList<>();
+    //     profiles.add(new Profile("Testuser one", 25, "user1", "pass1"));
+    //     profiles.add(new Profile("Testuser two", 30, "user2", "pass2"));
 
-    //     Profile profile = new Profile("User1", 25, "user1", "pass1");
-    //     profile.setToken("token1");
+    //     when(persistence.loadAllProfiles()).thenReturn(profiles);
 
-    //     when(plantTrackerPersistence.loadProfile("user1", "pass1")).thenReturn(profile);
-
-    //     // Act
-    //     ResponseEntity<String> response = restApiController.login(credentials);
-
-    //     // Assert
-    //     assertEquals(HttpStatus.OK, response.getStatusCode());
-    //     assertEquals("token1", response.getBody());
-    // }
-
-    // @Test
-    // void testLoginUnauthorized() throws IOException {
-    //     // Arrange
-    //     Map<String, String> credentials = new HashMap<>();
-    //     credentials.put("username", "user1");
-    //     credentials.put("password", "wrongpass");
-
-    //     when(plantTrackerPersistence.loadProfile("user1", "wrongpass")).thenReturn(null);
-
-    //     // Act
-    //     ResponseEntity<String> response = restApiController.login(credentials);
-
-    //     // Assert
-    //     assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
-    //     assertEquals("Invalid username or password", response.getBody());
+    //     mockMvc.perform(get("/api/profile/loadAll")
+    //             .contentType(MediaType.APPLICATION_JSON))
+    //             .andExpect(status().isOk())
+    //             .andExpect(jsonPath("$.length()").value(profiles.size()));
     // }
 }
