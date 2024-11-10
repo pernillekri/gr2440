@@ -106,7 +106,6 @@ public class ProfilePageController extends SceneController {
         profileButton.setId("activeNavigationButton");
     }
 
-
     /**
      * Handles the save operation for profile updates.
      *

@@ -7,7 +7,6 @@
 // import java.nio.file.Paths;
 
 // import org.junit.jupiter.api.AfterEach;
-// import static org.junit.jupiter.api.Assertions.assertEquals;
 // import org.junit.jupiter.api.Test;
 // import org.mockito.Mockito;
 // import static org.testfx.api.FxAssert.verifyThat;
@@ -29,17 +28,17 @@
 
 // /**
 //  * Test class for the ProfilePageController {@see ui.ProfilePageController}.
-//  * This class uses the TestFX framework to simulate user interaction with 
+//  * This class uses the TestFX framework to simulate user interaction with
 //  * GUI elements and JUnit 5 to run the tests.
-//  * 
+//  *
 //  * <li> @author Siri Skjørestad
 //  * <li> @author Jessica Liu
 // */
 // public class ProfilePageTest extends ApplicationTest {
   
-//   private ProfilePageController controller;
+
+//   private ProfilePageController mockController;
 //   private Parent root;
-//   JsonPlantTrackerPersistence setUpWorker;
 
 //   /**
 //    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
@@ -50,20 +49,28 @@
 //   */
 //   @Override
 //   public void start(Stage stage) throws IOException {
+
+//     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
+//     ProfilePageController actualController = new ProfilePageController();
+//     mockController = Mockito.spy(actualController);
+
 //     Profile testP = new Profile("Test Name", 0, "testUsername", "1");
-//     setUpWorker = new JsonPlantTrackerPersistence("testFile.json");
+//     JsonPlantTrackerPersistence testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
 //       try {
-//         setUpWorker.saveProfile(testP);
-//         UserToken.setToken(setUpWorker.loadProfile("testUsername", "1").getToken());
+//         testStorageWorker.saveProfile(testP);
+//         UserToken.setToken(testStorageWorker.loadProfile("testUsername", "1").getToken());
 //       } catch (Exception e) {
 //         System.out.println("failed to set test user token");
 //       }
-    
-//     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
-//     ProfilePageController actualController = new ProfilePageController();
-//     ProfilePageController mockController = Mockito.spy(actualController);
-//     this.controller = mockController;
 
+//       Mockito.doAnswer(invocation -> {
+//         Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
+//         storageWorkerField.setAccessible(true);
+//         storageWorkerField.set(mockController, testStorageWorker);
+//         return null;
+//       }).when(mockController).loadStorageWorker();
+
+    
 //     fxmlLoader.setControllerFactory(param -> {
 //         if (param == ProfilePageController.class) {
 //             return mockController;
@@ -71,19 +78,12 @@
 //         return null;
 //     });
 
-//     Mockito.doAnswer(invocation -> {
-//       Field storageWorkerField = ProfilePageController.class.getDeclaredField("storageWorker");
-//       storageWorkerField.setAccessible(true);
-//       JsonPlantTrackerPersistence mockStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
-//       storageWorkerField.set(mockController, mockStorageWorker);
-//       return null;
-//     }).when(mockController).loadStorageWorker();
 
-
-//     Parent root = fxmlLoader.load();
+//     root = fxmlLoader.load();
 //     stage.setScene(new Scene(root));
 //     stage.show();
 // }
+
 
 //     /**
 //      * {@link ProfilePageController#initialize()}
@@ -104,7 +104,7 @@
 //       clickOn("#saveButton");
 //       WaitForAsyncUtils.waitForFxEvents();
 //       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name"));
-      
+
 //       clickOn("#nameTextField").doubleClickOn("#nameTextField").write("Second Name");
 //       Platform.runLater(() -> {
 //         clickOn("#saveButton");
@@ -122,14 +122,14 @@
 //       WaitForAsyncUtils.waitForFxEvents();
 //       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
 //                      + "letters, numbers, '-' and '_'"));
-      
 
-//       clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
-//       Platform.runLater(() -> {
-//         clickOn("#saveButton");
-//       });
-//       WaitForAsyncUtils.waitForFxEvents();
-//       assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
+
+//       // clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
+//       // Platform.runLater(() -> {
+//       //   clickOn("#saveButton");
+//       // });
+//       // WaitForAsyncUtils.waitForFxEvents();
+//       // assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
 
 
 //       // test password
@@ -145,10 +145,10 @@
 //       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
 
 
-//       clickOn("#passwordField").doubleClickOn("#passwordField").write("newpassword");
-//       clickOn("#saveButton");
-//       WaitForAsyncUtils.waitForFxEvents();
-//       assertEquals("newpassword", setUpWorker.loadProfile(UserToken.getToken()).getPassword());
+//       // clickOn("#passwordField").doubleClickOn("#passwordField").write("newpassword");
+//       // clickOn("#saveButton");
+//       // WaitForAsyncUtils.waitForFxEvents();
+//       // assertEquals("newpassword", setUpWorker.loadProfile(UserToken.getToken()).getPassword());
 
       
 //       //clickOn("#birthdayPicker").type(KeyCode.ENTER);
@@ -173,8 +173,9 @@
   
 //   /**
 //    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
-//    * Tests if correct labels and buttons are showing when the user switches to the plants view by clicking the "My plants" button.
-//    * 
+//    * Tests if correct labels and buttons are showing when the user switches to the plants view
+//    * by clicking the "My plants" button.
+//    *
 //    * @throws IOException if an error occurs during scene switching.
 //   */
 //   @Test
@@ -183,12 +184,24 @@
 //       clickOn("#myPlantsButton");
 //     });
 //     WaitForAsyncUtils.waitForFxEvents();
-  
-//     verifyThat("#plantNameLabel", NodeMatchers.isVisible());
+
+//     verifyThat("#myPlantsTitle", NodeMatchers.isVisible());
+//   }
+
+//      /**
+//      * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}.
+//      * Tests when switch to home fails
+//      */
+//     @Test
+//     public void switchToHomeTestFail() throws IOException{
+//       clickOn("#homeButton");
+
+//       WaitForAsyncUtils.waitForFxEvents();
+//        verifyThat("#greetingLabel", NodeMatchers.isVisible());
 //   }
 
 //   @AfterEach
-//   public void clearFile(){
+//   public void clearFile() {
 //     try {
 //       Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
 //       Files.deleteIfExists(testFilePath);
@@ -198,16 +211,5 @@
 
 //   }
 
-//      // /**
-//     //  * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-//     //  * Tests when switch to home fails
-//     //  */
-//     //   @Test
-//     //   public void switchToHomeTestFail() throws IOException{
-//     //     clickOn("#homeButton");
-
-//     //     WaitForAsyncUtils.waitForFxEvents();
-//     //      verifyThat("#greetingLabel", NodeMatchers.isVisible());
-//     // }
 
 // }
