@@ -1,6 +1,5 @@
 package json;
 
-import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -12,12 +11,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import core.Plant;
 import core.Profile;
-import json.JsonPlantTrackerPersistence;
 
 /**
  * Test class for the {@see PlantTrackerPersistence} class.
@@ -195,7 +194,7 @@ public class JsonPlantTrackerPersistenceTest {
     assertEquals("Invalid inputs.", e1.getMessage());
 
     IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, () -> {
-      storage.changeProfileAge(testP1, -1000);
+      storage.changeProfileAge(testP1, - 1000);
     });
     assertEquals("Invalid inputs.", e2.getMessage());
   }
