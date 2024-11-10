@@ -30,3 +30,7 @@
   -fx-border-width: 0;
   -fx-padding: 0; 
 }
+
+.whiteButton {
+  -fx-background-color: #ffffff;
+}

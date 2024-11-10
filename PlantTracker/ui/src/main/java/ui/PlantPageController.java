@@ -384,9 +384,6 @@ public class PlantPageController extends SceneController {
         
     }
 
-    
-
-
     /**
      * Activates the "My Plants" button in the navigation pane.
      * 
