@@ -34,6 +34,11 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
         this.restTemplate = new RestTemplate();
   }
 
+  //TODO: write javadoc
+  public RemotePlantTrackerPersistence(RestTemplate restTemplate) {
+    this.restTemplate = restTemplate;
+  }
+
     /**
      * Saves a Profile to the server.
      *
