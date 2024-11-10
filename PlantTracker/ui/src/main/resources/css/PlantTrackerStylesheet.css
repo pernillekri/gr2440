@@ -30,3 +30,28 @@
   -fx-border-width: 0;
   -fx-padding: 0; 
 }
+
+.genericButton {
+  -fx-background-radius: 30px;
+  -fx-background-color: transparent;
+
+}
+
+.genericButton:hover {
+  -fx-cursor: hand;
+  -fx-background-color: rgba(138, 138, 138, 0.096);
+  
+}
+
+#addPlantButton {
+  -fx-background-radius: 30; 
+  -fx-background-color: #224722;
+}
+
+#addPlantButton:hover {
+  -fx-cursor: hand;
+  -fx-background-radius: 30; 
+  -fx-background-color: #2f6b2f;
+}
+
+

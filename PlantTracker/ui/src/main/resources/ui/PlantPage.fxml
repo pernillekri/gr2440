@@ -14,7 +14,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PlantPageController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.PlantPageController">
    <bottom>
       <Pane id="navigationBar" prefHeight="50.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <children>
@@ -32,30 +32,16 @@
               <content>
                   <AnchorPane fx:id="scrollPaneAnchor" minHeight="0.0" minWidth="0.0" prefHeight="551.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                      <children>
-                        <Label fx:id="myPlantsTitle" layoutX="110.0" layoutY="41.0" text="My plants" textAlignment="CENTER">
+                        <Label fx:id="noPlantsLabel" layoutX="91.0" layoutY="170.0" text="You have no plants yet" textAlignment="CENTER">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="myPlantsTitle1" layoutX="120.0" layoutY="51.0" text="My plants" textAlignment="CENTER">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Pane fx:id="listObjectPane" disable="true" layoutX="24.0" layoutY="148.0" prefHeight="56.0" prefWidth="275.0" style="-fx-background-radius: 50; -fx-background-color: white;">
-                           <children>
-                              <Label fx:id="plantNameLabel" layoutX="29.0" layoutY="17.0" text="Billy">
-                                 <font>
-                                    <Font size="15.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="plantInfoLabel" layoutX="85.0" layoutY="19.0" prefHeight="17.0" prefWidth="98.0" text="plant info">
-                                 <font>
-                                    <Font size="13.0" />
-                                 </font>
-                              </Label>
-                              <Button fx:id="seeMoreButton" layoutX="198.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleSeeMore" prefHeight="29.0" prefWidth="74.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="See more" textFill="#c4dea4">
-                                 <font>
-                                    <Font size="13.0" />
-                                 </font>
-                              </Button>
-                           </children>
-                        </Pane>
                         <Pane fx:id="moreInfoPane" layoutX="24.0" layoutY="148.0" prefHeight="292.0" prefWidth="275.0" style="-fx-background-radius: 30; -fx-background-color: white;">
                            <children>
                               <Label fx:id="plantNameLabel1" layoutX="137.0" layoutY="70.0" text="Billy" />
@@ -65,7 +51,7 @@
                                  </font>
                               </Label>
                               <Label fx:id="waterDaysLabel" layoutX="29.0" layoutY="147.0" text="Watering days" />
-                              <Label fx:id="daysLabel" layoutX="136.0" layoutY="140.0" prefHeight="31.0" prefWidth="128.0" text="Monday, Tuesday" wrapText="true" />
+                              <Label fx:id="daysLabel" alignment="TOP_LEFT" layoutX="134.0" layoutY="147.0" prefHeight="71.0" prefWidth="128.0" text="Monday, Tuesday" wrapText="true" />
                               <Label fx:id="NameLabel" layoutX="29.0" layoutY="70.0" text="Name" />
                               <Label fx:id="ageLabel" layoutX="29.0" layoutY="109.0" text="Age" />
                               <Label fx:id="plantAgeLabel" layoutX="137.0" layoutY="109.0" text="3 years" />
@@ -83,27 +69,27 @@
                                     <CheckMenuItem mnemonicParsing="false" text="Sunday" />
                                  </items>
                               </MenuButton>
-                              <Button fx:id="saveChangesButton" layoutY="254.0" mnemonicParsing="false" onAction="#handleSaveChangesButton" prefHeight="30.0" prefWidth="144.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Save changes" textFill="#c4dea4">
+                              <Button fx:id="saveChangesButton" layoutX="17.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleSaveChangesButton" prefHeight="30.0" prefWidth="109.0" styleClass="genericButton" text="Save changes" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="editButton" layoutX="9.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="25.0" prefWidth="65.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Edit" textFill="#c4dea4">
+                              <Button fx:id="editButton" layoutX="18.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleEditButton" prefHeight="28.0" prefWidth="47.0" styleClass="genericButton" text="Edit" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="seeLessButton" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleSeeLess" prefHeight="30.0" prefWidth="72.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="See less" textFill="#c4dea4">
+                              <Button fx:id="seeLessButton" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleSeeLess" prefHeight="28.0" prefWidth="72.0" styleClass="genericButton" text="See less" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="deleteButton" layoutX="81.0" layoutY="215.0" mnemonicParsing="false" onAction="#handleDelete" prefHeight="30.0" prefWidth="112.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Delete plant" textFill="RED">
+                              <Button fx:id="deleteButton" layoutX="96.0" layoutY="215.0" mnemonicParsing="false" onAction="#handleDelete" prefHeight="30.0" prefWidth="97.0" styleClass="genericButton" text="Delete plant" textFill="#ff4c4c">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="cancelButton2" layoutX="189.0" layoutY="254.0" mnemonicParsing="false" onAction="#handleCancel2" prefHeight="30.0" prefWidth="72.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
+                              <Button fx:id="cancelButton2" layoutX="193.0" layoutY="253.0" mnemonicParsing="false" onAction="#handleCancel2" prefHeight="31.0" prefWidth="68.0" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -119,12 +105,12 @@
                   <Insets right="13.0" />
                </StackPane.margin>
                <children>
-                  <Button fx:id="cancelButton" layoutX="14.0" layoutY="281.0" mnemonicParsing="false" onAction="#handleCancel" prefHeight="29.0" prefWidth="74.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
+                  <Button fx:id="cancelButton" layoutX="14.0" layoutY="283.0" mnemonicParsing="false" onAction="#handleCancel" prefHeight="27.0" prefWidth="60.0" styleClass="genericButton" text="Cancel" textFill="#c4dea4">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button fx:id="savePlantButton" layoutX="181.0" layoutY="281.0" mnemonicParsing="false" onAction="#handleSavePlant" prefHeight="29.0" prefWidth="84.0" style="-fx-background-radius: 30; -fx-background-color: ffffff00;" styleClass="genericButton" text="Add Plant" textFill="#5f925f">
+                  <Button fx:id="savePlantButton" layoutX="181.0" layoutY="281.0" mnemonicParsing="false" onAction="#handleSavePlant" prefHeight="29.0" prefWidth="78.0" styleClass="genericButton" text="Add Plant" textFill="#5f925f">
                      <font>
                         <Font size="13.0" />
                      </font>
@@ -152,11 +138,12 @@
                         <CheckMenuItem mnemonicParsing="false" text="Sunday" />
                      </items>
                   </MenuButton>
+                  <Label fx:id="errorLabel1" layoutX="25.0" layoutY="237.0" prefHeight="17.0" prefWidth="232.0" text="Error" textAlignment="CENTER" textFill="RED" />
                </children>
             </AnchorPane>
             <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="51.0" prefWidth="49.0" style="-fx-padding: 0; -fx-border-width: 0;">
                <children>
-                  <Button fx:id="addPlantButton" mnemonicParsing="false" onAction="#handleAddPlant" prefHeight="48.0" prefWidth="49.0" style="-fx-background-radius: 30; -fx-background-color: #224722;">
+                  <Button id="addPlantButton" fx:id="addPlantButton" mnemonicParsing="false" onAction="#handleAddPlant" prefHeight="48.0" prefWidth="49.0">
                      <font>
                         <Font size="22.0" />
                      </font>
