@@ -268,16 +268,19 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    */
   public boolean changeProfileUsername(Profile profile, String newUsername) throws IOException {
     if (profile == null || newUsername == null) {
-      throw new IllegalArgumentException("Invalid inputs");
+        throw new IllegalArgumentException("Invalid inputs");
     }
     List<Profile> allProfiles = loadAllProfiles();
     for (Profile p : allProfiles) {
-      if (p.equalsProfile(profile)) {
-        p.setUsername(newUsername);
-      }
+        if (p.equalsProfile(profile)) {
+            p.setUsername(newUsername);
+        } else if (p.getUsername().equals(newUsername)) {
+            return false;
+        }
     }
     return saveAllProfiles(allProfiles);
-  }
+}
+
 
   /**
    * Changes the pa swordof the specified profile {@see core.Profile} to a new
@@ -331,7 +334,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
         .orElseThrow(() -> new IllegalArgumentException("Profile does not exist"));
 
     if (profile.hasPlant(plant)) {
-      throw new IllegalArgumentException("Profile already contains this plant");
+      throw new IllegalStateException("Profile already contains this plant");
     } else {
       profile.addPlant(plant);
     }
@@ -401,13 +404,13 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
 
     boolean profileExists = allProfiles.stream().anyMatch(p -> p.equalsProfile(profile));
     if (!profileExists) {
-      throw new IllegalArgumentException("The provided profile does not exist.");
+      throw new IllegalStateException("The provided profile does not exist.");
     }
 
     Profile matchingProfile = allProfiles.stream()
                         .filter(p -> p.equalsProfile(profile))
                         .findFirst()
-                        .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
+                        .orElseThrow(() -> new IllegalStateException("The provided profile does not exist."));
 
     List<Plant> plants = matchingProfile.getPlants();
     if (plants == null || plants.isEmpty() || !matchingProfile.hasPlant(plant)) {
