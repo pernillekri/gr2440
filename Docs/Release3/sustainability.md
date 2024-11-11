@@ -6,18 +6,47 @@
 
 ---
 
-### Sustainability concern: Inefficiency in Persistence
-
-Our main sustainability concern during developing PlantTracker arose in the persistence module. The persistence module, designed to store and manage user profiles, operates by loading all profiles from a JSON file into a list, iterating through this list to locate the appropriate profile, modifying it, and then saving the entire list back to the JSON file. This design choice, though functional for small-scale use, becomes unsustainable at scale. As the number of profiles grows, this process will require significant time and resources due to the need to repeatedly load, modify, and rewrite all profiles for any update. This recource consumption will be reflected in runtime and energy consumption, and in turn; slower performance as the application scales.
-
-JSON, as a data structure, is not optimized for high-frequency access and update operations on large datasets, primarily because it lacks the key-value access offered by databases. Using a database would be a more sustainable solution, as it would allow more efficient lookups and modifications without reading and writing the entire data set. However, due to time constraints and JSON being required by the course, we concluded that this is the best way. This allowed us to meet the project requirements and deadlines, but it presents potential long-term inefficiencies in data handling.
-
 ### Encouraging Environmental Awareness Through Plant Care
 
-PlantTracker helps users make sustainable choices by getting them to care for and grow plants. Growing your own plants, especially vegetables, can cut down on the need to buy imported produce, which reduces greenhouse gases linked to transporting food. Plus, by encouraging both indoor and outdoor gardening, PlantTracker helps people become more aware of the benefits of growing their own food locally.
+The PlantTracker app promotes sustainability by encouraging users to grow and care for plants. By growing their own food, especially vegetables, users can reduce reliance on imported produce, cutting down on transportation-related greenhouse gas emissions. Additionally, the app promotes healthier indoor spaces by improving air quality and supporting local biodiversity, especially through plants that attract pollinators like bees and butterflies. These small actions contribute to building awareness and fostering a more sustainable lifestyle.
 
-Beyond just growing food, taking care of plants can make indoor spaces healthier by improving air quality. Gardening also boosts biodiversity, especially when users choose to grow plants that attract pollinators like bees and butterflies. Altogether, the app encourages small, positive actions that help the environment and support a sustainable lifestyle.
+#### Immediate Impact
 
-### Future Improvements for Enhanced Sustainability
+In the short term, optimizing the app’s energy consumption would reduce its environmental footprint. Efficient coding and backend improvements (managing profile data differently) could help minimize server usage, making the app more eco-friendly while maintaining functionality.
 
-In conclusion, while PlantTracker has room for sustainability improvements in its persistence design, it promotes environmental awareness by encouraging plant care. In the future, optimizing data handling with a more efficient storage solution would align better with sustainability goals. This reflection has highlighted both the sustainable practices that PlantTracker encourages and the importance of efficient data management in developing software.
+#### Enabling Impact
+
+PlantTracker provides a service that gives planning abilities to its users, which in turn can result in at home plant cultivation at a larger scale over time. This can have several benefits, for example the health benefit of better home air quality.
+In later development, PlantTracker could encourage more sustainable behaviors. Features could be added to help users track waste reduction, water conservation, or local food sharing.
+
+#### Structural Impact
+
+On a larger scale, PlantTracker could help shift societal behaviors by normalizing sustainable practices such as local food production. This shift could influence policies on food sourcing, waste management, and also biodiversity conservation. This shows how the application can affect the **social dimention** in sustainability, which will be further reflected upon in its own section.
+
+### Sustainability Dimensions
+
+#### Individual Dimension
+
+The app empowers users by providing them with the ability to make informed decisions about plant care. On the home screen, users can see which plants need watering on specific days, based on their personalized schedule. This feature promotes a sense of control over their daily decisions regarding plant care. This can further improve a person mental and emotional health by giving the user one less thing to think about during their daily life.
+
+#### Social Dimension
+
+PlantTracker fulfills the social dimension by promoting trust between users and developers, as users rely on the app to manage their plant information and send timely watering reminders. This trust strengthens the user's connection to the app and enhances their experience.
+
+#### Environmental Dimension
+
+At its core, PlantTracker is an environmental tool. By supporting local food production (a user can Track any type of plant), the app helps conserve resources and reduce transportation-related emissions. Future features could track the environmental benefits of gardening, such as reduced carbon footprints from home-grown produce. As mentioned before, the app also promotes athmospheric benefits, which in this case means a larger production of oxygen at home.
+
+#### Economic Dimension
+
+The app offers economic benefits by helping users save money through growing edible plants and reducing transportation costs by lessening the need to buy from the store, even if it is just by a little. It saves time and resources by encouraging home-grown options.
+
+#### Technical Dimension
+
+The app's implementation is divided into separate modules, each managing distinct aspects of the app, promoting clear, maintainable code by minimizing circular dependencies and enhancing readability.
+
+The app could prioritize on efficient, maintainable, and adaptable design even more. Any future updates must aim to reduce resource consumption, as current handling of persistence can be optimized, an issue further discussed in the [Release3.md](../../Docs/Release3/Release3.md) file.
+
+### Conclusion
+
+In this file our group has reflected upon how the PlantTracker app incorporates the dimentions in the SusAF framework. The text also mentions future implementations which can further support improvement towars sustainability.
