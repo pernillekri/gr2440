@@ -58,3 +58,8 @@
 .whiteButton {
   -fx-background-color: #ffffff;
 }
+
+.whiteButton:hover {
+  -fx-cursor: hand;
+  -fx-background-color: #f0f0f0
+}
