@@ -1,3 +1,7 @@
-# Package description
+# Plant Tracker UI
 
-**UI**
+---
+
+This module implements the UI-logic for the PlantTracker-app, using javaFX.
+
+(write explanation)

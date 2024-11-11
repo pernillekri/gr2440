@@ -45,7 +45,7 @@ The app offers economic benefits by helping users save money through growing edi
 
 The app's implementation is divided into separate modules, each managing distinct aspects of the app, promoting clear, maintainable code by minimizing circular dependencies and enhancing readability.
 
-The app could prioritize on efficient, maintainable, and adaptable design even more. Any future updates must aim to reduce resource consumption, as current handling of persistence can be optimized, an issue further discussed in the Release3.md file.
+The app could prioritize on efficient, maintainable, and adaptable design even more. Any future updates must aim to reduce resource consumption, as current handling of persistence can be optimized, an issue further discussed in the [Release3.md](../../Docs/Release3/Release3.md) file.
 
 ### Conclusion
 
