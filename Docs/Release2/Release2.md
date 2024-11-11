@@ -1,3 +1,5 @@
+# Release2.md
+
 ## Domain Logic
 
 We have added username and password as the requirements to log into the app. To achieve this we have changed some of the logic in the profile class. For this release we have also added the ability to manage plants in the Profile class, as well as added methods in the Plant class.

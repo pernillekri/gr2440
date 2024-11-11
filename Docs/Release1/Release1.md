@@ -1,3 +1,5 @@
+# Release1.md
+
 ## Domain Logic
 
 We have implemented the start of our app’s domain logic through the classes: PlantTracker.java, Profile.java, and Plant.java. We began with creating PlantTracker.java as a moderator between the persistence function and the rest of the domain logic. We did this by creating a parent-child relationship pointer going from PlantTracker.java to Profile.java and from Profile.java to Plant.java. The preliminary constructors and member variables of these three classes are finished, however, we are missing a couple of hods (e.g. getters and setters) which we intend to implement in our next release.
