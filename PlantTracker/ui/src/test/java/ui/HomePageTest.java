@@ -8,7 +8,6 @@
 // import org.testfx.matcher.base.NodeMatchers;
 // import org.testfx.util.WaitForAsyncUtils;
 
-// import core.CurrentProfileInfo;
 // import core.Profile;
 // import javafx.application.Platform;
 // import javafx.fxml.FXMLLoader;
@@ -42,7 +41,6 @@
 //     */
 //     @Override
 //     public void start(Stage stage) throws IOException {
-//         CurrentProfileInfo.setProfile(profile);
 //         FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("HomePage.fxml"));
 //         root = fxmlLoader.load();
 //         stage.setScene(new Scene(root));
@@ -90,11 +88,10 @@
 //         Platform.runLater(() -> {
 //       clickOn("#myPlantsButton");
 //     });
-
 //         WaitForAsyncUtils.waitForFxEvents();
 
 //         //Change the button to a more specific one when possible
-//         verifyThat("#plantNameLabel", NodeMatchers.isVisible());
+//         verifyThat("#myPlantsTitle", NodeMatchers.isVisible());
 //     }
 
 // }

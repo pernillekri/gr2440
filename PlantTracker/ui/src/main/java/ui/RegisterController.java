@@ -243,6 +243,7 @@ public class RegisterController extends SceneController {
             } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
+                System.out.println("registerController: " + profileInProgress);
 
                 storageWorker.saveProfile(profileInProgress);
                 switchToScene(event, "HomePage.fxml");
@@ -283,6 +284,7 @@ public class RegisterController extends SceneController {
             } else {
                 UserToken.setToken(profile.getToken());
             }
+
             switchToScene(event, "HomePage.fxml");
 
         } catch (IllegalArgumentException iae) {

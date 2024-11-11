@@ -38,7 +38,7 @@ public class PlantPageController extends SceneController {
 
     @FXML
     private Label plantNameLabel, plantInfoLabel, plantNameLabel1, scientificNameLabel, waterDaysLabel,
-                                    nameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel;
+                                    nameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, myPlantsTitle;
 
     @FXML
     private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
@@ -60,6 +60,7 @@ public class PlantPageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
     private Plant currentPlant;
+    private Profile currentProfile;
 
     /**
    * Initializes the plant page controller.
@@ -74,17 +75,15 @@ public class PlantPageController extends SceneController {
     @FXML
     public void initialize() {
         activateButton();
-
+        myPlantsButton.setVisible(true);
         try {
             loadStorageWorker();
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());
-
-            profile.getPlants()
+            currentProfile = storageWorker.loadProfile(UserToken.getToken());
+            currentProfile.getPlants()
                 .stream()
                 .forEach(plant -> addPlantGraphics(plant));
-
         } catch (IOException ioe) {
-            System.out.println(ioe.getCause());
+            System.out.println("failed to load user information");
         }
         moreInfoPane.setVisible(false);
     }
