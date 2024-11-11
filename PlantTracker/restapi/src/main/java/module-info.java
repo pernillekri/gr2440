@@ -5,6 +5,7 @@ module plant_tracker.restapi {
   requires spring.beans;
   requires spring.boot;
   requires spring.boot.autoconfigure;
+requires com.fasterxml.jackson.databind;
   
   exports controller;
 }

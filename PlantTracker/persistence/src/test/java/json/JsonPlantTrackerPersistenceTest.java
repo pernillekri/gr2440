@@ -44,7 +44,7 @@ public class JsonPlantTrackerPersistenceTest {
 
   @BeforeEach
   public final void setUp() throws IOException {
-    storage = new JsonPlantTrackerPersistence("testFile.json");
+    storage = new JsonPlantTrackerPersistence("test_profiles.json");
 
     this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
     this.testP2 = new Profile("Emma Ruhcheva", 21, "emm", "e");

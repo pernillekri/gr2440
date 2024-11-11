@@ -43,6 +43,17 @@ public class RestApiController {
     }
 
     /**
+     * Initializes a new instance of the RestApiController class used for testing.
+     * This constructor creates a new instance of {@link JsonPlantTrackerPersistence}
+     * for managing profile data.
+     *
+     * @param filename name of file used to store data.
+     */
+    public RestApiController(String filename) {
+        this.plantTrackerPersistence = new JsonPlantTrackerPersistence(filename);
+    }
+
+    /**
      * Endpoint to create a new user profile.
      *
      * <p>
