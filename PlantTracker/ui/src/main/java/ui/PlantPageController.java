@@ -98,7 +98,7 @@ public class PlantPageController extends SceneController {
     }
 
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
@@ -177,7 +177,7 @@ public class PlantPageController extends SceneController {
         if (scrollPaneAnchor.getHeight() > 551 + 242) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getHeight() - 242);
         }
-        
+
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -186,7 +186,7 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
 
@@ -231,7 +231,7 @@ public class PlantPageController extends SceneController {
 
         seeLessButton.setVisible(true);
         cancelButton2.setVisible(false);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
@@ -257,7 +257,7 @@ public class PlantPageController extends SceneController {
         } catch (IOException ioe) {
             ioe.getCause();
         }
-       
+
 
     }
 
@@ -310,15 +310,12 @@ public class PlantPageController extends SceneController {
             });
             daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
         }
-
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         } catch (IllegalArgumentException e) {
             errorLabel.setText(e.getLocalizedMessage());
             errorLabel.setVisible(true);
-
         }
-
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -326,11 +323,11 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
-    
+
     @FXML
     public void handleAddPlant() {
         handleCancel2();
@@ -344,7 +341,6 @@ public class PlantPageController extends SceneController {
         newDaysDropdownMenu.getItems().stream().forEach(item -> {
             ((CheckMenuItem) item).setSelected(false);
         });
-
         newPlantAnchor.setVisible(true);
     }
 
@@ -387,7 +383,6 @@ public class PlantPageController extends SceneController {
         if (yCoordinate > 494) {
             scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
         }
-
         Pane listObjectPane = new Pane();
         listObjectPane.setId("listObject");
         listObjectPane.setUserData(plant.getToken());
