@@ -42,41 +42,47 @@
 //     private RegisterController mockController;
 //     private JsonPlantTrackerPersistence testStorageWorker;
 
+//     //TODO
+//     //javadocs
+//     public void setup() throws NoSuchFieldException, IllegalAccessException {
+//       RegisterController actualController = new RegisterController();
+//       mockController = Mockito.spy(actualController);
+
+//       testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+
+//       Mockito.doAnswer(invocation -> {
+//           Field storageWorkerField = RegisterController.class.getDeclaredField("storageWorker");
+//           storageWorkerField.setAccessible(true);
+//           storageWorkerField.set(mockController, testStorageWorker);
+//           return null;
+//       }).when(mockController).loadStorageWorker();
+//   }
+
 //     /**
-//    * Starts the application by loading the "ProfilePage.fxml" file and setting up the stage.
+//    * Starts the application by loading the "RegisterPage.fxml" file and setting up the stage.
 //    * This method is executed before each test.
 //    *
 //    * @param stage The JavaFX Stage used to set up the application scene.
 //    * @throws IOException if an error occurs during the loading of the FXML file.
-//   */
-//   @Override
-//   public void start(Stage stage) throws IOException {
+//         * @throws IllegalAccessException
+//         * @throws NoSuchFieldException
+//      */
+//      @Override
+//        public void start(Stage stage) throws IOException, NoSuchFieldException, IllegalAccessException {
+//         setup();
 
-//     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
-//     RegisterController actualController = new RegisterController();
-//     mockController = Mockito.spy(actualController);
+//         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Register.fxml"));
+//         fxmlLoader.setControllerFactory(param -> {
+//             if (param == RegisterController.class) {
+//                 return mockController;
+//             }
+//             return null;
+//         });
 
-//     testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
-
-//     Mockito.doAnswer(invocation -> {
-//         Field storageWorkerField = RegisterController.class.getDeclaredField("storageWorker");
-//         storageWorkerField.setAccessible(true);
-//         storageWorkerField.set(mockController, testStorageWorker);
-//         return null;
-//     }).when(mockController).loadStorageWorker();
-
-//     fxmlLoader.setControllerFactory(param -> {
-//         if (param == RegisterController.class) {
-//             return mockController;
-//         }
-//         return null;
-//     });
-
-
-//     root = fxmlLoader.load();
-//     stage.setScene(new Scene(root));
-//     stage.show();
-// }
+//         root = fxmlLoader.load();
+//         stage.setScene(new Scene(root));
+//         stage.show();
+//     }
 
 //     /**
 //      * {@link RegisterController#initialize()}

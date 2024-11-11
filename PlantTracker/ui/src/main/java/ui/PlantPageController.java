@@ -82,10 +82,13 @@ public class PlantPageController extends SceneController {
             currentProfile.getPlants()
                 .stream()
                 .forEach(plant -> addPlantGraphics(plant));
-        } catch (IOException ioe) {
+        } catch (Exception e) {
             System.out.println("failed to load user information");
+            e.printStackTrace();
+        } finally {
+            myPlantsTitle.setVisible(true);
+            moreInfoPane.setVisible(false);
         }
-        moreInfoPane.setVisible(false);
     }
 
     public void loadStorageWorker(){
@@ -283,15 +286,12 @@ public class PlantPageController extends SceneController {
                     }
             });
         }
-
         } catch (IOException ioe) {
             System.out.println(ioe.getCause());
         } catch (IllegalArgumentException e){
             errorLabel.setText(e.getLocalizedMessage());
             errorLabel.setVisible(true);
-
         }
-
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -309,11 +309,9 @@ public class PlantPageController extends SceneController {
         newNameField.setText(null);
         speciesNameField.setText(null);
         newAgeField.setText(null);
-
         newDaysDropdownMenu.getItems().stream().forEach(item -> {
             ((CheckMenuItem) item).setSelected(false);
         });
-
         newPlantAnchor.setVisible(true);
     }
 
@@ -326,7 +324,6 @@ public class PlantPageController extends SceneController {
     public void handleSavePlant() {
         Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(),
                                     Integer.parseInt(newAgeField.getText()));
-
         newDaysDropdownMenu.getItems().stream()
                                     .filter(item -> ((CheckMenuItem) item)
                                     .isSelected())
@@ -347,9 +344,7 @@ public class PlantPageController extends SceneController {
 
         if (yCoordinate > 494) {
             scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
-
         }
-
         Pane listObjectPane = new Pane();
         listObjectPane.setId("listObject");
         listObjectPane.setUserData(plant.getToken());
@@ -387,10 +382,7 @@ public class PlantPageController extends SceneController {
             handleSeeMore(event);
 
         });
-
     }
-
-
 
 
     /**
