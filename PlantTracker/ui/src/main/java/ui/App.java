@@ -51,6 +51,7 @@ public class App extends Application {
     public static boolean localMode = true;
 
     public static PlantTrackerPersistence getPlantTrackerPersistence() {
+
         if (localMode == false) {
             return new RemotePlantTrackerPersistence();
         } else {

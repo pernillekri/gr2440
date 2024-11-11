@@ -2,6 +2,7 @@ package core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * The {@see core.PlantTracker} class manages a collection of profiles
@@ -46,7 +47,6 @@ public final class PlantTracker {
             throw new IllegalArgumentException("feil med profileDeserializer");
         }
         this.profiles.add(profile);
-        //System.out.println("PlantTracker.java: profile saved locally");
     }
 
 
@@ -105,7 +105,10 @@ public final class PlantTracker {
         if (profile == null) {
             throw new IllegalArgumentException("Profile can not be null.");
         }
-        return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
+        Optional<Profile> matchingProfile = this.profiles.stream().filter(s -> s.compareTo(profile) == 0).findFirst();
+
+        return matchingProfile.isPresent();
+        // return this.profiles.stream().anyMatch(s -> s.compareTo(profile) == 0);
     }
 
 

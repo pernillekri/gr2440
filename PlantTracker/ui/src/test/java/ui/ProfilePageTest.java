@@ -122,6 +122,7 @@ public class ProfilePageTest extends ApplicationTest {
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
                      + "letters, numbers, '-' and '_'"));
+      
 
       clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
       Platform.runLater(() -> {

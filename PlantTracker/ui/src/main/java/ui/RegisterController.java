@@ -72,17 +72,19 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-        // try {
-        //     loadStorageWorker();
-        // } catch (Exception e) {
-        //     e.printStackTrace();
-        // }
+    
+        enableRemote.setVisible(true);
+
+        enableRemote.setVisible(true);
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
         errorMessageLabel.setVisible(false);
         usernameTextField.setVisible(false);
+        usernameTextField.setText("");
         passwordTextField.setVisible(false);
+        passwordTextField.setText("");
+
 
         UsernameLabel.setVisible(false);
         PasswordLabel.setVisible(false);
@@ -100,6 +102,7 @@ public class RegisterController extends SceneController {
         LogInButton2.setVisible(false);
 
         Back.setVisible(false);
+        Back2.setVisible(false);
         birthdayPicker.setVisible(false);
         nameTextField.setVisible(false);
 
@@ -108,7 +111,7 @@ public class RegisterController extends SceneController {
     }
 
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
@@ -124,13 +127,13 @@ public class RegisterController extends SceneController {
      */
     public void handleRegisterOption() {
         setLocalMode();
-
-        try {loadStorageWorker();}
-        catch(Exception e) {e.printStackTrace();}
-
-        
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         enableRemote.setVisible(false);
-        
+
         RegisterButton1.setVisible(false);
         LogInButton1.setVisible(false);
 
@@ -156,9 +159,12 @@ public class RegisterController extends SceneController {
      */
     public void handleLoginOption() {
         setLocalMode();
-        try {loadStorageWorker();}
-        catch(Exception e) {e.printStackTrace();}
-        System.out.println(storageWorker);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
@@ -172,12 +178,8 @@ public class RegisterController extends SceneController {
         usernameTextField.setVisible(true);
         passwordTextField.setVisible(true);
 
-        UsernameLabel.setVisible(true);
-        PasswordLabel.setVisible(true);
-        usernameTextField.setVisible(true);
-        passwordTextField.setVisible(true);
-
         Back.setVisible(true);
+        Back2.setVisible(false);
 
         setDescription("Please log in");
         description.setVisible(true);
@@ -231,20 +233,18 @@ public class RegisterController extends SceneController {
     /**
      * Handles the registration process after the user has entered their username and password.
      *
-     * <li> @param event the event triggered by clicking the "Register" button.
+     * @param event the event triggered by clicking the "Register" button.
      */
     public void handleRegister(ActionEvent event) {
         try {
-            if (storageWorker.profileExists(usernameTextField.getText())){
+            if (storageWorker.profileExists(usernameTextField.getText())) {
                 errorMessageLabel.setText("Username is taken");
                 errorMessageLabel.setVisible(true);
-            }
-            else{
+            } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
-            
+
                 storageWorker.saveProfile(profileInProgress);
-                // System.out.println(UserToken.getToken());
                 switchToScene(event, "HomePage.fxml");
             }
         } catch (IllegalArgumentException iae) {
@@ -255,7 +255,6 @@ public class RegisterController extends SceneController {
             ioe.printStackTrace();
 
         } catch (NullPointerException npe) {
-            System.out.println(npe.getMessage());
             errorMessageLabel.setText("Please enter username and password");
             errorMessageLabel.setVisible(true);
         }
@@ -270,18 +269,12 @@ public class RegisterController extends SceneController {
      * <li> @param event the event triggered by clicking the "Login" button.
      */
     public void handleLogin(ActionEvent event) {
-        if (usernameTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()){
-            System.out.println("her har vi kommet");
-            errorMessageLabel.setText("please write your username and password");
-            errorMessageLabel.setVisible(true);
-        } else {
         try {
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
 
             Profile profile = storageWorker.loadProfile(username, password);
-
-            System.out.println(profile);
+            UserToken.setToken(profile.getToken());
 
             if (!storageWorker.profileExists(username)) {
                 throw new IllegalArgumentException("User not found");
@@ -299,7 +292,6 @@ public class RegisterController extends SceneController {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
-        }
     }
 
 
@@ -313,8 +305,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Handles the back button action when navigating between profile creation steps.
-     * 
-     * <p>Allows the user to return to the profile creation 
+     *
+     * <p>Allows the user to return to the profile creation
      * step from the username and password entry step.</p>
      */
     public void handleBack2() {
@@ -347,8 +339,8 @@ public class RegisterController extends SceneController {
 
     /**
      * Sets the description label text on the registration or login screen.
-     * 
-     * <li> @param text the description text to be displayed.
+     *
+     * @param text the description text to be displayed.
      */
     public void setDescription(String text) {
         description.setText(text);

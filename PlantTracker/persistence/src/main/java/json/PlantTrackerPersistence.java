@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import core.Plant;
-import core.PlantTracker;
 import core.Profile;
 
 /**
@@ -51,7 +50,7 @@ public interface PlantTrackerPersistence {
   Profile loadProfile(String username, String password) throws IOException;
 
   /**
-   * Checks if a profile exists in the file based on a username
+   * Checks if a profile exists in the file for the PlantTracker based on a username.
    *
    * @param username The username of the profile to check if exists
    * @return The {@link Profile} object corresponding to the username and
@@ -187,11 +186,4 @@ public interface PlantTrackerPersistence {
    */
   Plant loadPlant(String profileToken, String plantToken) throws IOException;
 
-  /**
-   * Loads a PlantTracker object {@see core.PlantTracker} if there are profiles
-   * existing in the users computer or a new empty one PlantTracker object if there are none.
-   *
-   * @return a PlantTracker {@see core.PlantTracker}
-   */
-  PlantTracker loadTracker() throws IOException;
 }
