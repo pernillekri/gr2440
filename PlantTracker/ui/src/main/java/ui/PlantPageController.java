@@ -34,7 +34,7 @@ public class PlantPageController extends SceneController {
 
     @FXML
     private Button addPlantButton, editButton, myPlantsButton, profileButton,
-    homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
+    homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton, seem;
 
     @FXML
     private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel;
@@ -109,7 +109,9 @@ public class PlantPageController extends SceneController {
         }
         moreInfoPane.setLayoutX(24);
         moreInfoPane.setLayoutY(currentLayoutY);
+        moreInfoPane.toFront();
         moreInfoPane.setVisible(true);
+
         try {
             scrollPaneAnchor.getChildren().stream()
                 .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
@@ -153,6 +155,7 @@ public class PlantPageController extends SceneController {
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
             plantAgeLabel.setText(String.valueOf(currentPlant.getAge()));
+
             daysLabel.setText("");
             currentPlant.getWateringDays().stream().forEach(day -> daysLabel.setText(daysLabel.getText() + day + ", "));
             daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
@@ -400,6 +403,7 @@ public class PlantPageController extends SceneController {
         plantNameLabel.setId(plant.getName());
         Label plantInfoLabel = new Label(plant.getType());
         Button seeMoreButton = new Button("See more");
+        seeMoreButton.setId("seeMoreButton");
         listObjectPane.getChildren().addAll(plantNameLabel, plantInfoLabel, seeMoreButton);
 
         plantNameLabel.setLayoutX(29);
