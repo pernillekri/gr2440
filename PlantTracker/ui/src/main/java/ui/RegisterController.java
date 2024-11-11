@@ -72,6 +72,8 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
+        enableRemote.setVisible(true);
+
         try {
             loadStorageWorker();
         } catch (Exception e) {
@@ -82,7 +84,10 @@ public class RegisterController extends SceneController {
         ageLabel.setVisible(false);
         errorMessageLabel.setVisible(false);
         usernameTextField.setVisible(false);
+        usernameTextField.setText("");
         passwordTextField.setVisible(false);
+        passwordTextField.setText("");
+
 
         UsernameLabel.setVisible(false);
         PasswordLabel.setVisible(false);
@@ -100,6 +105,7 @@ public class RegisterController extends SceneController {
         LogInButton2.setVisible(false);
 
         Back.setVisible(false);
+        Back2.setVisible(false);
         birthdayPicker.setVisible(false);
         nameTextField.setVisible(false);
 
@@ -160,7 +166,8 @@ public class RegisterController extends SceneController {
             loadStorageWorker();
         } catch (Exception e) {
             e.printStackTrace();
-            }
+        }
+
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
@@ -174,12 +181,8 @@ public class RegisterController extends SceneController {
         usernameTextField.setVisible(true);
         passwordTextField.setVisible(true);
 
-        UsernameLabel.setVisible(true);
-        PasswordLabel.setVisible(true);
-        usernameTextField.setVisible(true);
-        passwordTextField.setVisible(true);
-
         Back.setVisible(true);
+        Back2.setVisible(false);
 
         setDescription("Please log in");
         description.setVisible(true);
