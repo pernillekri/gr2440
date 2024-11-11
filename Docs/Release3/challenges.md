@@ -1,4 +1,4 @@
-# challenges.md
+# Challenges.md
 
 ---
 
@@ -8,14 +8,15 @@ The PlantTracker project aimed to create a functional application to track plant
 
 ---
 
-## 3. Challenge 2: Implementing the Persistence Module
+## Challenge 1: Implementing the Persistence Module
 
+(To be written)
 
 ---
 
 ## Challenge 2: Implementing the REST API (Server-Client Connection)
 
-The second of our biggest challenges was setting up the REST API to facilitate communication between the client (frontend) and server (backend). We lacked understandable examples or templates, making it difficult to understand what the concepts were. This led to significant delays and confusion early on. Testing the server was especially challenging, as we struggled to find relevant sources for help.
+The second of our biggest challenges was setting up the REST API to allow communication between the client (frontend) and server (backend). We lacked understandable examples or templates, making it difficult to understand what the concepts were. This led to significant delays and confusion early on. Testing the server was especially challenging, as we struggled to find relevant sources for help.
 
 ### Solutions Attempted
 
