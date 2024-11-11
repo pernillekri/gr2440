@@ -1,0 +1,50 @@
+@startuml
+allowmixing
+
+component core {
+	package core
+}
+
+component persistence {
+	package json {
+		package json.internal
+	}
+}
+
+component restapi {
+	package controller
+}
+
+component ui {
+	package ui
+	package resources {
+		package ui
+		package css
+		package images
+	}
+}
+
+component javafx {
+}
+
+component fxml {
+}
+
+component spring {
+}
+
+component jackson {
+}
+
+
+fxml .> resources.ui
+javafx .> ui
+spring .> controller
+jackson .> persistence
+
+
+core ..> persistence
+core ..> ui
+persistence ..> restapi
+
+@enduml
