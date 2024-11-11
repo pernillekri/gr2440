@@ -75,6 +75,8 @@ public class RegisterController extends SceneController {
     
         enableRemote.setVisible(true);
 
+        enableRemote.setVisible(true);
+
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
         errorMessageLabel.setVisible(false);
