@@ -46,8 +46,8 @@ public class Profile implements Comparable<Profile> {
     public Profile(String name, int age,
             String username, String password) {
         this.plants = new ArrayList<>();
-        setAge(age);
         setFullName(name);
+        setAge(age);
         setUsername(username);
         setPassword(password);
         setNewToken();
@@ -68,8 +68,8 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
+        setFullName(fullName);        
         setAge(dateOfBirth);
-        setFullName(fullName);
         setNewToken();
     }
 
