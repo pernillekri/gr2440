@@ -64,6 +64,14 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     this.saveFilePath = setSaveFile(filename);
   }
 
+  public ObjectMapper getMapper() {
+    return mapper;
+  }
+
+  public String getFilename() {
+    return filename;
+  }
+  
   /**
    * Creates and returns a new Jackson {@link SimpleModule} instance
    * specifically for the PlantTracker application.
