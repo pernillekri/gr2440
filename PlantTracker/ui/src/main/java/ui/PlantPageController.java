@@ -368,6 +368,8 @@ public class PlantPageController extends SceneController {
                                         .isSelected())
                                         .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
             addPlantGraphics(plant);
+
+            //TODO: adf if success
             storageWorker.savePlantToProfile(plant, UserToken.getToken());
             newPlantAnchor.setVisible(false);
         } catch (NumberFormatException nfe) {

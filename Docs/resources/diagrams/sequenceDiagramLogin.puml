@@ -1,0 +1,52 @@
+@startuml
+actor User as client
+control frontEnd as javafx
+control remotePersistence as rest
+control APIcontroller as api
+control localPersistence as json
+database file as database
+
+
+client -> javafx : interact
+javafx -> rest : saveProfile(Plant, token)
+rest -> api : addPlant(Map<String, Object>)
+api -> json : savePlantToProfile(Plant, token)
+
+' json -> json : loadAllProfiles()
+' json -> json : saveAllProfiles()
+json -> database : write to file 
+
+alt saving was succesfull
+  json --> api : return true
+  api --> rest : return true, HttpStatus.OK
+  rest --> javafx : return true
+  javafx -> javafx : addPlantGraphics(Plant)
+  javafx -> client : update user
+
+
+else saving failed
+  json --> api : return false
+  api --> rest : return false, HttpStatus.CONFLICT
+
+  rest --> javafx : return false
+  javafx -> javafx : error message
+  javafx -> client : update user
+
+end
+
+@enduml
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+

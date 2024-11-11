@@ -1,0 +1,48 @@
+@startuml
+actor User as client
+class UserToken as token
+control frontEnd as javafx
+control remotePersistence as rest
+control APIcontroller as api
+control localPersistence as json
+database file as database
+
+
+client -> javafx : interact
+javafx -> rest : loadProfile(username, password)
+rest -> api : getProfile(username, profile)
+api -> json : loadProfile(username, password)
+
+json -> database : get profile from file 
+
+alt saving was succesfull
+  json --> api : return profile
+  api --> rest : return profile, HttpStatus.OK
+  rest --> javafx : return profile
+  javafx -> token : UserToken.setToken()
+
+
+else saving failed
+  json --> api : throw IllegalArgumentException()
+  api --> rest : return HttpStatus.NOT_FOUND
+  rest --> javafx : throw exception
+  javafx --> client : notify user
+
+end
+
+@enduml
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
