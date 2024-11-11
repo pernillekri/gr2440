@@ -74,7 +74,7 @@ public class ProfilePageController extends SceneController {
      */
     @FXML
     public void initialize() {
-        profilePicture.setImage(new Image("last ned (1).jpg"));
+        profilePicture.setImage(new Image("account_circle_78dp_48752C_FILL0_wght400_GRAD0_opsz48.png"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
         
