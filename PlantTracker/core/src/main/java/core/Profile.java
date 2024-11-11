@@ -29,9 +29,7 @@ public class Profile implements Comparable<Profile> {
     private List<Plant> plants;
     private String token;
 
-    public Profile() {
-        // Parameterless constructor required for Jackson deserialization
-    }
+
 
     /**
      * Creates a new Profile {@see Profile} with the
@@ -51,6 +49,11 @@ public class Profile implements Comparable<Profile> {
         setUsername(username);
         setPassword(password);
         setNewToken();
+    }
+
+    //TODO: javadoc
+    public Profile() {
+        // Parameterless constructor required for Jackson deserialization
     }
 
     /**

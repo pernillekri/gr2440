@@ -72,10 +72,13 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-    
         enableRemote.setVisible(true);
 
-        enableRemote.setVisible(true);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -243,6 +246,7 @@ public class RegisterController extends SceneController {
             } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
+                System.out.println("registerController: " + profileInProgress);
 
                 storageWorker.saveProfile(profileInProgress);
                 switchToScene(event, "HomePage.fxml");

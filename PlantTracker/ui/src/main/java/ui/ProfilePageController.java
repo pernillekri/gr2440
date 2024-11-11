@@ -28,7 +28,6 @@ import json.PlantTrackerPersistence;
 public class ProfilePageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
-    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -77,7 +76,7 @@ public class ProfilePageController extends SceneController {
         profilePicture.setImage(new Image("last ned (1).jpg"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
-        
+
         try {
             loadStorageWorker();
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
@@ -93,9 +92,9 @@ public class ProfilePageController extends SceneController {
             errorLabel.setVisible(true);
         }
     }
-        
+
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     /**
@@ -105,7 +104,6 @@ public class ProfilePageController extends SceneController {
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
     }
-
 
     /**
      * Handles the save operation for profile updates.
@@ -207,8 +205,5 @@ public class ProfilePageController extends SceneController {
         }
     }
 
-    public PlantTracker getTracker(){
-        return tracker;
-    }
 
 }

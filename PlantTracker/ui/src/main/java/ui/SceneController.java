@@ -18,15 +18,15 @@ public class SceneController {
   
     /**
      * Switches the current scene to a new scene specified by the FXML file.
-     * 
+     *
      * <p>
-     * This method handles the transition between different 
+     * This method handles the transition between different
      * scenes in the application.
      * </p>
-     * 
-     * <li> @param event the ActionEvent triggered by the user interaction 
+     *
+     * <li> @param event the ActionEvent triggered by the user interaction
      *                   (e.g., button click) that prompts the scene switch.
-     * <li> @param sceneName the name of the FXML file 
+     * <li> @param sceneName the name of the FXML file
      *                       (relative path) representing the new scene to load.
      * <li> @throws IOException if the FXML file cannot be loaded.
      */
@@ -47,3 +47,4 @@ public class SceneController {
     }
 
 }
+
