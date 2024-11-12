@@ -14,15 +14,15 @@ I further developed and refined numerous methods in both the Profile.java and Pl
 
 ## Member 2: Siri Skjørestad
 
-- **Main Responsibilities:** 
+- **Main Responsibilities:**
 - **Contributions:**
 
 ---
 
 ## Member 3: Jessica Shuyue Liu
 
-- **Main Responsibilities:** Responsible for the user interface (e.g., JavaFX, frontend).
-- **Contributions:**
+- **Main Responsibilities:** Responsible for the user interface modules, it's testing and the setup in the core module.
+- **Contributions:** I collaborated with Pernille Kristenten to set up the initial architecture in the core modules and implemented some of the methods and their validation
 
 ---
 
