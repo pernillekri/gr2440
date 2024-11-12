@@ -246,7 +246,6 @@ public class RegisterController extends SceneController {
             } else {
                 profileInProgress.setUsername(usernameTextField.getText());
                 profileInProgress.setPassword(passwordTextField.getText());
-                System.out.println("registerController: " + profileInProgress);
 
                 storageWorker.saveProfile(profileInProgress);
                 switchToScene(event, "HomePage.fxml");
@@ -280,16 +279,12 @@ public class RegisterController extends SceneController {
             Profile profile = storageWorker.loadProfile(username, password);
             UserToken.setToken(profile.getToken());
 
-            if (!storageWorker.profileExists(username)) {
-                throw new IllegalArgumentException("User not found");
-            } else if (!password.equals(profile.getPassword())) {
+            if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
                 UserToken.setToken(profile.getToken());
             }
-
             switchToScene(event, "HomePage.fxml");
-
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
