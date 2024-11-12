@@ -8,20 +8,20 @@ database file as database
 
 
 client -> javafx : interact
-javafx -> rest : saveProfile(Plant, token)
-rest -> api : addPlant(Map<String, Object>)
-api -> json : savePlantToProfile(Plant, token)
+javafx -> rest : loadProfile(username, password)
+rest -> api : getProfile(username, password)
+api -> json : loadProfile(username, password)
 
 ' json -> json : loadAllProfiles()
 ' json -> json : saveAllProfiles()
-json -> database : write to file 
+json -> database : find profile in file 
 
-alt saving was succesfull
-  json --> api : return true
-  api --> rest : return true, HttpStatus.OK
-  rest --> javafx : return true
-  javafx -> javafx : addPlantGraphics(Plant)
-  javafx -> client : update user
+alt loading was succesfull
+  json --> api : return Profile
+  api --> rest : return profile, HttpStatus.OK
+  rest --> javafx : return profile
+  javafx -> javafx : switchToHomePage()
+  javafx -> client : update graphics for user
 
 
 else saving failed
