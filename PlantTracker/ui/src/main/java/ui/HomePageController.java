@@ -28,9 +28,7 @@ import json.PlantTrackerPersistence;
  */
 public class HomePageController extends SceneController {
 
-    //private PlantTracker tracker;
     private PlantTrackerPersistence storageWorker;
-    // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
 
@@ -101,7 +99,6 @@ public class HomePageController extends SceneController {
     }
 
     public void setUpTasks() {
-
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
         String today = dayOfWeek.toString().substring(0, 1)
@@ -114,15 +111,14 @@ public class HomePageController extends SceneController {
         for (Plant plant : plants) {
             if (plant.getWateringDays().contains(today)) {
                 CheckBox checkBox = new CheckBox("Task" + tasknr);
+                checkBox.setId(plant.getName() + "box");
                 taskBox.getChildren().add(checkBox);
                 checkBox.setText("Water " + plant.getName());
                 checkBox.setVisible(true);
                 tasknr += 1;
-
                 checkBox.setOnAction(event -> taskInteract(event));
             }
         }
-
         if (tasknr == 1) {
             Label noTasksLabel = new Label("No plants need watering today.");
             taskPane.getChildren().add(noTasksLabel);

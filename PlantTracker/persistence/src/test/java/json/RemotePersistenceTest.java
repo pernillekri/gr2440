@@ -206,6 +206,11 @@ class RemotePersistenceTest {
         requestData.put("plantAge", plant.getAge());
         requestData.put("plantToken", plant.getToken());
         requestData.put("userToken", profileToken);
+        if (plant.getWateringDays().size() != 0) {
+            requestData.put("plantWateringDays", plant.getWateringDays());
+          } else {
+            requestData.put("plantWateringDays", new ArrayList<String>());
+          }
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);

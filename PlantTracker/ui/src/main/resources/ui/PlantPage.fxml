@@ -148,14 +148,14 @@
                         <Font size="22.0" />
                      </font>
                   </Button>
-                  <Line endX="93.0" endY="108.5" layoutX="-69.0" layoutY="-73.0" startX="93.0" startY="86.0" stroke="WHITE" />
-                  <Line endX="204.0" endY="378.0" layoutX="-168.0" layoutY="-353.0" startX="181.5" startY="378.0" stroke="WHITE" />
+                  <Line endX="93.0" endY="108.5" layoutX="-69.0" layoutY="-73.0" startX="93.0" startY="86.0" stroke="WHITE" mouseTransparent="true"/>
+                  <Line endX="204.0" endY="378.0" layoutX="-168.0" layoutY="-353.0" startX="181.5" startY="378.0" stroke="WHITE" mouseTransparent="true"/>
                </children>
                <StackPane.margin>
                   <Insets left="240.0" top="480.0" />
                </StackPane.margin>
             </AnchorPane>
          </children>
-      </StackPane>   
+      </StackPane>
    </center>
 </BorderPane>
