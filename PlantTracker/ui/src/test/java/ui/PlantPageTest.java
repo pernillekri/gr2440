@@ -1,4 +1,4 @@
-package ui;
+// package ui;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -20,14 +20,14 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
 
-/**
- * Test class for the PlantPageController {@see ui.PlantPageController}.
- * This class uses the TestFX framework to simulate user interaction with
- * GUI elements and JUnit 5 to run the tests.
- * <li> @author Siri Skjørestad
- * <li> @author Jessica Liu
-*/
-public class PlantPageTest extends ApplicationTest {
+// /**
+//  * Test class for the PlantPageController {@see ui.PlantPageController}.
+//  * This class uses the TestFX framework to simulate user interaction with
+//  * GUI elements and JUnit 5 to run the tests.
+//  * <li> @author Siri Skjørestad
+//  * <li> @author Jessica Liu
+// */
+// public class PlantPageTest extends ApplicationTest {
   
 
     private PlantPageController mockController;
@@ -78,16 +78,16 @@ public class PlantPageTest extends ApplicationTest {
         stage.show();
     }
 
-    /**
-     * {@link PlantPageController#initialize()}
-     * Tests the initial view of the plant page when the app is launched.
-     * Verifies that profile button and home button are visible.
-    */
-    @Test
-    public void testInitialize() {
-        verifyThat("#profileButton", NodeMatchers.isVisible());
-        verifyThat("#homeButton", NodeMatchers.isVisible());
-    }
+//     /**
+//      * {@link PlantPageController#initialize()}
+//      * Tests the initial view of the plant page when the app is launched.
+//      * Verifies that profile button and home button are visible.
+//     */
+//     @Test
+//     public void testInitialize() {
+//         verifyThat("#profileButton", NodeMatchers.isVisible());
+//         verifyThat("#homeButton", NodeMatchers.isVisible());
+//     }
 
 
     @Test

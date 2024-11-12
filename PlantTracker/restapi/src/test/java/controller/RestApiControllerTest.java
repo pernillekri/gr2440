@@ -3,19 +3,23 @@ package controller;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -25,14 +29,13 @@ import core.Plant;
 import core.Profile;
 
 @SpringBootTest
-@AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class RestApiControllerTest {
 
-    @Autowired
     private MockMvc mockMvc;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final Path testFilePath = Path.of("test_profiles.json");
+    private final Path testFilePath = Paths.get(System.getProperty("user.home"), "test_restapi.json");
     private RestApiController restApiController;
 
     private Profile testP1;
@@ -46,13 +49,10 @@ class RestApiControllerTest {
 
     @BeforeEach
     public final void setUp() throws IOException {
-        this.restApiController = new RestApiController("test_profiles.json");
-        this.mockMvc = MockMvcBuilders.standaloneSetup(restApiController).build();
-
-        if (Files.exists(testFilePath)) {
-            Files.delete(testFilePath);
+        if (this.restApiController == null) {
+            this.restApiController = new RestApiController("test_restapi.json");
+            this.mockMvc = MockMvcBuilders.standaloneSetup(restApiController).build();
         }
-        Files.createFile(testFilePath);
 
         this.testP1 = new Profile("Pernille Kristensen", 20, "per", "p");
         this.testP2 = new Profile("Emma Ruhcheva", 21, "emm", "e");
@@ -65,10 +65,12 @@ class RestApiControllerTest {
     }
 
     @AfterEach
-    public final void cleanUp() throws IOException {
-        if (Files.exists(testFilePath)) {
-            Files.delete(testFilePath);
-        }
+    public void clearFile() {
+        try (BufferedWriter writer = Files.newBufferedWriter(testFilePath)) {
+        writer.write("");
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
     }
 
     @Test
@@ -90,7 +92,7 @@ class RestApiControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(profileData)))
                 .andExpect(status().isConflict())
-                .andExpect(content().string("Username already exists")); 
+                .andExpect(content().string("Username already exists"));
     }
 
     @Test
@@ -110,33 +112,33 @@ class RestApiControllerTest {
                 .andExpect(status().isNotFound());
     }
 
-    // @Test
-    // public void testLoginSuccess() throws Exception {
-    //     addProfile(testP1);
+    @Test
+    public void testLoginSuccess() throws Exception {
+        addProfile(testP1);
 
-    //     Map<String, String> loginData = new HashMap<>();
-    //     loginData.put("username", testP1.getUsername());
-    //     loginData.put("password", testP1.getPassword());
+        Map<String, String> loginData = new HashMap<>();
+        loginData.put("username", testP1.getUsername());
+        loginData.put("password", testP1.getPassword());
 
-    //     mockMvc.perform(post("/api/profile/login")
-    //             .contentType(MediaType.APPLICATION_JSON)
-    //             .content(objectMapper.writeValueAsString(loginData)))
-    //             .andExpect(status().isOk())
-    //             .andExpect(content().string(testP1.getToken()));
-    // }
+        mockMvc.perform(post("/api/profile/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(testP1.getToken()));
+    }
 
-    // @Test
-    // public void testLoginUnauthorized() throws Exception {
-    //     Map<String, String> loginData = new HashMap<>();
-    //     loginData.put("username", "wrongUsername");
-    //     loginData.put("password", "wrongPassword");
+    @Test
+    public void testLoginUnauthorized() throws Exception {
+        Map<String, String> loginData = new HashMap<>();
+        loginData.put("username", "wrongUsername");
+        loginData.put("password", "wrongPassword");
 
-    //     mockMvc.perform(post("/api/profile/login")
-    //             .contentType(MediaType.APPLICATION_JSON)
-    //             .content(objectMapper.writeValueAsString(loginData)))
-    //             .andExpect(status().isUnauthorized())
-    //             .andExpect(content().string("Invalid username or password"));
-    // }
+        mockMvc.perform(post("/api/profile/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginData)))
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().string("Invalid username or password"));
+    }
 
     @Test
     public void testGetProfileByToken() throws Exception {
@@ -147,11 +149,11 @@ class RestApiControllerTest {
                 .andExpect(jsonPath("$.username").value(testP1.getUsername()));
     }
 
-    // @Test
-    // public void testGetProfileByTokenNotFound() throws Exception {
-    //     mockMvc.perform(get("/api/profile/invalidToken"))
-    //             .andExpect(status().isNotFound());
-    // }
+    @Test
+    public void testGetProfileByTokenNotFound() throws Exception {
+        mockMvc.perform(get("/api/profile/invalidToken"))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
     public void testAddPlantToProfile() throws Exception {
@@ -170,23 +172,24 @@ class RestApiControllerTest {
                 .andExpect(status().isOk());
     }
 
-    // @Test
-    // public void testAddPlantToProfileConflict() throws Exception {
-    //     addProfile(testP1);
-    //     storage.savePlantToProfile(p1, testP1.getToken());
+    @Test
+    public void testAddPlantToProfileConflict() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
 
-    //     Map<String, Object> plantData = new HashMap<>();
-    //     plantData.put("userToken", testP1.getToken());
-    //     plantData.put("plantToken", p1.getToken());
-    //     plantData.put("plantName", p1.getName());
-    //     plantData.put("plantType", p1.getType());
-    //     plantData.put("plantAge", p1.getAge());
+        Map<String, Object> plantData = new HashMap<>();
+        plantData.put("userToken", testP1.getToken());
+        plantData.put("plantToken", p1.getToken());
+        plantData.put("plantName", p1.getName());
+        plantData.put("plantType", p1.getType());
+        plantData.put("plantAge", p1.getAge());
 
-    //     mockMvc.perform(post("/api/plant/add")
-    //             .contentType(MediaType.APPLICATION_JSON)
-    //             .content(objectMapper.writeValueAsString(plantData)))
-    //             .andExpect(status().isConflict());
-    // }
+        mockMvc.perform(post("/api/plant/add")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(plantData)))
+                .andExpect(status().isConflict());
+    }
+
 
     private void addProfile(Profile profile) throws Exception {
         Map<String, Object> profileData = new HashMap<>();
@@ -201,4 +204,310 @@ class RestApiControllerTest {
                 .content(objectMapper.writeValueAsString(profileData)))
                 .andExpect(status().isCreated());
     }
+
+    private void addPlantToProfile(String userToken, Plant plant) throws Exception {
+        Map<String, Object> plantData = new HashMap<>();
+        plantData.put("userToken", userToken);
+        plantData.put("plantToken", plant.getToken());
+        plantData.put("plantName", plant.getName());
+        plantData.put("plantType", plant.getType());
+        plantData.put("plantAge", plant.getAge());
+
+        mockMvc.perform(post("/api/plant/add")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(plantData)))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    public void testGetProfile() throws Exception {
+        addProfile(testP1);
+
+        mockMvc.perform(get("/api/profile/getProfile")
+                .param("username", testP1.getUsername())
+                .param("password", testP1.getPassword()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value(testP1.getUsername()));
+    }
+
+    @Test
+    public void testGetProfileNotFound() throws Exception {
+        mockMvc.perform(get("/api/profile/getProfile")
+                .param("username", "nonexistent")
+                .param("password", "wrongpass"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void testProfileExists() throws Exception {
+        addProfile(testP1);
+
+        mockMvc.perform(get("/api/profileExist/" + testP1.getUsername()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testProfileExistsNotFound() throws Exception {
+        mockMvc.perform(get("/api/profileExist/nonexistent"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("false"));
+    }
+
+    @Test
+    public void testGetPlant() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        mockMvc.perform(get("/api/plant/load/" + p1.getToken() + "/" + testP1.getToken()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value(p1.getName()));
+    }
+
+    @Test
+    public void testGetPlantNotFound() throws Exception {
+        mockMvc.perform(get("/api/plant/load/nonexistent/" + testP1.getToken()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void testChangeProfileName() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeNameData = new HashMap<>();
+        changeNameData.put("profileToken", testP1.getToken());
+        changeNameData.put("newName", "New Name");
+
+        mockMvc.perform(post("/api/profile/change/name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeNameData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangeProfileAge() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeAgeData = new HashMap<>();
+        changeAgeData.put("profileToken", testP1.getToken());
+        changeAgeData.put("newAge", 25);
+
+        mockMvc.perform(post("/api/profile/change/age")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeAgeData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangeProfilePassword() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeAgeData = new HashMap<>();
+        changeAgeData.put("profileToken", testP1.getToken());
+        changeAgeData.put("newPassword", "safepassword");
+
+        mockMvc.perform(post("/api/profile/change/password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeAgeData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangeProfileUsernameConflict() throws Exception {
+        addProfile(testP1);
+        addProfile(testP2);
+
+        mockMvc.perform(get("/api/profile/loadAll"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].username").value(testP1.getUsername()))
+        .andExpect(jsonPath("$[1].username").value(testP2.getUsername()));
+
+        Map<String, Object> changeUsernameData = new HashMap<>();
+        changeUsernameData.put("profileToken", testP1.getToken());
+        changeUsernameData.put("newUsername", testP2.getUsername());
+
+        mockMvc.perform(post("/api/profile/change/username")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(objectMapper.writeValueAsString(changeUsernameData)))
+        .andExpect(status().isConflict());
+    }
+
+    @Test
+    public void testChangePlantName() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        Map<String, Object> changeNameData = new HashMap<>();
+        changeNameData.put("profileToken", testP1.getToken());
+        changeNameData.put("plantToken", p1.getToken());
+        changeNameData.put("newName", "New Plant Name");
+
+        mockMvc.perform(put("/api/plant/change/name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeNameData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testDeletePlantFromProfile() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        Map<String, Object> deleteData = new HashMap<>();
+        deleteData.put("profileToken", testP1.getToken());
+        deleteData.put("plantToken", p1.getToken());
+
+        mockMvc.perform(delete("/api/plant/delete")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(deleteData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testAddDayToPlant() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        Map<String, Object> addDayData = new HashMap<>();
+        addDayData.put("profileToken", testP1.getToken());
+        addDayData.put("plantToken", p1.getToken());
+        addDayData.put("day", "Monday");
+
+        mockMvc.perform(post("/api/plant/add/day")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(addDayData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+
+    @Test
+    public void testRemoveDayFromPlant() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        Map<String, Object> addDayData = new HashMap<>();
+        addDayData.put("profileToken", testP1.getToken());
+        addDayData.put("plantToken", p1.getToken());
+        addDayData.put("day", "Monday");
+
+        mockMvc.perform(post("/api/plant/add/day")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(addDayData)))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(delete("/api/plant/remove/day")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(addDayData)))
+                .andExpect(status().isOk())
+                .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangePlantAgeInvalidInput() throws Exception {
+        addProfile(testP1);
+        addPlantToProfile(testP1.getToken(), p1);
+
+        Map<String, Object> changeAgeData = new HashMap<>();
+        changeAgeData.put("profileToken", testP1.getToken());
+        changeAgeData.put("plantToken", p1.getToken());
+        changeAgeData.put("newAge", -1);
+
+        mockMvc.perform(put("/api/plant/change/age")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeAgeData)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    public void testAddPlantInvalidProfile() throws Exception {
+        Map<String, Object> plantData = new HashMap<>();
+        plantData.put("userToken", "invalidToken");
+        plantData.put("plantToken", p1.getToken());
+        plantData.put("plantName", p1.getName());
+        plantData.put("plantType", p1.getType());
+        plantData.put("plantAge", p1.getAge());
+
+        mockMvc.perform(post("/api/plant/add")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(plantData)))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void testChangeProfileUsernameToExistingUsername() throws Exception {
+        addProfile(testP1);
+        addProfile(testP2);
+
+        Map<String, Object> changeUsernameData = new HashMap<>();
+        changeUsernameData.put("profileToken", testP1.getToken());
+        changeUsernameData.put("newUsername", testP2.getUsername());
+
+        mockMvc.perform(post("/api/profile/change/username")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeUsernameData)))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    public void testLoginInvalidUsernameOrPassword() throws Exception {
+        Map<String, String> loginData = new HashMap<>();
+        loginData.put("username", "nonexistentUser");
+        loginData.put("password", "wrongPassword");
+
+        mockMvc.perform(post("/api/profile/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginData)))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    public void testGetProfileByTokenInvalidToken() throws Exception {
+        mockMvc.perform(get("/api/profile/invalidToken"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void testGetProfileByTokenWhenNull() throws Exception {
+        mockMvc.perform(get("/api/profile/null"))
+                .andExpect(status().isNotFound());
+    }
+
+    // @Test
+    // public void testCreateProfileWithExistingUsername() throws Exception {
+    //     addProfile(testP1);
+
+    //     Map<String, Object> profileData = new HashMap<>();
+    //     profileData.put("name", "Duplicate User");
+    //     profileData.put("age", 30);
+    //     profileData.put("username", testP1.getUsername());
+    //     profileData.put("password", "newpassword");
+    //     profileData.put("token", "newToken");
+
+    //     mockMvc.perform(post("/api/profile/create")
+    //             .contentType(MediaType.APPLICATION_JSON)
+    //             .content(objectMapper.writeValueAsString(profileData)))
+    //             .andExpect(status().isConflict())
+    //             .andExpect(content().string("Username already exists"));
+    // }
+
+
+    @Test
+    public void testGetAllProfilesNoProfilesFound() throws Exception {
+        mockMvc.perform(get("/api/profile/loadAll"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void testProfileExistsInvalidUsername() throws Exception {
+        mockMvc.perform(get("/api/profileExist/nonexistent"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("false"));
+    }
+
 }
