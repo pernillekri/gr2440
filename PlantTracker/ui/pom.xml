@@ -116,6 +116,16 @@
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <configuration>
                     <propertyName>jaCoCoArgLine</propertyName>
+                    <excludes>
+                        <exclude>**/*MockitoMock*</exclude>
+                        <exclude>sun/util/resources/provider/*</exclude>
+                        <exclude>java/*</exclude>
+                        <exclude>javax/*</exclude>
+                        <exclude>sun/**</exclude>
+                        <exclude>java/**</exclude>
+                        <exclude>jdk/**</exclude>
+                        <exclude>javax/**</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
             <plugin>

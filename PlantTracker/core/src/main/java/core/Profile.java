@@ -71,7 +71,7 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
-        setFullName(fullName);        
+        setFullName(fullName);
         setAge(dateOfBirth);
         setNewToken();
     }
@@ -230,11 +230,10 @@ public class Profile implements Comparable<Profile> {
      * Sets the username of the profile.
      *
      * @param u the username to set.
-     * @throws IllegalArgumentException
-     *                                  if the username is {@code null} or invalid.
+     * @throws IllegalArgumentException if the username is {@code null} or invalid.
      */
     public final void setUsername(String u) throws IllegalArgumentException {
-        if (u == null) {
+        if (u == null || u.equals("")) {
             throw new IllegalArgumentException("Username can not be null.");
         }
         if (!u.matches("^[a-zA-Z0-9_-]+$")) {
@@ -251,7 +250,7 @@ public class Profile implements Comparable<Profile> {
      * @throws IllegalArgumentException if the password is null or invalid.
      */
     public final void setPassword(String p) throws IllegalArgumentException {
-        if (p == null) {
+        if (p == null || p.equals("")) {
             throw new IllegalArgumentException("Password can not be null.");
         }
         if (p.length() == 0) {
