@@ -77,7 +77,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
 
         nameLabel.setVisible(false);
@@ -133,7 +133,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
         enableRemote.setVisible(false);
 
@@ -165,7 +165,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
 
         enableRemote.setVisible(false);
@@ -256,7 +256,7 @@ public class RegisterController extends SceneController {
             errorMessageLabel.setVisible(true);
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error saving profile");
 
         } catch (NullPointerException npe) {
             errorMessageLabel.setText("Please enter username and password");
@@ -294,7 +294,7 @@ public class RegisterController extends SceneController {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error loading profile");
         }
     }
 
