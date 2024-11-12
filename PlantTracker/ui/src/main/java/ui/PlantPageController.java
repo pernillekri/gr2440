@@ -91,8 +91,6 @@ public class PlantPageController extends SceneController {
             } catch (IOException ioe) {
                 ioe.printStackTrace();
             } catch (Exception e) {
-                System.out.println("XXXXXXX");
-                e.printStackTrace();
                 errorLabel.setText("No user currently logged in.");
                 errorLabel.setVisible(true);
             }
@@ -128,7 +126,7 @@ public class PlantPageController extends SceneController {
 
             plantNumber = 0;
             for (Node elem : scrollPaneAnchor.getChildren()) {
-                if (elem.getId().equals("listObject")) {
+                if (elem.getId().equals(currentPlant.getName() + "listObject")) {
                     plantNumber += 1;
                 }
                 if (currentPlant.getToken().equals((String) elem.getUserData())) {
@@ -136,7 +134,7 @@ public class PlantPageController extends SceneController {
                 }
             }
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject".equals(e.getId())))
+            scrollPaneAnchor.getChildren().stream().filter(e -> ((currentPlant.getName()+"listObject").equals(e.getId())))
             .skip(plantNumber).forEach(e -> {
                 e.setLayoutY(e.getLayoutY() + 236);
                 e.getProperties().put("moved", true);
@@ -263,8 +261,8 @@ public class PlantPageController extends SceneController {
 
             layoutY -= 66;
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ("listObject"
-            .equals(e.getId()))).skip(plantNumber - 1).forEach(e -> {
+            scrollPaneAnchor.getChildren().stream().filter(e -> (currentPlant.getName() + "listObject")
+            .equals(e.getId())).skip(plantNumber - 1).forEach(e -> {
                 e.setLayoutY(e.getLayoutY() - 66);
             });
         } catch (IOException ioe) {
@@ -283,8 +281,14 @@ public class PlantPageController extends SceneController {
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Unable to find object"));
 
+            // for (Node l : plantElement.getChildren()){
+            //     System.out.println("label IDs: " + l.getId());
+            // }
+
+            //System.out.println("current plant ID:" + currentPlant.getName() + "Name");
+
             Label nameLabel = (Label) plantElement.getChildren().stream()
-                .filter(e -> currentPlant.getName().equals(e.getId()))
+                .filter(e -> (currentPlant.getName() + "Name").equals(e.getId()))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Unable to find object for name label"));
 
@@ -293,7 +297,7 @@ public class PlantPageController extends SceneController {
                 storageWorker.changePlantName(currentProfile, currentPlant, currentPlant.getName());
                 plantNameLabel1.setText(currentPlant.getName());
                 nameLabel.setText(changeNameField.getText());
-                nameLabel.setId(changeNameField.getText());
+                nameLabel.setId(changeNameField.getText() + "Name");
             }
 
             if (!changeAgeField.getText().equals(String.valueOf(currentPlant.getAge()))) {
@@ -387,7 +391,10 @@ public class PlantPageController extends SceneController {
                                             .isSelected())
                                             .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
                 addPlantGraphics(plant);
-                storageWorker.savePlantToProfile(plant, UserToken.getToken());
+                Boolean saving = storageWorker.savePlantToProfile(plant, UserToken.getToken());
+                if (!saving) {
+                    throw new IllegalStateException("An error ocurred during saving");
+                }
                 newPlantAnchor.setVisible(false);
             }
         } catch (NumberFormatException nfe) {
@@ -406,8 +413,9 @@ public class PlantPageController extends SceneController {
         if (yCoordinate > 494) {
             scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
         }
+        currentPlant = plant;
         Pane listObjectPane = new Pane();
-        listObjectPane.setId("listObject");
+        listObjectPane.setId(currentPlant.getName()+"listObject");
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(yCoordinate);
@@ -419,8 +427,9 @@ public class PlantPageController extends SceneController {
 
         Label plantNameLabel = new Label(plant.getName());
         plantNameLabel.setId(plant.getName() + "Name");
+
         Label plantInfoLabel = new Label(plant.getType());
-        plantNameLabel.setId(plant.getName() + "Info");
+        plantInfoLabel.setId(plant.getName() + "Info");
         Button seeMoreButton = new Button("See more");
         seeMoreButton.setId("seeMoreButton");
         listObjectPane.getChildren().addAll(plantNameLabel, plantInfoLabel, seeMoreButton);
