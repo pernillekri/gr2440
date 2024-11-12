@@ -123,15 +123,6 @@
 //       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
 //                      + "letters, numbers, '-' and '_'"));
 
-
-//       // clickOn("#usernameField").doubleClickOn("#usernameField").write("newusername");
-//       // Platform.runLater(() -> {
-//       //   clickOn("#saveButton");
-//       // });
-//       // WaitForAsyncUtils.waitForFxEvents();
-//       // assertEquals("newusername", setUpWorker.loadProfile(UserToken.getToken()).getUsername());
-
-
 //       // test password
 //       clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
 //       clickOn("#saveButton");
@@ -185,19 +176,19 @@
 //     });
 //     WaitForAsyncUtils.waitForFxEvents();
 
-//     verifyThat("#myPlantsTitle", NodeMatchers.isVisible());
+//     verifyThat("#myPlantsTitle1", NodeMatchers.isVisible());
 //   }
 
 //      /**
 //      * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}.
-//      * Tests when switch to home fails
+//      * Tests when user switchs to homepage
 //      */
 //     @Test
-//     public void switchToHomeTestFail() throws IOException{
+//     public void testSwitchToHomeTest() throws IOException {
 //       clickOn("#homeButton");
 
 //       WaitForAsyncUtils.waitForFxEvents();
-//        verifyThat("#greetingLabel", NodeMatchers.isVisible());
+//       verifyThat("#greetingLabel", NodeMatchers.isVisible());
 //   }
 
 //   @AfterEach

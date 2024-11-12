@@ -126,6 +126,7 @@ public class ProfilePageController extends SceneController {
 
         if (birthdayPicker.getValue() != null) {
             Integer age = Profile.calculateAge(birthdayPicker.getValue());
+            System.out.println(age);
             try {
                 currentProfile.setAge(age);
                 storageWorker.changeProfileAge(currentProfile, age);
@@ -149,7 +150,7 @@ public class ProfilePageController extends SceneController {
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
-                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
+                storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
             }
             catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
