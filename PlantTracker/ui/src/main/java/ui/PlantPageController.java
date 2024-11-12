@@ -91,7 +91,7 @@ public class PlantPageController extends SceneController {
             
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("error loading profile");
         }
 
         moreInfoPane.setVisible(false);
@@ -305,7 +305,7 @@ public class PlantPageController extends SceneController {
                         String newWateringText = daysLabel.getText() + day + ", ";
                         daysLabel.setText(newWateringText);
                     } catch (IOException ioe) {
-                        ioe.printStackTrace();
+                        System.out.println("Error saving day in plant");;
                     }
             });
             daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
@@ -457,7 +457,7 @@ public class PlantPageController extends SceneController {
             switchToScene(event, "HomePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
@@ -475,8 +475,7 @@ public class PlantPageController extends SceneController {
             switchToScene(event, "ProfilePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
-            System.out.println("feil");
+            System.out.println("Couldn't switch scene");
         }
     }
 }
