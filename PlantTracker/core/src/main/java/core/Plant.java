@@ -33,9 +33,9 @@ public class Plant implements Comparable<Plant> {
      * @param age  the age of the plant in years.
      */
     public Plant(String name, String type, int age) {
-        this.name = name;
-        this.type = type;
-        this.age = age;
+        setName(name);
+        setType(type);
+        setAge(age);
         setNewToken();
     }
 
@@ -140,7 +140,7 @@ public class Plant implements Comparable<Plant> {
      * Sets the type of the plant {@see core.Plant}.
      *
      * @param type the new type of the plant.
-     * @throws IllegalArgumentException if the age is below zero.
+     *
      */
     public void setType(String type) {
         this.type = type;

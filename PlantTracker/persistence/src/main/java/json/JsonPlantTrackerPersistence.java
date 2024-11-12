@@ -64,6 +64,14 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     this.saveFilePath = setSaveFile(filename);
   }
 
+  public ObjectMapper getMapper() {
+    return mapper;
+  }
+
+  public String getFilename() {
+    return filename;
+  }
+  
   /**
    * Creates and returns a new Jackson {@link SimpleModule} instance
    * specifically for the PlantTracker application.
@@ -572,17 +580,16 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    */
   @SuppressWarnings("exports")
   @Override
-  public Profile loadProfile(String username, String password) throws IOException {
-    if (username == null || password == null) {
+  public Profile loadProfile(String username, String password) throws IOException, IllegalArgumentException {
+    if (username == null || password == null || username.equals("") || password.equals("")) {
       throw new IllegalArgumentException("Username and/or password can not be null.");
     }
     List<Profile> allprofiles = loadAllProfiles();
 
     Profile matchingProfile = allprofiles.stream()
-        .filter(p -> p.getUsername().equals(username) && p.getPassword().equals(password))
+        .filter(p -> p.getUsername().equals(username))
         .findFirst()
         .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
-
     return matchingProfile;
   }
 
@@ -611,7 +618,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
         .filter(p -> p.getToken().equals(token))
         .findFirst()
         .orElseThrow(() -> new IllegalArgumentException("The provided profile does not exist."));
-
     return matchingProfile;
   }
 
@@ -633,7 +639,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     Optional<Profile> matchingProfile = allProfiles.stream()
         .filter(p -> p.getUsername().equals(username))
         .findFirst();
-
     return matchingProfile.isPresent();
   }
 

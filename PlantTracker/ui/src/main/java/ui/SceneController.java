@@ -35,16 +35,13 @@ public class SceneController {
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         
         try {
-
-            // stage.setScene(new Scene(FXMLLoader.load(ProjectApp.class.getResource(sceneName))));
-            // stage.show();
             FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
             Parent parent = fxmlLoader.load();
             stage.setScene(new Scene(parent));
             stage.show();
 
         } catch (Exception e) {
-            e.printStackTrace(); // Dette vil skrive ut stack trace for unntaket
+            e.printStackTrace();
         }
         
     }
