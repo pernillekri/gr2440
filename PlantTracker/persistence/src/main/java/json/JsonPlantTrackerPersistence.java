@@ -186,7 +186,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       return plantTracker.getProfiles();
 
     } catch (Exception e) {
-      e.printStackTrace();
       throw new IOException("Error loading profiles", e);
     }
   }
@@ -211,7 +210,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       }
       return true;
     } catch (Exception e) {
-      e.printStackTrace();
       return false;
     }
   }
