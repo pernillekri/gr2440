@@ -172,7 +172,7 @@ public class HomePageController extends SceneController {
             switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
@@ -191,7 +191,7 @@ public class HomePageController extends SceneController {
             switchToScene(event, "ProfilePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
