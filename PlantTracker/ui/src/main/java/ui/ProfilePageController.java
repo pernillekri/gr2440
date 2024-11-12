@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 import core.PlantTracker;
 import core.Profile;
@@ -125,13 +126,19 @@ public class ProfilePageController extends SceneController {
         }
 
         if (birthdayPicker.getValue() != null) {
-            Integer age = Profile.calculateAge(birthdayPicker.getValue());
-            try {
-                currentProfile.setAge(age);
-                storageWorker.changeProfileAge(currentProfile, age);
-            } catch (IllegalArgumentException | IOException e) {
-                errorLabel.setText(e.getLocalizedMessage());
+            if (birthdayPicker.getValue().isAfter(LocalDate.now())) {
+                errorLabel.setText("Invalid date");
                 errorLabel.setVisible(true);
+            } else {
+                Integer age = Profile.calculateAge(birthdayPicker.getValue());
+                try {
+                    currentProfile.setAge(age);
+                    storageWorker.changeProfileAge(currentProfile, age);
+                } catch (IllegalArgumentException | IOException e) {
+                    errorLabel.setText(e.getLocalizedMessage());
+                    errorLabel.setVisible(true);
+                    return;
+                }
             }
         }
 
@@ -149,7 +156,7 @@ public class ProfilePageController extends SceneController {
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
-                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
+                storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
             }
             catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
@@ -182,7 +189,7 @@ public class ProfilePageController extends SceneController {
             switchToScene(event, "HomePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
@@ -201,7 +208,7 @@ public class ProfilePageController extends SceneController {
             switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 

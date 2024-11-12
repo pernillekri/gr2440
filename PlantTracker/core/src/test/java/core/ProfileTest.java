@@ -1,13 +1,13 @@
 package core;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDate;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -275,7 +275,7 @@ public class ProfileTest {
   -> {
   testP4.setUsername("");
   });
-  assertEquals("Username can only contain letters, numbers, '-' and '_'",
+  assertEquals("Username can not be null.",
   e4.getMessage());
 
   IllegalArgumentException e5 = assertThrows(IllegalArgumentException.class, ()
@@ -304,7 +304,7 @@ public class ProfileTest {
   testPerson.setPassword("");
   ;
   });
-  assertEquals("Please enter password", e1.getMessage());
+  assertEquals("Password can not be null.", e1.getMessage());
 
   IllegalArgumentException e2 = assertThrows(IllegalArgumentException.class, ()
   -> {
