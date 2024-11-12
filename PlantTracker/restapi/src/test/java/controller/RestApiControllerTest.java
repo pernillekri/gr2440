@@ -32,6 +32,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import core.Plant;
 import core.Profile;
 import json.PlantTrackerPersistence;
+import json.RemotePlantTrackerPersistence;
 
 /**
  * Integration tests for the {@link RestApiController} class, which provides
@@ -907,6 +908,7 @@ class RestApiControllerTest {
     /**
      * Tests logging in with an invalid username or password.
      * Expects an Unauthorized (401) response.
+     * Tests the {@link RestApiController#login(Map<String, String>)} method.
      *
      * @throws Exception if the request or assertions fail
      */
@@ -925,6 +927,7 @@ class RestApiControllerTest {
     /**
      * Tests retrieving a {@link Profile} by an invalid token.
      * Expects a Not Found (404) response.
+     * Tests the {@link RestApiController#getProfile(String, String)} method.
      *
      * @throws Exception if the request or assertions fail
      */
@@ -937,7 +940,8 @@ class RestApiControllerTest {
     /**
      * Tests retrieving a {@link Profile} by a null token.
      * Expects a Not Found (404) response.
-     *
+     * Tests the {@link RestApiController#getProfile(String, String)} method.
+     * 
      * @throws Exception if the request or assertions fail
      */
     @Test
@@ -947,9 +951,37 @@ class RestApiControllerTest {
     }
 
     /**
+<<<<<<< HEAD
+=======
+     * Tests creating a {@link Profile} with a username that already exists.
+     * Expects a Conflict (409) response with a specific error message.
+     * Tests the {@link RestApiController#createProfile(Map<String, Object>)} method.
+     *
+     * @throws Exception if the request or assertions fail
+     */
+    @Test
+    public void testCreateProfileWithExistingUsername() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> profileData = new HashMap<>();
+        profileData.put("name", "Duplicate User");
+        profileData.put("age", 30);
+        profileData.put("username", testP1.getUsername());
+        profileData.put("password", "newpassword");
+        profileData.put("token", "newToken");
+
+        mockMvc.perform(post("/api/profile/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(profileData)))
+                .andExpect(status().isConflict())
+                .andExpect(content().string("Username already exists"));
+    }
+
+    /**
+>>>>>>> 43ee6999317aacc7cc2ce1381869f2221b3244fa
      * Tests retrieving all profiles when no profiles are found.
      * Expects a Not Found (404) response.
-     * {@link core.Profile}
+     * Tests the {@link RestApiController#getAllProfiles()} method.
      * @throws Exception if the request or assertions fail
      */
     @Test
@@ -961,7 +993,7 @@ class RestApiControllerTest {
     /**
      * Tests checking if a {@link Profile} exists with an invalid username.
      * Expects an OK (200) response.
-     *
+     * Tests the {@link RestApiController#profileExists(String)} method.
      * @throws Exception if the request or assertions fail
      */
     @Test
