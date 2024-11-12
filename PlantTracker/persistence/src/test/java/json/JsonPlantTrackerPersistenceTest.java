@@ -289,7 +289,7 @@ public class JsonPlantTrackerPersistenceTest {
     });
     assertEquals("Invalid input", e3.getMessage());
 
-    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalStateException e4 = assertThrows(IllegalStateException.class, () -> {
       storage.savePlantToProfile(p1, testP3.getToken());
     });
     assertEquals("Profile already contains this plant", e4.getMessage());
@@ -411,7 +411,7 @@ public class JsonPlantTrackerPersistenceTest {
     assertEquals("Invalid input", e3.getMessage());
 
     // The profile does not exist:
-    IllegalArgumentException e4 = assertThrows(IllegalArgumentException.class, () -> {
+    IllegalStateException e4 = assertThrows(IllegalStateException.class, () -> {
       storage.changePlantAge(testP3, p1, 10);
     });
     assertEquals("The provided profile does not exist.", e4.getMessage());
