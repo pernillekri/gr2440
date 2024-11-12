@@ -33,6 +33,13 @@ import core.Plant;
 import core.Profile;
 import json.PlantTrackerPersistence;
 
+/**
+ * Integration tests for the {@link RestApiController} class, which provides
+ * REST endpoints
+ * for managing user {@link Profile}s and {@link Plant}s.
+ * Uses {@link MockMvc} for simulating HTTP requests and verifying the
+ * responses.
+ */
 @SpringBootTest
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class RestApiControllerTest {
@@ -55,6 +62,13 @@ class RestApiControllerTest {
     private Plant p2;
     private Plant p3;
 
+    /**
+     * Sets up test data and initializes the RestApiController and MockMvc instances
+     * for each test method.
+     * Creates test profiles and plants for use in the tests.
+     *
+     * @throws IOException if an error occurs while setting up the test environment
+     */
     @BeforeEach
     public final void setUp() throws IOException {
         if (this.restApiController == null) {
@@ -72,6 +86,10 @@ class RestApiControllerTest {
         this.p3 = new Plant("Ole", "Kaktus", 3);
     }
 
+    /**
+     * Clears the test data file after each test to ensure a clean state for the
+     * next test.
+     */
     @AfterEach
     public void clearFile() {
         try (BufferedWriter writer = Files.newBufferedWriter(testFilePath)) {
@@ -81,6 +99,13 @@ class RestApiControllerTest {
         }
     }
 
+    /**
+     * Helper method for adding a new {@link Profile} by simulating a POST request
+     * to the profile creation endpoint.
+     *
+     * @param profile the profile to add
+     * @throws Exception if an error occurs while performing the request
+     */
     private void addProfile(Profile profile) throws Exception {
         Map<String, Object> profileData = new HashMap<>();
         profileData.put("name", profile.getFullName());
@@ -95,6 +120,14 @@ class RestApiControllerTest {
                 .andExpect(status().isCreated());
     }
 
+    /**
+     * Helper method for adding a new {@link Plant} to a user's {@link Profile}
+     * by simulating a POST request to the plant addition endpoint.
+     *
+     * @param userToken the token identifying the user's profile
+     * @param plant     the plant to add to the profile
+     * @throws Exception if an error occurs while performing the request
+     */
     private void addPlantToProfile(String userToken, Plant plant) throws Exception {
         Map<String, Object> plantData = new HashMap<>();
         plantData.put("userToken", userToken);
@@ -103,9 +136,9 @@ class RestApiControllerTest {
         plantData.put("plantType", plant.getType());
         plantData.put("plantAge", plant.getAge());
         if (plant.getWateringDays().size() != 0) {
-        plantData.put("plantWateringDays", plant.getWateringDays());
+            plantData.put("plantWateringDays", plant.getWateringDays());
         } else {
-        plantData.put("plantWateringDays", new ArrayList<String>());
+            plantData.put("plantWateringDays", new ArrayList<String>());
         }
 
         mockMvc.perform(post("/api/plant/add")
@@ -114,6 +147,14 @@ class RestApiControllerTest {
                 .andExpect(status().isOk());
     }
 
+    /**
+     * Tests the {@link Profile} creation endpoint to ensure that a new profile can
+     * be created successfully.
+     * Verifies that a conflict response is returned if a profile with the same
+     * username already exists.
+     *
+     * @throws Exception if an error occurs while performing the requests
+     */
     @Test
     public void testCreateProfile() throws Exception {
         Map<String, Object> profileData = new HashMap<>();
@@ -136,6 +177,14 @@ class RestApiControllerTest {
                 .andExpect(content().string("Username already exists"));
     }
 
+    /**
+     * Tests the load all profiles endpoint to ensure all profiles are retrieved
+     * successfully.
+     * Adds multiple profiles and verifies that each {@link Profile} is returned in
+     * the response.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testLoadAll() throws Exception {
         addProfile(testP1);
@@ -147,12 +196,24 @@ class RestApiControllerTest {
                 .andExpect(jsonPath("$[1].username").value(testP2.getUsername()));
     }
 
+    /**
+     * Tests the load all profiles endpoint when no profiles exist.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testLoadAllNotFound() throws Exception {
         mockMvc.perform(get("/api/profile/loadAll"))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests the login endpoint for a successful login.
+     * Adds a {@link Profile} and verifies that the login returns a 200 OK status
+     * and the correct user token.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testLoginSuccess() throws Exception {
         addProfile(testP1);
@@ -168,6 +229,12 @@ class RestApiControllerTest {
                 .andExpect(content().string(testP1.getToken()));
     }
 
+    /**
+     * Tests the login endpoint with incorrect credentials.
+     * Verifies that a 401 Unauthorized status and an error message are returned.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testLoginUnauthorized() throws Exception {
         Map<String, String> loginData = new HashMap<>();
@@ -181,6 +248,13 @@ class RestApiControllerTest {
                 .andExpect(content().string("Invalid username or password"));
     }
 
+    /**
+     * Tests the endpoint for retrieving a {@link Profile} by token.
+     * Adds a profile, then retrieves it by token, verifying that the response
+     * contains the expected username.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testGetProfileByToken() throws Exception {
         addProfile(testP1);
@@ -190,12 +264,26 @@ class RestApiControllerTest {
                 .andExpect(jsonPath("$.username").value(testP1.getUsername()));
     }
 
+    /**
+     * Tests the {@link Profile} retrieval endpoint with an invalid token.
+     * Verifies that a 404 Not Found status is returned when the token is not
+     * associated with any profile.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testGetProfileByTokenNotFound() throws Exception {
         mockMvc.perform(get("/api/profile/invalidToken"))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests the endpoint for adding a plant to a user's profile.
+     * Adds a {@link Profile}, then adds a {@link Plant} to the profile, verifying
+     * that the request returns a 200 OK status.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testAddPlantToProfile() throws Exception {
         addProfile(testP1);
@@ -208,9 +296,9 @@ class RestApiControllerTest {
         plantData.put("plantAge", p1.getAge());
         if (p1.getWateringDays().size() != 0) {
             plantData.put("plantWateringDays", p1.getWateringDays());
-          } else {
+        } else {
             plantData.put("plantWateringDays", new ArrayList<String>());
-          }
+        }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -218,6 +306,12 @@ class RestApiControllerTest {
                 .andExpect(status().isOk());
     }
 
+    /**
+     * Tests the endpoint for adding a {@link Plant} to a {@link Profile} when a plant with the same token already exists.
+     * Verifies that a 409 Conflict status is returned for duplicate plant addition.
+     *
+     * @throws Exception if an error occurs while performing the request
+     */
     @Test
     public void testAddPlantToProfileConflict() throws Exception {
         addProfile(testP1);
@@ -231,15 +325,22 @@ class RestApiControllerTest {
         plantData.put("plantAge", p1.getAge());
         if (p1.getWateringDays().size() != 0) {
             plantData.put("plantWateringDays", p1.getWateringDays());
-          } else {
+        } else {
             plantData.put("plantWateringDays", new ArrayList<String>());
-          }
+        }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(plantData)))
                 .andExpect(status().isConflict());
     }
+
+    /**
+     * Tests that a {@link Profile} can be retrieved successfully by username and password.
+     * Ensures the correct profile data is returned.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testGetProfile() throws Exception {
         addProfile(testP1);
@@ -251,6 +352,12 @@ class RestApiControllerTest {
                 .andExpect(jsonPath("$.username").value(testP1.getUsername()));
     }
 
+    /**
+     * Tests the scenario where a {@link Profile} is not found by the provided username and password.
+     * Expects a 404 Not Found status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testGetProfileNotFound() throws Exception {
         mockMvc.perform(get("/api/profile/getProfile")
@@ -259,6 +366,12 @@ class RestApiControllerTest {
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests that the existence of a {@link Profile} by username is confirmed.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testProfileExists() throws Exception {
         addProfile(testP1);
@@ -268,6 +381,11 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests that a non-existent {@link Profile} returns "false" when checked by username.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testProfileExistsNotFound() throws Exception {
         mockMvc.perform(get("/api/profileExist/nonexistent"))
@@ -275,6 +393,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("false"));
     }
 
+    /**
+     * Tests that a {@link Plant} can be retrieved successfully by plant and {@link Profile} tokens.
+     * Ensures the correct plant data is returned.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testGetPlant() throws Exception {
         addProfile(testP1);
@@ -286,12 +410,24 @@ class RestApiControllerTest {
                 .andExpect(jsonPath("$.name").value(p1.getName()));
     }
 
+    /**
+     * Tests the scenario where a {@link Plant} is not found by plant and profile tokens.
+     * Expects a 404 Not Found status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testGetPlantNotFound() throws Exception {
         mockMvc.perform(get("/api/plant/load/nonexistent/" + testP1.getToken()))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests that a {@link Profile}'s name can be changed successfully.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfileName() throws Exception {
         addProfile(testP1);
@@ -307,6 +443,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests the scenario where changing a {@link Profile} name results in a conflict; null values.
+     * Expects a 409 Conflict status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfileNameConflict() throws Exception {
         addProfile(testP1);
@@ -321,6 +463,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests that a {@link Profile}'s age can be changed successfully.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfileAge() throws Exception {
         addProfile(testP1);
@@ -335,7 +483,14 @@ class RestApiControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("true"));
     }
-    
+
+
+    /**
+     * Tests the scenario where changing a {@link Profile}'s age results in a conflict; invalid age.
+     * Expects a 409 Conflict status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfileAgeConflict() throws Exception {
         addProfile(testP1);
@@ -350,6 +505,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests that a {@link Profile}'s password can be changed successfully.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfilePassword() throws Exception {
         addProfile(testP1);
@@ -365,6 +526,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests the scenario where changing a {@link Profile}'s password results in a conflict; null value.
+     * Expects a 409 Conflict status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfilePasswordConflict() throws Exception {
         addProfile(testP1);
@@ -379,6 +546,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests the scenario where attempting to change a {@link Profile}'s username to an existing username results in a conflict.
+     * Expects a 409 Conflict status.
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangeProfileUsernameConflict() throws Exception {
         addProfile(testP1);
@@ -399,6 +572,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests that a {@link Plant}'s name can be changed successfully within a {@link Profile}.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testChangePlantName() throws Exception {
         addProfile(testP1);
@@ -416,6 +595,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests that a {@link Plant} can be successfully deleted from a {@link Profile}.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testDeletePlantFromProfile() throws Exception {
         addProfile(testP1);
@@ -432,6 +617,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests that a day can be added successfully to a {@link Plant}'s watering schedule within a {@link Plant}.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testAddDayToPlant() throws Exception {
         addProfile(testP1);
@@ -449,6 +640,12 @@ class RestApiControllerTest {
                 .andExpect(content().string("true"));
     }
 
+    /**
+     * Tests that a day can be successfully removed from a {@link Plant}'s watering schedule within a {@link Profile}.
+     * Expects a response of "true".
+     *
+     * @throws Exception if the request processing fails
+     */
     @Test
     public void testRemoveDayFromPlant() throws Exception {
         addProfile(testP1);
@@ -470,7 +667,13 @@ class RestApiControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("true"));
     }
-
+    
+    /**
+     * Tests changing the age of a {@link Plant} with an invalid age value (negative).
+     * Expects a Bad Request (400) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testChangePlantAgeIllegalArgument() throws Exception {
         addProfile(testP1);
@@ -487,6 +690,13 @@ class RestApiControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+
+    /**
+     * Tests changing the age of a {@link Plant} when the {@link Profile} does not exist.
+     * Expects a Conflict (409) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testChangePlantAgeIllegalState() throws Exception {
         addProfile(testP1);
@@ -504,6 +714,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests adding a {@link Plant} to a {@link Profile} using an invalid profile token.
+     * Expects a Not Found (404) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testAddPlantInvalidProfile() throws Exception {
         Map<String, Object> plantData = new HashMap<>();
@@ -514,16 +730,21 @@ class RestApiControllerTest {
         plantData.put("plantAge", p1.getAge());
         if (p1.getWateringDays().size() != 0) {
             plantData.put("plantWateringDays", p1.getWateringDays());
-          } else {
+        } else {
             plantData.put("plantWateringDays", new ArrayList<String>());
-          }
-
+        }
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(plantData)))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests changing the username of a {@link Profile} to one that already exists.
+     * Expects a Conflict (409) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testChangeProfileUsernameToExistingUsername() throws Exception {
         addProfile(testP1);
@@ -539,6 +760,12 @@ class RestApiControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    /**
+     * Tests logging in with an invalid username or password.
+     * Expects an Unauthorized (401) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testLoginInvalidUsernameOrPassword() throws Exception {
         Map<String, String> loginData = new HashMap<>();
@@ -551,18 +778,36 @@ class RestApiControllerTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    /**
+     * Tests retrieving a {@link Profile} by an invalid token.
+     * Expects a Not Found (404) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testGetProfileByTokenInvalidToken() throws Exception {
         mockMvc.perform(get("/api/profile/invalidToken"))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests retrieving a {@link Profile} by a null token.
+     * Expects a Not Found (404) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testGetProfileByTokenWhenNull() throws Exception {
         mockMvc.perform(get("/api/profile/null"))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests creating a {@link Profile} with a username that already exists.
+     * Expects a Conflict (409) response with a specific error message.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testCreateProfileWithExistingUsername() throws Exception {
         addProfile(testP1);
@@ -581,12 +826,24 @@ class RestApiControllerTest {
                 .andExpect(content().string("Username already exists"));
     }
 
+    /**
+     * Tests retrieving all profiles when no profiles are found.
+     * Expects a Not Found (404) response.
+     * {@link core.Profile}
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testGetAllProfilesNoProfilesFound() throws Exception {
         mockMvc.perform(get("/api/profile/loadAll"))
                 .andExpect(status().isNotFound());
     }
 
+    /**
+     * Tests checking if a {@link Profile} exists with an invalid username.
+     * Expects an OK (200) response.
+     *
+     * @throws Exception if the request or assertions fail
+     */
     @Test
     public void testProfileExistsInvalidUsername() throws Exception {
         mockMvc.perform(get("/api/profileExist/nonexistent"))
