@@ -6,6 +6,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.nullValue;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -113,7 +115,7 @@ public class PlantPageTest extends ApplicationTest {
 
     @Test
     public void testAddPlantGraphics() {
-        verifyThat("#listObject", NodeMatchers.isVisible());
+        verifyThat("#BillylistObject", NodeMatchers.isVisible());
         verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Billy"));
         verifyThat("#seeMoreButton", NodeMatchers.isVisible());
     }
@@ -159,7 +161,7 @@ public class PlantPageTest extends ApplicationTest {
 
 
     @Test
-    public void testEdit() {
+    public void testEditSuccess() {
         clickOn("#seeMoreButton");
         clickOn("#editButton");
         verifyThat("#changeNameField", NodeMatchers.isVisible());
@@ -169,15 +171,40 @@ public class PlantPageTest extends ApplicationTest {
 
         clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
         clickOn("#changeNameField").doubleClickOn("#changeNameField").write("Bobby");
+        MenuButton menu = lookup("#daysDropdownMenu").query();
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        interact(() -> item.setSelected(true));
 
         clickOn("#saveChangesButton");
+        WaitForAsyncUtils.waitForFxEvents(); // Ensure all pending JavaFX events are processed
+
         verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Bobby"));
         verifyThat("#plantAgeLabel", (Label label) -> label.getText().equals("3"));
-        clickOn("#seeLessButton");
+        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday"));
     }
 
     @Test
-    public void testHandleAddPlant() {
+    public void testEditFailure() {
+        clickOn("#seeMoreButton");
+        clickOn("#editButton");
+
+        clickOn("#changeNameField").doubleClickOn("#changeNameField").write("Bobby");
+        clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("-1");
+
+        clickOn("#saveChangesButton");
+        WaitForAsyncUtils.waitForFxEvents(); // Ensure all pending JavaFX events are processed
+
+        verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid age"));
+        
+        clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
+        clickOn("#changeNameField").doubleClickOn("#changeNameField").write("!!");
+        clickOn("#saveChangesButton");
+
+        verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name."));
+    }
+
+    @Test
+    public void testHandleSaveNewPlantView() {
         clickOn("#addPlantButton");
         verifyThat("#newNameField", NodeMatchers.isVisible());
         verifyThat("#speciesNameField", NodeMatchers.isVisible());
@@ -186,10 +213,29 @@ public class PlantPageTest extends ApplicationTest {
 
 
     @Test
-    public void testHandleSavePlantSuccess() {
-        interact(() -> {
-            moveTo("#addPlantButton").moveBy(5, 0).clickOn();
-        });
+    public void testHandleSaveNewPlantSuccess() {
+        clickOn("#addPlantButton");
+        clickOn("#newNameField").write("NewPlant");
+        clickOn("#speciesNameField").write("NewSpecies");
+        clickOn("#newAgeField").write("3");
+
+        MenuButton menu = lookup("#daysDropdownMenu").query();
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        interact(() -> item.setSelected(true));
+        
+        clickOn("#newDaysDropdownMenu");
+        clickOn("#newDaysDropdownMenu");
+
+        clickOn("#savePlantButton");
+
+        verifyThat("#NewPlantName", (Label label) -> label.getText().equals("NewPlant"));
+        verifyThat("#NewPlantInfo", (Label label) -> label.getText().equals("NewSpecies"));
+        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday, Tuesday"));
+    }
+
+    @Test
+    public void testHandleDelete() {
+        clickOn("#addPlantButton");
         clickOn("#newNameField").write("NewPlant");
         clickOn("#speciesNameField").write("NewSpecies");
         clickOn("#newAgeField").write("3");
@@ -199,19 +245,20 @@ public class PlantPageTest extends ApplicationTest {
         interact(() -> item.setSelected(true));
 
         clickOn("#savePlantButton");
-
-        verifyThat("#NewPlantName", (Label label) -> label.getText().equals("NewPlant"));
-        verifyThat("#NewPlantInfo", (Label label) -> label.getText().equals("NewSpecies"));
-
         clickOn("#seeMoreButton");
+        clickOn("#editButton");
+
         clickOn("#deleteButton");
+
+        assertThat(lookup("#BillyName").tryQuery().orElse(null), nullValue());
+        assertThat(lookup("#BillyInfo").tryQuery().orElse(null), nullValue());
     }
 
+
     @Test
-    public void testHandleSavePlantFailure() {
-        interact(() -> {
-            moveTo("#addPlantButton").moveBy(5, 0).clickOn();
-        });
+    public void testHandleSaveNewPlantFailure() {
+        clickOn("#addPlantButton");
+
         WaitForAsyncUtils.waitForFxEvents();
         clickOn("#savePlantButton");
         WaitForAsyncUtils.waitForFxEvents();
@@ -233,7 +280,16 @@ public class PlantPageTest extends ApplicationTest {
         clickOn("#savePlantButton");
         verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
     }
-    
+
+    @Test
+    public void testHandleCancel() {
+        clickOn("#addPlantButton");
+        verifyThat("#cancelButton", NodeMatchers.isVisible());
+        clickOn("#cancelButton");
+        WaitForAsyncUtils.waitForFxEvents();
+        verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Billy"));
+        verifyThat("#seeMoreButton", NodeMatchers.isVisible());
+    }
 
 
     /**
