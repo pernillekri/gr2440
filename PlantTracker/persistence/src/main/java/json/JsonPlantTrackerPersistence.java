@@ -64,6 +64,14 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     this.saveFilePath = setSaveFile(filename);
   }
 
+  public ObjectMapper getMapper() {
+    return mapper;
+  }
+
+  public String getFilename() {
+    return filename;
+  }
+  
   /**
    * Creates and returns a new Jackson {@link SimpleModule} instance
    * specifically for the PlantTracker application.
@@ -178,7 +186,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       return plantTracker.getProfiles();
 
     } catch (Exception e) {
-      e.printStackTrace();
       throw new IOException("Error loading profiles", e);
     }
   }
@@ -203,7 +210,6 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
       }
       return true;
     } catch (Exception e) {
-      e.printStackTrace();
       return false;
     }
   }

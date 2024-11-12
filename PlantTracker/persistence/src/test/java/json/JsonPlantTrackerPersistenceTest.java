@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -24,8 +25,6 @@ import core.Profile;
  * Its purpose is to verify their correct functionality.
  * {@see PlantTrackerPersistence}
  *
- * @author Emma Ruhcheva
- * @author Pernille Kristensen
  */
 public class JsonPlantTrackerPersistenceTest {
 
@@ -42,6 +41,13 @@ public class JsonPlantTrackerPersistenceTest {
 
   private Path testFilePath;
 
+  /**
+   * Sets up the test environment before each test.
+   * Initializes the {@link JsonPlantTrackerPersistence} object and test data for {@link Profile}s and {@link Plant}s.
+   * Also ensures that the test file is deleted if it exists before starting the test.
+   *
+   * @throws IOException if an I/O error occurs while setting up the test files
+   */
   @BeforeEach
   public final void setUp() throws IOException {
     storage = new JsonPlantTrackerPersistence("test_profiles.json");
@@ -63,6 +69,12 @@ public class JsonPlantTrackerPersistenceTest {
     }
   }
 
+  /**
+   * Cleans up the test environment after each test.
+   * Deletes the test file if it exists to ensure that tests do not affect each other.
+   *
+   * @throws IOException if an I/O error occurs while deleting the test files
+   */
   @AfterEach
   public final void restart() throws IOException {
     if (Files.exists(testFilePath)) {

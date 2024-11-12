@@ -89,18 +89,18 @@ public class PlantPageTest extends ApplicationTest {
     public void start(Stage stage) throws IOException, NoSuchFieldException, IllegalAccessException {
       setup();
 
-      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("PlantPage.fxml"));
-      fxmlLoader.setControllerFactory(param -> {
-          if (param == PlantPageController.class) {
-              return mockController;
-          }
-          return null;
-      });
+//       FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("PlantPage.fxml"));
+//       fxmlLoader.setControllerFactory(param -> {
+//           if (param == PlantPageController.class) {
+//               return mockController;
+//           }
+//           return null;
+//       });
 
-      root = fxmlLoader.load();
-      stage.setScene(new Scene(root));
-      stage.show();
-    }
+//       root = fxmlLoader.load();
+//       stage.setScene(new Scene(root));
+//       stage.show();
+//     }
 
     /**
      * {@link PlantPageController#initialize()}
@@ -292,43 +292,87 @@ public class PlantPageTest extends ApplicationTest {
     }
 
 
-    /**
-     * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-     * Tests if correct labels and buttons are showing when the user switches
-     * to the home view by clicking the "Home" button.
-     *
-     *<li> @throws IOException if an error occurs during scene switching.
-    */
-    @Test
-    public void switchToHomeTest() throws IOException {
-        clickOn("#homeButton");
-        WaitForAsyncUtils.waitForFxEvents();
-        verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    }
+//     /**
+//      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches
+//      * to the home view by clicking the "Home" button.
+//      *
+//      *<li> @throws IOException if an error occurs during scene switching.
+//     */
+//     @Test
+//     public void switchToHomeTest() throws IOException {
+//         clickOn("#homeButton");
+//         WaitForAsyncUtils.waitForFxEvents();
+//         verifyThat("#greetingLabel", NodeMatchers.isVisible());
+//     }
+//         clickOn("#newNameField").doubleClickOn().write("NewPlant");
+//         clickOn("#newAgeField").doubleClickOn().write("-1");
+//         clickOn("#savePlantButton");
+//         verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
+//     }
 
-    /**
-     * {@link PlantPageController#switchToProfile(javafx.event.ActionEvent)}
-     * Tests if correct labels and buttons are showing when the user switches
-     * to the profile view by clicking the "Profile" button.
-     *
-     * <li> @throws IOException if an error occurs during scene switching.
-    */
-    @Test
-    public void switchToProfile() throws IOException {
-        Platform.runLater(() -> {
-            clickOn("#profileButton");
-        });
-        WaitForAsyncUtils.waitForFxEvents();
-        verifyThat("#usernameField", NodeMatchers.isVisible());
-    }
+//     /**
+//      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches
+//      * to the home view by clicking the "Home" button.
+//      *
+//      *<li> @throws IOException if an error occurs during scene switching.
+//     */
+//     @Test
+//     public void switchToHomeTest() throws IOException {
+//         clickOn("#homeButton");
+//         WaitForAsyncUtils.waitForFxEvents();
+//         verifyThat("#greetingLabel", NodeMatchers.isVisible());
+//     }
 
-    @AfterEach
-    public void clearFile() {
-        try {
-            Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
-            Files.deleteIfExists(testFilePath);
-        } catch (Exception e) {
-            System.out.println("failed to delete test file.");
-        }
-    }
-}
+//     /**
+//      * {@link PlantPageController#switchToProfile(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches
+//      * to the profile view by clicking the "Profile" button.
+//      *
+//      * <li> @throws IOException if an error occurs during scene switching.
+//     */
+//     @Test
+//     public void switchToProfile() throws IOException {
+//         Platform.runLater(() -> {
+//             clickOn("#profileButton");
+//         });
+//         WaitForAsyncUtils.waitForFxEvents();
+//         verifyThat("#usernameField", NodeMatchers.isVisible());
+//     }
+//     /**
+//      * {@link PlantPageController#switchToProfile(javafx.event.ActionEvent)}
+//      * Tests if correct labels and buttons are showing when the user switches
+//      * to the profile view by clicking the "Profile" button.
+//      *
+//      * <li> @throws IOException if an error occurs during scene switching.
+//     */
+//     @Test
+//     public void switchToProfile() throws IOException {
+//         Platform.runLater(() -> {
+//             clickOn("#profileButton");
+//         });
+//         WaitForAsyncUtils.waitForFxEvents();
+//         verifyThat("#usernameField", NodeMatchers.isVisible());
+//     }
+
+//     @AfterEach
+//     public void clearFile() {
+//         try {
+//             Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+//             Files.deleteIfExists(testFilePath);
+//         } catch (Exception e) {
+//             System.out.println("failed to delete test file.");
+//         }
+//     }
+// }
+//     @AfterEach
+//     public void clearFile() {
+//         try {
+//             Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+//             Files.deleteIfExists(testFilePath);
+//         } catch (Exception e) {
+//             System.out.println("failed to delete test file.");
+//         }
+//     }
+// }

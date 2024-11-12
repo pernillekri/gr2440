@@ -391,7 +391,10 @@ public class PlantPageController extends SceneController {
                                             .isSelected())
                                             .forEach(item -> plant.addWateringDay(((CheckMenuItem) item).getText()));
                 addPlantGraphics(plant);
-                storageWorker.savePlantToProfile(plant, UserToken.getToken());
+                Boolean saving = storageWorker.savePlantToProfile(plant, UserToken.getToken());
+                if (!saving) {
+                    throw new IllegalStateException("An error ocurred during saving");
+                }
                 newPlantAnchor.setVisible(false);
             }
         } catch (NumberFormatException nfe) {

@@ -133,11 +133,7 @@ public class RestApiController {
 
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
-            if (profile == null) {
-                return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
-            } else {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
-            }
+            return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
         } catch (IOException e) {
@@ -218,7 +214,6 @@ public class RestApiController {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
         } catch (IOException e) {
-            e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
@@ -241,12 +236,11 @@ public class RestApiController {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileName(profile, newName);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 
@@ -268,12 +262,11 @@ public class RestApiController {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileAge(profile, newAge);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 
@@ -323,12 +316,11 @@ public class RestApiController {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfilePassword(profile, newPassword);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 
@@ -353,15 +345,19 @@ public class RestApiController {
         String plantToken = (String) data.get("plantToken");
         String plantName = (String) data.get("plantName");
         String plantType = (String) data.get("plantType");
+        List<String> plantWateringdays = (List<String>) data.get("plantWateringDays");
         int plantAge = (int) data.get("plantAge");
 
         Plant plant = new Plant(plantName, plantType, plantAge);
         plant.setToken(plantToken);
+        for (String day : plantWateringdays) {
+            plant.addWateringDay(day);
+        }
         try {
             boolean success = plantTrackerPersistence.savePlantToProfile(plant, profileToken);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
+            // if (!success) {
+            //     return new ResponseEntity<>(success, HttpStatus.CONFLICT);
+            // }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -422,9 +418,6 @@ public class RestApiController {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             Plant plant = plantTrackerPersistence.loadPlant(profileToken, plantToken);
             boolean success = plantTrackerPersistence.changePlantAge(profile, plant, newAge);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
