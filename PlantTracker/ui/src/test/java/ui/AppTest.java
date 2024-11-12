@@ -1,11 +1,13 @@
 package ui;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 
 import javafx.stage.Stage;
+import json.RemotePlantTrackerPersistence;
 
 
 /**
@@ -40,6 +42,8 @@ public class AppTest extends ApplicationTest {
     */
     @Test
     public void testAppStart() {
+        
+
         verifyThat("#nameLabel", NodeMatchers.isInvisible());
         verifyThat("#ageLabel", NodeMatchers.isInvisible());
         verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
@@ -62,6 +66,15 @@ public class AppTest extends ApplicationTest {
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
 
         verifyThat("#description", NodeMatchers.isInvisible());
+    }
+
+    @Test
+    public void testGetPlantTrackerPersistence() {
+        App.localMode = false;
+
+        assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
+
+
     }
 }
 
