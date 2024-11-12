@@ -133,11 +133,7 @@ public class RestApiController {
 
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
-            if (profile == null) {
-                return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
-            } else {
-                return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
-            }
+            return new ResponseEntity<>(profile.getToken(), HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
         } catch (IOException e) {
@@ -240,12 +236,11 @@ public class RestApiController {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(profileToken);
             boolean success = plantTrackerPersistence.changeProfileName(profile, newName);
-            if (!success) {
-                return new ResponseEntity<>(success, HttpStatus.CONFLICT);
-            }
             return new ResponseEntity<>(success, HttpStatus.OK);
         } catch (IOException e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
     }
 

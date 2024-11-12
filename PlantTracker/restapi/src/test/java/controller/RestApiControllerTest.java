@@ -80,6 +80,34 @@ class RestApiControllerTest {
         }
     }
 
+    private void addProfile(Profile profile) throws Exception {
+        Map<String, Object> profileData = new HashMap<>();
+        profileData.put("name", profile.getFullName());
+        profileData.put("age", profile.getAge());
+        profileData.put("username", profile.getUsername());
+        profileData.put("password", profile.getPassword());
+        profileData.put("token", profile.getToken());
+
+        mockMvc.perform(post("/api/profile/create")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(profileData)))
+                .andExpect(status().isCreated());
+    }
+
+    private void addPlantToProfile(String userToken, Plant plant) throws Exception {
+        Map<String, Object> plantData = new HashMap<>();
+        plantData.put("userToken", userToken);
+        plantData.put("plantToken", plant.getToken());
+        plantData.put("plantName", plant.getName());
+        plantData.put("plantType", plant.getType());
+        plantData.put("plantAge", plant.getAge());
+
+        mockMvc.perform(post("/api/plant/add")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(plantData)))
+                .andExpect(status().isOk());
+    }
+
     @Test
     public void testCreateProfile() throws Exception {
         Map<String, Object> profileData = new HashMap<>();
@@ -196,35 +224,6 @@ class RestApiControllerTest {
                 .content(objectMapper.writeValueAsString(plantData)))
                 .andExpect(status().isConflict());
     }
-
-    private void addProfile(Profile profile) throws Exception {
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", profile.getFullName());
-        profileData.put("age", profile.getAge());
-        profileData.put("username", profile.getUsername());
-        profileData.put("password", profile.getPassword());
-        profileData.put("token", profile.getToken());
-
-        mockMvc.perform(post("/api/profile/create")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(profileData)))
-                .andExpect(status().isCreated());
-    }
-
-    private void addPlantToProfile(String userToken, Plant plant) throws Exception {
-        Map<String, Object> plantData = new HashMap<>();
-        plantData.put("userToken", userToken);
-        plantData.put("plantToken", plant.getToken());
-        plantData.put("plantName", plant.getName());
-        plantData.put("plantType", plant.getType());
-        plantData.put("plantAge", plant.getAge());
-
-        mockMvc.perform(post("/api/plant/add")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(plantData)))
-                .andExpect(status().isOk());
-    }
-
     @Test
     public void testGetProfile() throws Exception {
         addProfile(testP1);
@@ -290,6 +289,20 @@ class RestApiControllerTest {
                 .content(objectMapper.writeValueAsString(changeNameData)))
                 .andExpect(status().isOk())
                 .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangeProfileNameConflict() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeNameData = new HashMap<>();
+        changeNameData.put("profileToken", testP1.getToken());
+        changeNameData.put("newName", null);
+
+        mockMvc.perform(post("/api/profile/change/name")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeNameData)))
+                .andExpect(status().isConflict());
     }
 
     @Test
