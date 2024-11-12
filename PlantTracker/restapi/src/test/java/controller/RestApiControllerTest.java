@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -94,6 +95,11 @@ class RestApiControllerTest {
         plantData.put("plantName", plant.getName());
         plantData.put("plantType", plant.getType());
         plantData.put("plantAge", plant.getAge());
+        if (plant.getWateringDays().size() != 0) {
+        plantData.put("plantWateringDays", plant.getWateringDays());
+        } else {
+        plantData.put("plantWateringDays", new ArrayList<String>());
+        }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -193,6 +199,11 @@ class RestApiControllerTest {
         plantData.put("plantName", p1.getName());
         plantData.put("plantType", p1.getType());
         plantData.put("plantAge", p1.getAge());
+        if (p1.getWateringDays().size() != 0) {
+            plantData.put("plantWateringDays", p1.getWateringDays());
+          } else {
+            plantData.put("plantWateringDays", new ArrayList<String>());
+          }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -211,6 +222,11 @@ class RestApiControllerTest {
         plantData.put("plantName", p1.getName());
         plantData.put("plantType", p1.getType());
         plantData.put("plantAge", p1.getAge());
+        if (p1.getWateringDays().size() != 0) {
+            plantData.put("plantWateringDays", p1.getWateringDays());
+          } else {
+            plantData.put("plantWateringDays", new ArrayList<String>());
+          }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -312,6 +328,20 @@ class RestApiControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("true"));
     }
+    
+    @Test
+    public void testChangeProfileAgeConflict() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeAgeData = new HashMap<>();
+        changeAgeData.put("profileToken", testP1.getToken());
+        changeAgeData.put("newAge", -1);
+
+        mockMvc.perform(post("/api/profile/change/age")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeAgeData)))
+                .andExpect(status().isConflict());
+    }
 
     @Test
     public void testChangeProfilePassword() throws Exception {
@@ -326,6 +356,20 @@ class RestApiControllerTest {
                 .content(objectMapper.writeValueAsString(changeAgeData)))
                 .andExpect(status().isOk())
                 .andExpect(content().string("true"));
+    }
+
+    @Test
+    public void testChangeProfilePasswordConflict() throws Exception {
+        addProfile(testP1);
+
+        Map<String, Object> changeAgeData = new HashMap<>();
+        changeAgeData.put("profileToken", testP1.getToken());
+        changeAgeData.put("newPassword", null);
+
+        mockMvc.perform(post("/api/profile/change/password")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(changeAgeData)))
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -445,6 +489,11 @@ class RestApiControllerTest {
         plantData.put("plantName", p1.getName());
         plantData.put("plantType", p1.getType());
         plantData.put("plantAge", p1.getAge());
+        if (p1.getWateringDays().size() != 0) {
+            plantData.put("plantWateringDays", p1.getWateringDays());
+          } else {
+            plantData.put("plantWateringDays", new ArrayList<String>());
+          }
 
         mockMvc.perform(post("/api/plant/add")
                 .contentType(MediaType.APPLICATION_JSON)

@@ -314,6 +314,12 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("plantToken", plant.getToken());
     requestData.put("userToken", profileToken);
 
+    if (plant.getWateringDays().size() != 0) {
+      requestData.put("plantWateringDays", plant.getWateringDays());
+    } else {
+      requestData.put("plantWateringDays", new ArrayList<String>());
+    }
+
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
     ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
     Boolean responseBody = response.getBody();
