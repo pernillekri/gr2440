@@ -1,12 +1,8 @@
 # Challenges.md
 
----
-
 ## Introduction
 
 The PlantTracker project aimed to create a functional application to track plant care routines. We encountered two significant challenges during this project: implementing the REST API for server-client communication and seperating the persistence module. These tasks were particularly difficult due to a lack of examples as well as uncertainty around the project's required file structure.
-
----
 
 ## Challenge 1: Seperating the Persistence Module
 One of our biggest challenges was realising midway through our project that we needed to implement the app's persistence as a separate module. We initially misunderstood the task requirements and decided against combination the persistence and core layers of the application as we previously had some difficulties with the refactoring process. This led to us building much of the app around the integrated module design, which made it difficult to adjust when we realised it resulted in some some circular dependencies and critical errors.
@@ -22,7 +18,6 @@ One of our biggest challenges was realising midway through our project that we n
 - **Adaptability:** Encountering this challenge midway taught us the importance of being adaptable and prepared to make structural changes when needed.
 - **Dependency Management Awareness:** We gained more insight into handling dependencies and ensuring that modules communicate through better-defined interfaces.
 
----
 
 ## Challenge 2: Implementing the REST API (Server-Client Connection)
 
