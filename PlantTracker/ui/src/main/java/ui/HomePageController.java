@@ -92,6 +92,7 @@ public class HomePageController extends SceneController {
             greetingLabel.setText("Hello,");
             System.out.println("Failed to load profile");
         }
+        greetingLabel.setVisible(true);
     }
 
     public void loadStorageWorker() {

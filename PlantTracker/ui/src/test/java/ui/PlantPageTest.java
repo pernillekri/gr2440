@@ -292,24 +292,6 @@ public class PlantPageTest extends ApplicationTest {
     }
 
 
-    // /**
-    //  * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-    //  * Tests if correct labels and buttons are showing when the user switches
-    //  * to the home view by clicking the "Home" button.
-    //  *
-    //  *<li> @throws IOException if an error occurs during scene switching.
-    // */
-    // @Test
-    // public void switchToHomeTest() throws IOException {
-    //     clickOn("#homeButton");
-    //     WaitForAsyncUtils.waitForFxEvents();
-    //     verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    //     clickOn("#newNameField").doubleClickOn().write("NewPlant");
-    //     clickOn("#newAgeField").doubleClickOn().write("-1");
-    //     clickOn("#savePlantButton");
-    //     verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
-    // }
-
     /**
      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
      * Tests if correct labels and buttons are showing when the user switches
@@ -319,7 +301,9 @@ public class PlantPageTest extends ApplicationTest {
     */
     @Test
     public void switchToHomeTest() throws IOException {
-        clickOn("#homeButton");
+        Platform.runLater(() -> {
+            clickOn("#homeButton");
+        });
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#greetingLabel", NodeMatchers.isVisible());
     }

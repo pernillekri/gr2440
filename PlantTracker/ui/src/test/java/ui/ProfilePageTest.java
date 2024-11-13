@@ -160,22 +160,6 @@ public class ProfilePageTest extends ApplicationTest {
 
 
   /**
-   * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-   * Tests if correct labels and buttons are showing when the user
-   * switches to the home view by clicking the "Home" button.
-   *
-   * @throws IOException if an error occurs during scene switching.
-  */
-  @Test
-  public void switchToHomeTest() throws IOException {
-    Platform.runLater(() -> {
-      clickOn("#homeButton");
-    });
-    WaitForAsyncUtils.waitForFxEvents();
-    verifyThat("#greetingLabel", NodeMatchers.isVisible());
-  }
-  
-  /**
    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
    * Tests if correct labels and buttons are showing when the user switches to the plants view
    * by clicking the "My plants" button.
@@ -197,9 +181,10 @@ public class ProfilePageTest extends ApplicationTest {
      * Tests when user switchs to homepage
      */
     @Test
-    public void testSwitchToHomeTest() throws IOException {
-      clickOn("#homeButton");
-
+    public void switchToHomeTest() throws IOException {
+      Platform.runLater(() -> {
+        clickOn("#homeButton");
+    });
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
