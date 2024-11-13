@@ -41,8 +41,9 @@ Our main concerns during developing the PlantTracker app arose in the implementa
 JSON, as a data structure, is not optimized for high-frequency access and update operations on large datasets, primarily because it lacks the key-value access offered by databases. Using a database would be a more sustainable solution, as it would allow more efficient lookups and modifications without reading and writing the entire data set. However, due to time constraints and JSON being required by the course, we concluded that this is the best way. This allowed us to meet the project requirements and deadlines, but it presents potential long-term inefficiencies in data handling.
 
 ## Restapi
+Our main challenges in developing the PlantTracker REST API involved designing the API structure and managing data storage. Initially, we took inspiration from the todolist example, but we quickly realized it did not align with our project’s structure as well as anticipated. Instead, we kept the `PlantTrackerPersistence.java` class as it was in release 2, renaming it to `JsonPlantTrackerPersistence.java` and converting its void methods to booleans to support HTTP responses. We also created a `PlantTrackerPersistence.java` interface, which both `JsonPlantTrackerPersistence.java` and a new `RemotePlantTrackerPersistence.java` class implement.
 
- // TODO: write aboput restapi.
+`RemotePlantTrackerPersistence.java` sends HTTP requests to `RestApiController.java`, which then calls the corresponding method in `JsonPlantTrackerPersistence.java` to access the JSON file and return the data or a boolean. The `RestApiController.java` constructs an HTTP status and response, returning it to `RemotePlantTrackerPersistence.java`. The REST API supports profile and plant creation, retrieval, and updates, with each profile using a unique authentication token.
 
 ## Testing
 

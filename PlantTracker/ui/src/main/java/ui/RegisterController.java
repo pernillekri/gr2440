@@ -113,7 +113,7 @@ public class RegisterController extends SceneController {
 
     }
 
-    public void loadStorageWorker(){
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
