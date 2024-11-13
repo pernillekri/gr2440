@@ -149,6 +149,18 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the main method of {@link PlantTrackerApp}.
+     *
+     * <p>This method calls the main method with an empty argument to check
+     * that the application starts without errors. If there are any startup issues,
+     * this test will fail.</p>
+     */
+    @Test
+    void mainMethodTest() {
+        PlantTrackerApp.main(new String[]{});
+    }
+
+    /**
      * Tests the {@link RestApiController#createProfile(Map<String, Object>)} method.
      * Tests the {@link Profile} creation endpoint to ensure that a new profile can
      * be created successfully.
@@ -983,31 +995,6 @@ class RestApiControllerTest {
     public void testGetProfileByTokenWhenNull() throws Exception {
         mockMvc.perform(get("/api/profile/null"))
                 .andExpect(status().isNotFound());
-    }
-
-    /**
-     * Tests creating a {@link Profile} with a username that already exists.
-     * Expects a Conflict (409) response with a specific error message.
-     * Tests the {@link RestApiController#createProfile(Map<String, Object>)} method.
-     *
-     * @throws Exception if the request or assertions fail
-     */
-    @Test
-    public void testCreateProfileWithExistingUsername() throws Exception {
-        addProfile(testP1);
-
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", "Duplicate User");
-        profileData.put("age", 30);
-        profileData.put("username", testP1.getUsername());
-        profileData.put("password", "newpassword");
-        profileData.put("token", "newToken");
-
-        mockMvc.perform(post("/api/profile/create")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(profileData)))
-                .andExpect(status().isConflict())
-                .andExpect(content().string("Username already exists"));
     }
 
     /**

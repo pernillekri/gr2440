@@ -104,6 +104,7 @@ public class PlantTrackerTest {
             tracker.setCurrentProfile(testP2);
         });
         assertEquals("failed to set current profile.", e1.getMessage());
+
     }
 }
 
