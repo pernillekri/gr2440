@@ -211,6 +211,4 @@ public class ProfilePageController extends SceneController {
             System.out.println("Couldn't switch scene");
         }
     }
-
-
 }

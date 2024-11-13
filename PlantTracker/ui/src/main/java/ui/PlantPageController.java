@@ -514,5 +514,3 @@ public class PlantPageController extends SceneController {
         }
     }
 }
-
-//test drevet utvikling
