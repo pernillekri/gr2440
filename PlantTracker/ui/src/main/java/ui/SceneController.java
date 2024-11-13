@@ -32,7 +32,6 @@ public class SceneController {
      */
     protected void switchToScene(final ActionEvent event, final String sceneName) throws IOException {
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        System.out.println("swtiching to: " + sceneName);
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
             Parent parent = fxmlLoader.load();
@@ -41,8 +40,6 @@ public class SceneController {
         } catch (Exception e) {
             System.out.println("Error loading scene");
         }
-
     }
-
 }
 

@@ -24,6 +24,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import json.JsonPlantTrackerPersistence;
 
@@ -42,7 +44,7 @@ public class HomePageTest extends ApplicationTest {
     private Parent root;
     private HomePageController mockController;
     private final JsonPlantTrackerPersistence testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
-
+    private Profile testprofile;
 
     /**
      * Sets up the test environment by creating and configuring a mocked
@@ -54,7 +56,7 @@ public class HomePageTest extends ApplicationTest {
      * @throws IOException is there is an error saving the test profile.
      */
     public void setup() throws NoSuchFieldException, IllegalAccessException, IOException {
-      Profile testprofile = new Profile("Siri Skjørestad", 21, "siri", "hei123");
+      testprofile = new Profile("Siri Skjørestad", 21, "siri", "hei123");
       Plant testPlant = new Plant("Billy", "Cactus", 2);
       LocalDate currentDate = LocalDate.now();
       DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
@@ -115,8 +117,37 @@ public class HomePageTest extends ApplicationTest {
 
     @Test
     public void testSetUpTasks() {
+        try {
+            Thread.sleep(2000); // Wait for 5 seconds
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
       verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
     }
+
+    @Test
+public void testNoTasksLabel() throws InterruptedException, IOException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException {
+    Profile emptyProfile = new Profile("John Doe", 21, "jdoe", "hei123");
+    testStorageWorker.saveProfile(emptyProfile);
+    UserToken.setToken(emptyProfile.getToken());
+
+    Field currentProfileField = HomePageController.class.getDeclaredField("currentProfile");
+    currentProfileField.setAccessible(true);
+    currentProfileField.set(mockController, emptyProfile);
+
+    Platform.runLater(() -> {
+        mockController.setUpTasks();
+    });
+
+    WaitForAsyncUtils.waitForFxEvents();
+
+    verifyThat("#taskPane", (Pane pane) -> {
+        return pane.getChildren().stream()
+                .anyMatch(node -> node instanceof Label && "No plants need watering today.".equals(((Label) node).getText()));
+    });
+
+    currentProfileField.set(mockController, testprofile);
+}
 
     @Test
     public void testCheckOffTasks() throws IOException {
@@ -124,6 +155,9 @@ public class HomePageTest extends ApplicationTest {
       clickOn("#Billybox");
       verifyThat("#Billybox", (CheckBox box) -> box.isSelected());
       verifyThat("#Billybox", (CheckBox box) -> "Billy has been watered!".equals(box.getText()));
+
+      clickOn("#Billybox");
+      verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
 
     }
 

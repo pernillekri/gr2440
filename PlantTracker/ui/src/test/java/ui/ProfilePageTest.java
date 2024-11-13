@@ -143,6 +143,14 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
                      + "letters, numbers, '-' and '_'"));
 
+
+      clickOn("#usernameField").doubleClickOn("#usernameField").write("username");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", NodeMatchers.isInvisible());
+
       // test password
       clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
       clickOn("#saveButton");
@@ -156,6 +164,12 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
       WaitForAsyncUtils.waitForFxEvents();
 
+      clickOn("#passwordField").doubleClickOn("#passwordField").write("password");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", NodeMatchers.isInvisible());
     }
 
 

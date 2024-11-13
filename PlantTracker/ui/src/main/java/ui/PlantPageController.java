@@ -93,9 +93,9 @@ public class PlantPageController extends SceneController {
             } catch (Exception e) {
                 errorLabel.setText("No user currently logged in.");
                 errorLabel.setVisible(true);
-        moreInfoPane.setVisible(false);
             }
     }
+    moreInfoPane.setVisible(false);
     }
 
     public void loadStorageWorker(){
