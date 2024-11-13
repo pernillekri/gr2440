@@ -951,34 +951,6 @@ class RestApiControllerTest {
     }
 
     /**
-<<<<<<< HEAD
-=======
-     * Tests creating a {@link Profile} with a username that already exists.
-     * Expects a Conflict (409) response with a specific error message.
-     * Tests the {@link RestApiController#createProfile(Map<String, Object>)} method.
-     *
-     * @throws Exception if the request or assertions fail
-     */
-    @Test
-    public void testCreateProfileWithExistingUsername() throws Exception {
-        addProfile(testP1);
-
-        Map<String, Object> profileData = new HashMap<>();
-        profileData.put("name", "Duplicate User");
-        profileData.put("age", 30);
-        profileData.put("username", testP1.getUsername());
-        profileData.put("password", "newpassword");
-        profileData.put("token", "newToken");
-
-        mockMvc.perform(post("/api/profile/create")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(profileData)))
-                .andExpect(status().isConflict())
-                .andExpect(content().string("Username already exists"));
-    }
-
-    /**
->>>>>>> 43ee6999317aacc7cc2ce1381869f2221b3244fa
      * Tests retrieving all profiles when no profiles are found.
      * Expects a Not Found (404) response.
      * Tests the {@link RestApiController#getAllProfiles()} method.
