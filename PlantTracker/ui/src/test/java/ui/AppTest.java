@@ -77,13 +77,11 @@ public class AppTest extends ApplicationTest {
         App mockApp = Mockito.spy(actualApp);
         Field field = App.class.getDeclaredField("localMode");
         field.setAccessible(true);
-        field.set(actualApp, true);
+        field.set(actualApp, false);
 
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
 
-        field.set(actualApp, false);
-
-
+        field.set(actualApp, true);
     }
 }
 

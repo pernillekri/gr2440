@@ -362,7 +362,7 @@ public class RegisterTest extends ApplicationTest {
         clickOn("#LogInButton2");
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#errorMessageLabel", (Label label) ->
-          label.getText().equals("Username and/or password can not be null."));
+          label.getText().equals("Please fill out all fields"));
 
         clickOn("#usernameTextField").write("KariOl");
         clickOn("#passwordTextField").write("hei123");
