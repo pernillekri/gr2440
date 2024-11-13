@@ -61,7 +61,7 @@ Our main challenges in developing the PlantTracker REST API involved designing t
 
 ## Testing
 
-In this release we have tested the majority of the code. In each module, we have reached between 90-99% coverage, except the restapi module, where we cover 85%. The code that is not covered are a few IO-exceptions in the restapi-controller. The reason we skipped testing those exceptions is that we focused on implementing a larger scale of functionality, and since the application is working without throwing any IO-exceptions, we decided to aim for coverage below 100%.
+In this release we have tested the majority of the code. In each module, we have reached between 90-99% coverage, except the restapi module, where we cover about 85%. The code that is not covered are a few IO-exceptions in the restapi-controller. The reason we skipped testing those exceptions is that we focused on implementing a larger scale of functionality, and since the application is working without throwing any IO-exceptions, we decided to aim for coverage below 100%.
 
 For this release we were motivated to use **Test-driven development (TDD)**, though because of lack of experience in projects of this size, we were afraid to create tests for a number of methods that is too ambitious. Therefore we settled for testing in the following iteration:
 
@@ -72,7 +72,9 @@ For this release we were motivated to use **Test-driven development (TDD)**, tho
 
 This testing approach allowed us to identify non-functional code early in the process, inspired by Test-driven development.
 
-### Integrated testing
+### Integration testing
+
+Integration testing was implemented in the restapi tests, as they need both the core and persistence modules to work correctly together with the restapi module.
 
 ### Test coverage for core module
 
