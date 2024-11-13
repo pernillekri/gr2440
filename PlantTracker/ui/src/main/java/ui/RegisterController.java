@@ -273,15 +273,19 @@ public class RegisterController extends SceneController {
      */
     public void handleLogin(ActionEvent event) {
         try {
+            if (usernameTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
+                throw new IllegalArgumentException("Please fill out all fields");
+            }
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
-
-            Profile profile = storageWorker.loadProfile(username, password);
-            UserToken.setToken(profile.getToken());
+            
+            Profile profile = storageWorker.loadProfile(username, password);            
 
             if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
+                System.out.println("profile does exist");
+                
                 UserToken.setToken(profile.getToken());
             }
             switchToScene(event, "HomePage.fxml");

@@ -109,5 +109,11 @@ public class PlantTrackerTest {
 
 }
 
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            tracker.setCurrentProfile(testP2);
+        });
+        assertEquals("failed to set current profile.", e1.getMessage());
+    }
 
+}
 

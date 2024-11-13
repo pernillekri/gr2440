@@ -1,0 +1,78 @@
+@startuml
+
+package ui {
+
+    class App {
+        - localMode: boolean
+        + start(stage: Stage): void
+        + main(args: String[]): void
+        + getPlantTrackerPersistence(): PlantTrackerPersistence
+    }
+
+    class SceneController {
+        - stage: Stage
+        # switchToScene(event: ActionEvent, sceneName: String): void
+    }
+
+    class HomePageController extends SceneController {
+        - storageWorker: PlantTrackerPersistence
+        - currentProfile: Profile
+        + initialize(): void
+        + loadStorageWorker(): void
+        + setUpTasks(): void
+        + taskInteract(event: ActionEvent): void
+        + activateButton(): void
+        + deactivateButton(): void
+        + switchToMyPlants(event: ActionEvent): void
+        + switchToProfile(event: ActionEvent): void
+    }
+
+    class PlantPageController extends SceneController {
+        - plantToken: String
+        - storageWorker: PlantTrackerPersistence
+        - currentPlant: Plant
+        - currentProfile: Profile
+        - layoutY: int
+        - currentLayoutY: int
+        - plantNumber: int
+        + initialize(): void
+        + loadStorageWorker(): void
+        + handleSeeMore(event: ActionEvent): void
+        + handleSeeLess(): void
+        + handleEditButton(): void
+        + handleCancel2(): void
+        + handleDelete(): void
+        + handleSaveChangesButton(): void
+        + handleAddPlant(): void
+        + handleCancel(): void
+        + handleSavePlant(): void
+        + addPlantGraphics(plant: Plant): void
+        + activateButton(): void
+        + switchToHome(event: ActionEvent): void
+        + switchToProfile(event: ActionEvent): void
+    }
+
+    class RegisterController extends SceneController {
+        - storageWorker: PlantTrackerPersistence
+        - profileInProgress: Profile
+        + initialize(): void
+        + loadStorageWorker(): void
+        + setLocalMode(): void
+        + handleRegisterOption(): void
+        + handleLoginOption(): void
+        + handleNextButton(): void
+        + handleRegister(event: ActionEvent): void
+        + handleLogin(event: ActionEvent): void
+        + handleBack(): void
+        + handleBack2(): void
+        + setDescription(text: String): void
+    }
+
+}
+
+App *-- "1" SceneController
+SceneController <|-- HomePageController
+SceneController <|-- PlantPageController
+SceneController <|-- RegisterController
+
+@enduml

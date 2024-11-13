@@ -211,8 +211,5 @@ public class ProfilePageTest extends ApplicationTest {
     } catch (Exception e) {
       System.out.println("failed to delete test file.");
     }
-
   }
-
-
 }

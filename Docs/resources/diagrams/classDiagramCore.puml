@@ -1,0 +1,94 @@
+@startuml
+
+package core {
+
+    
+
+    class Plant {
+        - List<String> wateringDays
+        - String name
+        - String type
+        - Integer age
+        - String token
+        + Plant(String, String, int)
+        + setNewToken(): void
+        + setToken(String): void
+        + getToken(): String
+        + validWateringDay(String): boolean
+        + addWateringDay(String): void
+        + removeWateringDay(String): void
+        + hasWateringDays(): boolean
+        + nameIsValid(String): boolean
+        + setName(String): void
+        + setType(String): void
+        + setAge(int): void
+        + getWateringDays(): List<String>
+        + getName(): String
+        + getType(): String
+        + getAge(): Integer
+        + compareTo(Plant): int
+    }
+
+    class Profile {
+        - String username
+        - String password
+        - String firstName
+        - String lastName
+        - int age
+        - List<Plant> plants
+        - String token
+        + Profile()
+        + Profile(String, int, String, String)
+        + Profile(String, LocalDate)
+        + setNewToken(): void
+        + getToken(): String
+        + setToken(String): void
+        + setFullName(String): void
+        + validateName(String): boolean
+        + setAge(int): void
+        + setAge(LocalDate): void
+        + calculateAge(LocalDate): int
+        + setUsername(String): void
+        + setPassword(String): void
+        + getUsername(): String
+        + getPassword(): String
+        + getFirstName(): String
+        + getLastName(): String
+        + getFullName(): String
+        + getAge(): int
+        + addPlant(Plant): void
+        + getPlants(): List<Plant>
+        + getNumberOfPlants(): int
+        + hasPlant(Plant): boolean
+        + hasPlant(String): boolean
+        + removePlant(Plant): void
+        + nameIsEqual(String): boolean
+        + nameIsEqual(Profile): boolean
+        + equalsProfile(Profile): boolean
+        + compareTo(Profile): int
+    }
+
+    class PlantTracker {
+        - List<Profile> profiles
+        - Profile currentProfile
+        + PlantTracker()
+        + clearAllProfiles(): void
+        + localSaveProfile(Profile): void
+        + setCurrentProfile(Profile): void
+        + setCurrentProfile(String): void
+        + getCurrentProfile(): Profile
+        + profileExists(Profile): boolean
+        + profileExists(String): boolean
+        + getProfiles(): ArrayList<Profile>
+    }
+    class UserToken {
+            - static String token
+            + setToken(String): void
+            + getToken(): String
+        }
+
+    Profile "1" *-- "many" Plant : manages plants
+    PlantTracker "1" *-- "many" Profile : stores profiles
+}
+
+@enduml
