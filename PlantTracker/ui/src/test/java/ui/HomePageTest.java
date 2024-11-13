@@ -1,7 +1,5 @@
 package ui;
 
-import static org.testfx.api.FxAssert.*;
-
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -13,6 +11,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
@@ -116,6 +115,11 @@ public class HomePageTest extends ApplicationTest {
     }
 
 
+    /**
+     * {@link setUpTasks()}
+     * Tests that the tasks are properly set up for display on the home page.
+     * Verifies that the test plant "Billy" appears in the tasks with the correct text.
+     */
     @Test
     public void testSetUpTasks() {
         try {
@@ -126,8 +130,21 @@ public class HomePageTest extends ApplicationTest {
       verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
     }
 
+    /**
+     * {@link setUpTasks()}
+     * Tests the behavior of the task pane when there are no tasks.
+     * Sets up an empty profile, triggers task setup, and verifies that a "No plants need watering today."
+     * message appears in the task pane.
+     *
+     * @throws InterruptedException if an error occurs during the wait
+     * @throws IOException if there is an error saving the profile
+     * @throws IllegalAccessException if there is an error accessing the field
+     * @throws NoSuchFieldException if the field cannot be found
+     */
     @Test
-public void testNoTasksLabel() throws InterruptedException, IOException, IllegalArgumentException, IllegalAccessException, NoSuchFieldException, SecurityException {
+    public void testNoTasksLabel() throws InterruptedException, IOException,
+    IllegalArgumentException, IllegalAccessException,
+    NoSuchFieldException, SecurityException {
     Profile emptyProfile = new Profile("John Doe", 21, "jdoe", "hei123");
     testStorageWorker.saveProfile(emptyProfile);
     UserToken.setToken(emptyProfile.getToken());
@@ -144,12 +161,21 @@ public void testNoTasksLabel() throws InterruptedException, IOException, Illegal
 
     verifyThat("#taskPane", (Pane pane) -> {
         return pane.getChildren().stream()
-                .anyMatch(node -> node instanceof Label && "No plants need watering today.".equals(((Label) node).getText()));
+                .anyMatch(node -> node instanceof Label &&
+                "No plants need watering today.".equals(((Label) node).getText()));
     });
 
     currentProfileField.set(mockController, testprofile);
 }
 
+
+    /**
+     * {@link taskInteract(ActionEvent event)}
+     * Tests that tasks can be checked off and that the task text updates to reflect
+     * whether a plant has been watered.
+     *
+     * @throws IOException if there is an error interacting with the test environment
+     */
     @Test
     public void testCheckOffTasks() throws IOException {
       verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
@@ -174,12 +200,10 @@ public void testNoTasksLabel() throws InterruptedException, IOException, Illegal
       Platform.runLater(() -> {
         clickOn("#profileButton");
       });
-
           WaitForAsyncUtils.waitForFxEvents();
-
-          //Change the button to a more specific one when possible
           verifyThat("#saveButton", NodeMatchers.isVisible());
     }
+
     /**
      * {@link HomePageController#switchToMyPlants()}
      * Tests the switch to my plants.
@@ -194,10 +218,14 @@ public void testNoTasksLabel() throws InterruptedException, IOException, Illegal
         clickOn("#myPlantsButton");
     });
         WaitForAsyncUtils.waitForFxEvents();
-
         verifyThat("#myPlantsTitle1", NodeMatchers.isVisible());
     }
 
+
+     /**
+     * Resets after each test by deleting the test data file created during setup.
+     * This method runs automatically after each test.
+     */
     @AfterEach
     public void clearFile() {
         try {
