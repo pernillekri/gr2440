@@ -14,8 +14,8 @@ I further developed and refined numerous methods in both the Profile.java and Pl
 
 ## Member 2: Siri Skjørestad
 
-- **Main Responsibilities:**
-- **Contributions:**
+- **Main Responsibilities:** Led the setup and implementation of the REST API, managed persistence files, and created extensive testing for both the REST API and UI controllers.
+- **Contributions:** Together with Emma, I worked on setting up the Spring Boot server and implementing the REST API controller to enable communication between RemotePlantTrackerPersistence and JsonPlantTrackerPersistence. This setup allows the application to function in both local mode (direct JSON file access) and remote mode (access via the REST API). My main responsibility was implementing the REST API, including organizing secure and consistent data handling by using unique tokens for profiles and plants. I also created tests for the REST API to verify correct server handling of requests and data. I have also made UI tests together with Jessica (primarly in release 2).
 
 ---
 

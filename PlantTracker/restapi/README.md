@@ -1,17 +1,24 @@
-# PlantTracker Restapi
+## Restapi
 
-The restapi module provides a set of RESTful endpoints for managing user profiles and plant data in the PlantTracker application.
+The development of the PlantTracker REST API focused on creating a modular system, dividing the application into a backend REST API and a client interface. Implemented in Spring Boot, the REST API manages operations such as profile creation, plant tracking, and JSON-based storage.
 
-## Profile Management
+### Project Structure and File Interaction
 
-- **Create a new profile** with name, age, username, and password.
-- **Log in** using username and password, returning a user token.
-- **Load or update profile details** (e.g., change name, age, username, or password), or **check if a profile exists** based on token or username.
+The key components of the PlantTracker application interact as follows:
 
-## Plant Management
+1. **RemotePlantTrackerPersistence**  
+   This class acts as the intermediary between the client interface and the REST API. It sends HTTP requests (e.g., GET, POST, PUT, DELETE) to the `RestApiController`, depending on the required operation.
 
-- **Add plants** to a user's profile.
-- **Retrieve or update plant details** using a plant token and a profile token.
+2. **RestApiController**  
+   The `RestApiController` is the main entry point for handling HTTP requests sent by `RemotePlantTrackerPersistence`. Each request is processed according to the operation type, and the controller calls on `JsonPlantTrackerPersistence` to make changes to the JSON file or retrieve data.
 
-The module is built using Spring Boot and leverages the `JsonPlantTrackerPersistence` class to interact with the backend storage for both profiles and plants.
-Each endpoint is designed to handle different operations, with HTTP status codes returned based on the success or failure of the operations.
+3. **JsonPlantTrackerPersistence**  
+   This class handles all data persistence. When called by the `RestApiController`, it:
+   - Reads from or writes to the JSON file to store and manage profile and plant data.
+   - Once operations are complete, it returns the required data or operation status to the `RestApiController`.
+
+4. **Data and Response Flow**  
+   Once `JsonPlantTrackerPersistence` has completed the requested data operation, it returns the results to `RestApiController`, which then sends the appropriate HTTP response (status and, if applicable, data) back to `RemotePlantTrackerPersistence`.
+
+5. **PlantTrackerApp**  
+   This class is responsible for starting the Spring Boot server, initializing the REST API and enabling it to handle requests from the client.
