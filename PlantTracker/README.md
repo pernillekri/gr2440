@@ -186,7 +186,6 @@ As a greenhouse gardener, i want to see a homepage with an overview of all the t
 
 ![Classdiagram for the ui package](./ui/src/main/resources/images/umlClassDiagram.png)
 
-
 ## Testing 
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
 Testing has been conducted using JUnit for unit testing, and JaCoCo for code coverage analysis, which verifies the extent of code executed during testing.
@@ -213,6 +212,22 @@ In the ui module:
 
 ## Codequality
 Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Sun's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
+
+## Depencies and requirements
+These are the requirements for the project:
+
+- Java version: 17.0.0
+- Maven version: 3.9.4
+- JavaFX version: 17.0.8
+- JUnit version: 5.10.0
+- TestFX version 4.0.16-alpha
+- Hamcrest version 2.2
+- Mockito version 4.2.0
+- JaCoCo version 0.8.8
+- Checkstyle version 3.5.0
+- Spotbugs 4.8.6.0
+- SpringFramework verwsion 3.3.4
+- asm version 9.3
 
 **Notes:**
 *Link to Eclipse Che, Java version and build: Maven version is referred in the outermost READ.ME file*
