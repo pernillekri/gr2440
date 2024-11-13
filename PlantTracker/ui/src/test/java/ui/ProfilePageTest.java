@@ -143,6 +143,14 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
                      + "letters, numbers, '-' and '_'"));
 
+
+      clickOn("#usernameField").doubleClickOn("#usernameField").write("username");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", NodeMatchers.isInvisible());
+
       // test password
       clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
       clickOn("#saveButton");
@@ -156,25 +164,15 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
       WaitForAsyncUtils.waitForFxEvents();
 
+      clickOn("#passwordField").doubleClickOn("#passwordField").write("password");
+      Platform.runLater(() -> {
+        clickOn("#saveButton");
+      });
+      WaitForAsyncUtils.waitForFxEvents();
+      verifyThat("#errorLabel", NodeMatchers.isInvisible());
     }
 
 
-  /**
-   * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
-   * Tests if correct labels and buttons are showing when the user
-   * switches to the home view by clicking the "Home" button.
-   *
-   * @throws IOException if an error occurs during scene switching.
-  */
-  @Test
-  public void switchToHomeTest() throws IOException {
-    Platform.runLater(() -> {
-      clickOn("#homeButton");
-    });
-    WaitForAsyncUtils.waitForFxEvents();
-    verifyThat("#greetingLabel", NodeMatchers.isVisible());
-  }
-  
   /**
    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
    * Tests if correct labels and buttons are showing when the user switches to the plants view
@@ -197,9 +195,10 @@ public class ProfilePageTest extends ApplicationTest {
      * Tests when user switchs to homepage
      */
     @Test
-    public void testSwitchToHomeTest() throws IOException {
-      clickOn("#homeButton");
-
+    public void switchToHomeTest() throws IOException {
+      Platform.runLater(() -> {
+        clickOn("#homeButton");
+    });
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
@@ -212,8 +211,5 @@ public class ProfilePageTest extends ApplicationTest {
     } catch (Exception e) {
       System.out.println("failed to delete test file.");
     }
-
   }
-
-
 }
