@@ -47,6 +47,16 @@
         <artifactId>jacoco-maven-plugin</artifactId>
         <configuration>
           <propertyName>jaCoCoArgLine</propertyName>
+          <excludes>
+            <exclude>**/*MockitoMock*</exclude>
+            <exclude>sun/util/resources/provider/*</exclude>
+            <exclude>java/*</exclude>
+            <exclude>javax/*</exclude>
+            <exclude>sun/**</exclude>
+            <exclude>java/**</exclude>
+            <exclude>jdk/**</exclude>
+            <exclude>javax/**</exclude>
+          </excludes>
         </configuration>
       </plugin>
       <plugin>
@@ -63,9 +73,9 @@
           <noHeaderFiles>true</noHeaderFiles>
           <stripDebug>true</stripDebug>
           <noManPages>true</noManPages>
-          <launcher>planttrackerfx</launcher>
-          <jlinkImageName>planttrackerfx</jlinkImageName>
-          <jlinkZipName>planttrackerfx</jlinkZipName>
+          <launcher>planttracker</launcher>
+          <jlinkImageName>planttracker</jlinkImageName>
+          <jlinkZipName>planttracker</jlinkZipName>
         </configuration>
       </plugin>
       <plugin>
@@ -73,19 +83,19 @@
         <artifactId>jpackage-maven-plugin</artifactId>
         <version>1.4.0</version>
         <configuration>
-          <name>PlantTrackerFX</name>
+          <name>planttracker</name>
           <appVersion>1.0.0</appVersion>
           <vendor>it1901</vendor>
           <destination>target/dist</destination>
-          <module>ui.App</module>
-          <runtimeImage>target/planttrackerfx</runtimeImage>
+          <module>plant_tracker.ui.App</module>
+          <runtimeImage>cactus.ico</runtimeImage>
           <javaOptions>
             <option>-Dfile.encoding=UTF-8</option>
           </javaOptions>
           <winDirChooser>true</winDirChooser>
           <winShortcut>true</winShortcut>
           <winMenu>true</winMenu>
-          <winMenuGroup>PlantTrackerFX</winMenuGroup>
+          <winMenuGroup>planttracker</winMenuGroup>
         </configuration>
       </plugin>
     </plugins>

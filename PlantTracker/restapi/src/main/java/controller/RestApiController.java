@@ -77,7 +77,7 @@ public class RestApiController {
 
             Profile newProfile = new Profile(name, age, username, password);
             newProfile.setToken(token);
-            boolean success = plantTrackerPersistence.saveProfile(newProfile);
+            plantTrackerPersistence.saveProfile(newProfile);
 
             return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
         } catch (IOException e) {

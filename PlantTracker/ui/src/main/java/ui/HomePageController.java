@@ -83,6 +83,7 @@ public class HomePageController extends SceneController {
         if (UserToken.getToken()!=null){
             try {
                 currentProfile = storageWorker.loadProfile(UserToken.getToken());
+                System.out.println("Her er currentprofile: [" + currentProfile + "]");
                 String name = currentProfile.getFirstName();
                 greetingLabel.setText("Hello " + name + ",");
                 setUpTasks();

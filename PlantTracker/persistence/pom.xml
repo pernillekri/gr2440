@@ -56,7 +56,7 @@
       </dependency>
 
       <!-- Spring Boot dependency -->
-        <dependency>
+        <!-- <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <version>3.3.4</version>
@@ -91,7 +91,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
-        </dependency>
+        </dependency> -->
      <!-- Mockito -->
         <dependency>
             <groupId>org.mockito</groupId>

@@ -3,7 +3,8 @@ module plant_tracker.persistence {
   requires com.fasterxml.jackson.annotation;
   requires com.fasterxml.jackson.databind;
   requires plant_tracker.core;
-  requires spring.web;
+  // requires spring.web;
+  requires java.net.http;
   
   exports json;
 }
