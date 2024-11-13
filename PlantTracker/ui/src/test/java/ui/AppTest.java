@@ -71,10 +71,7 @@ public class AppTest extends ApplicationTest {
     @Test
     public void testGetPlantTrackerPersistence() {
         App.setLocalMode(false);
-
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
-
-
     }
 }
 

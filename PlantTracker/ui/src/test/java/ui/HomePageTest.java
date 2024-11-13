@@ -122,11 +122,6 @@ public class HomePageTest extends ApplicationTest {
      */
     @Test
     public void testSetUpTasks() {
-        try {
-            Thread.sleep(2000); // Wait for 5 seconds
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
       verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
     }
 
@@ -209,7 +204,7 @@ public class HomePageTest extends ApplicationTest {
      * Tests the switch to my plants.
      * Simulates clicking on the "myPlants" button and verifies that the switch is successfull.
      *
-     * <li> @throws IOException if an error occurs
+     * <li>@throws IOException if an error occurs
     */
     @Test
     public void testSwitchToMyPlants() throws IOException {

@@ -334,7 +334,7 @@ public class PlantPageController extends SceneController {
                 nameLabel.setText(changeNameField.getText());
             }
 
-            if (!changeAgeField.getText().equals(currentPlant.getAge())){
+            if (!changeAgeField.getText().equals(String.valueOf(currentPlant.getAge()))) {
                 currentPlant.setAge(Integer.parseInt(changeAgeField.getText()));
                 storageWorker.changePlantAge(currentProfile, currentPlant, Integer.parseInt(changeAgeField.getText()));
                 plantAgeLabel.setText(changeAgeField.getText());
@@ -364,9 +364,7 @@ public class PlantPageController extends SceneController {
         } catch (IllegalArgumentException e) {
             errorLabel.setText(e.getLocalizedMessage());
             errorLabel.setVisible(true);
-
         }
-
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
