@@ -166,7 +166,7 @@ public class PlantPageController extends SceneController {
                 daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
             }
         } catch (IOException ioe) {
-            System.out.println(ioe.getCause());
+            System.out.println("Error loading profile");
         }
     }
 
@@ -267,7 +267,7 @@ public class PlantPageController extends SceneController {
                 e.setLayoutY(e.getLayoutY() - 66);
             });
         } catch (IOException ioe) {
-            ioe.getCause();
+            System.out.println("Error loading profile");
         }
     }
 

@@ -240,6 +240,10 @@ public class RegisterController extends SceneController {
      */
     public void handleRegister(ActionEvent event) {
         try {
+            if (usernameTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
+                throw new IllegalArgumentException("Please enter username and password");
+            }
+
             if (storageWorker.profileExists(usernameTextField.getText())) {
                 errorMessageLabel.setText("Username is taken");
                 errorMessageLabel.setVisible(true);
@@ -256,10 +260,6 @@ public class RegisterController extends SceneController {
 
         } catch (IOException ioe) {
             System.out.println("Error saving profile");
-
-        } catch (NullPointerException npe) {
-            errorMessageLabel.setText("Please enter username and password");
-            errorMessageLabel.setVisible(true);
         }
     }
 

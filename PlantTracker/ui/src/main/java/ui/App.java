@@ -42,14 +42,41 @@ public class App extends Application {
      * The main entry point for the Java application.
      * When the application is launched, this method calls {@link #launch()}.
      *
-     * <li> @param args command line arguments
+     * @param args command line arguments
      */
     public static void main(String[] args) {
         launch();
     }
 
-    public static boolean localMode = true;
 
+    private static boolean localMode = true;
+
+    /**
+     * Sets the state of {@link #localMode}.
+     *
+     * @param b boolean, the state of localMode
+     */
+    public static void setLocalMode(boolean b) {
+        App.localMode = b;
+    }
+
+
+    /**
+     * Returns the state of localMode.
+     *
+     * @return {@link #localMode}
+     */
+    public static Boolean getLocalMode() {
+        return App.localMode;
+    }
+
+    /**
+     * Returns an instance of the appropriate PlantTrackerPersistence based on the current state of {@code localMode}.
+     *
+     * @return an instance of {@link PlantTrackerPersistence}, which will be either a
+     *         {@link RemotePlantTrackerPersistence} or a {@link JsonPlantTrackerPersistence},
+     *         depending on the value of {@code localMode}.
+     */
     public static PlantTrackerPersistence getPlantTrackerPersistence() {
 
         if (localMode == false) {

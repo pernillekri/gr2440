@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  */
 public class SceneController {
     private Stage stage;
-  
+
     /**
      * Switches the current scene to a new scene specified by the FXML file.
      *
@@ -35,7 +35,7 @@ public class SceneController {
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
+            FXMLLoader fxmlLoader = new FXMLLoader(SceneController.class.getResource(sceneName));
             Parent parent = fxmlLoader.load();
             stage.setScene(new Scene(parent));
             stage.show();
