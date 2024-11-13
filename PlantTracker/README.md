@@ -22,6 +22,7 @@ todo-list-example(https://gitlab.stud.idi.ntnu.no/it1901/todo-list)
 - **restapi**: this package contains REST API controllers which handles various HTTP requests to the application. This controller provides endpoints that enable CRUD (create, read, update, and delete) operations on both profile and plant objects.
 
 ### Directory structure
+
 ```
 PlantTracker
 ├── core
@@ -54,7 +55,7 @@ PlantTracker
 │       ├── main
 │       │   └── java
 │       │       └── controller
-│       │           -- The Rest API controllers for the project are located       │       │              in this directory.
+│       │           -- The Rest API controller for the project are located       │       │              in this directory.
 │       └── test
 │           └── java
 │               └── controller
@@ -77,6 +78,7 @@ PlantTracker
 ```
 
 ### "core" 
+
 This is the core of the project and contains the following files and classes:
 
 - "PlantTracker": The main class for the plant tracker.
@@ -86,6 +88,7 @@ This is the core of the project and contains the following files and classes:
 - "module-info.java": Module definition for the core component.
 
 ### "ui"
+
 This is the user interface for the project and includes:
 
 - "App.java": The main entry point for the user interface.
@@ -96,6 +99,7 @@ This is the user interface for the project and includes:
 - "SceneController": Controller which assists the other controllers in switching between two different scenes.
 
 #### Resources 
+
 The resources folder ("resources") contains FXML files for the user interface:
 
 - "ProfilePage.fxml": The interface for the profile page.
@@ -104,6 +108,7 @@ The resources folder ("resources") contains FXML files for the user interface:
 - "Register.fxml": The interface for the register page.
 
 ### "persistence"
+
 This is the data storage part of the project and it includes:
 
 - "PlantTrackerPersistence": The main persistence interface that contains all the logic for saving and loading data from a json file.
@@ -158,6 +163,7 @@ The structure in the JSON- file is similar to the hierarchy of the serializers a
 ```
 
 ## User Stories
+
 The following user stories will represent the motives behind the features in the PlantTracker application.
 
 **User Story 1:**
@@ -179,6 +185,7 @@ As a user flower gardner, I want to be able to modify a plant's attributes, such
 As a greenhouse gardener, i want to see a homepage with an overview of all the tasks i need to complete during the day, and be able to check off the tasks when i am done. This makes it easier for me to have oversight over all my plants needs.
 
 ## UML diagrams
+
 **Class Diagrams**
 ![Classdiagram for the core package](./ui/src/main/resources/images/umlClassDiagram.png)
 
@@ -186,7 +193,8 @@ As a greenhouse gardener, i want to see a homepage with an overview of all the t
 
 ![Classdiagram for the ui package](./ui/src/main/resources/images/umlClassDiagram.png)
 
-## Testing 
+## Testing
+
 The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
 Testing has been conducted using JUnit for unit testing, and JaCoCo for code coverage analysis, which verifies the extent of code executed during testing.
 
@@ -200,7 +208,8 @@ In the core module:
 
 In the persistence module:
 
-- "PlantTrackerPersistenceTest.java": tests the PlantTrackerPersistence.java class
+- "JsonPlantTrackerPersistenceTest.java": tests the JsonPlantTrackerPersistence.java class
+- "RemotePersistenceTest.java": tests the RemotePlantTrackerPersistence.java class
 
 In the ui module:
 
@@ -211,9 +220,11 @@ In the ui module:
 - "RegisterTest.java": tests the RegisterController.java class
 
 ## Codequality
+
 Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Sun's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
 
 ## Depencies and requirements
+
 These are the requirements for the project:
 
 - Java version: 17.0.0
