@@ -161,6 +161,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#createProfile(Map<String, Object>)} method.
      * Tests the {@link Profile} creation endpoint to ensure that a new profile can
      * be created successfully.
      * Verifies that a conflict response is returned if a profile with the same
@@ -191,6 +192,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getAllProfiles()} method.
      * Tests the load all profiles endpoint to ensure all profiles are retrieved
      * successfully.
      * Adds multiple profiles and verifies that each {@link Profile} is returned in
@@ -210,6 +212,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getAllProfiles()} method.
      * Tests the load all profiles endpoint when no profiles exist.
      *
      * @throws Exception if an error occurs while performing the request
@@ -221,6 +224,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#login(Map<String, String>)} method.
      * Tests the login endpoint for a successful login.
      * Adds a {@link Profile} and verifies that the login returns a 200 OK status
      * and the correct user token.
@@ -243,6 +247,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#login(Map<String, String>)} method.
      * Tests the login endpoint with incorrect credentials.
      * Verifies that a 401 Unauthorized status and an error message are returned.
      *
@@ -262,6 +267,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getProfileByToken(String)} method.
      * Tests the endpoint for retrieving a {@link Profile} by token.
      * Adds a profile, then retrieves it by token, verifying that the response
      * contains the expected username.
@@ -278,6 +284,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getProfileByToken(String)} method.
      * Tests the {@link Profile} retrieval endpoint with an invalid token.
      * Verifies that a 404 Not Found status is returned when the token is not
      * associated with any profile.
@@ -292,6 +299,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getProfileByToken(String)} method.
      * Tests retrieving a {@link Profile} by a null token.
      * Expects a Not Found (404) response.
      *
@@ -304,6 +312,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#addPlant(Map<String, Object>)} method.
      * Tests the endpoint for adding a plant to a user's profile.
      * Adds a {@link Profile}, then adds a {@link Plant} to the profile, verifying
      * that the request returns a 200 OK status.
@@ -334,6 +343,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#addPlant(Map<String, Object>)} method.
      * Tests the endpoint for adding a {@link Plant} to a {@link Profile} when a plant
      * with the same token already exists.
      * Verifies that a 409 Conflict status is returned for duplicate plant addition.
@@ -364,6 +374,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getProfile(String,String)} method.
      * Tests that a {@link Profile} can be retrieved successfully by username and password.
      * Ensures the correct profile data is returned.
      *
@@ -381,6 +392,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getProfile(String,String)} method.
      * Tests the scenario where a {@link Profile} is not found by the provided username and password.
      * Expects a 404 Not Found status.
      *
@@ -395,6 +407,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#profileExists(String)} method.
      * Tests that the existence of a {@link Profile} by username is confirmed.
      * Expects a response of "true".
      *
@@ -410,6 +423,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#profileExists(String)} method.
      * Tests that a non-existent {@link Profile} returns "false" when checked by username.
      *
      * @throws Exception if the request processing fails
@@ -422,6 +436,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getPlant(String, String)} method.
      * Tests that a {@link Plant} can be retrieved successfully by plant and {@link Profile} tokens.
      * Ensures the correct plant data is returned.
      *
@@ -439,6 +454,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#getPlant(String, String)} method.
      * Tests the scenario where a {@link Plant} is not found by plant and profile tokens.
      * Expects a 404 Not Found status.
      *
@@ -451,6 +467,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileName(Map<String, Object>)} method.
      * Tests that a {@link Profile}'s name can be changed successfully.
      * Expects a response of "true".
      *
@@ -472,6 +489,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileName(Map<String, Object>)} method.
      * Tests the scenario where changing a {@link Profile} name results in a conflict; null values.
      * Expects a 409 Conflict status.
      *
@@ -492,6 +510,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileAge(Map<String, Object>)} method.
      * Tests that a {@link Profile}'s age can be changed successfully.
      * Expects a response of "true".
      *
@@ -513,6 +532,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileAge(Map<String, Object>)} method.
      * Tests the scenario where changing a {@link Profile}'s age results in a conflict; invalid age.
      * Expects a 409 Conflict status.
      *
@@ -534,6 +554,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfilePassword(Map<String, Object>)} method.
      * Tests that a {@link Profile}'s password can be changed successfully.
      * Expects a response of "true".
      *
@@ -555,6 +576,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfilePassword(Map<String, Object>)} method.
      * Tests the scenario where changing a {@link Profile}'s password results in a conflict; null value.
      * Expects a 409 Conflict status.
      *
@@ -575,6 +597,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileUsername(Map<String, Object>)} method.
      * Tests the scenario where attempting to change a {@link Profile}'s username
      * to an existing username results in a conflict.
      * Expects a 409 Conflict status.
@@ -602,6 +625,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changeProfileUsername(Map<String, Object>)} method.
      * Tests the scenario where a {@link Profile}'s username is changed successfully.
      * Adds two profiles, verifies initial usernames, and changes the username of one profile.
      * Expects an OK (200) response and a "true" response content upon successful change.
@@ -630,6 +654,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changePlantName(Map<String, Object>)} method.
      * Tests that a {@link Plant}'s name can be changed successfully within a {@link Profile}.
      * Expects a response of "true".
      *
@@ -653,7 +678,9 @@ class RestApiControllerTest {
     }
 
     /**
-     * Tests the scenario where changing a {@link Plant}'s name results in a conflict due to a null value for the new name.
+     * Tests the {@link RestApiController#changePlantName(Map<String, Object>)} method.
+     * Tests the scenario where changing a {@link Plant}'s name
+     * results in a conflict due to a null value for the new name.
      * Adds a {@link Profile} and a {@link Plant} to the profile, then attempts to change the plant's name to null.
      * Expects a Conflict (409) response due to invalid input.
      *
@@ -676,6 +703,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#deletePlantFromProfile(Map<String, Object>)} method.
      * Tests that a {@link Plant} can be successfully deleted from a {@link Profile}.
      * Expects a response of "true".
      *
@@ -698,7 +726,9 @@ class RestApiControllerTest {
     }
 
     /**
-     * Tests the scenario where deleting a {@link Plant} from a {@link Profile} fails due to a null value for the plant token.
+     * Tests the {@link RestApiController#deletePlantFromProfile(Map<String, Object>)} method.
+     * Tests the scenario where deleting a {@link Plant} from a {@link Profile}
+     * fails due to a null value for the plant token.
      * Adds a {@link Profile} and a {@link Plant} to the profile, then attempts to delete the plant using a null token.
      * Expects a Conflict (409) response due to invalid plant token input.
      *
@@ -720,6 +750,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#addDayToPlant(Map<String, Object>)} method.
      * Tests that a day can be added successfully to a {@link Plant}'s watering schedule within a {@link Plant}.
      * Expects a response of "true".
      *
@@ -743,8 +774,10 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#addDayToPlant(Map<String, Object>)} method.
      * Tests the scenario where adding a day to a {@link Plant}'s watering schedule fails.
-     * Adds a {@link Profile} and a {@link Plant} to the profile, then attempts to add a watering day using a null plant token.
+     * Adds a {@link Profile} and a {@link Plant} to the profile,
+     * then attempts to add a watering day using a null plant token.
      * Expects a Conflict (409) response due to the invalid plant token.
      *
      * @throws Exception if the request processing fails
@@ -766,6 +799,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#removeDayFromPlant(Map<String, Object>)} method.
      * Tests that a day can be successfully removed from a {@link Plant}'s watering schedule within a {@link Profile}.
      * Expects a response of "true".
      *
@@ -794,6 +828,7 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#removeDayFromPlant(Map<String, Object>)} method.
      * Tests the scenario where removing a day from a {@link Plant}'s watering schedule fails.
      * Adds a {@link Profile} and a {@link Plant} to the profile, adds a watering day to the plant,
      * and then attempts to remove it using a null plant token.
@@ -825,9 +860,9 @@ class RestApiControllerTest {
     }
 
     /**
+     * Tests the {@link RestApiController#changePlantAge(Map<String, Object>)} method.
      * Tests the scenario where changing a {@link Plant}'s age fails.
-     * Adds a {@link Profile} and a {@link Plant} to the profile,
-     * then attempts to change the plant's age to a negative value.
+     * Attempts to change the plant's age to a negative value.
      * Expects a Bad Request (400) response due to invalid age input.
      *
      * @throws Exception if the request processing fails
@@ -851,7 +886,7 @@ class RestApiControllerTest {
     /**
      * Tests changing the age of a {@link Plant} when the {@link Profile} does not exist.
      * Expects a Conflict (409) response.
-     *
+     * Tests the {@link RestApiController#changePlantAge(Map<String, Object>)} method.
      * @throws Exception if the request or assertions fail
      */
     @Test
@@ -874,7 +909,7 @@ class RestApiControllerTest {
     /**
      * Tests adding a {@link Plant} to a {@link Profile} using an invalid profile token.
      * Expects a Not Found (404) response.
-     *
+     * Tests the {@link RestApiController#addPlant(Map<String, Object>)} method.
      * @throws Exception if the request or assertions fail
      */
     @Test
@@ -899,7 +934,7 @@ class RestApiControllerTest {
     /**
      * Tests changing the username of a {@link Profile} to one that already exists.
      * Expects a Conflict (409) response.
-     *
+     * Tests the {@link RestApiController#changeProfileUsername(Map<String, Object>)} method.
      * @throws Exception if the request or assertions fail
      */
     @Test
@@ -953,7 +988,7 @@ class RestApiControllerTest {
      * Tests retrieving a {@link Profile} by a null token.
      * Expects a Not Found (404) response.
      * Tests the {@link RestApiController#getProfile(String, String)} method.
-     * 
+     *
      * @throws Exception if the request or assertions fail
      */
     @Test
