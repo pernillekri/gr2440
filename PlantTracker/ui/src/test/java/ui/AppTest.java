@@ -10,6 +10,7 @@ import javafx.stage.Stage;
 import json.RemotePlantTrackerPersistence;
 
 
+
 /**
  * {@see ui.App}
  * Test class for verifying the initial state of the Register.fxml view when the app starts.
@@ -42,7 +43,6 @@ public class AppTest extends ApplicationTest {
     */
     @Test
     public void testAppStart() {
-        
 
         verifyThat("#nameLabel", NodeMatchers.isInvisible());
         verifyThat("#ageLabel", NodeMatchers.isInvisible());
@@ -70,7 +70,7 @@ public class AppTest extends ApplicationTest {
 
     @Test
     public void testGetPlantTrackerPersistence() {
-        App.localMode = false;
+        App.setLocalMode(false);
 
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
 
