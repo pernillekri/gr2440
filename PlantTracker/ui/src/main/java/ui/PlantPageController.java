@@ -76,23 +76,21 @@ public class PlantPageController extends SceneController {
         activateButton();
         loadStorageWorker();
 
-        try {
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());
-            currentProfile = profile;
-
-            if (profile.getNumberOfPlants() == 0) {
-                noPlantsLabel.setVisible(true);
-            } else {
-                profile.getPlants()
-                .stream()
-                .forEach(plant -> addPlantGraphics(plant));
+                if (profile.getNumberOfPlants() == 0) {
+                    noPlantsLabel.setVisible(true);
+                } else {
+                    profile.getPlants()
+                    .stream()
+                    .forEach(plant -> addPlantGraphics(plant));
+                }
+            } catch (IOException ioe) {
+                System.out.println("error loading profile");
+            } catch (Exception e) {
+                errorLabel.setText("No user currently logged in.");
+                errorLabel.setVisible(true);
             }
-
-        } catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-
-        moreInfoPane.setVisible(false);
+    }
+    moreInfoPane.setVisible(false);
     }
 
 
