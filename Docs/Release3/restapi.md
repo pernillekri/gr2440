@@ -45,7 +45,6 @@ There are no available methods at the base endpoint.
   - **URI:** `http://localhost:8080/api/profile/getProfile?username=user&password=password123`
   - **Returns:** 200 OK and JSON object of the profile or 404 NOT FOUND if not found.
 
-
 #### Some important plant endpoints
 
 **URL:** `http://localhost:8080/api/plant`

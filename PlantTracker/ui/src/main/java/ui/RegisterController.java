@@ -113,13 +113,13 @@ public class RegisterController extends SceneController {
 
     }
 
-    public void loadStorageWorker(){
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
     public void setLocalMode() {
-        App.localMode = !enableRemote.isSelected();
+        App.setLocalMode(!enableRemote.isSelected());
     }
 
     /**
@@ -279,7 +279,7 @@ public class RegisterController extends SceneController {
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
             
-            Profile profile = storageWorker.loadProfile(username, password);            
+            Profile profile = storageWorker.loadProfile(username, password);
 
             if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");

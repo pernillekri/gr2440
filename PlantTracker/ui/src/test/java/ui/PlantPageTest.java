@@ -272,7 +272,7 @@ public class PlantPageTest extends ApplicationTest {
         MenuButton menu = lookup("#daysDropdownMenu").query();
         CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
         interact(() -> item.setSelected(true));
-        
+
         clickOn("#newDaysDropdownMenu");
         clickOn("#newDaysDropdownMenu");
 
@@ -358,7 +358,6 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Billy"));
         verifyThat("#seeMoreButton", NodeMatchers.isVisible());
     }
-
 
     /**
      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
