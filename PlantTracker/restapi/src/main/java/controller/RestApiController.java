@@ -141,8 +141,11 @@ public class RestApiController {
         }
     }
 
-    @GetMapping("/profile/getProfile")
-    public ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+    @PostMapping("/profile/loadProfile")
+    public ResponseEntity<Profile> loadProfile(@RequestBody Map<String, String> credentials) {
+        String username = credentials.get("username");
+        String password = credentials.get("password");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
             return new ResponseEntity<>(profile, HttpStatus.OK);
@@ -152,8 +155,6 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
-
 
     @GetMapping("/profileExist/{username}")
     public ResponseEntity<Boolean> profileExists(@PathVariable String username) {

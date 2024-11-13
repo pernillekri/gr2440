@@ -123,22 +123,29 @@ class RemotePersistenceTest {
         Profile mockProfile = testP1;
         ResponseEntity<Profile> responseEntity = mock(ResponseEntity.class);
         when(responseEntity.getBody()).thenReturn(mockProfile);
-        when(restTemplate.exchange(anyString(), eq(HttpMethod.GET), any(HttpEntity.class), eq(Profile.class)))
+
+        String expectedUrl = "http://localhost:8080/api/profile/loadProfile";
+        Map<String, String> requestBody = new HashMap<>();
+        requestBody.put("username", "doubleOSeven");
+        requestBody.put("password", "topSecret");
+
+        HttpEntity<Map<String, String>> entity = new HttpEntity<>(requestBody);
+
+        when(restTemplate.exchange(eq(expectedUrl), eq(HttpMethod.POST), any(HttpEntity.class), eq(Profile.class)))
                 .thenReturn(responseEntity);
 
         Profile profile = persistence.loadProfile("doubleOSeven", "topSecret");
         assertNotNull(profile);
-
         assertEquals("Test Person", profile.getFullName());
-        verify(restTemplate)
-                .exchange(eq("http://localhost:8080/api/profile/getProfile?username=doubleOSeven&password=topSecret"),
-                        eq(HttpMethod.GET), any(HttpEntity.class), eq(Profile.class));
+
+        verify(restTemplate).exchange(eq(expectedUrl), eq(HttpMethod.POST), any(HttpEntity.class), eq(Profile.class));
 
         IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
             persistence.loadProfile(null, null);
         });
-        assertEquals("Input data can not be null", e1.getMessage());
+        assertEquals("Input data cannot be null", e1.getMessage());
     }
+
 
     /**
      * Tests the {@link RemotePlantTrackerPersistence#loadProfile(String)} method.
