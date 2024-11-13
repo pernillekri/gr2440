@@ -45,6 +45,18 @@ Our main challenges in developing the PlantTracker REST API involved designing t
 
 `RemotePlantTrackerPersistence.java` sends HTTP requests to `RestApiController.java`, which then calls the corresponding method in `JsonPlantTrackerPersistence.java` to access the JSON file and return the data or a boolean. The `RestApiController.java` constructs an HTTP status and response, returning it to `RemotePlantTrackerPersistence.java`. The REST API supports profile and plant creation, retrieval, and updates, with each profile using a unique authentication token.
 
+## Testing
+
+In this release we have tested the majority of the code. In each module, we have reached between 90-99% coverage, except the restapi module, where we cover 85%. The code that is not covered are a few IO-exceptions in the restapi-controller. The reason we skipped testing those exceptions is that we focused on implementing a larger scale of functionality, and since the application is working without throwing any IO-exceptions, we decided to aim for coverage below 100%.
+
+### Test coverage for core module
+
+### Test coverage for persistence module
+
+### Test coverage for ui module
+
+### Test coverage for restapi module
+
 ## Functionality / User Interface
 
 ### Logging in and Registering
@@ -52,7 +64,6 @@ Our main challenges in developing the PlantTracker REST API involved designing t
 ![Register and login page](./screenshots/loginandreg.png)
 ![Register and login page](./screenshots/register1.png)
 ![Register and login page](./screenshots/register2.png)
-
 
 The register page manages user registration and login. It guides new users through profile creation by asking for their full name, birthday, username, and password, and also facilitates the login process for returning user through the use of their username and password. Upon successfully logging in, the user is taken to the home page.
 

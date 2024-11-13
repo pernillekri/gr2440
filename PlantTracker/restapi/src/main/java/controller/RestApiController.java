@@ -79,13 +79,11 @@ public class RestApiController {
             newProfile.setToken(token);
             boolean success = plantTrackerPersistence.saveProfile(newProfile);
 
-            if (success) {
-                return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
-            } else {
-                return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
-            }
-        } catch (Exception e) {
+            return new ResponseEntity<>(newProfile.getToken(), HttpStatus.CREATED);
+        } catch (IOException e) {
             return new ResponseEntity<>("Error saving profile", HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>("Username already exists", HttpStatus.CONFLICT);
         }
     }
 
@@ -120,8 +118,7 @@ public class RestApiController {
      * This method accepts a username and password, verifies the credentials,
      * and returns the user's token if the login is successful.
      *
-     * @param username The username of the user trying to log in.
-     * @param password The password of the user trying to log in.
+     * @param credentials a map with the username and password of the user that is to log in.
      * @return A ResponseEntity containing the user's token if the login is
      *         successful,
      *         or an unauthorized status if the credentials are invalid.
@@ -152,7 +149,6 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
 
 
     @GetMapping("/profileExist/{username}")

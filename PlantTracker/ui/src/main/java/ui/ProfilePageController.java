@@ -31,7 +31,6 @@ public class ProfilePageController extends SceneController {
     private PlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
-
     @FXML
     private Button myPlantsButton;
     @FXML
@@ -94,7 +93,10 @@ public class ProfilePageController extends SceneController {
         }
     }
 
-    public void loadStorageWorker(){
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 

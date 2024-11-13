@@ -113,13 +113,13 @@ public class RegisterController extends SceneController {
 
     }
 
-    public void loadStorageWorker(){
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
     @FXML
     public void setLocalMode() {
-        App.localMode = !enableRemote.isSelected();
+        App.setLocalMode(!enableRemote.isSelected());
     }
 
     /**

@@ -1,7 +1,10 @@
 package ui;
 
+import java.lang.reflect.Field;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
@@ -69,10 +72,16 @@ public class AppTest extends ApplicationTest {
     }
 
     @Test
-    public void testGetPlantTrackerPersistence() {
-        App.setLocalMode(false);
+    public void testGetPlantTrackerPersistence() throws NoSuchFieldException, IllegalArgumentException, IllegalAccessException {
+        App actualApp = new App();
+        App mockApp = Mockito.spy(actualApp);
+        Field field = App.class.getDeclaredField("localMode");
+        field.setAccessible(true);
+        field.set(actualApp, true);
 
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
+
+        field.set(actualApp, false);
 
 
     }
