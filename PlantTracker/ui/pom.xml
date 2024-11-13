@@ -170,14 +170,6 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>plant_tracker.ui/ui.App</mainClass>
-                    <!-- rest of options are for jlink -->
-                    <compress>2</compress>
-                    <noHeaderFiles>true</noHeaderFiles>
-                    <stripDebug>true</stripDebug>
-                    <noManPages>true</noManPages>
-                    <launcher>planttrackerfx</launcher>
-                    <jlinkImageName>planttrackerfx</jlinkImageName>
-                    <jlinkZipName>planttrackerfx</jlinkZipName>
                 </configuration>
             </plugin>
             <!-- config above and below taken from https://dev.to/cherrychain/javafx-jlink-and-jpackage-h9 -->

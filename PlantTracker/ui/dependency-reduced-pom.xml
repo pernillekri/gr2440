@@ -47,6 +47,16 @@
         <artifactId>jacoco-maven-plugin</artifactId>
         <configuration>
           <propertyName>jaCoCoArgLine</propertyName>
+          <excludes>
+            <exclude>**/*MockitoMock*</exclude>
+            <exclude>sun/util/resources/provider/*</exclude>
+            <exclude>java/*</exclude>
+            <exclude>javax/*</exclude>
+            <exclude>sun/**</exclude>
+            <exclude>java/**</exclude>
+            <exclude>jdk/**</exclude>
+            <exclude>javax/**</exclude>
+          </excludes>
         </configuration>
       </plugin>
       <plugin>
@@ -86,6 +96,26 @@
           <winShortcut>true</winShortcut>
           <winMenu>true</winMenu>
           <winMenuGroup>PlantTrackerFX</winMenuGroup>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-jlink-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>jlink</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <outputDirectory>${project.build.directory}/jlink-image</outputDirectory>
+          <launcher>myAppLauncher=plant_tracker.ui/ui.App</launcher>
+          <addModules>java.base,java.logging,javafx-controls</addModules>
+          <compress>2</compress>
+          <stripDebug>true</stripDebug>
+          <noHeaderFiles>true</noHeaderFiles>
+          <noManPages>true</noManPages>
         </configuration>
       </plugin>
     </plugins>
