@@ -61,16 +61,13 @@ In this release we have tested the majority of the code. In each module, we have
 
 ### Logging in and Registering
 
-![Register and login page](./screenshots/loginandreg.png)
-![Register and login page](./screenshots/register1.png)
-![Register and login page](./screenshots/register2.png)
+![Register and login page](./screenshots/registerdiagram.jpg)
 
 The register page manages user registration and login. It guides new users through profile creation by asking for their full name, birthday, username, and password, and also facilitates the login process for returning user through the use of their username and password. Upon successfully logging in, the user is taken to the home page.
 
 ### Homepage
 
-![Homepage](./screenshots/homepage1.png)
-![Homepage](./screenshots/homepage2.png)
+![Homepage](./screenshots/homepage_diagram1.jpg)
 
 #### Home page functionality
 
@@ -78,10 +75,7 @@ The Homepage is where users can see their daily tasks related to plant care. It 
 
 ### Plantpage
 
-![Plantpage](./screenshots/plantpage1.png)
-![Plantpage](./screenshots/plantpage2.png)
-![Plantpage](./screenshots/plantpage3.png)
-![Plantpage](./screenshots/plantpage4.png)
+![Plantpage](./screenshots/plantpagediagram.jpg)
 
 #### Plant page functionality
 
