@@ -43,12 +43,7 @@
                      </children>
                   </Pane>
                   <Label fx:id="nameLabel" layoutX="114.0" layoutY="173.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
-                  <Button fx:id="LogOutButton" layoutX="121.0" layoutY="491.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="94.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Log out" textAlignment="CENTER" textFill="WHITE">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Button>
-                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="89.0" layoutX="118.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="118.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
                   <Label layoutX="80.0" layoutY="209.0" text="Make changes to your account:" />
                </children>
             </AnchorPane>
