@@ -209,7 +209,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
         mapper.writerWithDefaultPrettyPrinter().writeValue(writer, plantTracker);
       }
       return true;
-    } catch (Exception e) {
+    } catch (IOException e) {
       return false;
     }
   }
