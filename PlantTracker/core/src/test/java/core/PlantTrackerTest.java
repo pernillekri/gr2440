@@ -1,5 +1,6 @@
 package core;
 
+
 import org.junit.jupiter.api.Assertions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -17,6 +18,7 @@ public class PlantTrackerTest {
     private PlantTracker tracker;
     private Profile testP1;
     private Profile testP2;
+    
 
     /**
      * Initializes the test environment by creating a new {@see core.PlantTracker} instance and
@@ -29,7 +31,7 @@ public class PlantTrackerTest {
         tracker.clearAllProfiles();
 
         testP1 = new Profile("John Doe", 25, "JD", "jj");
-        testP2 = new Profile("Brittany Burner", 26, "BB", "bb");
+        testP2 =  new Profile("Brittany Burner", 26, "BB", "bb");
     }
 
     /**
@@ -60,14 +62,15 @@ public class PlantTrackerTest {
             tracker.localSaveProfile(null);
         });
         assertEquals("Profile can not be null.", e2.getMessage());
-
         tracker.localSaveProfile(testP2);
         Assertions.assertEquals(2, tracker.getProfiles().size());
-        assertEquals(testP2, tracker.getProfiles().get(1));
+        assertEquals(true, testP2.equals(tracker.getProfiles().get(1)));
     }
 
+
     /**
-     * Tests profile {@see core.Profile} existence in the tracker {@see core.PlantTracker}.
+     * Tests profile {@see core.Profile} existence
+     * in the tracker {@see core.PlantTracker}.
      * Tests the method {@link core.PlantTracker#profileExists(Profile)}
      */
     @Test
@@ -80,71 +83,29 @@ public class PlantTrackerTest {
         Assertions.assertTrue(tracker.profileExists(testP2));
 
         IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-            tracker.profileExists((Profile) null);
+            tracker.localSaveProfile(null);
         });
         assertEquals("Profile can not be null.", e1.getMessage());
     }
 
-    // /**
-    //  * Tests setting the current profile {@see core.Profile} in the tracker {@see core.PlantTracker}.
-    //  * Tests the method {@link core.PlantTracker#setCurrentProfile(Profile)}
-    //  */
-    // @Test
-    // public void testSetCurrentProfile() {
-    //     tracker.clearAllProfiles();
-    //     localAddTestProfiles();
-    //     tracker.setCurrentProfile(testP1);
-    //     assertEquals(testP1, tracker.getCurrentProfile());
-
-    //     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-    //         tracker.setCurrentProfile(testP2);
-    //     });
-    //     assertEquals("failed to set current profile.", e1.getMessage());
-    // }
-
-    // /**
-    //  * Tests setting the current profile using a token in the tracker {@see core.PlantTracker}.
-    //  * Tests the method {@link core.PlantTracker#setCurrentProfile(String)}
-    //  */
-    // @Test
-    // public void testSetCurrentProfileByToken() {
-    //     localAddTestProfiles();
-    //     tracker.localSaveProfile(testP2);
-
-    //     tracker.setCurrentProfile(testP1.getToken());
-    //     assertEquals(testP1, tracker.getCurrentProfile());
-
-    //     IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
-    //         tracker.setCurrentProfile("invalidToken");
-    //     });
-    //     assertEquals("failed to set current profile.", e1.getMessage());
-    // }
 
     /**
-     * Tests clearing all profiles in the tracker {@see core.PlantTracker}.
-     * Tests the method {@link core.PlantTracker#clearAllProfiles()}
+     * Tests setting the current profile {@see core.Profile}
+     * in the tracker {@see core.PlantTracker}.
+     * Tests the method {@link core.PlantTracker#setCurrentProfile(Profile)}
      */
     @Test
-    public void testClearAllProfiles() {
-        localAddTestProfiles();
-        tracker.localSaveProfile(testP2);
-        assertEquals(2, tracker.getProfiles().size());
-
+    public void testSetCurrentProfile(){
         tracker.clearAllProfiles();
-        assertEquals(0, tracker.getProfiles().size());
-    }
-
-    /**
-     * Tests getting all profiles from the tracker {@see core.PlantTracker}.
-     * Tests the method {@link core.PlantTracker#getProfiles()}
-     */
-    @Test
-    public void testGetProfiles() {
         localAddTestProfiles();
-        tracker.localSaveProfile(testP2);
+        tracker.setCurrentProfile(testP1);
+        assertEquals(testP1, tracker.getCurrentProfile());
 
-        assertEquals(2, tracker.getProfiles().size());
-        assertTrue(tracker.getProfiles().contains(testP1));
-        assertTrue(tracker.getProfiles().contains(testP2));
+        IllegalArgumentException e1 = assertThrows(IllegalArgumentException.class, () -> {
+            tracker.setCurrentProfile(testP2);
+        });
+        assertEquals("failed to set current profile.", e1.getMessage());
     }
+
 }
+

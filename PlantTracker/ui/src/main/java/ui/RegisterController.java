@@ -72,10 +72,13 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-    
         enableRemote.setVisible(true);
 
-        enableRemote.setVisible(true);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            System.out.println("Error loading PlantTrackerPersistence");
+        }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -130,7 +133,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
         enableRemote.setVisible(false);
 
@@ -162,7 +165,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
 
         enableRemote.setVisible(false);
@@ -252,7 +255,7 @@ public class RegisterController extends SceneController {
             errorMessageLabel.setVisible(true);
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error saving profile");
 
         } catch (NullPointerException npe) {
             errorMessageLabel.setText("Please enter username and password");
@@ -278,25 +281,19 @@ public class RegisterController extends SceneController {
             
             Profile profile = storageWorker.loadProfile(username, password);            
 
-            if (!storageWorker.profileExists(username)) {
-                System.out.println("profileexists");
-                throw new IllegalArgumentException("User not found");
-            } else if (!password.equals(profile.getPassword())) {
-                System.out.println("feil passord");
+            if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
                 System.out.println("profile does exist");
                 
                 UserToken.setToken(profile.getToken());
             }
-
             switchToScene(event, "HomePage.fxml");
-
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error loading profile");
         }
     }
 

@@ -1,42 +1,105 @@
-package ui;
+// package ui;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.nullValue;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
+import core.Plant;
+import core.Profile;
+import core.UserToken;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
 import javafx.stage.Stage;
+import json.JsonPlantTrackerPersistence;
 
 /**
  * Test class for the PlantPageController {@see ui.PlantPageController}.
- * This class uses the TestFX framework to simulate user interaction with 
+ * This class uses the TestFX framework to simulate user interaction with
  * GUI elements and JUnit 5 to run the tests.
  * <li> @author Siri Skjørestad
  * <li> @author Jessica Liu
 */
 public class PlantPageTest extends ApplicationTest {
-  
+
+
+    private PlantPageController mockController;
     private Parent root;
+    private JsonPlantTrackerPersistence testStorageWorker;
 
     /**
-     * Starts the application by loading the "PlantPage.fxml" file and setting up the stage.
-     * This method is executed before each test.
-     * 
-     * <li> @param stage The JavaFX Stage used to set up the application scene.
-     * <li> @throws IOException if an error occurs during the loading of the FXML file.
+     * Sets up the test environment by creating a test profile and plant, configuring a mocked
+     * instance of {@link PlantPageController}, and initializing the {@link JsonPlantTrackerPersistence}
+     * object for testing.
+     *
+     * @throws NoSuchFieldException if the field cannot be found.
+     * @throws IllegalAccessException if there is an error accessing the field.
+     * @throws IOException if there is an error saving the test profile.
+     */
+    public void setup() throws NoSuchFieldException, IllegalAccessException, IOException {
+      Profile testProfile = new Profile("Test Name", 30, "testUsername", "1");
+      Plant testPlant = new Plant("Billy", "Monstera", 0);
+      testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+
+      try {
+          testProfile.addPlant(testPlant);
+          testStorageWorker.saveProfile(testProfile);
+          UserToken.setToken(testStorageWorker.loadProfile("testUsername", "1").getToken());
+      } catch (Exception e) {
+          System.out.println("Failed to set test user token");
+      }
+
+      PlantPageController actualController = new PlantPageController();
+      mockController = Mockito.spy(actualController);
+
+      Mockito.doAnswer(invocation -> {
+          Field storageWorkerField = PlantPageController.class.getDeclaredField("storageWorker");
+          storageWorkerField.setAccessible(true);
+          storageWorkerField.set(mockController, testStorageWorker);
+          return null;
+      }).when(mockController).loadStorageWorker();
+    }
+
+    /**
+    * Starts the application by loading the "PlantPage.fxml" file and setting up the stage.
+    * This method is executed before each test.
+    *
+    * @param stage The JavaFX Stage used to set up the application scene.
+    * @throws IOException if an error occurs during the loading of the FXML file.
+    * @throws IllegalAccessException if there is an error setting the field value.
+    * @throws NoSuchFieldException if the field cannot be found.
     */
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("PlantPage.fxml"));
-        root = fxmlLoader.load();
-        stage.setScene(new Scene(root));
-        stage.show();
+    public void start(Stage stage) throws IOException, NoSuchFieldException, IllegalAccessException {
+      setup();
+
+      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("PlantPage.fxml"));
+      fxmlLoader.setControllerFactory(param -> {
+          if (param == PlantPageController.class) {
+              return mockController;
+          }
+          return null;
+      });
+
+      root = fxmlLoader.load();
+      stage.setScene(new Scene(root));
+      stage.show();
     }
 
     /**
@@ -50,47 +113,240 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#homeButton", NodeMatchers.isVisible());
     }
 
+    @Test
+    public void testAddPlantGraphics() {
+        verifyThat("#BillylistObject", NodeMatchers.isVisible());
+        verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Billy"));
+        verifyThat("#seeMoreButton", NodeMatchers.isVisible());
+    }
+
+    @Test
+    public void testSeeMore() {
+        clickOn("#seeMoreButton");
+        WaitForAsyncUtils.waitForFxEvents();
+        verifyThat("#plantNameLabel1", NodeMatchers.isVisible());
+        verifyThat("#daysLabel", NodeMatchers.isVisible());
+        verifyThat("#scientificNameLabel", NodeMatchers.isVisible());
+        verifyThat("#seeLessButton", NodeMatchers.isVisible());
+        verifyThat("#editButton", NodeMatchers.isVisible());
+    }
+
+    @Test
+    public void testSeeLess() {
+        clickOn("#seeMoreButton");
+        clickOn("#seeLessButton");
+        WaitForAsyncUtils.waitForFxEvents();
+
+        verifyThat("#daysLabel", NodeMatchers.isInvisible());
+        verifyThat("#scientificNameLabel", NodeMatchers.isInvisible());
+        verifyThat("#seeLessButton", NodeMatchers.isInvisible());
+        verifyThat("#editButton", NodeMatchers.isInvisible());
+    }
+
+
+    @Test
+    public void testHandleCancel2() {
+        clickOn("#seeMoreButton");
+        clickOn("#editButton");
+        verifyThat("#cancelButton2", NodeMatchers.isVisible());
+        clickOn("#cancelButton2");
+        WaitForAsyncUtils.waitForFxEvents();
+
+        verifyThat("#cancelButton2", NodeMatchers.isInvisible());
+        verifyThat("#daysLabel", NodeMatchers.isVisible());
+        verifyThat("#scientificNameLabel", NodeMatchers.isVisible());
+        verifyThat("#seeLessButton", NodeMatchers.isVisible());
+        verifyThat("#editButton", NodeMatchers.isVisible());
+    }
+
+
+    @Test
+    public void testEditSuccess() {
+        clickOn("#seeMoreButton");
+        clickOn("#editButton");
+        verifyThat("#changeNameField", NodeMatchers.isVisible());
+        verifyThat("#changeAgeField", NodeMatchers.isVisible());
+        verifyThat("#deleteButton", NodeMatchers.isVisible());
+        verifyThat("#cancelButton2", NodeMatchers.isVisible());
+
+        clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
+        clickOn("#changeNameField").doubleClickOn("#changeNameField").write("Bobby");
+        MenuButton menu = lookup("#daysDropdownMenu").query();
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        interact(() -> item.setSelected(true));
+
+        clickOn("#saveChangesButton");
+        WaitForAsyncUtils.waitForFxEvents(); // Ensure all pending JavaFX events are processed
+
+        verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Bobby"));
+        verifyThat("#plantAgeLabel", (Label label) -> label.getText().equals("3"));
+        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday"));
+    }
+
+    @Test
+    public void testEditFailure() {
+        clickOn("#seeMoreButton");
+        clickOn("#editButton");
+
+        clickOn("#changeNameField").doubleClickOn("#changeNameField").write("Bobby");
+        clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("-1");
+
+        clickOn("#saveChangesButton");
+        WaitForAsyncUtils.waitForFxEvents(); // Ensure all pending JavaFX events are processed
+
+        verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid age"));
+        
+        clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
+        clickOn("#changeNameField").doubleClickOn("#changeNameField").write("!!");
+        clickOn("#saveChangesButton");
+
+        verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name."));
+    }
+
+    @Test
+    public void testHandleSaveNewPlantView() {
+        clickOn("#addPlantButton");
+        verifyThat("#newNameField", NodeMatchers.isVisible());
+        verifyThat("#speciesNameField", NodeMatchers.isVisible());
+        verifyThat("#newAgeField", NodeMatchers.isVisible());
+    }
+
+
+    @Test
+    public void testHandleSaveNewPlantSuccess() {
+        clickOn("#addPlantButton");
+        clickOn("#newNameField").write("NewPlant");
+        clickOn("#speciesNameField").write("NewSpecies");
+        clickOn("#newAgeField").write("3");
+
+        MenuButton menu = lookup("#daysDropdownMenu").query();
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        interact(() -> item.setSelected(true));
+        
+        clickOn("#newDaysDropdownMenu");
+        clickOn("#newDaysDropdownMenu");
+
+        clickOn("#savePlantButton");
+
+        verifyThat("#NewPlantName", (Label label) -> label.getText().equals("NewPlant"));
+        verifyThat("#NewPlantInfo", (Label label) -> label.getText().equals("NewSpecies"));
+        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday, Tuesday"));
+    }
+
+    @Test
+    public void testHandleDelete() {
+        clickOn("#addPlantButton");
+        clickOn("#newNameField").write("NewPlant");
+        clickOn("#speciesNameField").write("NewSpecies");
+        clickOn("#newAgeField").write("3");
+
+        MenuButton menu = lookup("#daysDropdownMenu").query();
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        interact(() -> item.setSelected(true));
+
+        clickOn("#savePlantButton");
+        clickOn("#seeMoreButton");
+        clickOn("#editButton");
+
+        clickOn("#deleteButton");
+
+        assertThat(lookup("#BillyName").tryQuery().orElse(null), nullValue());
+        assertThat(lookup("#BillyInfo").tryQuery().orElse(null), nullValue());
+    }
+
+
+    @Test
+    public void testHandleSaveNewPlantFailure() {
+        clickOn("#addPlantButton");
+
+        WaitForAsyncUtils.waitForFxEvents();
+        clickOn("#savePlantButton");
+        WaitForAsyncUtils.waitForFxEvents();
+        verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Please fill in all fields"));
+
+        clickOn("#newNameField").write("NewPlant");
+        clickOn("#speciesNameField").write("NewSpecies");
+        clickOn("#newAgeField").write("a");
+        clickOn("#savePlantButton");
+        verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Please enter the age as a number"));
+
+        clickOn("#newNameField").doubleClickOn().write("!!");
+        clickOn("#newAgeField").doubleClickOn().write("3");
+        clickOn("#savePlantButton");
+        verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid name."));
+
+        clickOn("#newNameField").doubleClickOn().write("NewPlant");
+        clickOn("#newAgeField").doubleClickOn().write("-1");
+        clickOn("#savePlantButton");
+        verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
+    }
+
+    @Test
+    public void testHandleCancel() {
+        clickOn("#addPlantButton");
+        verifyThat("#cancelButton", NodeMatchers.isVisible());
+        clickOn("#cancelButton");
+        WaitForAsyncUtils.waitForFxEvents();
+        verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Billy"));
+        verifyThat("#seeMoreButton", NodeMatchers.isVisible());
+    }
+
+
+    // /**
+    //  * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
+    //  * Tests if correct labels and buttons are showing when the user switches
+    //  * to the home view by clicking the "Home" button.
+    //  *
+    //  *<li> @throws IOException if an error occurs during scene switching.
+    // */
+    // @Test
+    // public void switchToHomeTest() throws IOException {
+    //     clickOn("#homeButton");
+    //     WaitForAsyncUtils.waitForFxEvents();
+    //     verifyThat("#greetingLabel", NodeMatchers.isVisible());
+    //     clickOn("#newNameField").doubleClickOn().write("NewPlant");
+    //     clickOn("#newAgeField").doubleClickOn().write("-1");
+    //     clickOn("#savePlantButton");
+    //     verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
+    // }
+
     /**
      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-     * Tests if correct labels and buttons are showing when the user switches 
+     * Tests if correct labels and buttons are showing when the user switches
      * to the home view by clicking the "Home" button.
-     * 
+     *
      *<li> @throws IOException if an error occurs during scene switching.
     */
     @Test
     public void switchToHomeTest() throws IOException {
         clickOn("#homeButton");
-
         WaitForAsyncUtils.waitForFxEvents();
-    
-        // verifyThat("#greetingLabel", NodeMatchers.isVisible());
+        verifyThat("#greetingLabel", NodeMatchers.isVisible());
     }
 
-    /**
-     * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-     * Tests when switch to home fails
-    */
-    // @Test
-    // public void switchToHomeTestFail() {
-
-    // }
-    
     /**
      * {@link PlantPageController#switchToProfile(javafx.event.ActionEvent)}
      * Tests if correct labels and buttons are showing when the user switches
      * to the profile view by clicking the "Profile" button.
-     * 
+     *
      * <li> @throws IOException if an error occurs during scene switching.
     */
     @Test
-    public void switchToProfile() throws IOException{
-    
-        clickOn("#profileButton");
-      
-        //Change the button to a more specific one when possible
-        verifyThat("#homeButton", NodeMatchers.isVisible());
+    public void switchToProfile() throws IOException {
+        Platform.runLater(() -> {
+            clickOn("#profileButton");
+        });
+        WaitForAsyncUtils.waitForFxEvents();
+        verifyThat("#usernameField", NodeMatchers.isVisible());
     }
 
-
-
+    @AfterEach
+    public void clearFile() {
+        try {
+            Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+            Files.deleteIfExists(testFilePath);
+        } catch (Exception e) {
+            System.out.println("failed to delete test file.");
+        }
+    }
 }

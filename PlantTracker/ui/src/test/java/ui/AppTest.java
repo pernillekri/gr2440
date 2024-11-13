@@ -1,17 +1,19 @@
 package ui;
 
-import static org.testfx.api.FxAssert.verifyThat;
-
-import javafx.stage.Stage;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
+import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
+
+import javafx.stage.Stage;
+import json.RemotePlantTrackerPersistence;
 
 
 /**
  * {@see ui.App}
  * Test class for verifying the initial state of the Register.fxml view when the app starts.
- * This class uses the TestFX framework to simulate user interaction with GUI elements 
+ * This class uses the TestFX framework to simulate user interaction with GUI elements
  * and JUnit 5 to run the tests.
 */
 public class AppTest extends ApplicationTest {
@@ -21,9 +23,9 @@ public class AppTest extends ApplicationTest {
      * This method is executed before each test.
      *
      * <li> @param stage The JavaFX Stage used to set up the application scene.
-     * <li> @throws Exception if an error occurs during the loading of 
+     * <li> @throws Exception if an error occurs during the loading of
      *                        the FXML file or application startup.
-     * 
+
      * <li> @author Siri Skjørestad
      * <li> @author Jessica Liu
     */
@@ -40,12 +42,14 @@ public class AppTest extends ApplicationTest {
     */
     @Test
     public void testAppStart() {
+        
+
         verifyThat("#nameLabel", NodeMatchers.isInvisible());
         verifyThat("#ageLabel", NodeMatchers.isInvisible());
         verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
         verifyThat("#usernameTextField", NodeMatchers.isInvisible());
         verifyThat("#passwordTextField", NodeMatchers.isInvisible());
-        
+
         verifyThat("#UsernameLabel", NodeMatchers.isInvisible());
         verifyThat("#PasswordLabel", NodeMatchers.isInvisible());
         verifyThat("#NextButton", NodeMatchers.isInvisible());
@@ -53,14 +57,24 @@ public class AppTest extends ApplicationTest {
         verifyThat("#RegisterButton1", NodeMatchers.isVisible());
 
         verifyThat("#LogInButton1", NodeMatchers.isVisible());
-        
+
         verifyThat("#RegisterButton2", NodeMatchers.isInvisible());
         verifyThat("#LogInButton2", NodeMatchers.isInvisible());
-        
+
         verifyThat("#Back", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
 
         verifyThat("#description", NodeMatchers.isInvisible());
     }
+
+    @Test
+    public void testGetPlantTrackerPersistence() {
+        App.localMode = false;
+
+        assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
+
+
+    }
 }
+

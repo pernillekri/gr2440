@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 import core.PlantTracker;
 import core.Profile;
@@ -28,7 +29,6 @@ import json.PlantTrackerPersistence;
 public class ProfilePageController extends SceneController {
 
     private PlantTrackerPersistence storageWorker;
-    private PlantTracker tracker;
     private Profile currentProfile;
 
 
@@ -77,7 +77,7 @@ public class ProfilePageController extends SceneController {
         profilePicture.setImage(new Image("account_circle_78dp_48752C_FILL0_wght400_GRAD0_opsz48.png"));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
-        
+
         try {
             loadStorageWorker();
             currentProfile = storageWorker.loadProfile(UserToken.getToken());
@@ -93,9 +93,9 @@ public class ProfilePageController extends SceneController {
             errorLabel.setVisible(true);
         }
     }
-        
+
     public void loadStorageWorker(){
-        storageWorker=App.getPlantTrackerPersistence();
+        storageWorker = App.getPlantTrackerPersistence();
     }
 
     /**
@@ -105,7 +105,6 @@ public class ProfilePageController extends SceneController {
     public void activateButton() {
         profileButton.setId("activeNavigationButton");
     }
-
 
     /**
      * Handles the save operation for profile updates.
@@ -127,13 +126,19 @@ public class ProfilePageController extends SceneController {
         }
 
         if (birthdayPicker.getValue() != null) {
-            Integer age = Profile.calculateAge(birthdayPicker.getValue());
-            try {
-                currentProfile.setAge(age);
-                storageWorker.changeProfileAge(currentProfile, age);
-            } catch (IllegalArgumentException | IOException e) {
-                errorLabel.setText(e.getLocalizedMessage());
+            if (birthdayPicker.getValue().isAfter(LocalDate.now())) {
+                errorLabel.setText("Invalid date");
                 errorLabel.setVisible(true);
+            } else {
+                Integer age = Profile.calculateAge(birthdayPicker.getValue());
+                try {
+                    currentProfile.setAge(age);
+                    storageWorker.changeProfileAge(currentProfile, age);
+                } catch (IllegalArgumentException | IOException e) {
+                    errorLabel.setText(e.getLocalizedMessage());
+                    errorLabel.setVisible(true);
+                    return;
+                }
             }
         }
 
@@ -151,7 +156,7 @@ public class ProfilePageController extends SceneController {
         if (!passwordField.getText().equals(currentProfile.getPassword())) {
             try {
                 currentProfile.setPassword(passwordField.getText());
-                storageWorker.changeProfileUsername(currentProfile, passwordField.getText());
+                storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
             }
             catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
@@ -184,7 +189,7 @@ public class ProfilePageController extends SceneController {
             switchToScene(event, "HomePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
@@ -203,12 +208,9 @@ public class ProfilePageController extends SceneController {
             switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
-    public PlantTracker getTracker(){
-        return tracker;
-    }
 
 }

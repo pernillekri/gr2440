@@ -50,21 +50,21 @@ public final class PlantTracker {
     }
 
 
-    // /**
-    //  * Sets the current profile {@see core.Profile} to
-    //  * the given profile if it exists in the tracker {@see core.PlantTracker}.
-    //  *
-    //  * @param profile the profile to set as the current profile
-    //  * @throws IllegalArgumentException if the profile does not exist in the tracker
-    //  */
-    // public void setCurrentProfile(Profile profile) {
-    //     Profile cp = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
-    //     if (cp == null) {
-    //         System.out.println("failed to set current profile.");
-    //         throw new IllegalArgumentException("failed to set current profile.");
-    //     }
-    //     currentProfile = cp;
-    // }
+    /**
+     * Sets the current profile {@see core.Profile} to
+     * the given profile if it exists in the tracker {@see core.PlantTracker}.
+     *
+     * @param profile the profile to set as the current profile
+     * @throws IllegalArgumentException if the profile does not exist in the tracker
+     */
+    public void setCurrentProfile(Profile profile) {
+        Profile cp = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+        if (cp == null) {
+            System.out.println("failed to set current profile.");
+            throw new IllegalArgumentException("failed to set current profile.");
+        }
+        currentProfile = cp;
+    }
 
 
     // /**
