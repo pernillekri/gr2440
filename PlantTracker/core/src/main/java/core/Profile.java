@@ -68,7 +68,7 @@ public class Profile implements Comparable<Profile> {
             throw new IllegalArgumentException("please choose a date");
         }
         this.plants = new ArrayList<>();
-        setFullName(fullName);        
+        setFullName(fullName);
         setAge(dateOfBirth);
         setNewToken();
     }
