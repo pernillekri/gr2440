@@ -259,12 +259,13 @@ public class RegisterTest extends ApplicationTest {
       WaitForAsyncUtils.waitForFxEvents();
 
       clickOn("#RegisterButton2");
-      verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Username can not be null."));
+      verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Please enter username and password"));
+
+      clickOn("#passwordTextField").doubleClickOn().write("password");
 
       clickOn("#usernameTextField").doubleClickOn().write("!");
       clickOn("#RegisterButton2");
-      verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Username can only contain "
-                    + "letters, numbers, '-' and '_'"));
+      verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Username can only contain " + "letters, numbers, '-' and '_'"));
 
 
       clickOn("#usernameTextField").doubleClickOn().eraseText(1);

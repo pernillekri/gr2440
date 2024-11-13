@@ -119,7 +119,7 @@ public class RegisterController extends SceneController {
 
     @FXML
     public void setLocalMode() {
-        App.localMode = !enableRemote.isSelected();
+        App.setLocalMode(!enableRemote.isSelected());
     }
 
     /**
