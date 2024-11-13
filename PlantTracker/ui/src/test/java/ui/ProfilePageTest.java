@@ -212,4 +212,5 @@ public class ProfilePageTest extends ApplicationTest {
       System.out.println("failed to delete test file.");
     }
   }
+
 }
