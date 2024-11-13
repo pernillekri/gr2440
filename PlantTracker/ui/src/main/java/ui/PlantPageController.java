@@ -76,23 +76,21 @@ public class PlantPageController extends SceneController {
         activateButton();
         loadStorageWorker();
 
-        try {
-            Profile profile = storageWorker.loadProfile(UserToken.getToken());
-            currentProfile = profile;
-
-            if (profile.getNumberOfPlants() == 0) {
-                noPlantsLabel.setVisible(true);
-            } else {
-                profile.getPlants()
-                .stream()
-                .forEach(plant -> addPlantGraphics(plant));
+                if (profile.getNumberOfPlants() == 0) {
+                    noPlantsLabel.setVisible(true);
+                } else {
+                    profile.getPlants()
+                    .stream()
+                    .forEach(plant -> addPlantGraphics(plant));
+                }
+            } catch (IOException ioe) {
+                System.out.println("error loading profile");
+            } catch (Exception e) {
+                errorLabel.setText("No user currently logged in.");
+                errorLabel.setVisible(true);
             }
-
-        } catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-
-        moreInfoPane.setVisible(false);
+    }
+    moreInfoPane.setVisible(false);
     }
 
 
@@ -334,7 +332,7 @@ public class PlantPageController extends SceneController {
                 nameLabel.setText(changeNameField.getText());
             }
 
-            if (!changeAgeField.getText().equals(currentPlant.getAge())){
+            if (!changeAgeField.getText().equals(String.valueOf(currentPlant.getAge()))) {
                 currentPlant.setAge(Integer.parseInt(changeAgeField.getText()));
                 storageWorker.changePlantAge(currentProfile, currentPlant, Integer.parseInt(changeAgeField.getText()));
                 plantAgeLabel.setText(changeAgeField.getText());
@@ -364,9 +362,7 @@ public class PlantPageController extends SceneController {
         } catch (IllegalArgumentException e) {
             errorLabel.setText(e.getLocalizedMessage());
             errorLabel.setVisible(true);
-
         }
-
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);

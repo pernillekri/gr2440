@@ -31,20 +31,15 @@ public class SceneController {
      * <li> @throws IOException if the FXML file cannot be loaded.
      */
     protected void switchToScene(final ActionEvent event, final String sceneName) throws IOException {
-
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
             Parent parent = fxmlLoader.load();
             stage.setScene(new Scene(parent));
             stage.show();
-
         } catch (Exception e) {
             System.out.println("Error loading scene");
         }
-
     }
-
 }
 
