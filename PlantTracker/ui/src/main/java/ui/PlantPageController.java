@@ -88,8 +88,6 @@ public class PlantPageController extends SceneController {
                 .forEach(plant -> addPlantGraphics(plant));
             }
 
-            
-
         } catch (IOException ioe) {
             ioe.printStackTrace();
         }
@@ -97,10 +95,28 @@ public class PlantPageController extends SceneController {
         moreInfoPane.setVisible(false);
     }
 
+
+    /**
+   * Loads an instance of the interface PlantTrackerPersistence.
+   *
+   *
+   * <p>
+   * This method gets an instance of the PlantTrackerPersistence from the {@link App} class
+   * and sets {@code storageworker} to this.
+   * </p>
+   */
     public void loadStorageWorker(){
         storageWorker=App.getPlantTrackerPersistence();
     }
 
+    /**
+     * Handles the clicking of the button seeMoreButton.
+     *
+     * <p>This method makes a pane with info about a particular plant
+     * visible and makes other changes in the scene to accomodate this</p>
+     *
+     * @param ae the event triggered by clicking the "Login" button.
+     */
     @FXML
     public void handleSeeMore(ActionEvent ae) {
         handleCancel();
@@ -164,7 +180,13 @@ public class PlantPageController extends SceneController {
         }
     }
 
-
+    /**
+     * Handles the clicking of the button seeLessButton.
+     *
+     * <p>This method clposes the pane with info about a particular plant
+     * and makes other changes in the scene to accomodate this</p>
+     *
+     */
     @FXML
     public void handleSeeLess() {
         scrollPaneAnchor.getChildren().stream()
@@ -177,7 +199,7 @@ public class PlantPageController extends SceneController {
         if (scrollPaneAnchor.getHeight() > 551 + 242) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getHeight() - 242);
         }
-        
+
         changeNameField.setVisible(false);
         changeAgeField.setVisible(false);
         daysDropdownMenu.setVisible(false);
@@ -186,13 +208,20 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
 
         moreInfoPane.setVisible(false);
     }
 
+    /**
+     * Handles the clicking of the button {@link #editButton}.
+     *
+     * <p>This method changes the pane with info about a particular plant
+     * so that the user can make changes to it</p>
+     *
+     */
     @FXML
     public void handleEditButton() {
         changeNameField.setVisible(true);
@@ -218,6 +247,13 @@ public class PlantPageController extends SceneController {
         deleteButton.setVisible(true);
     }
 
+    /**
+     * Handles the clicking of the button {@link #cancelButton2}.
+     *
+     * <p>This method changes the the pane with info about a particular plant
+     * when a user want to abort changing the plant</p>
+     *
+     */
     @FXML
     public void handleCancel2() {
         changeNameField.setVisible(false);
@@ -231,11 +267,18 @@ public class PlantPageController extends SceneController {
 
         seeLessButton.setVisible(true);
         cancelButton2.setVisible(false);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
 
+    /**
+     * Handles the clicking of the button {@link #deleteButton}.
+     *
+     * <p>This method deletes a particular plant from the file and also removes
+     * all graphics related to the plant</p>
+     *
+     */
     @FXML
     public void handleDelete() {
         try {
@@ -261,32 +304,37 @@ public class PlantPageController extends SceneController {
 
     }
 
+    /**
+     * saves changes to a plant after method {@link #handleAddPlant}.
+     *
+     * <p>This method takes in all changes written by the user and calls on
+     * persistence classes to make the changes in storage after being called on by {@link #handleAddPlant}</p>
+     *
+     */
     @FXML
     public void handleSaveChangesButton() {
         errorLabel.setVisible(false);
         try {
             daysLabel.setText("");
 
-            
             Pane plantElement = (Pane) scrollPaneAnchor.getChildren().stream()
                 .filter(e -> currentPlant.getToken().equals((String) e.getUserData()))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Unable to find object"));
 
-            
             Label nameLabel = (Label) plantElement.getChildren().stream()
                 .filter(e -> currentPlant.getName().equals(e.getId()))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Unable to find object"));
 
-            if(!changeNameField.getText().equals(currentPlant.getName())){
+            if (!changeNameField.getText().equals(currentPlant.getName())) {
                 currentPlant.setName(changeNameField.getText());
                 storageWorker.changePlantName(currentProfile, currentPlant, currentPlant.getName());
                 plantNameLabel1.setText(currentPlant.getName());
                 nameLabel.setText(changeNameField.getText());
             }
-            
-            if(!changeAgeField.getText().equals(currentPlant.getAge())){
+
+            if (!changeAgeField.getText().equals(currentPlant.getAge())){
                 currentPlant.setAge(Integer.parseInt(changeAgeField.getText()));
                 storageWorker.changePlantAge(currentProfile, currentPlant, Integer.parseInt(changeAgeField.getText()));
                 plantAgeLabel.setText(changeAgeField.getText());
@@ -326,11 +374,18 @@ public class PlantPageController extends SceneController {
         daysLabel.setVisible(true);
         plantAgeLabel.setVisible(true);
         plantNameLabel1.setVisible(true);
-        
+
         saveChangesButton.setVisible(false);
         editButton.setVisible(true);
     }
-    
+
+    /**
+     * Handles the clicking of the button {@link #addPlantButton}.
+     *
+     * <p>This method sets visible a pane with fields that need to be filled out
+     * when the user want add a new plant to its profile</p>
+     *
+     */
     @FXML
     public void handleAddPlant() {
         handleCancel2();
@@ -348,11 +403,26 @@ public class PlantPageController extends SceneController {
         newPlantAnchor.setVisible(true);
     }
 
+    /**
+     * Handles the clicking of the button {@link #cancelButton}.
+     *
+     * <p>This method sets the {@link #newPlantAnchor} to invisible when the user want to
+     * abort making a new plant</p>
+     *
+     */
     @FXML
     public void handleCancel() {
         newPlantAnchor.setVisible(false);
     }
 
+    /**
+     * Handles the clicking of the button {@link #savePlantButton}.
+     *
+     * <p>This method takes in the updates that the user has filled out and
+     * calls on persistence to make these changes in storage. Shows user
+     * error message in case any of the information is invalid</p>
+     *
+     */
     @FXML
     public void handleSavePlant() {
 
@@ -362,7 +432,7 @@ public class PlantPageController extends SceneController {
             }
 
             Plant plant = new Plant(newNameField.getText(), speciesNameField.getText(), Integer.parseInt(newAgeField.getText()));
-            
+
             newDaysDropdownMenu.getItems().stream()
                                         .filter(item -> ((CheckMenuItem) item)
                                         .isSelected())
@@ -379,13 +449,20 @@ public class PlantPageController extends SceneController {
             errorLabel1.setText(e.getLocalizedMessage());
             errorLabel1.setVisible(true);
         }
-        
+
     }
 
+    /**
+     * Adds fxml elements for a new plant object.
+     *
+     * <p>This method adds many different fxml elements and
+     * sets needed id's and methods to these elements</p>
+     *
+     * @param plant takes in the plant to make graphics for
+     */
     @FXML
     public void addPlantGraphics(Plant plant) {
         int yCoordinate = layoutY;
-
         if (yCoordinate > 494) {
             scrollPaneAnchor.setPrefHeight(551 + (551 - yCoordinate + 56));
         }
@@ -427,7 +504,6 @@ public class PlantPageController extends SceneController {
         if (noPlantsLabel.isVisible()) {
             noPlantsLabel.setVisible(false);
         }
-        
 
         seeMoreButton.setOnAction(event -> {
             currentLayoutY = yCoordinate;

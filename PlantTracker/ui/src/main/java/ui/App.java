@@ -50,6 +50,13 @@ public class App extends Application {
 
     public static boolean localMode = true;
 
+    /**
+     * Returns an instance of the appropriate PlantTrackerPersistence based on the current state of {@code localMode}.
+     *
+     * @return an instance of {@link PlantTrackerPersistence}, which will be either a
+     *         {@link RemotePlantTrackerPersistence} or a {@link JsonPlantTrackerPersistence},
+     *         depending on the value of {@code localMode}.
+     */
     public static PlantTrackerPersistence getPlantTrackerPersistence() {
 
         if (localMode == false) {
