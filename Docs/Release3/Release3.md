@@ -14,19 +14,22 @@ These were our goals for expansion:
 <li>Implement Jpackage and Jlink
 <li>Create tests for both the old and new implementations
 
-
 ## Workflow
+
 When planning our five week sprint for the third release, there were a couple of things we established that really contributed to the productivity and success of our team project.
 
 ### Pair programming
+
 We found the introduction of pair programming for the second release to be an efficient way of maintaining an overview of and completing tasks. This lead to the decision to continue incorporating this work practice. However, there were certain tasks that were better suited for independent programming so a combination of both strategies was used.
 
 ### Scrum roles
+
 Seeing as our team only consisted of four members, we decided to refrain from delegating the traditional scrum roles permanently as we found this to be somewhat inflexible. However, we still kept the role of product owner and scrum master in mind when planning and working and would take turns being responsible for facilitating the scrum process and product backlog.
 
 During this sprint, we had weekly stand-ups on Monday mornings where we discussed what we accomplished each week, the problems we faced and our goals for the coming week. This was also where we delegated and established potential pair-programming tasks. We spent around 15 minutes on the stand-up in itself but it became part of our routine to sit and work for a couple of hours on Mondays and usually one other day of the week. Overall, these meetings were a great way of making sure we were on the same page and reaching our internal deadlines.
 
 ### Git / Gitlab
+
 Gitlab was essential when it came to organising our work and sprint backlog. We found the use of issues to be especially valuable and would create a new one whenever we discovered the need for a new implementation or feature. During each weekly meeting we would update the issue tags related to progress (not started, in progress, completed etc.) and importance (low, mid, high). We also used tags to differentiate the issues according to the relevant user stories. The labels made it much easier to gain an overview of our project when for example viewing our issue boards.
 
 As with the previous releases, we would always create a branch for any any issue we began to work on and push the changes we made locally. Our commits contained detailed descriptions (including a header, body and footer) of the changes made. We also noted the issue number and whether the commit/issue was co-authored by anyone else in the group in the footer. When pushing to the master branch, it was important to make sure the application and tests ran without failures, one way we solved this was through assigning group members as reviewers before merging. This was a great way to catch any errors and bugs that were missed. One small issue we encountered during the last release was not pushing, pulling and merging often enough which resulted in a slight inconvenience when it came to avoiding merge conflicts and updating versions of each other's codes. It therefore became a larger focus during this release, especially when it came to merging more regularly into the master branch.
@@ -38,28 +41,32 @@ Our main concerns during developing the PlantTracker app arose in the implementa
 JSON, as a data structure, is not optimized for high-frequency access and update operations on large datasets, primarily because it lacks the key-value access offered by databases. Using a database would be a more sustainable solution, as it would allow more efficient lookups and modifications without reading and writing the entire data set. However, due to time constraints and JSON being required by the course, we concluded that this is the best way. This allowed us to meet the project requirements and deadlines, but it presents potential long-term inefficiencies in data handling.
 
 ## Restapi
- 
- // TODO: write aboput restapi.
 
+ // TODO: write aboput restapi.
 
 ## Functionality / User Interface
 
 ### Logging in and Registering
+
 ![Register and login page](../resources/images/loginandreg.png)
 
 ### Homepage
+
 ![Homepage](../resources/images/homepage1.png)
 ![Homepage](../resources/images/homepage2.png)
 #### Home page functionality
+
 The Homepage is where users can see their daily tasks related to plant care. It displays a personalized greeting with the user’s first name and  a list of plants that need watering each day. Each task can be checked off, marking the plant as "watered" or resetting the task if unchecked. From here the user can navigate to the plant page or profile page.
 
 ### Plantpage
+
 ![Plantpage](../resources/images/plantpage1.png)
 ![Plantpage](../resources/images/plantpage2.png)
 ![Plantpage](../resources/images/plantpage3.png)
 ![Plantpage](../resources/images/plantpage4.png)
+
 #### Plant page functionality
+
 The PlantPage is where users can manage individual plant details and track their growth and watering days. It displays a list of plants added by the user, each with information like name, species, and watering schedule. Each plant has an option to see more details, where users can view or edit specific attributes such as the plant's age, name, and watering days. Users can also add new plants or delete plants they no longer wish to track. From the PlantPage, users can navigate to the home page or profile page.
 
 ### Profilepage
-

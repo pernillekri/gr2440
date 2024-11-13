@@ -53,29 +53,39 @@ This is the data storage part of the project and it includes:
 
 #### Persistence structure
 
-The structure in the JSON- file is similar to the hierarchy of the serializers and deserializers. In the file, a plantTracker JSON-object contains a list of Profile JSON- objects, and each Profile JSON- object can contain a list of Plant JSON- objects, in a pyramid like structure.
+The structure in the JSON- file is similar to the hierarchy of the serializers and deserializers. In the file, a plantTracker JSON-object contains a list of Profile JSON- objects, and each Profile JSON- object can contain a list of Plant JSON- objects, in a pyramid like structure. Each profile has a unique profile token of type `UUID`, that is used as a key to said profile. A plant object that a profile owns contains also a token field of the same type.
 
 ```json
 {
-  "profiles" : [ {
-    "first_name" : "Jonathan",
-    "last_name" : "Johnson",
-    "username" : "JonnyBoy",
-    "password" : "jonny79",
-    "age" : 20,
-    "plants" : [ ]   //Jonathan does not own any plants yet.
-  }, {
-    "first_name" : "Jenny",
-    "last_name" : "Johnson",
-    "username" : "JenJen",
-    "password" : "jenni03",
-    "age" : 21,
-    "plants" : [ {
-      "name" : "Patricia",
-      "type" : "orchid",
-      "age" : 1,
-      "watering_days" : [ "Monday", "Tuesday" ]
-    } ]
+  "profiles" : {
+    "564f5669-dd80-487e-a5ac-da97ffa3e9cc" : {
+      "first_name" : "Ola", 
+      "last_name" : "Nordmann", 
+      "username" : "olanordmann", 
+      "password" : "hemmelig123", 
+      "age" : 17, 
+      "plants" : [ ]
+    },
+    "0c89d7a6-839f-4b0c-b8df-5f456b34341b" : {
+      "first_name" : "Kari", 
+      "last_name" : "Olsen", 
+      "username" : "kariolsen03", 
+      "password" : "topSecret", 
+      "age" : 21, 
+      "plants" : [ {
+        "name" : "Rosaline", 
+        "token" : "2dbe2fd5-4b63-4043-8fdd-44c07dcbba1a",
+        "type" : "rose", 
+        "age" : 0, 
+        "watering_days" : [ "Monday", "Thursday", "Saturday" ]
+      }, {
+        "name" : "Zayn", 
+        "token" : "8fe2a50f-ad3f-47a5-ac52-a46c5c2980be",
+        "type" : "kaktus",
+        "age" : 8,
+        "watering_days" : [ "Sunday" ] 
+      } ]
+    }
   }
 }
 ```
