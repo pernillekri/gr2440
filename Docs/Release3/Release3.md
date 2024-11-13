@@ -6,6 +6,3 @@ Our main concern during developing PlantTracker arose in the implementation of t
 
 JSON, as a data structure, is not optimized for high-frequency access and update operations on large datasets, primarily because it lacks the key-value access offered by databases. Using a database would be a more sustainable solution, as it would allow more efficient lookups and modifications without reading and writing the entire data set. However, due to time constraints and JSON being required by the course, we concluded that this is the best way. This allowed us to meet the project requirements and deadlines, but it presents potential long-term inefficiencies in data handling.
 
-### Restapi
- 
- // TODO: write aboput restapi.
