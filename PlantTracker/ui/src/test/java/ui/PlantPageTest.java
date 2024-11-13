@@ -9,6 +9,7 @@ import java.nio.file.Paths;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.nullValue;
 import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import static org.testfx.api.FxAssert.verifyThat;
@@ -55,6 +56,7 @@ public class PlantPageTest extends ApplicationTest {
     public void setup() throws NoSuchFieldException, IllegalAccessException, IOException {
       Profile testProfile = new Profile("Test Name", 30, "testUsername", "1");
       Plant testPlant = new Plant("Billy", "Monstera", 0);
+      testPlant.addWateringDay("Monday");
       testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
 
       try {
@@ -172,7 +174,9 @@ public class PlantPageTest extends ApplicationTest {
         clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
         clickOn("#changeNameField").doubleClickOn("#changeNameField").write("Bobby");
         MenuButton menu = lookup("#daysDropdownMenu").query();
-        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
+        CheckMenuItem monday = (CheckMenuItem) menu.getItems().get(0);
+        assertTrue(monday.isSelected());
+        CheckMenuItem item = (CheckMenuItem) menu.getItems().get(1);
         interact(() -> item.setSelected(true));
 
         clickOn("#saveChangesButton");
@@ -180,7 +184,7 @@ public class PlantPageTest extends ApplicationTest {
 
         verifyThat("#plantNameLabel1", (Label label) -> label.getText().equals("Bobby"));
         verifyThat("#plantAgeLabel", (Label label) -> label.getText().equals("3"));
-        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday"));
+        verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday, Tuesday"));
     }
 
     @Test
@@ -204,7 +208,7 @@ public class PlantPageTest extends ApplicationTest {
     }
 
     @Test
-    public void testHandleSaveNewPlantView() {
+    public void handleSaveNewPlantViewTest() {
         clickOn("#addPlantButton");
         verifyThat("#newNameField", NodeMatchers.isVisible());
         verifyThat("#speciesNameField", NodeMatchers.isVisible());
@@ -213,7 +217,7 @@ public class PlantPageTest extends ApplicationTest {
 
 
     @Test
-    public void testHandleSaveNewPlantSuccess() {
+    public void handleSaveNewPlantSuccessTest() {
         clickOn("#addPlantButton");
         clickOn("#newNameField").write("NewPlant");
         clickOn("#speciesNameField").write("NewSpecies");
@@ -234,7 +238,7 @@ public class PlantPageTest extends ApplicationTest {
     }
 
     @Test
-    public void testHandleDelete() {
+    public void handleDeleteTest() {
         clickOn("#addPlantButton");
         clickOn("#newNameField").write("NewPlant");
         clickOn("#speciesNameField").write("NewSpecies");
@@ -256,7 +260,7 @@ public class PlantPageTest extends ApplicationTest {
 
 
     @Test
-    public void testHandleSaveNewPlantFailure() {
+    public void handleSaveNewPlantFailureTest() {
         clickOn("#addPlantButton");
 
         WaitForAsyncUtils.waitForFxEvents();
@@ -282,7 +286,7 @@ public class PlantPageTest extends ApplicationTest {
     }
 
     @Test
-    public void testHandleCancel() {
+    public void handleCancelTest() {
         clickOn("#addPlantButton");
         verifyThat("#cancelButton", NodeMatchers.isVisible());
         clickOn("#cancelButton");
@@ -291,24 +295,6 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#seeMoreButton", NodeMatchers.isVisible());
     }
 
-
-    // /**
-    //  * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-    //  * Tests if correct labels and buttons are showing when the user switches
-    //  * to the home view by clicking the "Home" button.
-    //  *
-    //  *<li> @throws IOException if an error occurs during scene switching.
-    // */
-    // @Test
-    // public void switchToHomeTest() throws IOException {
-    //     clickOn("#homeButton");
-    //     WaitForAsyncUtils.waitForFxEvents();
-    //     verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    //     clickOn("#newNameField").doubleClickOn().write("NewPlant");
-    //     clickOn("#newAgeField").doubleClickOn().write("-1");
-    //     clickOn("#savePlantButton");
-    //     verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
-    // }
 
     /**
      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
@@ -319,7 +305,9 @@ public class PlantPageTest extends ApplicationTest {
     */
     @Test
     public void switchToHomeTest() throws IOException {
-        clickOn("#homeButton");
+        Platform.runLater(() -> {
+            clickOn("#homeButton");
+        });
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#greetingLabel", NodeMatchers.isVisible());
     }
@@ -332,7 +320,7 @@ public class PlantPageTest extends ApplicationTest {
      * <li> @throws IOException if an error occurs during scene switching.
     */
     @Test
-    public void switchToProfile() throws IOException {
+    public void switchToProfileTest() throws IOException {
         Platform.runLater(() -> {
             clickOn("#profileButton");
         });

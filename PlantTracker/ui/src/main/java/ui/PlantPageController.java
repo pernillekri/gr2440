@@ -89,18 +89,13 @@ public class PlantPageController extends SceneController {
                     .forEach(plant -> addPlantGraphics(plant));
                 }
             } catch (IOException ioe) {
-                ioe.printStackTrace();
+                System.out.println("error loading profile");
             } catch (Exception e) {
                 errorLabel.setText("No user currently logged in.");
                 errorLabel.setVisible(true);
             }
-
-            
-
-        } catch (IOException ioe) {
-            System.out.println("error loading profile");
-        }
-        moreInfoPane.setVisible(false);
+    }
+    moreInfoPane.setVisible(false);
     }
 
     public void loadStorageWorker(){
