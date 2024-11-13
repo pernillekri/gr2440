@@ -44,44 +44,44 @@ public final class PlantTracker {
             throw new IllegalArgumentException("Username not available");
         }
         if (profile == null) {
-            throw new IllegalArgumentException("feil med profileDeserializer");
+            throw new IllegalArgumentException("failure in profileDeserializer");
         }
         this.profiles.add(profile);
     }
 
 
-    /**
-     * Sets the current profile {@see core.Profile} to
-     * the given profile if it exists in the tracker {@see core.PlantTracker}.
-     *
-     * @param profile the profile to set as the current profile
-     * @throws IllegalArgumentException if the profile does not exist in the tracker
-     */
-    public void setCurrentProfile(Profile profile) {
-        Profile cp = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
-        if (cp == null) {
-            System.out.println("failed to set current profile.");
-            throw new IllegalArgumentException("failed to set current profile.");
-        }
-        currentProfile = cp;
-    }
+    // /**
+    //  * Sets the current profile {@see core.Profile} to
+    //  * the given profile if it exists in the tracker {@see core.PlantTracker}.
+    //  *
+    //  * @param profile the profile to set as the current profile
+    //  * @throws IllegalArgumentException if the profile does not exist in the tracker
+    //  */
+    // public void setCurrentProfile(Profile profile) {
+    //     Profile cp = profiles.stream().filter(p -> p.nameIsEqual(profile)).findFirst().orElse(null);
+    //     if (cp == null) {
+    //         System.out.println("failed to set current profile.");
+    //         throw new IllegalArgumentException("failed to set current profile.");
+    //     }
+    //     currentProfile = cp;
+    // }
 
 
-    /**
-     * Sets a profile {@see core.Profile} with the given token to
-     * the current profile if it exists in the tracker {@see core.PlantTracker}.
-     *
-     * @param token of the profile we wish to set as the current profile
-     * @throws IllegalArgumentException if the profile does not exist in the tracker
-     */
-    public void setCurrentProfile(String token) {
-        Profile cp = profiles.stream().filter(p -> p.getToken().equals(token)).findFirst().orElse(null);
-        if (cp == null) {
-            System.out.println("failed to set current profile.");
-            throw new IllegalArgumentException("failed to set current profile.");
-        }
-        currentProfile = cp;
-    }
+    // /**
+    //  * Sets a profile {@see core.Profile} with the given token to
+    //  * the current profile if it exists in the tracker {@see core.PlantTracker}.
+    //  *
+    //  * @param token of the profile we wish to set as the current profile
+    //  * @throws IllegalArgumentException if the profile does not exist in the tracker
+    //  */
+    // public void setCurrentProfile(String token) {
+    //     Profile cp = profiles.stream().filter(p -> p.getToken().equals(token)).findFirst().orElse(null);
+    //     if (cp == null) {
+    //         System.out.println("failed to set current profile.");
+    //         throw new IllegalArgumentException("failed to set current profile.");
+    //     }
+    //     currentProfile = cp;
+    // }
 
     /**
      *Returns the profile that is currently logged in.
@@ -112,16 +112,16 @@ public final class PlantTracker {
     }
 
 
-    /**
-     * Checks if a given profile {@see core.Profile} with the same token exists in the PlantTracker
-     * {@see core.PlantTracker}.
-     *
-     * @param token the token to check
-     * @return true if the a profile with the token exists and false otherwise
-     */
-    public boolean profileExists(String token) {
-        return this.profiles.stream().anyMatch(s -> s.getToken().equals(token));
-    }
+    // /**
+    //  * Checks if a given profile {@see core.Profile} with the same token exists in the PlantTracker
+    //  * {@see core.PlantTracker}.
+    //  *
+    //  * @param token the token to check
+    //  * @return true if the a profile with the token exists and false otherwise
+    //  */
+    // public boolean profileExists(String token) {
+    //     return this.profiles.stream().anyMatch(s -> s.getToken().equals(token));
+    // }
 
     /**
      * Returns list containing all profiles in the app system.
