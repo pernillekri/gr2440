@@ -45,19 +45,19 @@ JSON, as a data structure, is not optimized for high-frequency access and update
 ## Functionality / User Interface
 
 ### Logging in and Registering
-![Register and login page](../resources/images/loginandreg.png)
+![Register and login page](./screenshots/loginandreg.png)
 
 ### Homepage
-![Homepage](../resources/images/homepage1.png)
-![Homepage](../resources/images/homepage2.png)
+![Homepage](./screenshots/homepage1.png)
+![Homepage](./screenshots/homepage2.png)
 #### Home page functionality
 The Homepage is where users can see their daily tasks related to plant care. It displays a personalized greeting with the user’s first name and  a list of plants that need watering each day. Each task can be checked off, marking the plant as "watered" or resetting the task if unchecked. From here the user can navigate to the plant page or profile page.
 
 ### Plantpage
-![Plantpage](../resources/images/plantpage1.png)
-![Plantpage](../resources/images/plantpage2.png)
-![Plantpage](../resources/images/plantpage3.png)
-![Plantpage](../resources/images/plantpage4.png)
+![Plantpage](./screenshots/plantpage1.png)
+![Plantpage](./screenshots/plantpage2.png)
+![Plantpage](./screenshots/plantpage3.png)
+![Plantpage](./screenshots/plantpage4.png)
 #### Plant page functionality
 The PlantPage is where users can manage individual plant details and track their growth and watering days. It displays a list of plants added by the user, each with information like name, species, and watering schedule. Each plant has an option to see more details, where users can view or edit specific attributes such as the plant's age, name, and watering days. Users can also add new plants or delete plants they no longer wish to track. From the PlantPage, users can navigate to the home page or profile page.
 
