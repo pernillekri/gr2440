@@ -12,4 +12,4 @@ The class [Profile](../../PlantTracker/core/src/main/java/core/Profile.java) rep
 
 ## Architecture
 
-![Classdiagram for the persistence package]("../../../../Docs/resources/diagrams/classDiagramCore.puml")
+![Classdiagram for the core package](../../Docs/resources/diagrams/classDiagramCore.puml)

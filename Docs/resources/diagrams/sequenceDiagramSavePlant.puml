@@ -1,6 +1,5 @@
 @startuml
 actor User as client
-participant UserToken as token
 control frontEnd as javafx
 control remotePersistence as rest
 control APIcontroller as api
@@ -9,24 +8,24 @@ database file as database
 
 
 client -> javafx : interact
-javafx -> rest : loadProfile(username, password)
-rest -> api : getProfile(username, profile)
-api -> json : loadProfile(username, password)
-
+javafx -> rest : savePlantToProfile(plant, profileToken) 
+rest -> api : addPlant(plantInfo, profileToken)
+api -> json : savePlantToProfile(plant, profiletoken)
 json -> database : get profile from file 
 
 alt loading was succesfull
-  database --> json : load Profile
-  json --> api : return profile
-  api --> rest : return profile, HttpStatus.OK
-  rest --> javafx : return profile
-  javafx -> token : UserToken.setToken()
+  database --> json : no IOException thrown
+  json --> api : return true
+  api --> rest : return true, HttpStatus.OK
+  rest --> javafx : return true
+  javafx -> token : update user
 
 
 else loading failed
-  json --> api : throw IllegalArgumentException()
+  database --> json : IOException thrown
+  json --> api : retur false
   api --> rest : return HttpStatus.NOT_FOUND
-  rest --> javafx : throw exception
+  rest --> javafx : return false
   javafx --> client : notify user
 
 end

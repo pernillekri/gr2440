@@ -6,45 +6,39 @@ component core {
 }
 
 component persistence {
-	package json {
-		package json.internal
+	package persistence.json {
+		package persistence.json.internal
 	}
 }
+jackson .> persistence
 
 component restapi {
 	package controller
 }
 
 component ui {
-	package ui
-	package resources {
-		package ui
-		package css
-		package images
+	package ui.ui
+	package ui.resources {
+		package ui.resources.ui
+		package ui.resources.css
+		package ui.resources.images
 	}
 }
+javafx .> ui.resources.ui
 
 component javafx {
-}
-
-component fxml {
 }
 
 component spring {
 }
 
+spring .> controller
+
 component jackson {
 }
 
-
-fxml .> resources.ui
-javafx .> ui
-spring .> controller
-jackson .> persistence
-
-
 core ..> persistence
-core ..> ui
+core ..> ui.ui
 persistence ..> restapi
 
 @enduml

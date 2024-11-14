@@ -187,12 +187,26 @@ As a greenhouse gardener, i want to see a homepage with an overview of all the t
 
 ## UML diagrams
 
-**Class Diagrams**
-![Classdiagram for the core package](./ui/src/main/resources/images/umlClassDiagram.png)
+### Class Diagrams
+![Classdiagram for the core package](../Docs/resources/diagrams/classDiagramCore.puml)
 
-![Classdiagram for the persistence package](./ui/src/main/resources/images/umlClassDiagram.png)
+![Classdiagram for the persistence package](../Docs/resources/diagrams/classDiagramPersistence.puml)
 
-![Classdiagram for the ui package](./ui/src/main/resources/images/umlClassDiagram.png)
+![Classdiagram for the ui package](../Docs/resources/diagrams/classDiagramUI.puml)
+
+### Sequence diagrams
+
+**Diagram showing the proccess that happens in the system when user tries to log into the app, i.e. loading a profile object from storage using the rest server.**
+[Login sequence diagram](../Docs/resources/diagrams/sequenceDiagramLogin.puml)
+
+
+**Diagram showing the proccess that happens in the system when user tries to add a plant to their profile saving a saving a new plant object, in storage file using the rest server.**
+[Adding plant sequence diagram](../Docs/resources/diagrams/sequenceDiagramSavePlant.puml)
+
+### Package diagram
+
+**Diagram showing the package structure in the PlantTracker app**
+[PlantTracker package diagram](../Docs/resources/diagrams/packageDiagram.puml)
 
 ## Testing
 
@@ -222,7 +236,7 @@ In the ui module:
 
 ## Codequality
 
-Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Sun's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal, as we have not been able to generate a html report. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
+Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Sun's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
 
 ## Depencies and requirements
 
@@ -238,7 +252,7 @@ These are the requirements for the project:
 - JaCoCo version 0.8.8
 - Checkstyle version 3.5.0
 - Spotbugs 4.8.6.0
-- SpringFramework verwsion 3.3.4
+- SpringFramework version 3.3.4
 - asm version 9.3
 
 **Notes:**

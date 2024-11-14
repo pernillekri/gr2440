@@ -32,4 +32,4 @@ A folder containing all the fxml files connected to the ui controllers. Most of 
 
 ## Architecture
 
-[registerPage.fxml]("\src\main\resources\ui\Register.fxml").
+[UI class diagram](../../Docs/resources/diagrams/classDiagramUI.puml).

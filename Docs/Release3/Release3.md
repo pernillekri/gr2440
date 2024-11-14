@@ -8,11 +8,11 @@ For our third release, our objective was to expand the app's functionality while
 
 These were our goals for expansion:
 
-<li>Functionality for the plant page and home page(Userstory 5, userstory 2 and userstory 3)
-<li>Create Rest API and adapt application to incorporate it
-<li>Allow users to choose between remote and local mode
-<li>Implement Jpackage and Jlink
-<li>Create tests for both the old and new implementations
+- Functionality for the plant page and home page ([Userstory 5, userstory 2 and userstory 3](../../PlantTracker/README.md#user-stories))
+- Create Rest API and adapt application to incorporate it
+- Allow users to choose between remote and local mode
+- Implement Jpackage and Jlink
+- Create tests for both the old and new implementations
 
 ### IMPORTANT: about creating .exe file and implementing restapi module
 

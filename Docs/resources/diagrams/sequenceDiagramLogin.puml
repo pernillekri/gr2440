@@ -17,7 +17,8 @@ api -> json : loadProfile(username, password)
 json -> database : find profile in file 
 
 alt loading was succesfull
-  json --> api : return Profile
+  database --> json : returns profile json object
+  json --> api : return deserialized Profile
   api --> rest : return profile, HttpStatus.OK
   rest --> javafx : return profile
   javafx -> javafx : switchToHomePage()
