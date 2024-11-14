@@ -53,18 +53,18 @@ public class AppTest extends ApplicationTest {
         verifyThat("#usernameTextField", NodeMatchers.isInvisible());
         verifyThat("#passwordTextField", NodeMatchers.isInvisible());
 
-        verifyThat("#UsernameLabel", NodeMatchers.isInvisible());
-        verifyThat("#PasswordLabel", NodeMatchers.isInvisible());
-        verifyThat("#NextButton", NodeMatchers.isInvisible());
+        verifyThat("#usernameLabel", NodeMatchers.isInvisible());
+        verifyThat("#passwordLabel", NodeMatchers.isInvisible());
+        verifyThat("#nextButton", NodeMatchers.isInvisible());
 
-        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
+        verifyThat("#registerButton1", NodeMatchers.isVisible());
 
-        verifyThat("#LogInButton1", NodeMatchers.isVisible());
+        verifyThat("#logInButton1", NodeMatchers.isVisible());
 
-        verifyThat("#RegisterButton2", NodeMatchers.isInvisible());
-        verifyThat("#LogInButton2", NodeMatchers.isInvisible());
+        verifyThat("#registerButton2", NodeMatchers.isInvisible());
+        verifyThat("#logInButton2", NodeMatchers.isInvisible());
 
-        verifyThat("#Back", NodeMatchers.isInvisible());
+        verifyThat("#back", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
 
