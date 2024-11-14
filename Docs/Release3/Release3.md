@@ -18,13 +18,46 @@ These were our goals for expansion:
 
 When starting with implementing the RestApi module we landed on the use of `RestTemplate` rather than `HttpClient` in RemotePlantTrackerPersistence.java. This idea came from the documentation for SpringBoot: [Spring RestTemplate Documentation](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/client/RestTemplate.html). However, while trying to create the executional file, **though we managed to create the .exe file as the project explicitly states** using jpackage commands, we were unable to run it. We were then informed by multiple sources that this is due to our use of RestTemplate, and its incompatibility with jlink.
 
-`RestTemplate` integrated well into our application so we assumed that it was interchangeable with `HttpClient`. We tested each method in the implementation with both Postman and unit tests (using Junit), so we were quite certain that this interpretation would fulfil the project requirements despite the slight deviation. We ended up spending a lot of time trying to figure this out but failed to find a solution. To conclude, we managed to create the .exe file using jpackage instead of jlink, and the following are the steps needing to do so:
+`RestTemplate` integrated well into our application so we assumed that it was interchangeable with `HttpClient`. We tested each method in the implementation with both Postman and unit tests (using Junit), so we were quite certain that this interpretation would fulfil the project requirements despite the slight deviation. We ended up spending a lot of time trying to figure this out but failed to find a solution. To conclude, we managed to create the .exe file in two different ways and the following are the steps needing to do so:
+
+### Attempt 1: using jpackage instead of jlink
 
 1. Navigate to the plantTracker folder: `cd PlantTracker`
 2. Run the command mvn clean package
 3. Navigate to the ui folder: `cd ui`
 4. Run the command: `jpackage --input target --name PlantTracker --main-jar ui-0.0.1-SNAPSHOT.jar --main-class ui.App --type exe`
 5. Now, there is a .exe file called `PlantTracker-1.0.exe` in the ui-folder
+
+### Attempt 2:
+The results of this attempt can be found and tested in the 50-jlink branch
+
+1. Download the installasjons mentioned bellow with the following versions
+- WiX Toolset version 3.14
+- JavaFX SDK version 23.0.1
+
+JavaFX SDK was downloaded from Gluon: https://gluonhq.com/products/javafx/
+
+2. When the folder has been downloaded, extract it and copy the file path. %your file path%/javafx-sdk-23.0.1/lib (this will be refered to as %your file path% from here on out)
+
+Here is an example of %your file path% = C:\javafx-sdk-23.0.1\lib
+
+3.Navigate to the PlantTracker directory in terminal:
+Commands:
+- `cd PlantTracker`
+- `mvn clean install`
+- `cd ui`
+
+To get a Java-runtime-folder in the target folder use the following command:
+
+- `jlink --module-path "%your file path%;target/jar/ui.jar" --add-modules javafx.controls,javafx.fxml,javafx.graphics --output target/java-runtime`
+
+To get a dist folder in target that contains the .exe file:
+
+- `jpackage --name PlantTracker --app-version 1.0.0 --input target/jar --main-jar ui.jar --main-class ui.App --dest target/dist --runtime-image target/java-runtime`
+
+Open the dist-folder in the file explorer, this is where the `PlantTracker-1.0.0.exe` file can be found.
+
+Open C:\Program Files\PlantTracker\app, opening the ui.jar file found within this folder should run the app.
 
 ## Workflow
 
@@ -87,32 +120,16 @@ Integration testing was implemented in the restapi tests, as they need both the 
 
 ### Logging in and Registering
 
-![Register and login page](./screenshots/loginandreg.png)
-![Register and login page](./screenshots/register1.png)
-![Register and login page](./screenshots/register2.png)
-
 The register page manages user registration and login. It guides new users through profile creation by asking for their full name, birthday, username, and password, and also facilitates the login process for returning user through the use of their username and password. Upon successfully logging in, the user is taken to the home page.
 
 ![Register and login page](./screenshots/registerdiagram.jpg)
 
 ### Homepage
 
-![Homepage](./screenshots/homepage1.png)
-![Homepage](./screenshots/homepage2.png)
-
-#### Home page functionality
-
 The Homepage is where users can see their daily tasks related to plant care. It displays a personalized greeting with the user’s first name and  a list of plants that need watering each day. Each task can be checked off, marking the plant as "watered" or resetting the task if unchecked. From here the user can navigate to the plant page or profile page.
 ![Homepage](./screenshots/homepage_diagram1.jpg)
 
 ### Plantpage
-
-![Plantpage](./screenshots/plantpage1.png)
-![Plantpage](./screenshots/plantpage2.png)
-![Plantpage](./screenshots/plantpage3.png)
-![Plantpage](./screenshots/plantpage4.png)
-
-#### Plant page functionality
 
 The PlantPage is where users can manage individual plant details and track their growth and watering days. It displays a list of plants added by the user, each with information like name, species, and watering schedule. Each plant has an option to see more details, where users can view or edit specific attributes such as the plant's age, name, and watering days. Users can also add new plants or delete plants they no longer wish to track. From the PlantPage, users can navigate to the home page or profile page.
 ![Plantpage](./screenshots/plantpagediagram.jpg)
