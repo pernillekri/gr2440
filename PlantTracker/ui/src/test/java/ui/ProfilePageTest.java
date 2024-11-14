@@ -224,5 +224,3 @@ public class ProfilePageTest extends ApplicationTest {
       }
     }
   }
-
-}
