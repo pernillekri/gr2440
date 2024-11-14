@@ -15,7 +15,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
-import json.PlantTrackerPersistence;
+import json.PlantTrackerAccess;
 
 /**
  * Controller class for the profile page.
@@ -28,7 +28,7 @@ import json.PlantTrackerPersistence;
  */
 public class ProfilePageController extends SceneController {
 
-    private PlantTrackerPersistence storageWorker;
+    private PlantTrackerAccess storageWorker;
     private Profile currentProfile;
 
 

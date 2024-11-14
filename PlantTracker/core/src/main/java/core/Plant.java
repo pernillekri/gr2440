@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  * The Plant class represents a plant {@see core.Plant} with specific
  * characteristics,
@@ -18,10 +20,19 @@ import java.util.UUID;
  */
 public class Plant implements Comparable<Plant> {
 
+    @JsonProperty("watering_days")
     private List<String> wateringDays = new ArrayList<>();
+
+    @JsonProperty("name")
     private String name;
+
+    @JsonProperty("type")
     private String type;
+
+    @JsonProperty("age")
     private Integer age;
+
+    @JsonProperty("token")
     private String token;
 
     /**

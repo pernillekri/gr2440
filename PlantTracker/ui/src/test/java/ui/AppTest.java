@@ -7,7 +7,7 @@ import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 
 import javafx.stage.Stage;
-import json.RemotePlantTrackerPersistence;
+import json.RemotePlantTrackerAccess;
 
 
 /**
@@ -71,7 +71,7 @@ public class AppTest extends ApplicationTest {
     @Test
     public void testGetPlantTrackerPersistence() {
         App.localMode = false;
-        assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
+        assertEquals(RemotePlantTrackerAccess.class, App.getPlantTrackerPersistence().getClass());
         App.localMode = true;
     }
 }

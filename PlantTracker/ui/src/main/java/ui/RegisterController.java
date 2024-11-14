@@ -11,7 +11,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
-import json.PlantTrackerPersistence;
+import json.PlantTrackerAccess;
 
 /**
  * Controller class for handling user registration and login in the application.
@@ -22,7 +22,7 @@ import json.PlantTrackerPersistence;
  */
 public class RegisterController extends SceneController {
 
-    private PlantTrackerPersistence storageWorker;
+    private PlantTrackerAccess storageWorker;
     private Profile profileInProgress;
 
     @FXML
@@ -277,7 +277,6 @@ public class RegisterController extends SceneController {
             String password = passwordTextField.getText();
 
             Profile profile = storageWorker.loadProfile(username, password);
-            UserToken.setToken(profile.getToken());
 
             if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");

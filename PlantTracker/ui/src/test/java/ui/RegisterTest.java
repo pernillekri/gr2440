@@ -24,7 +24,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import json.JsonPlantTrackerPersistence;
+import json.JsonPlantTrackerAccess;
 
 /**
  * Test class for verifying the functionality of the register controller
@@ -40,12 +40,12 @@ public class RegisterTest extends ApplicationTest {
     private Parent root;
 
     private RegisterController mockController;
-    private final JsonPlantTrackerPersistence testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+    private final JsonPlantTrackerAccess testStorageWorker = new JsonPlantTrackerAccess("testFile.json");
 
     /**
      * Sets up the test environment by creating and configuring a mocked
      * instance of {@link RegisterController} and initializing the
-     * {@link JsonPlantTrackerPersistence} object for testing.
+     * {@link JsonPlantTrackerAccess} object for testing.
      *
      * @throws NoSuchFieldException if the field cannot be found.
      * @throws IllegalAccessException if there is an error accessing the field.

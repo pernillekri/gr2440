@@ -35,7 +35,7 @@ import json.internal.PlantTrackerModule;
  * @author Emma Ruhcheva
  * @author Pernille Kristensen
  */
-public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
+public class JsonPlantTrackerAccess implements PlantTrackerAccess {
 
   private ObjectMapper mapper;
   private Path saveFilePath;
@@ -46,7 +46,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    * Initializes the JSON mapper, sets the filename to "PlantTracker.json",
    * and sets the save file path.
    */
-  public JsonPlantTrackerPersistence() {
+  public JsonPlantTrackerAccess() {
     this.mapper = createObjectMapper();
     this.filename = "PlantTracker.json";
     this.saveFilePath = setSaveFile(filename);
@@ -58,17 +58,17 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *
    * @param testFilename the name of the file to be used for saving data.
    */
-  public JsonPlantTrackerPersistence(String testFilename) {
+  public JsonPlantTrackerAccess(String testFilename) {
     this.mapper = createObjectMapper();
     this.filename = testFilename;
     this.saveFilePath = setSaveFile(filename);
   }
 
-  public ObjectMapper getMapper() {
+  public final ObjectMapper getMapper() {
     return mapper;
   }
 
-  public String getFilename() {
+  public final String getFilename() {
     return filename;
   }
   
@@ -88,8 +88,9 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *
    * @return a configured {@link ObjectMapper} instance.
    */
-  public static ObjectMapper createObjectMapper() {
+  public ObjectMapper createObjectMapper() {
     return new ObjectMapper().registerModule(createJacksonModule());
+     //return createObjectMapper(EnumSet.allOf(TodoModelParts.class));
   }
 
   /**

@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  * The {@see Profile} class represents a user profile within the PlantTracker
  * application {@see core.PlantTracker}
@@ -21,12 +23,26 @@ import java.util.UUID;
  */
 public class Profile implements Comparable<Profile> {
 
+
+    @JsonProperty("username")
     private String username;
+
+    @JsonProperty("password")
     private String password;
+
+    @JsonProperty("first_name")
     private String firstName;
+
+    @JsonProperty("last_name")
     private String lastName;
+
+    @JsonProperty("age")
     private int age;
+
+    @JsonProperty("plants")
     private List<Plant> plants;
+
+    @JsonProperty("token")
     private String token;
 
 

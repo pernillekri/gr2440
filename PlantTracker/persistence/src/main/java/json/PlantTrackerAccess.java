@@ -19,7 +19,7 @@ import core.Profile;
  * services.
  * </p>
  */
-public interface PlantTrackerPersistence {
+public interface PlantTrackerAccess {
 
   /**
    * Saves a user profile to persistent storage.

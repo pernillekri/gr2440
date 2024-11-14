@@ -15,7 +15,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import json.PlantTrackerPersistence;
+import json.PlantTrackerAccess;
 
 /**
  * Controller class for the HomePage view.
@@ -28,7 +28,7 @@ import json.PlantTrackerPersistence;
  */
 public class HomePageController extends SceneController {
 
-    private PlantTrackerPersistence storageWorker;
+    private PlantTrackerAccess storageWorker;
     private Profile currentProfile;
 
 
@@ -80,7 +80,7 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadStorageWorker();
-        if (UserToken.getToken()!=null){
+        if (UserToken.getToken() != null) {
             try {
                 currentProfile = storageWorker.loadProfile(UserToken.getToken());
                 System.out.println("Her er currentprofile: [" + currentProfile + "]");
@@ -95,7 +95,7 @@ public class HomePageController extends SceneController {
                 System.out.println("Failed to load profile");
             }
         }
-        else{
+        else {
             greetingLabel.setText("Hello,");
             System.out.println("Failed to load profile");
         }

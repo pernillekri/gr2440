@@ -31,8 +31,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import core.Plant;
 import core.Profile;
-import json.PlantTrackerPersistence;
-import json.RemotePlantTrackerPersistence;
+import json.PlantTrackerAccess;
+import json.RemotePlantTrackerAccess;
 
 /**
  * Integration tests for the {@link RestApiController} class, which provides
@@ -48,7 +48,7 @@ class RestApiControllerTest {
     private MockMvc mockMvc;
 
     @Mock
-    private PlantTrackerPersistence plantTrackerPersistence;
+    private PlantTrackerAccess plantTrackerPersistence;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final Path testFilePath = Paths.get(System.getProperty("user.home"), "test_restapi.json");

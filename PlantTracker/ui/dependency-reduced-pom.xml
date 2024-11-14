@@ -68,7 +68,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>plant_tracker.ui/ui.App</mainClass>
+          <mainClass>ui.App</mainClass>
           <compress>2</compress>
           <noHeaderFiles>true</noHeaderFiles>
           <stripDebug>true</stripDebug>
@@ -87,7 +87,7 @@
           <appVersion>1.0.0</appVersion>
           <vendor>it1901</vendor>
           <destination>target/dist</destination>
-          <module>plant_tracker.ui.App</module>
+          <module>ui.App</module>
           <runtimeImage>cactus.ico</runtimeImage>
           <javaOptions>
             <option>-Dfile.encoding=UTF-8</option>

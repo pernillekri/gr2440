@@ -18,7 +18,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
-import json.PlantTrackerPersistence;
+import json.PlantTrackerAccess;
 
 /**
  * Controller class for the PlantPage view.
@@ -55,7 +55,7 @@ public class PlantPageController extends SceneController {
     private int currentLayoutY;
     private int plantNumber;
     private String plantToken;
-    private PlantTrackerPersistence storageWorker;
+    private PlantTrackerAccess storageWorker;
     private Plant currentPlant;
     private Profile currentProfile;
 

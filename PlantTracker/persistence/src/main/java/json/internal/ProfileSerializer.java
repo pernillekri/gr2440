@@ -1,11 +1,13 @@
 package json.internal;
 
+import java.io.IOException;
+
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
+
 import core.Plant;
 import core.Profile;
-import java.io.IOException;
 
 /**
   * Custom serializer for the {@link Profile} class.

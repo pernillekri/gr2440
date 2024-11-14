@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import core.Plant;
 import core.Profile;
-import json.JsonPlantTrackerPersistence;
+import json.JsonPlantTrackerAccess;
 
 /**
  * REST controller.
@@ -31,26 +31,26 @@ import json.JsonPlantTrackerPersistence;
 @RequestMapping("/api")
 public class RestApiController {
 
-    private JsonPlantTrackerPersistence plantTrackerPersistence;
+    private JsonPlantTrackerAccess plantTrackerPersistence;
 
      /**
      * Initializes a new instance of the RestApiController class.
-     * This constructor creates a new instance of {@link JsonPlantTrackerPersistence}
+     * This constructor creates a new instance of {@link JsonPlantTrackerAccess}
      * for managing profile data.
      */
     public RestApiController() {
-        this.plantTrackerPersistence = new JsonPlantTrackerPersistence();
+        this.plantTrackerPersistence = new JsonPlantTrackerAccess();
     }
 
     /**
      * Initializes a new instance of the RestApiController class used for testing.
-     * This constructor creates a new instance of {@link JsonPlantTrackerPersistence}
+     * This constructor creates a new instance of {@link JsonPlantTrackerAccess}
      * for managing profile data.
      *
      * @param filename name of file used to store data.
      */
     public RestApiController(String filename) {
-        this.plantTrackerPersistence = new JsonPlantTrackerPersistence(filename);
+        this.plantTrackerPersistence = new JsonPlantTrackerAccess(filename);
     }
 
     /**
@@ -138,8 +138,11 @@ public class RestApiController {
         }
     }
 
-    @GetMapping("/profile/getProfile")
-    public ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+    @PostMapping("/profile/loadProfile")
+    public ResponseEntity<Profile> loadProfile(@RequestBody Map<String, String> credentials) {
+        String username = credentials.get("username");
+        String password = credentials.get("password");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
             return new ResponseEntity<>(profile, HttpStatus.OK);
@@ -149,6 +152,7 @@ public class RestApiController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
 
 
     @GetMapping("/profileExist/{username}")
@@ -202,6 +206,7 @@ public class RestApiController {
     public ResponseEntity<Profile> getProfileByToken(@PathVariable("token") String token) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(token);
+            System.out.println("Restapicontroller - profile: " + profile);
             return new ResponseEntity<>(profile, HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

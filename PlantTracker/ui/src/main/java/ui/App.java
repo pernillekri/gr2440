@@ -7,9 +7,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import json.JsonPlantTrackerPersistence;
-import json.PlantTrackerPersistence;
-import json.RemotePlantTrackerPersistence;
+import json.JsonPlantTrackerAccess;
+import json.PlantTrackerAccess;
+import json.RemotePlantTrackerAccess;
 
 /**
  * Main application class for launching the JavaFX application.
@@ -50,12 +50,12 @@ public class App extends Application {
 
     public static boolean localMode = true;
 
-    public static PlantTrackerPersistence getPlantTrackerPersistence() {
+    public static PlantTrackerAccess getPlantTrackerPersistence() {
 
         if (localMode == false) {
-            return new RemotePlantTrackerPersistence();
+            return new RemotePlantTrackerAccess();
         } else {
-            return new JsonPlantTrackerPersistence();
+            return new JsonPlantTrackerAccess();
         }
     }
 }

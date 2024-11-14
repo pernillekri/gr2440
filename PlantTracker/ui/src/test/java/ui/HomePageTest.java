@@ -27,7 +27,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import json.JsonPlantTrackerPersistence;
+import json.JsonPlantTrackerAccess;
 
 
 /**
@@ -43,13 +43,13 @@ public class HomePageTest extends ApplicationTest {
 
     private Parent root;
     private HomePageController mockController;
-    private final JsonPlantTrackerPersistence testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+    private final JsonPlantTrackerAccess testStorageWorker = new JsonPlantTrackerAccess("testFile.json");
     private Profile testprofile;
 
     /**
      * Sets up the test environment by creating and configuring a mocked
      * instance of {@link HomePageController} and initializing the
-     * {@link JsonPlantTrackerPersistence} object for testing.
+     * {@link JsonPlantTrackerAccess} object for testing.
      *
      * @throws NoSuchFieldException if the field cannot be found.
      * @throws IllegalAccessException if there is an error accessing the field.
