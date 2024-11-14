@@ -23,7 +23,7 @@ Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/#h
 
 All projects can be tried out by cd-ing into the PlantTracker folder and using `mvn`:
 
-1. Find the file `PlantTracker.java` in gr2440\Docs\Release3\PlantTracker.json and move it to user.home (ThisPC -> OS -> users -> "your username")
+1. Find the file `PlantTracker.json` in gr2440\Docs\Release3\PlantTracker.json and move it to user.home (ThisPC -> OS -> users -> "your username")
 2. Run the command `mvn clean install`
 
 If you do not want to run the app remotely, skip part 3.
