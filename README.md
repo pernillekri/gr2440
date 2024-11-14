@@ -8,7 +8,7 @@ The project uses Maven 3.9.9 as the build system, with a "pom.xml" file that def
 
 ## Testing
 
-The project also includes tests for the different classes to ensure that the app is working as it is supposed to work.
+The project also includes tests for the different classes in all modules to ensure that the app is working as it is supposed to work.
 Testing has been conducted using JUnit for unit testing, and JaCoCo for code coverage analysis, which verifies the extent of code executed during testing.
 
 ## Codequality
@@ -38,7 +38,7 @@ If you do not want to run the app remotely, skip part 3.
 
 To test the code, run the command `mvn clean verify`. In the target/site/jacoco folder in each module, and open the index.html.
 
-## How to make a shippable product
+## Create a shippable product
 
 To create the configuration for a shippable product, do the following steps. [Release3.md](Docs\Release3\Release3.md)
 

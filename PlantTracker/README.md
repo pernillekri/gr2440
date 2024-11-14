@@ -4,11 +4,13 @@
 
 ## Functionality
 
-PlantTracker offers registration and login for multiple users. Upon logging in, each user can create their own plant collection and set watering days for each plant. The login process is straightforward, requiring only the user's name and age for registration.
+PlantTracker offers registration and login for multiple users. Upon logging in, each user can create their own plant collection and set watering days for each plant. The registration process is straightforward, it requires the user to fill out four fields: name, birth date, username and password. Upon filling out the required information correctly, a user account is created allowing entry to the homepage.
 
-On the app's homepage, the user receives a daily overview of which plants need watering, day by day. The week is clearly labeled with a week number, and the overview updates automatically when a new week begins. Users also have the option to add new plants to their collection by clicking a "+" icon in the navigation bar on the page.
+On the app's homepage, the user receives a daily overview of which plants need watering which updates automatically when a new day begins. This overview is in the form of checkboxes that can be checked off to indicate that the task has been done.
 
-The app also includes a dedicated page for managing the logged-in user's plants. Here, a complete list of all registered plants is displayed. Users can click on each plant to modify information, including watering days, age, name, or to add notes about the plant.
+Users also have the option to add new plants to their collection by clicking the "+" icon in the plantpage (which can be accessed through clicking on the button in the centre of navigation bar). Users can also click on pre-existing plants to modify their information, including watering days, age or name.
+
+The profile page can be accessed through clicking on the rightmost icon in the navigation bar. The page gives users the ability to change the following account information: name, age, username and password.
 
 ## Project Structure
 
@@ -19,7 +21,7 @@ The project is divided into three main modules:
 - **persistence**: Contains a all logic that pertains to storing data using json. All seriealizer and deseriealizer classes are heavily inspired by those in the
 todo-list-example(https://gitlab.stud.idi.ntnu.no/it1901/todo-list)
 
-- **restapi**: this package contains REST API controllers which handles various HTTP requests to the application. This controller provides endpoints that enable CRUD (create, read, update, and delete) operations on both profile and plant objects.
+- **restapi**: This package contains REST API controllers which handles various HTTP requests to the application. This controller provides endpoints that enable CRUD (create, read, update, and delete) operations on both profile and plant objects.
 
 ### Directory structure
 
@@ -99,7 +101,7 @@ This is the user interface for the project and includes:
 - "PlantPageController": Controller for the page displaying all the plant objects.
 - "SceneController": Controller which assists the other controllers in switching between two different scenes.
 
-#### Resources 
+#### Resources
 
 The resources folder ("resources") contains FXML files for the user interface:
 
@@ -163,6 +165,21 @@ The structure in the JSON- file is similar to the hierarchy of the serializers a
 }
 ```
 
+### RestAPI
+
+This is the REST part of our project and contains the following classes:
+
+- "PlantTrackerApp.java": The class that launches the REST server.
+- "RestApiController": The main entrypoint for handling HTTP requests.
+
+#### Logs
+
+- "spring-boot-app.log": Is where log messages are stored, as defined in "application.properties", helping with debugging and tracking the server's activity.
+
+#### Resources
+
+- "application.properties": Sets logging levels to DEBUG and specifies where to save log files. It also enables web endpoint exposure for easier debugging.
+
 ## User Stories
 
 The following user stories will represent the motives behind the features in the PlantTracker application.
@@ -188,6 +205,7 @@ As a greenhouse gardener, i want to see a homepage with an overview of all the t
 ## UML diagrams
 
 ### Class Diagrams
+
 ![Classdiagram for the core package](../Docs/resources/diagrams/classDiagramCore.puml)
 
 ![Classdiagram for the persistence package](../Docs/resources/diagrams/classDiagramPersistence.puml)
@@ -198,7 +216,6 @@ As a greenhouse gardener, i want to see a homepage with an overview of all the t
 
 **Diagram showing the proccess that happens in the system when user tries to log into the app, i.e. loading a profile object from storage using the rest server.**
 [Login sequence diagram](../Docs/resources/diagrams/sequenceDiagramLogin.puml)
-
 
 **Diagram showing the proccess that happens in the system when user tries to add a plant to their profile saving a saving a new plant object, in storage file using the rest server.**
 [Adding plant sequence diagram](../Docs/resources/diagrams/sequenceDiagramSavePlant.puml)
@@ -234,6 +251,10 @@ In the ui module:
 - "ProfilePageTest.java": tests the ProfilePageController.java class
 - "RegisterTest.java": tests the RegisterController.java class
 
+In the restapi module:
+
+- "RestApiControllerTest.java": tests the RestApiController.java and PlantTrackerApp.java classes
+
 ## Codequality
 
 Codequality is ensured by using tools that checks for inconsistent language and violations of coding conventions in java. We have installed checkstyle and imported the Sun's Java Style Checkstyle Coverage. Possible violations will be reported in the terminal. We have also taken to use spotbugs, which reports possible neglect in our code in the terminal. Lastly we use the Jacoco-plugin to report the level of coverage that our jUnit tests reach and generate a html-page.
@@ -254,10 +275,7 @@ These are the requirements for the project:
 - Spotbugs 4.8.6.0
 - SpringFramework version 3.3.4
 - asm version 9.3
+- Jpackage version 1.4.0
 
 **Notes:**
 *Link to Eclipse Che, Java version and build: Maven version is referred in the outermost READ.ME file*
-
-*Additional user stories or pages (such as an overview of all owned plants) will be added as the app's development progresses*
-
-*The "+" icon to add more plants to the users inventory is not yet implemented, hence no picture is attached*

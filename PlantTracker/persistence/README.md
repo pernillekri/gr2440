@@ -13,5 +13,3 @@ This module manages data storage for a `PlantTracker` instance, supporting both 
 ## Architecture
 
 ![Classdiagram for the persistence package](../../Docs/resources/diagrams/classDiagramPersistence.puml)
-
-

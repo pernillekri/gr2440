@@ -232,7 +232,7 @@ public class PlantPageTest extends ApplicationTest {
         WaitForAsyncUtils.waitForFxEvents(); // Ensure all pending JavaFX events are processed
 
         verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid age"));
-        
+
         clickOn("#changeAgeField").doubleClickOn("#changeAgeField").write("3");
         clickOn("#changeNameField").doubleClickOn("#changeNameField").write("!!");
         clickOn("#saveChangesButton");
@@ -271,7 +271,7 @@ public class PlantPageTest extends ApplicationTest {
         MenuButton menu = lookup("#daysDropdownMenu").query();
         CheckMenuItem item = (CheckMenuItem) menu.getItems().get(0);
         interact(() -> item.setSelected(true));
-        
+
         clickOn("#newDaysDropdownMenu");
         clickOn("#newDaysDropdownMenu");
 
@@ -390,6 +390,10 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#usernameField", NodeMatchers.isVisible());
     }
 
+    /**
+     * Resets after each test by deleting the test data file created during setup.
+     * This method runs automatically after each test.
+     */
     @AfterEach
     public void clearFile() {
         try {

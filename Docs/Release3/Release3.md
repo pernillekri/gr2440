@@ -31,7 +31,8 @@ When starting with implementing the RestApi module we landed on the use of `Rest
 ### Attempt 2:
 The results of this attempt can be found and tested in the 50-jlink branch
 
-1. Download the installasjons mentioned bellow with the following versions
+1. Download the installasjons mentioned below with the following versions
+
 - WiX Toolset version 3.14
 - JavaFX SDK version 23.0.1
 
@@ -41,8 +42,9 @@ JavaFX SDK was downloaded from Gluon: https://gluonhq.com/products/javafx/
 
 Here is an example of %your file path% = C:\javafx-sdk-23.0.1\lib
 
-3.Navigate to the PlantTracker directory in terminal:
+3. Navigate to the PlantTracker directory in terminal:
 Commands:
+
 - `cd PlantTracker`
 - `mvn clean install`
 - `cd ui`
@@ -150,8 +152,4 @@ The ProfilePage allows users to view and edit their profile details, such as nam
 
 Class diagrams for [core](../resources/diagrams/classDiagramCore.puml), [persistence](../resources//diagrams/classDiagramPersistence.puml), and [ui](../resources/diagrams/classDiagramUI.puml). More info about the classes can be found in their respective README.md files.
 
-
 Sequence diagrams showing important use cases, which shows the link between user interaction and what happens inside the system including REST calls can be found [here](../../PlantTracker/README.md#uml-diagrams)
-
-
-

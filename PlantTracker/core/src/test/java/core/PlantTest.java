@@ -34,6 +34,10 @@ public class PlantTest {
         token2 = plant2.getToken();
     }
 
+    /**
+     * Tests the {@link Plant#setName(String)} method to verify name assignment.
+     * Ensures valid names are set correctly and invalid names throw exceptions.
+     */
     @Test
     void testSetName() {
         assertEquals("Siri", plant1.getName());
@@ -49,6 +53,10 @@ public class PlantTest {
         assertEquals("Invalid name.", e.getLocalizedMessage());
     }
 
+     /**
+     * Tests the {@link Plant#setType(String)} method to verify plant type assignment.
+     * Ensures the type is set correctly.
+     */
     @Test
     void testSetType() {
         assertEquals("Monstera", plant1.getType());
@@ -56,6 +64,10 @@ public class PlantTest {
         assertEquals("Palme", plant1.getType());
     }
 
+    /**
+     * Tests the {@link Plant#setAge(int)} method to verify age assignment.
+     * Ensures valid ages are set correctly and invalid ages throw exceptions.
+     */
     @Test
     void testSetAge() {
         assertEquals(0, plant1.getAge());
@@ -71,6 +83,12 @@ public class PlantTest {
         assertEquals("Invalid age", e.getLocalizedMessage());
     }
 
+    /**
+     * Tests the {@link Plant#addWateringDay(String)} and {@link Plant#removeWateringDay(String)}
+     * methods.
+     * Tests adding and removing watering days for a plant.
+     * Verifies that valid watering days are added and removed, and invalid operations throw exceptions.
+     */
     @Test
     void testAddRemoveWateringDay() {
         assertTrue(plant1.getWateringDays().isEmpty());
@@ -94,6 +112,10 @@ public class PlantTest {
         assertEquals("Watering day is invalid", e.getLocalizedMessage());
     }
 
+    /**
+     * Tests the {@link Plant#compareTo(Plant)} method to compare two plants.
+     * Verifies that plants with the same token are equal, while others are not.
+     */
     @Test
     void testCompareToPlant() {
         Plant plant3 = new Plant("Susan", "Rose", 1);
@@ -104,6 +126,10 @@ public class PlantTest {
         assertNotEquals(0, plant3.compareTo(plant2));
     }
 
+      /**
+     * Tests the {@link Plant#setNewToken()} method to assign a new unique token.
+     * Ensures that the generated token is valid and different from the initial one.
+     */
     @Test
     void testSetNewToken() {
         plant1.setNewToken();
@@ -112,6 +138,10 @@ public class PlantTest {
         assertTrue(isValidUUID(token));
     }
 
+    /**
+     * Tests setting a custom token with {@link Plant#setToken(String)}.
+     * Verifies valid tokens are set, while invalid tokens throw exceptions.
+     */
     @Test
     void testSetToken() {
         String validToken = generateTestUUID();
@@ -125,6 +155,10 @@ public class PlantTest {
         assertEquals("token can not be null", e.getMessage());
     }
 
+     /**
+     * Tests retrieving the token with {@link Plant#getToken()}.
+     * Ensures that the correct token is returned.
+     */
     @Test
     void testGetToken() {
         String validToken = generateTestUUID();
@@ -132,6 +166,11 @@ public class PlantTest {
         assertEquals(validToken, plant1.getToken());
     }
 
+    /**
+     * Tests the equals method of the Plant class, verifying that two Plant
+     * instances with the same properties are equal, and different types or tokens
+     * are not considered equal.
+     */
     @Test
     void testEquals() {
         Plant plant3 = new Plant("Susan", "Rose", 1);
@@ -152,6 +191,10 @@ public class PlantTest {
         assertEquals("Invalid input", e.getMessage());
     }
 
+    /**
+     * Tests the hashCode method of the Plant class, ensuring that Plant instances
+     * with the same properties generate the same hash code.
+     */
     @Test
     void testHashcode() {
         Plant plant3 = new Plant("Siri", "Monstera", 0);
@@ -160,6 +203,10 @@ public class PlantTest {
         assertNotEquals(plant1.hashCode(), plant2.hashCode());
     }
 
+    /**
+     * Tests adding a watering day to a Plant, ensuring it accepts valid days and
+     * throws an exception for invalid days.
+     */
     @Test
     void testAddWateringDay() {
         plant1.addWateringDay("Friday");
@@ -175,6 +222,10 @@ public class PlantTest {
         assertEquals(1, plant1.getWateringDays().size());
     }
 
+    /**
+     * Tests removing a watering day from a Plant, ensuring valid days are removed
+     * correctly, and an exception is thrown for invalid days.
+     */
     @Test
     void testRemoveWateringDay() {
         plant1.addWateringDay("Monday");
@@ -190,6 +241,10 @@ public class PlantTest {
         assertDoesNotThrow(() -> plant1.removeWateringDay("Friday"));
     }
 
+    /**
+     * Tests the hasWateringDays method of the Plant class to verify that it
+     * correctly identifies if there are watering days set.
+     */
     @Test
     void testHasWateringDays() {
         assertFalse(plant1.hasWateringDays());
@@ -197,7 +252,12 @@ public class PlantTest {
         assertTrue(plant1.hasWateringDays());
     }
 
-    //Helper methods:
+    /**
+     * Helper method to validate if a string is a properly formatted UUID.
+     *
+     * @param token the token to validate
+     * @return true if the token is a valid UUID, false otherwise
+     */
     private boolean isValidUUID(String token) {
         try {
             UUID.fromString(token);
@@ -207,6 +267,11 @@ public class PlantTest {
         }
     }
 
+    /**
+     * Helper method to generate a random UUID string for testing purposes.
+     *
+     * @return a randomly generated UUID as a string
+     */
     private String generateTestUUID() {
         return UUID.randomUUID().toString();
     }
