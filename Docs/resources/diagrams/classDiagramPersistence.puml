@@ -1,0 +1,45 @@
+@startuml
+
+package json {
+
+    interface PlantTrackerPersistence {
+        + saveProfile(Profile): boolean
+        + loadAllProfiles(): ArrayList<Profile>
+        + loadProfile(String, String): Profile
+        + loadProfile(String): Profile
+        + profileExists(String): boolean
+        + changeProfileName(Profile, String): boolean
+        + changeProfileAge(Profile, int): boolean
+        + changeProfileUsername(Profile, String): boolean
+        + changeProfilePassword(Profile, String): boolean
+        + savePlantToProfile(Plant, String): boolean
+        + changePlantName(Profile, Plant, String): boolean
+        + changePlantAge( Profile, Plant, int): boolean
+        + deletePlantFromProfile(Profile, Plant): boolean
+        + removeDayFromPlant(Profile, Plant, String): boolean
+        + addDayToPlant(Profile, Plant, String): boolean
+        + loadPlant(String, String): Plant
+    }
+
+    class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
+        - mapper: ObjectMapper
+        - saveFilePath: Path
+        - filename: String
+        + JsonPlantTrackerPersistence()
+        + JsonPlantTrackerPersistence(String)
+        + setSaveFile(String): Path
+        + getSaveFilePath(): Path
+        + createFileIfNotExists(): void
+        
+    }
+
+    class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
+        - baseUrl: String = "http://localhost:8080/api"
+        - restTemplate: RestTemplate
+        + RemotePlantTrackerPersistence()
+        
+    }
+
+}
+
+@enduml

@@ -37,7 +37,7 @@ public class PlantPageController extends SceneController {
     homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
 
     @FXML
-    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel;
+    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel, myPlantsTitle1;
 
     @FXML
     private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
@@ -90,22 +90,35 @@ public class PlantPageController extends SceneController {
                 }
             } catch (IOException ioe) {
                 System.out.println("error loading profile");
+                System.out.println("error loading profile");
             } catch (Exception e) {
                 errorLabel.setText("No user currently logged in.");
                 errorLabel.setVisible(true);
         moreInfoPane.setVisible(false);
             }
     }
-        moreInfoPane.setVisible(false);
+    noPlantsLabel.getProperties().put("plant", false);
+    myPlantsTitle1.getProperties().put("plant", false);
+    moreInfoPane.getProperties().put("plant", false);
+
+    moreInfoPane.setVisible(false);
     }
 
     public void loadStorageWorker(){
         storageWorker = App.getPlantTrackerPersistence();
     }
 
+    /**
+     * Handles the clicking of the button seeMoreButton.
+     *
+     * <p>This method makes a pane with info about a particular plant
+     * visible and makes other changes in the scene to accomodate this</p>
+     *
+     * @param ae the event triggered by clicking the "Login" button.
+     */
     @FXML
     public void handleSeeMore(ActionEvent ae) {
-        handleCancel();
+        handleCancel2();
         if (layoutY + 56 + 236 > 551 && !moreInfoPane.isVisible()) {
             scrollPaneAnchor.setPrefHeight(scrollPaneAnchor.getPrefHeight() + 242);
         }
@@ -116,8 +129,10 @@ public class PlantPageController extends SceneController {
 
         try {
             scrollPaneAnchor.getChildren().stream()
+                .filter(e -> Boolean.TRUE.equals(e.getProperties().get("plant")))
                 .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
                 .forEach(e -> {
+                    System.out.println("moving up");
                     e.setLayoutY(e.getLayoutY() - 236);
                     e.getProperties().put("moved", false);
             });
@@ -127,7 +142,7 @@ public class PlantPageController extends SceneController {
 
             plantNumber = 0;
             for (Node elem : scrollPaneAnchor.getChildren()) {
-                if (elem.getId().equals(currentPlant.getName() + "listObject")) {
+                if (Boolean.TRUE.equals(elem.getProperties().get("plant"))) {
                     plantNumber += 1;
                 }
                 if (currentPlant.getToken().equals((String) elem.getUserData())) {
@@ -135,10 +150,14 @@ public class PlantPageController extends SceneController {
                 }
             }
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> ((currentPlant.getName()+"listObject").equals(e.getId())))
-            .skip(plantNumber).forEach(e -> {
-                e.setLayoutY(e.getLayoutY() + 236);
-                e.getProperties().put("moved", true);
+            scrollPaneAnchor.getChildren().stream()
+                .filter(e -> Boolean.TRUE.equals(e.getProperties().get("plant")))
+                // .filter(e -> ((currentPlant.getName()+"listObject")
+                // .equals(e.getId())))
+                .skip(plantNumber).forEach(e -> {
+                    System.out.println("moving down");
+                    e.setLayoutY(e.getLayoutY() + 236);
+                    e.getProperties().put("moved", true);
             });
 
             changeNameField.setVisible(false);
@@ -155,8 +174,10 @@ public class PlantPageController extends SceneController {
             seeLessButton.setVisible(true);
             editButton.setVisible(true);
 
+
             plantNameLabel1.setText(currentPlant.getName());
             scientificNameLabel.setText(currentPlant.getType());
+            scientificNameLabel.setVisible(true);
             plantAgeLabel.setText(String.valueOf(currentPlant.getAge()));
 
             daysLabel.setText("");
@@ -171,11 +192,19 @@ public class PlantPageController extends SceneController {
     }
 
 
+    /**
+     * Handles the clicking of the button seeLessButton.
+     *
+     * <p>This method clposes the pane with info about a particular plant
+     * and makes other changes in the scene to accomodate this</p>
+     *
+     */
     @FXML
     public void handleSeeLess() {
         scrollPaneAnchor.getChildren().stream()
         .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
         .forEach(e -> {
+            System.out.println("moving up");
             e.setLayoutY(e.getLayoutY() - 236);
             e.getProperties().put("moved", false);
         });
@@ -191,7 +220,7 @@ public class PlantPageController extends SceneController {
 
         daysLabel.setVisible(false);
         plantAgeLabel.setVisible(false);
-        scientificNameLabel.setVisible(false);
+        // scientificNameLabel.setVisible(false);
         seeLessButton.setVisible(false);
         saveChangesButton.setVisible(false);
         editButton.setVisible(false);
@@ -201,6 +230,13 @@ public class PlantPageController extends SceneController {
         moreInfoPane.setVisible(false);
     }
 
+    /**
+     * Handles the clicking of the button {@link #editButton}.
+     *
+     * <p>This method changes the pane with info about a particular plant
+     * so that the user can make changes to it</p>
+     *
+     */
     @FXML
     public void handleEditButton() {
         changeNameField.setVisible(true);
@@ -223,10 +259,17 @@ public class PlantPageController extends SceneController {
 
         saveChangesButton.setVisible(true);
         editButton.setVisible(false);
-        editButton.setDisable(true);
+        // editButton.setDisable(true);
         deleteButton.setVisible(true);
     }
 
+    /**
+     * Handles the clicking of the button {@link #cancelButton2}.
+     *
+     * <p>This method changes the the pane with info about a particular plant
+     * when a user want to abort changing the plant</p>
+     *
+     */
     @FXML
     public void handleCancel2() {
         changeNameField.setVisible(false);
@@ -245,6 +288,13 @@ public class PlantPageController extends SceneController {
         editButton.setVisible(true);
     }
 
+    /**
+     * saves changes to a plant after method {@link #handleAddPlant}.
+     *
+     * <p>This method takes in all changes written by the user and calls on
+     * persistence classes to make the changes in storage after being called on by {@link #handleAddPlant}</p>
+     *
+     */
     @FXML
     public void handleDelete() {
         try {
@@ -262,15 +312,22 @@ public class PlantPageController extends SceneController {
 
             layoutY -= 66;
 
-            scrollPaneAnchor.getChildren().stream().filter(e -> (currentPlant.getName() + "listObject")
-            .equals(e.getId())).skip(plantNumber - 1).forEach(e -> {
-                e.setLayoutY(e.getLayoutY() - 66);
+            scrollPaneAnchor.getChildren().stream()
+                .filter(e -> Boolean.TRUE.equals(e.getProperties().get("plant"))).skip(plantNumber - 1).forEach(e -> {
+                    e.setLayoutY(e.getLayoutY() - 66);
             });
         } catch (IOException ioe) {
-            System.out.println("Error loading profile");
+            System.out.println("IO Exception occured");
         }
     }
 
+    /**
+     * saves changes to a plant after method {@link #handleAddPlant}.
+     *
+     * <p>This method takes in all changes written by the user and calls on
+     * persistence classes to make the changes in storage after being called on by {@link #handleAddPlant}</p>
+     *
+     */
     @FXML
     public void handleSaveChangesButton() {
         errorLabel.setVisible(false);
@@ -281,12 +338,6 @@ public class PlantPageController extends SceneController {
                 .filter(e -> currentPlant.getToken().equals((String) e.getUserData()))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("Unable to find object"));
-
-            // for (Node l : plantElement.getChildren()){
-            //     System.out.println("label IDs: " + l.getId());
-            // }
-
-            //System.out.println("current plant ID:" + currentPlant.getName() + "Name");
 
             Label nameLabel = (Label) plantElement.getChildren().stream()
                 .filter(e -> (currentPlant.getName() + "Name").equals(e.getId()))
@@ -324,7 +375,7 @@ public class PlantPageController extends SceneController {
                         String newWateringText = daysLabel.getText() + day + ", ";
                         daysLabel.setText(newWateringText);
                     } catch (IOException ioe) {
-                        System.out.println("Error saving day in plant");;
+                        System.out.println("Error saving day in plant");
                     }
                 });
                 daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
@@ -353,6 +404,13 @@ public class PlantPageController extends SceneController {
     }
 
 
+    /**
+     * Handles the clicking of the button {@link #addPlantButton}.
+     *
+     * <p>This method sets visible a pane with fields that need to be filled out
+     * when the user want add a new plant to its profile</p>
+     *
+     */
     @FXML
     public void handleAddPlant() {
         handleCancel2();
@@ -369,10 +427,26 @@ public class PlantPageController extends SceneController {
         newPlantAnchor.setVisible(true);
     }
 
+    /**
+     * Handles the clicking of the button {@link #cancelButton}.
+     *
+     * <p>This method sets the {@link #newPlantAnchor} to invisible when the user want to
+     * abort making a new plant</p>
+     *
+     */
     @FXML
     public void handleCancel() {
         newPlantAnchor.setVisible(false);
     }
+
+    /**
+     * Handles the clicking of the button {@link #savePlantButton}.
+     *
+     * <p>This method takes in the updates that the user has filled out and
+     * calls on persistence to make these changes in storage. Shows user
+     * error message in case any of the information is invalid</p>
+     *
+     */
 
     @FXML
     public void handleSavePlant() {
@@ -407,6 +481,15 @@ public class PlantPageController extends SceneController {
         }
     }
 
+    
+    /**
+     * Adds fxml elements for a new plant object.
+     *
+     * <p>This method adds many different fxml elements and
+     * sets needed id's and methods to these elements</p>
+     *
+     * @param plant takes in the plant to make graphics for
+     */
     @FXML
     public void addPlantGraphics(Plant plant) {
         int yCoordinate = layoutY;
@@ -417,6 +500,7 @@ public class PlantPageController extends SceneController {
         currentPlant = plant;
         Pane listObjectPane = new Pane();
         listObjectPane.setId(currentPlant.getName()+"listObject");
+        listObjectPane.getProperties().put("plant", true);
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(yCoordinate);
@@ -510,5 +594,3 @@ public class PlantPageController extends SceneController {
         }
     }
 }
-
-//test drevet utvikling

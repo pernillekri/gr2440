@@ -216,7 +216,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
    */
   @Override
   public boolean changeProfileAge(Profile profile, int newAge) throws IOException {
-    if (profile == null || newAge <= 0) { // TODO: skal vi ha newAge <= null
+    if (profile == null || newAge <= 0) {
       throw new IllegalArgumentException("Input data can not be null");
     }
     HttpHeaders headers = new HttpHeaders();

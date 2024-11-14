@@ -12,13 +12,13 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ProfilePageController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.ProfilePageController">
    <center>
       <ScrollPane hbarPolicy="NEVER" prefHeight="623.0" prefWidth="335.0" style="-fx-padding: 0;" BorderPane.alignment="CENTER">
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="622.0" prefWidth="335.0" style="-fx-border-width: 0; -fx-padding: 0;" styleClass="background">
                <children>
-                  <Circle fx:id="ProfilePictureCircle" fill="WHITE" layoutX="163.0" layoutY="120.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
+                  <Circle fx:id="ProfilePictureCircle" fill="#ffffff00" layoutX="163.0" layoutY="120.0" radius="43.0" stroke="TRANSPARENT" strokeType="INSIDE" />
                   <Label layoutX="52.0" layoutY="44.0" text="Profile" textAlignment="CENTER">
                      <font>
                         <Font size="24.0" />
@@ -43,11 +43,6 @@
                      </children>
                   </Pane>
                   <Label fx:id="nameLabel" layoutX="114.0" layoutY="173.0" text="Ola Nordmann, 21" textAlignment="CENTER" />
-                  <Button fx:id="LogOutButton" layoutX="121.0" layoutY="491.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="94.0" style="-fx-background-color: #a0ad89; -fx-background-radius: 25;" text="Log out" textAlignment="CENTER" textFill="WHITE">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Button>
                   <ImageView fx:id="profilePicture" fitHeight="86.0" fitWidth="87.0" layoutX="118.0" layoutY="77.0" pickOnBounds="true" preserveRatio="true" />
                   <Label layoutX="80.0" layoutY="209.0" text="Make changes to your account:" />
                </children>

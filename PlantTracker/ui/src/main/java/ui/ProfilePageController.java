@@ -31,7 +31,6 @@ public class ProfilePageController extends SceneController {
     private PlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
-
     @FXML
     private Button myPlantsButton;
     @FXML
@@ -74,7 +73,8 @@ public class ProfilePageController extends SceneController {
      */
     @FXML
     public void initialize() {
-        profilePicture.setImage(new Image("last ned (1).jpg"));
+        profilePicture.setImage(new Image(getClass()
+        .getResource("/images/circle.png").toExternalForm()));
         profilePicture.setClip(profilePictureCircle);
         activateButton();
 
@@ -94,7 +94,10 @@ public class ProfilePageController extends SceneController {
         }
     }
 
-    public void loadStorageWorker(){
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
@@ -211,6 +214,4 @@ public class ProfilePageController extends SceneController {
             System.out.println("Couldn't switch scene");
         }
     }
-
-
 }

@@ -1,13 +1,17 @@
 package ui;
 
+import java.lang.reflect.Field;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 
 import javafx.stage.Stage;
 import json.RemotePlantTrackerPersistence;
+
 
 
 /**
@@ -42,7 +46,6 @@ public class AppTest extends ApplicationTest {
     */
     @Test
     public void testAppStart() {
-        
 
         verifyThat("#nameLabel", NodeMatchers.isInvisible());
         verifyThat("#ageLabel", NodeMatchers.isInvisible());
@@ -68,13 +71,24 @@ public class AppTest extends ApplicationTest {
         verifyThat("#description", NodeMatchers.isInvisible());
     }
 
+
+    /**
+     * {@link getPlantTrackerPersistence()}
+     * Tests that the correct PlantTrackerPersistence object is returned by the App.java class according
+     * to whether to user is in local or remote mode.
+    */
     @Test
-    public void testGetPlantTrackerPersistence() {
-        App.setLocalMode(false);
+    public void testGetPlantTrackerPersistence() throws NoSuchFieldException,
+    IllegalArgumentException, IllegalAccessException {
+        App actualApp = new App();
+        App mockApp = Mockito.spy(actualApp);
+        Field field = App.class.getDeclaredField("localMode");
+        field.setAccessible(true);
+        field.set(mockApp, false);
 
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
 
-
+        field.set(actualApp, true);
     }
 }
 

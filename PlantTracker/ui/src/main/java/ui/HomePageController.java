@@ -80,25 +80,49 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadStorageWorker();
-        try {
-            currentProfile = storageWorker.loadProfile(UserToken.getToken());
-            String name = currentProfile.getFirstName();
-            greetingLabel.setText("Hello " + name + ",");
-            setUpTasks();
-        } catch (IOException e) {
-            greetingLabel.setText("Hello,");
-            System.out.println("no current profile");
-        } catch (IllegalArgumentException iae) {
+        if (UserToken.getToken()!=null){
+            try {
+                currentProfile = storageWorker.loadProfile(UserToken.getToken());
+                String name = currentProfile.getFirstName();
+                greetingLabel.setText("Hello " + name + ",");
+                setUpTasks();
+            } catch (IOException e) {
+                greetingLabel.setText("Hello,");
+                System.out.println("no current profile");
+            } catch (IllegalArgumentException iae) {
+                greetingLabel.setText("Hello,");
+                System.out.println("Failed to load profile");
+            }
+        }
+        else{
             greetingLabel.setText("Hello,");
             System.out.println("Failed to load profile");
         }
+        greetingLabel.setVisible(true);
     }
 
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
     public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
+
+    /**
+     * Sets up the task list for the day.
+     *
+     * Generates checkboxes for plants that need watering today based on the
+     * current day of the week. Each task is displayed as a checkbox, allowing
+     * users to mark plants as watered. If no plants need watering today, a
+     * "No plants need watering today" message is displayed.</p>
+     */
     public void setUpTasks() {
+        taskPane.getChildren().forEach(node -> {
+            if ("taskBox".equals(node.getId())) {
+                    ((VBox) node).getChildren().clear();
+            }
+        });
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
         String today = dayOfWeek.toString().substring(0, 1)
@@ -127,6 +151,15 @@ public class HomePageController extends SceneController {
         }
     }
 
+    /**
+     * Handles interactions with task checkboxes.
+     *
+     * <p>When a task checkbox is selected, it updates the label to indicate
+     * that the plant has been watered. Unchecking the box reverts the label
+     * to its original state.</p>
+     *
+     * @param event the action event triggered by selecting or deselecting the checkbox
+     */
     public void taskInteract(ActionEvent event) {
         CheckBox source = (CheckBox) event.getSource();
         if (source.isSelected()) {
