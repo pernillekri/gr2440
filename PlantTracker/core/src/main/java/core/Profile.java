@@ -51,9 +51,10 @@ public class Profile implements Comparable<Profile> {
         setNewToken();
     }
 
-    //TODO: javadoc
+    /**
+     * Parameterless constructor required for Jackson deserialization.
+     */
     public Profile() {
-        // Parameterless constructor required for Jackson deserialization
     }
 
     /**

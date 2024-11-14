@@ -51,7 +51,7 @@ public class PlantPageController extends SceneController {
     @FXML
     private AnchorPane newPlantAnchor, scrollPaneAnchor;
 
-    private final int layoutY = 148;
+    private int layoutY = 148;
     private int currentLayoutY;
     private int plantNumber;
     private String plantToken;

@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  */
 public class SceneController {
     private Stage stage;
-  
+
     /**
      * Switches the current scene to a new scene specified by the FXML file.
      * <p>
