@@ -37,7 +37,27 @@ public class PlantPageController extends SceneController {
     homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
 
     @FXML
-    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel, myPlantsTitle1;
+    private Label plantNameLabel1;
+    @FXML
+    private Label scientificNameLabel;
+    @FXML
+    private Label waterDaysLabel;
+    @FXML
+    private Label NameLabel;
+    @FXML
+    private Label ageLabel;
+    @FXML
+    private Label plantAgeLabel;
+    @FXML
+    private Label daysLabel;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Label errorLabel1;
+    @FXML
+    private Label noPlantsLabel;
+    @FXML
+    private Label myPlantsTitle1;
 
     @FXML
     private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
