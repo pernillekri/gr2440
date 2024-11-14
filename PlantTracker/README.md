@@ -55,7 +55,8 @@ PlantTracker
 │       ├── main
 │       │   └── java
 │       │       └── controller
-│       │           -- The Rest API controller for the project are located       │       │              in this directory.
+│       │           -- The Rest API controller for the project are located       
+│       │              in this directory.
 │       └── test
 │           └── java
 │               └── controller
