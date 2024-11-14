@@ -13,6 +13,7 @@
 
     <dependencies>
 
+        
         <dependency>
             <groupId>it1901</groupId>
             <artifactId>core</artifactId>
@@ -29,12 +30,17 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>17.0.8</version>
+            <version>23.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>23.0.1</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>17.0.8</version>
+            <version>23.0.1</version>
         </dependency>
 
         <!-- junit testing with jupiter -->
@@ -84,6 +90,57 @@
 
     <build>
         <plugins>
+
+
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.4.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jpackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <name>PlantTracker</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>gr36</vendor>
+                    <destination>target/dist</destination>
+                    <runtimeImage>target/plantTracker</runtimeImage>
+
+                    <mainClass>ui.App</mainClass>
+                    <mainJar>ui.jar</mainJar>
+
+                    <!-- Windows-specific settings -->
+                    <type>pkg</type> <!-- installer -->
+                    <winDirChooser>true</winDirChooser>
+                    <winShortcut>true</winShortcut>
+                    <winMenu>true</winMenu>
+                    <winMenuGroup>PlantTracker</winMenuGroup>
+
+                    <!-- <winshortcut>true</winshortcut>
+                    <winmenu>true</winmenu>
+                    <winmenugroup>Ryddeplan</winmenugroup>
+                    <winconsole>false</winconsole> -->
+                    <!-- <winDirChooser>true</winDirChooser> -->
+
+                    <linuxShortcut>true</linuxShortcut>
+                    <linuxMenuGroup>PlantTracker</linuxMenuGroup>
+
+                    <!-- <input>${project.build.directory}</input>
+                    <output>${project.build.directory}/dist</output>
+                    <modulePath>C:javafx-sdk-23.0.1\lib</modulePath> -->
+
+                    <addModules>javafx.controls,javafx.fxml,javafx.graphics</addModules>
+
+                    <javaOptions>
+                        <option>-Dfile.encoding=UTF-8</option>
+                    </javaOptions>
+                    
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -98,6 +155,32 @@
                     </argLine>
                 </configuration>
 	        </plugin>
+
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/jar</outputDirectory>
+                            <finalName>ui</finalName>
+                            <archive>
+                                <manifestEntries>
+                                    <Manifest-Version>1.0</Manifest-Version>
+                                    <Main-Class>ui.App</Main-Class>
+                                    <Module-Name>ui</Module-Name>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
 
             <plugin>
                 <groupId>org.openjfx</groupId>
