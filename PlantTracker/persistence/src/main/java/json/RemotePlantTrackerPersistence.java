@@ -124,9 +124,11 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
       requestBody.put("username", username);
       requestBody.put("password", password);
 
-    String url = BASEURL + "/profile/getProfile?username=" + username + "&password=" + password;
+      HttpEntity<Void> entity = new HttpEntity<>(headers);
 
-      ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/loadProfile",
+      String url = BASEURL + "/profile/getProfile?username=" + username + "&password=" + password;
+
+      ResponseEntity<Profile> response = restTemplate.exchange(url + "/profile/loadProfile",
                                                                 HttpMethod.POST, entity, Profile.class);
 
       return response.getBody();
