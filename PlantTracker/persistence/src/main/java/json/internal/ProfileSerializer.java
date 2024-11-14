@@ -18,11 +18,11 @@ class ProfileSerializer extends JsonSerializer<Profile> {
      *
      * @param profile     the Profile object to serialize
      * @param gen         the JSON generator used to write the JSON
-     * @param serializers the serializer provider
+     * @param serializerProvider the serializer provider
      * @throws IOException if an I/O error occurs during serialization
      */
     @Override
-  public void serialize(Profile profile, JsonGenerator gen, SerializerProvider serializerProvider) 
+  public void serialize(Profile profile, JsonGenerator gen, SerializerProvider serializerProvider)
                         throws IOException {
         gen.writeStartObject();
 
@@ -37,7 +37,7 @@ class ProfileSerializer extends JsonSerializer<Profile> {
 
         if (profile.getNumberOfPlants() > 0) {
             for (Plant plant : profile.getPlants()) {
-                gen.writeObject(plant); 
+                gen.writeObject(plant);
             }
         }
         gen.writeEndArray();

@@ -3,7 +3,6 @@ package ui;
 import java.io.IOException;
 import java.time.LocalDate;
 
-import core.PlantTracker;
 import core.Profile;
 import core.UserToken;
 import javafx.event.ActionEvent;
@@ -149,8 +148,7 @@ public class ProfilePageController extends SceneController {
             try {
                 currentProfile.setUsername(usernameField.getText());
                 storageWorker.changeProfileUsername(currentProfile, usernameField.getText());
-            }
-            catch (IllegalArgumentException | IOException e) {
+            } catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
@@ -160,8 +158,7 @@ public class ProfilePageController extends SceneController {
             try {
                 currentProfile.setPassword(passwordField.getText());
                 storageWorker.changeProfilePassword(currentProfile, passwordField.getText());
-            }
-            catch (IllegalArgumentException | IOException e) {
+            } catch (IllegalArgumentException | IOException e) {
                 errorLabel.setText(e.getLocalizedMessage());
                 errorLabel.setVisible(true);
             }
@@ -183,7 +180,7 @@ public class ProfilePageController extends SceneController {
      * <p>This method is triggered when the user clicks the "Home" button. It changes
      * the current scene to the home page ("HomePage.fxml").</p>
      *
-     * <li> @param event the action event triggered by clicking the "Home" button
+     * @param event the action event triggered by clicking the "Home" button
      */
     @FXML
     public void switchToHome(ActionEvent event) {
@@ -202,7 +199,7 @@ public class ProfilePageController extends SceneController {
      * <p>This method is triggered when the user clicks the "My Plants" button. It changes
      * the current scene to the plant page ("PlantPage.fxml").</p>
      *
-     * <li> @param event the action event triggered by clicking the "My Plants" button
+     * @param event the action event triggered by clicking the "My Plants" button
      */
     @FXML
     public void switchToMyPlants(ActionEvent event) {

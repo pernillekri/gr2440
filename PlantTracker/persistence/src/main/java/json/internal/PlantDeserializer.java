@@ -28,7 +28,7 @@ public class PlantDeserializer extends JsonDeserializer<Plant> {
     * @throws IOException if an I/O error occurs during deserialization
     */
     @Override
-    public Plant deserialize(JsonParser parser, DeserializationContext ctxt) 
+    public Plant deserialize(JsonParser parser, DeserializationContext ctxt)
                                   throws IOException, JacksonException {
         TreeNode treeNode = parser.getCodec().readTree(parser);
         return deserialize((JsonNode) treeNode);

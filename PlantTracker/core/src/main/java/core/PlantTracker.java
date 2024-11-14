@@ -104,6 +104,11 @@ public final class PlantTracker {
         return new ArrayList<>(profiles);
     }
 
+    /**
+     * Returns the PlantTracker.java class formated as a string.
+     *
+     * @return string
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

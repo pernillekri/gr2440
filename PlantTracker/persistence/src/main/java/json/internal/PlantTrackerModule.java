@@ -6,7 +6,7 @@ import core.PlantTracker;
 import core.Profile;
 
 /**
- * A custom Jackson module for serializing and deserializing {@see core.PlantTracker}, 
+ * A custom Jackson module for serializing and deserializing {@see core.PlantTracker},
  * {@see core.Profile}, and {@see core.Plant} objects to and from JSON format.
  */
 public class PlantTrackerModule extends SimpleModule {
@@ -25,5 +25,5 @@ public class PlantTrackerModule extends SimpleModule {
         this.addDeserializer(PlantTracker.class, new PlantTrackerDeserializer());
         this.addDeserializer(Profile.class, new ProfileDeserializer());
         this.addDeserializer(Plant.class, new PlantDeserializer());
-    }   
+    }
 }

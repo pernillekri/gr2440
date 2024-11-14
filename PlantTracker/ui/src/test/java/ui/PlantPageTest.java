@@ -113,6 +113,11 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#homeButton", NodeMatchers.isVisible());
     }
 
+    /**
+    * {@link PlantPageController#addPlantGraphics(Plant plant))}.
+    * Tests that all the relevent fxml elements are added to the scene.
+    *
+    */
     @Test
     public void testAddPlantGraphics() {
         verifyThat("#BillylistObject", NodeMatchers.isVisible());
@@ -120,6 +125,13 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#seeMoreButton", NodeMatchers.isVisible());
     }
 
+
+    /**
+     * {@link PlantPageController#handleSeeMore(ActionEvent ae))}.
+     * Tests that all the relevent fxml elements are made visible
+     * when {@link PlantPageController#seeMoreButton} is clicked.
+     *
+     */
     @Test
     public void testSeeMore() {
         clickOn("#seeMoreButton");
@@ -131,6 +143,12 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#editButton", NodeMatchers.isVisible());
     }
 
+    /**
+     * {@link PlantPageController#handleSeeLess())}.
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#seeLessButton} is clicked.
+     *
+     */
     @Test
     public void testSeeLess() {
         clickOn("#seeMoreButton");
@@ -143,7 +161,12 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#editButton", NodeMatchers.isInvisible());
     }
 
-
+    /**
+     * {@link PlantPageController#handleCancel2())}.
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#cancelButton2} is clicked.
+     *
+     */
     @Test
     public void testHandleCancel2() {
         clickOn("#seeMoreButton");
@@ -160,6 +183,13 @@ public class PlantPageTest extends ApplicationTest {
     }
 
 
+    /**
+     * {@link PlantPageController#handleEditButton())} and {@link PlantPageController#handleSaveChangesButton())} .
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#editButton} is clicked and
+     * that changes to the plant is reflected when coming back to the see more state.
+     *
+     */
     @Test
     public void testEditSuccess() {
         clickOn("#seeMoreButton");
@@ -183,6 +213,13 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday"));
     }
 
+    /**
+     * {@link PlantPageController#handleEditButton())} and {@link PlantPageController#handleSaveChangesButton())} .
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#editButton} is clicked and
+     * that invalid changes are handled correctly.
+     *
+     */
     @Test
     public void testEditFailure() {
         clickOn("#seeMoreButton");
@@ -203,6 +240,13 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#errorLabel", (Label label) -> label.getText().equals("Invalid name."));
     }
 
+
+    /**
+     * {@link PlantPageController#handleAddPlant())}.
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#addPlantButton} is clicked.
+     *
+     */
     @Test
     public void testHandleSaveNewPlantView() {
         clickOn("#addPlantButton");
@@ -211,7 +255,12 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#newAgeField", NodeMatchers.isVisible());
     }
 
-
+    /**
+     * {@link PlantPageController#handleSavePlant())}.
+     * Tests that all the changes made by user is reflected after cicking
+     * {@link PlantPageController#editButton} .
+     *
+     */
     @Test
     public void testHandleSaveNewPlantSuccess() {
         clickOn("#addPlantButton");
@@ -233,6 +282,12 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#daysLabel", (Label label) -> label.getText().equals("Monday, Tuesday"));
     }
 
+    /**
+     * {@link PlantPageController#handleDelete())}.
+     * Tests that fxml elements related to a plant is removed after
+     * {@link PlantPageController#deleteButton} is clicked.
+     *
+     */
     @Test
     public void testHandleDelete() {
         clickOn("#addPlantButton");
@@ -255,6 +310,13 @@ public class PlantPageTest extends ApplicationTest {
     }
 
 
+    /**
+     * {@link PlantPageController#handleSavePlant())}.
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#savePlantButton} is clicked and
+     * that invalid changes are handled correctly.
+     *
+    */
     @Test
     public void testHandleSaveNewPlantFailure() {
         clickOn("#addPlantButton");
@@ -281,6 +343,12 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
     }
 
+    /**
+     * {@link PlantPageController#handleCancelButton())}.
+     * Tests that all the relevent fxml elements are made in-/visible
+     * when {@link PlantPageController#cancelButton} is clicked.
+     *
+     */
     @Test
     public void testHandleCancel() {
         clickOn("#addPlantButton");
@@ -291,24 +359,6 @@ public class PlantPageTest extends ApplicationTest {
         verifyThat("#seeMoreButton", NodeMatchers.isVisible());
     }
 
-
-    // /**
-    //  * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
-    //  * Tests if correct labels and buttons are showing when the user switches
-    //  * to the home view by clicking the "Home" button.
-    //  *
-    //  *<li> @throws IOException if an error occurs during scene switching.
-    // */
-    // @Test
-    // public void switchToHomeTest() throws IOException {
-    //     clickOn("#homeButton");
-    //     WaitForAsyncUtils.waitForFxEvents();
-    //     verifyThat("#greetingLabel", NodeMatchers.isVisible());
-    //     clickOn("#newNameField").doubleClickOn().write("NewPlant");
-    //     clickOn("#newAgeField").doubleClickOn().write("-1");
-    //     clickOn("#savePlantButton");
-    //     verifyThat("#errorLabel1", (Label label) -> label.getText().equals("Invalid age"));
-    // }
 
     /**
      * {@link PlantPageController#switchToHome(javafx.event.ActionEvent)}
@@ -350,3 +400,4 @@ public class PlantPageTest extends ApplicationTest {
         }
     }
 }
+

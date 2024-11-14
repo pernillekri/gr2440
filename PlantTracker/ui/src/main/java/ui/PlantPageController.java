@@ -33,23 +33,86 @@ import json.PlantTrackerPersistence;
 public class PlantPageController extends SceneController {
 
     @FXML
-    private Button addPlantButton, editButton, myPlantsButton, profileButton,
-    homeButton, saveChangesButton, cancelButton, cancelButton2, savePlantButton, deleteButton, seeLessButton;
+    private Button addPlantButton;
 
     @FXML
-    private Label plantNameLabel1, scientificNameLabel, waterDaysLabel, NameLabel, ageLabel, plantAgeLabel, daysLabel, errorLabel, errorLabel1, noPlantsLabel, myPlantsTitle1;
+    private Button editButton;
 
     @FXML
-    private TextField changeNameField, changeAgeField, newNameField, speciesNameField, newAgeField;
+    private Button myPlantsButton;
 
     @FXML
-    private MenuButton daysDropdownMenu, newDaysDropdownMenu;
+    private Button profileButton;
+
+    @FXML
+    private Button homeButton;
+
+    @FXML
+    private Button saveChangesButton;
+
+    @FXML
+    private Button cancelButton;
+
+    @FXML
+    private Button cancelButton2;
+
+    @FXML
+    private Button savePlantButton;
+
+    @FXML
+    private Button deleteButton;
+
+    @FXML
+    private Button seeLessButton;
+
+    @FXML
+    private Label plantNameLabel1;
+    @FXML
+    private Label scientificNameLabel;
+    @FXML
+    private Label waterDaysLabel;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label ageLabel;
+    @FXML
+    private Label plantAgeLabel;
+    @FXML
+    private Label daysLabel;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Label errorLabel1;
+    @FXML
+    private Label noPlantsLabel;
+    @FXML
+    private Label myPlantsTitle1;
+
+    @FXML
+    private TextField changeNameField;
+    @FXML
+    private TextField changeAgeField;
+    @FXML
+    private TextField newNameField;
+    @FXML
+    private TextField speciesNameField;
+    @FXML
+    private TextField newAgeField;
+
+    @FXML
+    private MenuButton daysDropdownMenu;
+
+    @FXML
+    private MenuButton newDaysDropdownMenu;
 
     @FXML
     private Pane moreInfoPane;
 
     @FXML
-    private AnchorPane newPlantAnchor, scrollPaneAnchor;
+    private AnchorPane newPlantAnchor;
+
+    @FXML
+    private AnchorPane scrollPaneAnchor;
 
     private int layoutY = 148;
     private int currentLayoutY;
@@ -484,7 +547,7 @@ public class PlantPageController extends SceneController {
         }
     }
 
-    
+
     /**
      * Adds fxml elements for a new plant object.
      *
@@ -502,7 +565,7 @@ public class PlantPageController extends SceneController {
         }
         currentPlant = plant;
         Pane listObjectPane = new Pane();
-        listObjectPane.setId(currentPlant.getName()+"listObject");
+        listObjectPane.setId(currentPlant.getName() + "listObject");
         listObjectPane.getProperties().put("plant", true);
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
@@ -567,7 +630,7 @@ public class PlantPageController extends SceneController {
      * <p>This method is triggered when the user clicks the "Home" button. It changes
      * the current scene to the home page ("HomePage.fxml").</p>
      *
-     * <li> @param event the action event triggered by clicking the "Home" button
+     * @param event the action event triggered by clicking the "Home" button
      */
     @FXML
     public void switchToHome(ActionEvent event) {
@@ -585,7 +648,7 @@ public class PlantPageController extends SceneController {
      * <p>This method is triggered when the user clicks the "Profile" button. It changes
      * the current scene to the user's profile page ("ProfilePage.fxml").</p>
      *
-     * <li> @param event the action event triggered by clicking the "Profile" button
+     * @param event the action event triggered by clicking the "Profile" button
      */
     @FXML
     public void switchToProfile(ActionEvent event) {

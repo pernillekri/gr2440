@@ -80,7 +80,7 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadStorageWorker();
-        if (UserToken.getToken()!=null){
+        if (UserToken.getToken() != null) {
             try {
                 currentProfile = storageWorker.loadProfile(UserToken.getToken());
                 String name = currentProfile.getFirstName();
@@ -93,8 +93,7 @@ public class HomePageController extends SceneController {
                 greetingLabel.setText("Hello,");
                 System.out.println("Failed to load profile");
             }
-        }
-        else{
+        } else {
             greetingLabel.setText("Hello,");
             System.out.println("Failed to load profile");
         }
@@ -115,7 +114,7 @@ public class HomePageController extends SceneController {
      * Generates checkboxes for plants that need watering today based on the
      * current day of the week. Each task is displayed as a checkbox, allowing
      * users to mark plants as watered. If no plants need watering today, a
-     * "No plants need watering today" message is displayed.</p>
+     * "No plants need watering today" message is displayed.
      */
     public void setUpTasks() {
         taskPane.getChildren().forEach(node -> {

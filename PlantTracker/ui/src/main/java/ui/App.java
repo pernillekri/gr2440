@@ -79,7 +79,7 @@ public class App extends Application {
      */
     public static PlantTrackerPersistence getPlantTrackerPersistence() {
 
-        if (localMode == false) {
+        if (!localMode) {
             return new RemotePlantTrackerPersistence();
         } else {
             return new JsonPlantTrackerPersistence();
