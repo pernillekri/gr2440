@@ -37,3 +37,13 @@ If you do not want to run the app remotely, skip part 3.
 ### Testing the code
 
 To test the code, run the command `mvn clean verify`. In the target/site/jacoco folder in each module, and open the index.html.
+
+## How to make a shippable product
+
+To create the configuration for a shippable product, do the following steps. [Release3.md](Docs\Release3\Release3.md)
+
+1. Navigate to the plantTracker folder: `cd PlantTracker`
+2. Run the command mvn clean package
+3. Navigate to the ui folder: `cd ui`
+4. Run the command: `jpackage --input target --name PlantTracker --main-jar ui-0.0.1-SNAPSHOT.jar --main-class ui.App --type exe`
+5. Now, there is a .exe file called `PlantTracker-1.0.exe` in the ui-folder

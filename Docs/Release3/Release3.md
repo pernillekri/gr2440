@@ -109,12 +109,16 @@ This testing approach allowed us to identify non-functional code early in the pr
 Integration testing was implemented in the restapi tests, as they need both the core and persistence modules to work correctly together with the restapi module.
 
 ### Test coverage for core module
+![core jacoco report](../resources/images/coretestcoverage.png)
 
 ### Test coverage for persistence module
+![persistence jacoco report](../resources/images/persistencetestcoverage.png)
 
 ### Test coverage for ui module
+![ui jacoco report](../resources/images/uitestcoverage.png)
 
 ### Test coverage for restapi module
+![restapi jacoco report](../resources/images/restapitesstcoverage.png)
 
 ## Functionality / User Interface
 
@@ -139,3 +143,15 @@ The PlantPage is where users can manage individual plant details and track their
 The ProfilePage allows users to view and edit their profile details, such as name, username, password, and birthday. It displays the user's full name, age, and profile picture and has input fields for making updates. From the Profile page, users can navigate to the home page or plant page.
 
 ![Profilepage](./screenshots/profilepagediagram.jpg)
+
+### UML diagrams for release 3
+
+[Package diagram](/Docs/resources/diagrams/packageDiagram.puml). More info about the structure of the project can be found [here](../../PlantTracker/README.md#directory-structure).
+
+Class diagrams for [core](../resources/diagrams/classDiagramCore.puml), [persistence](../resources//diagrams/classDiagramPersistence.puml), and [ui](../resources/diagrams/classDiagramUI.puml). More info about the classes can be found in their respective README.md files.
+
+
+Sequence diagrams showing important use cases, which shows the link between user interaction and what happens inside the system including REST calls can be found [here](../../PlantTracker/README.md#uml-diagrams)
+
+
+
