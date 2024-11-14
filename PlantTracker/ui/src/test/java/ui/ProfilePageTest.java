@@ -149,7 +149,6 @@ public class ProfilePageTest extends ApplicationTest {
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password can not be null."));
 
-      
       clickOn("#passwordField").doubleClickOn("#passwordField").write("pass word");
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
