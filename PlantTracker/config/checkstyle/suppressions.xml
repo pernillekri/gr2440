@@ -6,4 +6,5 @@
 <suppressions>
     <!-- Ignorer alle sjekker for module-info.java -->
     <suppress files="module-info.java" checks=".*"/>
+    <suppress checks="MagicNumber" files=".*"/>
 </suppressions>

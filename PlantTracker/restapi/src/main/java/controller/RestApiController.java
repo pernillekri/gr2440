@@ -187,6 +187,7 @@ public class RestApiController {
      * and returns the plant object if it is found.
      *
      * @param plantToken the unique token (a string) for the plant
+     * @param profileToken the unique token (a string) for the profile
      * @return ResponseEntity containing the Plant (HTTP 200), a not found message
      *         (HTTP 404),
      *         or an internal server error (HTTP 500) if an exception occurs.

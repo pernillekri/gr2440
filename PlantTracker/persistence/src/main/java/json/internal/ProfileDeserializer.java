@@ -53,7 +53,7 @@ public class ProfileDeserializer extends JsonDeserializer<Profile> {
             Profile profile = new Profile(firstName + " " + lastName, age, username, password);
 
             JsonNode plantsNode = objectNode.get("plants");
-            
+
             if (!plantsNode.isEmpty()) {
                 for (JsonNode plant : (ArrayNode) plantsNode) {
                     Plant p = plantDeserializer.deserialize(plant);

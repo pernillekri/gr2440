@@ -6,9 +6,9 @@
 
 ---
 
-### Encouraging Environmental Awareness Through Plant Care
+### Overview: Encouraging Environmental Awareness Through Plant Care
 
-The PlantTracker app promotes sustainability by encouraging users to grow and care for plants. By growing their own food, especially vegetables, users can reduce reliance on imported produce, cutting down on transportation-related greenhouse gas emissions. Additionally, the app promotes healthier indoor spaces by improving air quality and supporting local biodiversity, especially through plants that attract pollinators like bees and butterflies. These small actions contribute to building awareness and fostering a more sustainable lifestyle.
+The PlantTracker app promotes sustainability by encouraging users to grow and care for plants. By growing their own food, especially vegetables, users can reduce reliance on imported produce, cutting down on transportation-related greenhouse gas emissions. Additionally, the app promotes healthier indoor spaces by improving air quality and supporting local biodiversity, especially through plants that attract pollinators like bees and butterflies. These actions contribute to building awareness and fostering a more sustainable lifestyle. In this text we will discuss how the app affects the SusAF sustainability dimentions in more detail.
 
 #### Immediate Impact
 

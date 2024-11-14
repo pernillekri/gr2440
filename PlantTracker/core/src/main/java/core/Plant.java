@@ -46,13 +46,23 @@ public class Plant implements Comparable<Plant> {
         this.token = UUID.randomUUID().toString();
     }
 
+    /**
+     * Sets the plants token as a String.
+     *
+     * @param token as a String
+     */
     public void setToken(String token) {
-        if(token == null) {
+        if (token == null) {
             throw new IllegalArgumentException("token can not be null");
         }
         this.token = token;
     }
 
+    /**
+     * Returns the plants token as a String.
+     *
+     * @return token as a String
+     */
     public String getToken() {
         return this.token;
     }

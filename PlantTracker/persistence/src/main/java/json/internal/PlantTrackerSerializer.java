@@ -24,12 +24,12 @@ public class PlantTrackerSerializer extends JsonSerializer<PlantTracker> {
      * @throws IOException if an I/O error occurs during serialization
      */
     @Override
-    public void serialize(PlantTracker tracker, JsonGenerator gen, SerializerProvider serializers) 
+    public void serialize(PlantTracker tracker, JsonGenerator gen, SerializerProvider serializers)
                         throws IOException {
         gen.writeStartObject();
         gen.writeObjectFieldStart("profiles");
         for (Profile p : tracker.getProfiles()) {
-            gen.writeObjectField(p.getToken(),p);
+            gen.writeObjectField(p.getToken(), p);
         }
         gen.writeEndObject();
         gen.writeEndObject();

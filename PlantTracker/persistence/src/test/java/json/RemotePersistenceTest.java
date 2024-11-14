@@ -129,8 +129,6 @@ class RemotePersistenceTest {
         requestBody.put("username", "doubleOSeven");
         requestBody.put("password", "topSecret");
 
-        HttpEntity<Map<String, String>> entity = new HttpEntity<>(requestBody);
-
         when(restTemplate.exchange(eq(expectedUrl), eq(HttpMethod.POST), any(HttpEntity.class), eq(Profile.class)))
                 .thenReturn(responseEntity);
 

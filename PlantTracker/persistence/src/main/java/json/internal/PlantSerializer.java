@@ -23,7 +23,7 @@ public class PlantSerializer extends JsonSerializer<Plant> {
    * @throws IOException if an I/O error occurs during serialization
    */
     @Override
-    public void serialize(Plant plant, JsonGenerator gen, SerializerProvider serializers) 
+    public void serialize(Plant plant, JsonGenerator gen, SerializerProvider serializers)
                     throws IOException {
         gen.writeStartObject();
 
@@ -38,8 +38,8 @@ public class PlantSerializer extends JsonSerializer<Plant> {
         if (plant.hasWateringDays()) {
             for (String day : plant.getWateringDays()) {
                 gen.writeString(day);
-            } 
-        }  
+            }
+        }
         gen.writeEndArray();
         gen.writeEndObject();
     }
