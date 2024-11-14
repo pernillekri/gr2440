@@ -64,14 +64,25 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
     this.saveFilePath = setSaveFile(filename);
   }
 
+  /**
+   * Returns the Jackson ObjectMapper used for JSON serialization and deserialization.
+   *
+   * @return the ObjectMapper instance used in this persistence class.
+   */
   public ObjectMapper getMapper() {
-    return mapper;
+    return this.mapper;
   }
 
+
+  /**
+   * Returns the filename of the JSON file used for saving data.
+   *
+   * @return the filename as a String.
+   */
   public String getFilename() {
-    return filename;
+    return this.filename;
   }
-  
+
   /**
    * Creates and returns a new Jackson {@link SimpleModule} instance
    * specifically for the PlantTracker application.
@@ -478,6 +489,7 @@ public class JsonPlantTrackerPersistence implements PlantTrackerPersistence {
    *                plant.
    * @param plant   the Plant {@see core.Plant} object that contains the watering
    *                day that is to be deleted.
+   * @param day     the day that is to be removed from the plant
    * @throws IOException              if an I/O error occurs.
    * @throws IllegalArgumentException if the profile does not exist in the file or
    *                                  any input is invalid.

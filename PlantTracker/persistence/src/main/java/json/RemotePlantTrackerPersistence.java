@@ -23,7 +23,7 @@ import core.Profile;
  */
 public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
-  private static final String baseUrl = "http://localhost:8080/api";
+  private static final String BASEURL = "http://localhost:8080/api";
   private final RestTemplate restTemplate;
 
   /**
@@ -83,7 +83,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(profileData, headers);
 
-    ResponseEntity<String> response = restTemplate.postForEntity(baseUrl + "/profile/create",
+    ResponseEntity<String> response = restTemplate.postForEntity(BASEURL + "/profile/create",
         entity, String.class);
     return response.getStatusCode().is2xxSuccessful();
   }
@@ -97,7 +97,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
   @Override
   public ArrayList<Profile> loadAllProfiles() throws IOException {
-    ResponseEntity<Profile[]> response = restTemplate.getForEntity(baseUrl + "/profile/loadAll", Profile[].class);
+    ResponseEntity<Profile[]> response = restTemplate.getForEntity(BASEURL + "/profile/loadAll", Profile[].class);
     Profile[] profiles = response.getBody();
     return profiles != null ? new ArrayList<>(Arrays.asList(profiles)) : new ArrayList<>();
   }
@@ -121,7 +121,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
     HttpEntity<Void> entity = new HttpEntity<>(headers);
 
-    String url = baseUrl + "/profile/getProfile?username=" + username + "&password=" + password;
+    String url = BASEURL + "/profile/getProfile?username=" + username + "&password=" + password;
 
     ResponseEntity<Profile> response = restTemplate.exchange(url, HttpMethod.GET, entity, Profile.class);
 
@@ -147,7 +147,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     if (username == null) {
       throw new IllegalArgumentException("Input data can not be null");
     }
-    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/profileExist/" + username,
+    ResponseEntity<Boolean> response = restTemplate.exchange(BASEURL + "/profileExist/" + username,
         HttpMethod.GET, null, Boolean.class);
     Boolean exists = response.getBody();
     return exists != null && exists;
@@ -166,7 +166,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     if (token == null) {
       throw new IllegalArgumentException("Input data can not be null");
     }
-    ResponseEntity<Profile> profile = restTemplate.getForEntity(baseUrl + "/profile/" + token, Profile.class);
+    ResponseEntity<Profile> profile = restTemplate.getForEntity(BASEURL + "/profile/" + token, Profile.class);
     return profile.getBody();
   }
 
@@ -192,7 +192,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newName", newName);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/name",
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/profile/change/name",
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     if (response != null && responseBody != null) {
@@ -222,7 +222,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newAge", newAge);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/age",
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/profile/change/age",
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     if (response != null && responseBody != null) {
@@ -252,7 +252,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newUsername", newUsername);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/username",
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/profile/change/username",
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     if (response != null && responseBody != null) {
@@ -282,7 +282,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newPassword", newPassword);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/profile/change/password",
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/profile/change/password",
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     if (response != null && responseBody != null) {
@@ -321,7 +321,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     }
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add", entity, Boolean.class);
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/plant/add", entity, Boolean.class);
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
   }
@@ -350,7 +350,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newName", newName);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/name", HttpMethod.PUT,
+    ResponseEntity<Boolean> response = restTemplate.exchange(BASEURL + "/plant/change/name", HttpMethod.PUT,
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
@@ -380,7 +380,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("newAge", newAge);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/change/age", HttpMethod.PUT,
+    ResponseEntity<Boolean> response = restTemplate.exchange(BASEURL + "/plant/change/age", HttpMethod.PUT,
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
@@ -407,7 +407,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("plantToken", plant.getToken());
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/delete", HttpMethod.DELETE,
+    ResponseEntity<Boolean> response = restTemplate.exchange(BASEURL + "/plant/delete", HttpMethod.DELETE,
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
@@ -436,7 +436,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("day", day);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.exchange(baseUrl + "/plant/remove/day", HttpMethod.DELETE,
+    ResponseEntity<Boolean> response = restTemplate.exchange(BASEURL + "/plant/remove/day", HttpMethod.DELETE,
         entity, Boolean.class);
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
@@ -465,7 +465,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
     requestData.put("day", day);
 
     HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestData, headers);
-    ResponseEntity<Boolean> response = restTemplate.postForEntity(baseUrl + "/plant/add/day", entity, Boolean.class);
+    ResponseEntity<Boolean> response = restTemplate.postForEntity(BASEURL + "/plant/add/day", entity, Boolean.class);
 
     Boolean responseBody = response.getBody();
     return responseBody != null && responseBody;
@@ -493,7 +493,7 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
 
     HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
-    ResponseEntity<Plant> response = restTemplate.exchange(baseUrl + "/plant/load/{token}", HttpMethod.GET,
+    ResponseEntity<Plant> response = restTemplate.exchange(BASEURL + "/plant/load/{token}", HttpMethod.GET,
         entity, Plant.class);
     return response.getBody();
   }
