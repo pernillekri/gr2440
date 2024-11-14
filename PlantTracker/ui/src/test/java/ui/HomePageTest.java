@@ -1,20 +1,33 @@
 package ui;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import static org.testfx.api.FxAssert.verifyThat;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
-import core.CurrentProfileInfo;
+import core.Plant;
 import core.Profile;
+import core.UserToken;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import json.JsonPlantTrackerPersistence;
 
 
 /**
@@ -27,23 +40,64 @@ import javafx.stage.Stage;
  * <li> @author Jessica Liu
 */
 public class HomePageTest extends ApplicationTest {
-  
-    private Parent root;
 
-    //Simulate a profile used in the tests
-    private Profile profile = new Profile("Siri Skjørestad", 21, "siri", "hei123");
+    private Parent root;
+    private HomePageController mockController;
+    private final JsonPlantTrackerPersistence testStorageWorker = new JsonPlantTrackerPersistence("testFile.json");
+    private Profile testprofile;
 
     /**
-     * Initializes and sets up the scene/GUI for testing.
+     * Sets up the test environment by creating and configuring a mocked
+     * instance of {@link HomePageController} and initializing the
+     * {@link JsonPlantTrackerPersistence} object for testing.
+     *
+     * @throws NoSuchFieldException if the field cannot be found.
+     * @throws IllegalAccessException if there is an error accessing the field.
+     * @throws IOException is there is an error saving the test profile.
+     */
+    public void setup() throws NoSuchFieldException, IllegalAccessException, IOException {
+      testprofile = new Profile("Siri Skjørestad", 21, "siri", "hei123");
+      Plant testPlant = new Plant("Billy", "Cactus", 2);
+      LocalDate currentDate = LocalDate.now();
+      DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
+      String today = dayOfWeek.toString().substring(0, 1)
+                        + dayOfWeek.toString().substring(1).toLowerCase();
+      testPlant.addWateringDay(today);
+      testprofile.addPlant(testPlant);
+      testStorageWorker.saveProfile(testprofile);
+      UserToken.setToken(testStorageWorker.loadProfile("siri", "hei123").getToken());
+
+      HomePageController actualController = new HomePageController();
+      mockController = Mockito.spy(actualController);
+
+      Mockito.doAnswer(invocation -> {
+          Field storageWorkerField = HomePageController.class.getDeclaredField("storageWorker");
+          storageWorkerField.setAccessible(true);
+          storageWorkerField.set(mockController, testStorageWorker);
+          return null;
+      }).when(mockController).loadStorageWorker();
+  }
+
+    /**
+     * Starts the application by loading the "HomePage.fxml" file and setting up the stage.
      * This method is executed before each test.
-     * 
-     * <li>@param stage The JavaFX Stage used to set up the GUI
-     * <li>@throws IOException if an error occurs while loading the FXML file
-    */
+     *
+     * @param stage The JavaFX Stage used to set up the application scene.
+     * @throws IOException if an error occurs during the loading of the FXML file.
+     * @throws IllegalAccessException if there is an error setting the field value.
+     * @throws NoSuchFieldException if the field cannot be found.
+     */
     @Override
-    public void start(Stage stage) throws IOException {
-        CurrentProfileInfo.setProfile(profile);
-        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("HomePage.fxml"));
+    public void start(Stage stage) throws IOException, NoSuchFieldException, IllegalAccessException {
+        setup();
+
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("HomePage.fxml"));
+        fxmlLoader.setControllerFactory(param -> {
+            if (param == HomePageController.class) {
+                return mockController;
+            }
+            return null;
+        });
         root = fxmlLoader.load();
         stage.setScene(new Scene(root));
         stage.show();
@@ -60,6 +114,75 @@ public class HomePageTest extends ApplicationTest {
         verifyThat("#myPlantsButton", NodeMatchers.isVisible());
     }
 
+
+    /**
+     * {@link setUpTasks()}
+     * Tests that the tasks are properly set up for display on the home page.
+     * Verifies that the test plant "Billy" appears in the tasks with the correct text.
+     */
+    @Test
+    public void testSetUpTasks() {
+      verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
+    }
+
+    /**
+     * {@link setUpTasks()}
+     * Tests the behavior of the task pane when there are no tasks.
+     * Sets up an empty profile, triggers task setup, and verifies that a "No plants need watering today."
+     * message appears in the task pane.
+     *
+     * @throws InterruptedException if an error occurs during the wait
+     * @throws IOException if there is an error saving the profile
+     * @throws IllegalAccessException if there is an error accessing the field
+     * @throws NoSuchFieldException if the field cannot be found
+     */
+    @Test
+    public void testNoTasksLabel() throws InterruptedException, IOException,
+    IllegalArgumentException, IllegalAccessException,
+    NoSuchFieldException, SecurityException {
+    Profile emptyProfile = new Profile("John Doe", 21, "jdoe", "hei123");
+    testStorageWorker.saveProfile(emptyProfile);
+    UserToken.setToken(emptyProfile.getToken());
+
+    Field currentProfileField = HomePageController.class.getDeclaredField("currentProfile");
+    currentProfileField.setAccessible(true);
+    currentProfileField.set(mockController, emptyProfile);
+
+    Platform.runLater(() -> {
+        mockController.setUpTasks();
+    });
+
+    WaitForAsyncUtils.waitForFxEvents();
+
+    verifyThat("#taskPane", (Pane pane) -> {
+        return pane.getChildren().stream()
+                .anyMatch(node -> node instanceof Label &&
+                "No plants need watering today.".equals(((Label) node).getText()));
+    });
+
+    currentProfileField.set(mockController, testprofile);
+}
+
+
+    /**
+     * {@link taskInteract(ActionEvent event)}
+     * Tests that tasks can be checked off and that the task text updates to reflect
+     * whether a plant has been watered.
+     *
+     * @throws IOException if there is an error interacting with the test environment
+     */
+    @Test
+    public void testCheckOffTasks() throws IOException {
+      verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
+      clickOn("#Billybox");
+      verifyThat("#Billybox", (CheckBox box) -> box.isSelected());
+      verifyThat("#Billybox", (CheckBox box) -> "Billy has been watered!".equals(box.getText()));
+
+      clickOn("#Billybox");
+      verifyThat("#Billybox", (CheckBox box) -> "Water Billy".equals(box.getText()));
+
+    }
+
     /**
      * {@link HomePageController#switchToProfile()}
      * Tests the switch to the profile.
@@ -68,34 +191,43 @@ public class HomePageTest extends ApplicationTest {
      * <li> @throws IOException if an error occurs
     */
     @Test
-    public void switchToProfile() throws IOException {
+    public void testSwitchToProfile() throws IOException {
       Platform.runLater(() -> {
         clickOn("#profileButton");
       });
-  
           WaitForAsyncUtils.waitForFxEvents();
-        
-          //Change the button to a more specific one when possible
           verifyThat("#saveButton", NodeMatchers.isVisible());
     }
-    
+
     /**
      * {@link HomePageController#switchToMyPlants()}
      * Tests the switch to my plants.
      * Simulates clicking on the "myPlants" button and verifies that the switch is successfull.
      *
-     * <li> @throws IOException if an error occurs
+     * <li>@throws IOException if an error occurs
     */
     @Test
-    public void switchToMyPlantsTest() throws IOException {
+    public void testSwitchToMyPlants() throws IOException {
+        UserToken.setToken(null);
         Platform.runLater(() -> {
-      clickOn("#myPlantsButton");
+        clickOn("#myPlantsButton");
     });
-
         WaitForAsyncUtils.waitForFxEvents();
-      
-        //Change the button to a more specific one when possible
-        verifyThat("#plantNameLabel", NodeMatchers.isVisible());
+        verifyThat("#myPlantsTitle1", NodeMatchers.isVisible());
     }
 
+
+     /**
+     * Resets after each test by deleting the test data file created during setup.
+     * This method runs automatically after each test.
+     */
+    @AfterEach
+    public void clearFile() {
+        try {
+            Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+            Files.deleteIfExists(testFilePath);
+        } catch (Exception e) {
+            System.out.println("failed to delete test file.");
+        }
+    }
 }

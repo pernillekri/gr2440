@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.RegisterController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #e6f0da;" stylesheets="@../css/PlantTrackerStylesheet.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.RegisterController">
    <children>
       <Label layoutX="57.0" layoutY="59.0" prefHeight="68.0" prefWidth="223.0" text="Start your growing journey with PlantTracker" textAlignment="CENTER" wrapText="true">
          <font>
@@ -28,7 +28,7 @@
       <DatePicker fx:id="birthdayPicker" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="Choose date" />
       <Button fx:id="LogInButton1" layoutX="111.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleLoginOption" styleClass="whiteButton" text="Log in" textAlignment="CENTER" />
       <Button fx:id="RegisterButton1" layoutX="169.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleRegisterOption" styleClass="whiteButton" text="Register" textAlignment="CENTER" />
-      <Label fx:id="errorMessageLabel" layoutX="62.0" layoutY="470.0" prefHeight="17.0" prefWidth="199.0" text="Feilmelding" textAlignment="CENTER" textFill="RED" />
+      <Label fx:id="errorMessageLabel" alignment="TOP_LEFT" layoutX="62.0" layoutY="470.0" prefHeight="42.0" prefWidth="199.0" text="Feilmelding" textAlignment="CENTER" textFill="RED" wrapText="true" />
       <TextField fx:id="usernameTextField" layoutX="90.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="username" />
       <PasswordField fx:id="passwordTextField" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="password" />
       <Label fx:id="UsernameLabel" layoutX="25.0" layoutY="180.0" text="Username" />

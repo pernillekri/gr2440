@@ -155,8 +155,45 @@
                         </execution>
                     </executions>
                 </plugin>
+                <!-- jlink plugin for creating minimal runtime image -->
+        <plugin>
+            <groupId>org.openjdk.jlink</groupId>
+            <artifactId>jlink-maven-plugin</artifactId>
+            <version>2.0.1</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>jlink</goal>
+                    </goals>
+                    <configuration>
+                        <addModules>com.planttracker.core,com.planttracker.persistence,com.planttracker.restapi,com.planttracker.ui,javafx.controls,javafx.fxml</addModules>
+                        <outputDirectory>${project.build.directory}/image</outputDirectory>
+                        <jdkHome>${java.home}</jdkHome>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
 
-
+        <!-- jpackage plugin for creating installer for the application -->
+        <plugin>
+            <groupId>org.openjdk.jpackage</groupId>
+            <artifactId>jpackage-maven-plugin</artifactId>
+            <version>2.0.1</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>jpackage</goal>
+                    </goals>
+                    <configuration>
+                        <appName>PlantTracker</appName>
+                        <outputDirectory>${project.build.directory}/jpackage</outputDirectory>
+                        <mainClass>com.planttracker.ui.MainApp</mainClass>
+                        <appVersion>1.0</appVersion>
+                        <jvmArgs>--module-path ${project.build.directory}/image/lib --add-modules com.planttracker.core,com.planttracker.ui</jvmArgs>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
             </plugins>
         </pluginManagement>
     </build>

@@ -1,11 +1,10 @@
 package core;
 
 
+import org.junit.jupiter.api.Assertions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +18,6 @@ public class PlantTrackerTest {
     private PlantTracker tracker;
     private Profile testP1;
     private Profile testP2;
-    
 
     /**
      * Initializes the test environment by creating a new {@see core.PlantTracker} instance and
@@ -96,7 +94,7 @@ public class PlantTrackerTest {
      * Tests the method {@link core.PlantTracker#setCurrentProfile(Profile)}
      */
     @Test
-    public void testSetCurrentProfile(){
+    public void testSetCurrentProfile() {
         tracker.clearAllProfiles();
         localAddTestProfiles();
         tracker.setCurrentProfile(testP1);
@@ -106,9 +104,7 @@ public class PlantTrackerTest {
             tracker.setCurrentProfile(testP2);
         });
         assertEquals("failed to set current profile.", e1.getMessage());
+
     }
-
 }
-
-
 

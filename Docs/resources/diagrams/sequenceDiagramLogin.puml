@@ -1,0 +1,52 @@
+@startuml
+actor User as client
+control frontEnd as javafx
+control remotePersistence as rest
+control APIcontroller as api
+control localPersistence as json
+database file as database
+
+
+client -> javafx : interact
+javafx -> rest : loadProfile(username, password)
+rest -> api : getProfile(username, password)
+api -> json : loadProfile(username, password)
+
+' json -> json : loadAllProfiles()
+' json -> json : saveAllProfiles()
+json -> database : find profile in file 
+
+alt loading was succesfull
+  json --> api : return Profile
+  api --> rest : return profile, HttpStatus.OK
+  rest --> javafx : return profile
+  javafx -> javafx : switchToHomePage()
+  javafx -> client : update graphics for user
+
+
+else saving failed
+  json --> api : return false
+  api --> rest : return false, HttpStatus.CONFLICT
+
+  rest --> javafx : return false
+  javafx -> javafx : error message
+  javafx -> client : update user
+
+end
+
+@enduml
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+

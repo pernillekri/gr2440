@@ -140,7 +140,7 @@ public class Plant implements Comparable<Plant> {
      * Sets the type of the plant {@see core.Plant}.
      *
      * @param type the new type of the plant.
-     * @throws IllegalArgumentException if the age is below zero.
+     *
      */
     public void setType(String type) {
         this.type = type;
@@ -220,6 +220,9 @@ public class Plant implements Comparable<Plant> {
      */
     @Override
     public boolean equals(Object object) {
+        if (object ==  null) {
+            throw new IllegalArgumentException("Invalid input");
+        }
         if (this == object) {
             return true;
         }

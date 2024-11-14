@@ -3,7 +3,6 @@ package ui;
 import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 import core.Plant;
@@ -29,9 +28,7 @@ import json.PlantTrackerPersistence;
  */
 public class HomePageController extends SceneController {
 
-    //private PlantTracker tracker;
     private PlantTrackerPersistence storageWorker;
-    // private JsonPlantTrackerPersistence storageWorker;
     private Profile currentProfile;
 
 
@@ -83,48 +80,69 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadStorageWorker();
-        try {
-            currentProfile = storageWorker.loadProfile(UserToken.getToken());
-            String name = currentProfile.getFirstName();
-            greetingLabel.setText("Hello " + name + ",");
-            setUpTasks();
-        } catch (IOException e) {
-            greetingLabel.setText("Hello,");
-            System.out.println("no current profile");
-        } catch (IllegalArgumentException iae) {
+        if (UserToken.getToken()!=null){
+            try {
+                currentProfile = storageWorker.loadProfile(UserToken.getToken());
+                String name = currentProfile.getFirstName();
+                greetingLabel.setText("Hello " + name + ",");
+                setUpTasks();
+            } catch (IOException e) {
+                greetingLabel.setText("Hello,");
+                System.out.println("no current profile");
+            } catch (IllegalArgumentException iae) {
+                greetingLabel.setText("Hello,");
+                System.out.println("Failed to load profile");
+            }
+        }
+        else{
             greetingLabel.setText("Hello,");
             System.out.println("Failed to load profile");
         }
+        greetingLabel.setVisible(true);
     }
 
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
     public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
-    public void setUpTasks() {
 
+    /**
+     * Sets up the task list for the day.
+     *
+     * Generates checkboxes for plants that need watering today based on the
+     * current day of the week. Each task is displayed as a checkbox, allowing
+     * users to mark plants as watered. If no plants need watering today, a
+     * "No plants need watering today" message is displayed.</p>
+     */
+    public void setUpTasks() {
+        taskPane.getChildren().forEach(node -> {
+            if ("taskBox".equals(node.getId())) {
+                    ((VBox) node).getChildren().clear();
+            }
+        });
         LocalDate currentDate = LocalDate.now();
         DayOfWeek dayOfWeek = currentDate.getDayOfWeek();
         String today = dayOfWeek.toString().substring(0, 1)
                         + dayOfWeek.toString().substring(1).toLowerCase();
 
         List<Plant> plants = currentProfile.getPlants();
-        List<String> needWatering = new ArrayList<>();
 
         int tasknr = 1;
 
         for (Plant plant : plants) {
             if (plant.getWateringDays().contains(today)) {
                 CheckBox checkBox = new CheckBox("Task" + tasknr);
+                checkBox.setId(plant.getName() + "box");
                 taskBox.getChildren().add(checkBox);
                 checkBox.setText("Water " + plant.getName());
                 checkBox.setVisible(true);
                 tasknr += 1;
-
                 checkBox.setOnAction(event -> taskInteract(event));
             }
         }
-
         if (tasknr == 1) {
             Label noTasksLabel = new Label("No plants need watering today.");
             taskPane.getChildren().add(noTasksLabel);
@@ -133,6 +151,15 @@ public class HomePageController extends SceneController {
         }
     }
 
+    /**
+     * Handles interactions with task checkboxes.
+     *
+     * <p>When a task checkbox is selected, it updates the label to indicate
+     * that the plant has been watered. Unchecking the box reverts the label
+     * to its original state.</p>
+     *
+     * @param event the action event triggered by selecting or deselecting the checkbox
+     */
     public void taskInteract(ActionEvent event) {
         CheckBox source = (CheckBox) event.getSource();
         if (source.isSelected()) {
@@ -178,7 +205,7 @@ public class HomePageController extends SceneController {
             switchToScene(event, "PlantPage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 
@@ -197,7 +224,7 @@ public class HomePageController extends SceneController {
             switchToScene(event, "ProfilePage.fxml");
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Couldn't switch scene");
         }
     }
 

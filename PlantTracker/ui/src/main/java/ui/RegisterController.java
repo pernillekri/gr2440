@@ -72,10 +72,13 @@ public class RegisterController extends SceneController {
      */
     @FXML
     void initialize() {
-    
         enableRemote.setVisible(true);
 
-        enableRemote.setVisible(true);
+        try {
+            loadStorageWorker();
+        } catch (Exception e) {
+            System.out.println("Error loading PlantTrackerPersistence");
+        }
 
         nameLabel.setVisible(false);
         ageLabel.setVisible(false);
@@ -110,13 +113,19 @@ public class RegisterController extends SceneController {
 
     }
 
-    public void loadStorageWorker(){
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
+    public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
+    /**
+     * Allows the users to decide between entering the app in local or remote mode before logging in.
+     */
     @FXML
     public void setLocalMode() {
-        App.localMode = !enableRemote.isSelected();
+        App.setLocalMode(!enableRemote.isSelected());
     }
 
     /**
@@ -130,7 +139,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
         enableRemote.setVisible(false);
 
@@ -162,7 +171,7 @@ public class RegisterController extends SceneController {
         try {
             loadStorageWorker();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Error loading PlantTrackerPersistence");
         }
 
         enableRemote.setVisible(false);
@@ -252,7 +261,7 @@ public class RegisterController extends SceneController {
             errorMessageLabel.setVisible(true);
 
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error saving profile");
 
         } catch (NullPointerException npe) {
             errorMessageLabel.setText("Please enter username and password");
@@ -270,27 +279,27 @@ public class RegisterController extends SceneController {
      */
     public void handleLogin(ActionEvent event) {
         try {
+            if (usernameTextField.getText().isEmpty() || passwordTextField.getText().isEmpty()) {
+                throw new IllegalArgumentException("Please fill out all fields");
+            }
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
 
             Profile profile = storageWorker.loadProfile(username, password);
-            UserToken.setToken(profile.getToken());
 
-            if (!storageWorker.profileExists(username)) {
-                throw new IllegalArgumentException("User not found");
-            } else if (!password.equals(profile.getPassword())) {
+            if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
+                System.out.println("profile does exist");
+
                 UserToken.setToken(profile.getToken());
             }
-
             switchToScene(event, "HomePage.fxml");
-
         } catch (IllegalArgumentException iae) {
             errorMessageLabel.setText(iae.getLocalizedMessage());
             errorMessageLabel.setVisible(true);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            System.out.println("Error loading profile");
         }
     }
 

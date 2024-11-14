@@ -29,7 +29,7 @@ public class ProfileDeserializer extends JsonDeserializer<Profile> {
      * @throws IOException if an I/O error occurs during deserialization
      */
     @Override
-    public Profile deserialize(JsonParser parser, DeserializationContext ctxt) 
+    public Profile deserialize(JsonParser parser, DeserializationContext ctxt)
                           throws IOException, JacksonException {
         TreeNode node = parser.getCodec().readTree(parser);
         return deserialize((JsonNode) node);
@@ -53,7 +53,7 @@ public class ProfileDeserializer extends JsonDeserializer<Profile> {
             Profile profile = new Profile(firstName + " " + lastName, age, username, password);
 
             JsonNode plantsNode = objectNode.get("plants");
-
+            
             if (!plantsNode.isEmpty()) {
                 for (JsonNode plant : (ArrayNode) plantsNode) {
                     Plant p = plantDeserializer.deserialize(plant);

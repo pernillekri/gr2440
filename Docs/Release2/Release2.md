@@ -1,3 +1,5 @@
+# Release2.md
+
 ## Domain Logic
 
 We have added username and password as the requirements to log into the app. To achieve this we have changed some of the logic in the profile class. For this release we have also added the ability to manage plants in the Profile class, as well as added methods in the Plant class.
@@ -62,8 +64,4 @@ In this release we have tested the majority of the codes(about 70%). In the ui m
 ## Working habits
 
 During the period of this deliverable we have been working quite consistently and distributed work evenly to all the participants in this project. We have also been working in pairs where two of us have concentrated on certain issues while the others on different issues. This have allowed us to be more efficient solving certain problems. However we have reflected over the fact that we could have made a more precise plan in advance. In addition to this we realise that we should have added codequality plugins earlier in process, as this is something we should have been working on from the beginning and spent a lot of time in the end fixing. Testing was something that we started implementing into our project quite early, which we are happy about.
-When it comes to issues, we have been working with these consistently. However for the next deliverable we plan to be more concise with our issues in the beginning of the working period so that we can distribute them evenly.  
-
-
-
-
+When it comes to issues, we have been working with these consistently. However for the next deliverable we plan to be more concise with our issues in the beginning of the working period so that we can distribute them evenly.

@@ -136,6 +136,7 @@ public class PlantTest {
     void testEquals() {
         Plant plant3 = new Plant("Susan", "Rose", 1);
         Plant plant4 = new Plant("Susan", "Rose", 1);
+        Profile test = new Profile("Test Person", 12, "Username", "1234");
 
         while (plant3.getToken().equals(plant4.getToken())) {
             plant4.setNewToken();
@@ -143,6 +144,12 @@ public class PlantTest {
         assertTrue(plant1.equals(plant1));
         assertFalse(plant1.equals(plant2));
         assertFalse(plant4.equals(plant3));
+        assertFalse(plant4.equals(test));
+
+        Exception e = assertThrows(IllegalArgumentException.class, () -> {
+            plant4.equals(null);
+        });
+        assertEquals("Invalid input", e.getMessage());
     }
 
     @Test
@@ -203,5 +210,4 @@ public class PlantTest {
     private String generateTestUUID() {
         return UUID.randomUUID().toString();
     }
-
 }
