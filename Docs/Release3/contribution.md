@@ -22,14 +22,14 @@ I further developed and refined numerous methods in both the Profile.java and Pl
 ## Member 3: Jessica Shuyue Liu
 
 - **Main Responsibilities:** Responsible for the user interface modules, it's testing and the setup in the core module.
-- **Contributions:** I collaborated with Pernille Kristenten to set up the initial architecture in the core modules and implemented some of the methods and their validation
+- **Contributions:** I collaborated with Pernille Kristenten to set up the initial architecture in the core modules and implemented some of the methods and their validation. 
 
 ---
 
 ## Member 4: Pernille Sigriddatter Gulstad Kristensen
 
 - **Main Responsibilities:** Responsible for the user interface (e.g., JavaFX, frontend).
-- **Contributions:** In the beginning of the project i was responsible for developing the user interface of the app. Throughout the project I have continued working on adding and refining styles in various UI components. This included adding CSS stylesheets, developing styling features, and making UI changes for better useability and functionality. I developed the basis of all the FXML files and worked further on several of them.
+- **Contributions:** In the beginning of the project I was responsible for developing the user interface of the app. Throughout the project I have continued working on adding and refining styles in various UI components. This included adding CSS stylesheets, developing styling features, and making UI changes for better useability and functionality. I developed the basis of all the FXML files and worked further on several of them.
 I worked on the login and register features, creating and debugging related controllers as well as implemented functionalities and features in PlantPageController. In addition to this I developed the SceneController class. Most of this was done in collaboration with Jessica Shuyue Liu.
 I was involved in creating and organizing the beginnings of the persistence module with Emma Ventsislavova Ruhcheva.
 I was also responsible for integrating the codequality tools spotbugs and checkstyle. The latter of which was further implemented by Jessica Shuyue Liu.

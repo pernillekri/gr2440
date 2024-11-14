@@ -55,13 +55,13 @@ JSON, as a data structure, is not optimized for high-frequency access and update
 
 ## Restapi
 
-Our main challenges in developing the PlantTracker REST API involved designing the API structure and managing data storage. Initially, we took inspiration from the todolist example, but we quickly realized it did not align with our project’s structure as well as anticipated(read "Important" above in this file). Instead, we kept the `PlantTrackerPersistence.java` class as it was in release 2, renaming it to `JsonPlantTrackerPersistence.java` and converting its void methods to booleans to support HTTP responses. We also created a `PlantTrackerPersistence.java` interface, which both `JsonPlantTrackerPersistence.java` and a new `RemotePlantTrackerPersistence.java` class implement.
+Our main challenges in developing the PlantTracker REST API was designing the API structure and managing data storage. Initially, we took inspiration from the todolist example, but we quickly realized it did not align with our project’s structure as well as anticipated (read "Important" above in this file). Instead, we kept the `PlantTrackerPersistence.java` class as it was in release 2, renaming it to `JsonPlantTrackerPersistence.java` and converting its void methods to booleans to support HTTP responses. We also created a `PlantTrackerPersistence.java` interface, which both `JsonPlantTrackerPersistence.java` and a new `RemotePlantTrackerPersistence.java` class implement.
 
-`RemotePlantTrackerPersistence.java` sends HTTP requests to `RestApiController.java`, which then calls the corresponding method in `JsonPlantTrackerPersistence.java` to access the JSON file and return the data or a boolean. The `RestApiController.java` constructs an HTTP status and response, returning it to `RemotePlantTrackerPersistence.java`. The REST API supports profile and plant creation, retrieval, and updates, with each profile using a unique authentication token.
+`RemotePlantTrackerPersistence.java` sends HTTP requests to `RestApiController.java`, which then calls the corresponding method in `JsonPlantTrackerPersistence.java` to access the JSON file and return the data or a boolean. The `RestApiController.java` constructs an HTTP status and response, returning it to `RemotePlantTrackerPersistence.java`. The REST API supports profile and plant creation, retrieval, and updates, with each profile and plant using a unique authentication token.
 
 ## Testing
 
-In this release we have tested the majority of the code. In each module, we have reached between 90-99% coverage, except the restapi module, where we cover 85%. The code that is not covered are a few IO-exceptions in the restapi-controller. The reason we skipped testing those exceptions is that we focused on implementing a larger scale of functionality, and since the application is working without throwing any IO-exceptions, we decided to aim for coverage below 100%.
+In this release we have tested the majority of the code. In each module, we have reached between 90-99% coverage, except the restapi module, where we cover about 85%. The code that is not covered are a few IO-exceptions in the restapi-controller. The reason we skipped testing those exceptions is that we focused on implementing a larger scale of functionality, and since the application is working without throwing any IO-exceptions, we decided to aim for coverage below 100%.
 
 For this release we were motivated to use **Test-driven development (TDD)**, though because of lack of experience in projects of this size, we were afraid to create tests for a number of methods that is too ambitious. Therefore we settled for testing in the following iteration:
 
@@ -71,6 +71,10 @@ For this release we were motivated to use **Test-driven development (TDD)**, tho
 4. Update the methods if they do not meet the unit-test requirements.
 
 This testing approach allowed us to identify non-functional code early in the process, inspired by Test-driven development.
+
+### Integration testing
+
+Integration testing was implemented in the restapi tests, as they need both the core and persistence modules to work correctly together with the restapi module.
 
 ### Test coverage for core module
 
@@ -84,26 +88,42 @@ This testing approach allowed us to identify non-functional code early in the pr
 
 ### Logging in and Registering
 
-![Register and login page](./screenshots/registerdiagram.jpg)
+![Register and login page](./screenshots/loginandreg.png)
+![Register and login page](./screenshots/register1.png)
+![Register and login page](./screenshots/register2.png)
+
 
 The register page manages user registration and login. It guides new users through profile creation by asking for their full name, birthday, username, and password, and also facilitates the login process for returning user through the use of their username and password. Upon successfully logging in, the user is taken to the home page.
 
+![Register and login page](./screenshots/registerdiagram.jpg)
+
+
 ### Homepage
 
-![Homepage](./screenshots/homepage_diagram1.jpg)
+![Homepage](./screenshots/homepage1.png)
+![Homepage](./screenshots/homepage2.png)
 
 #### Home page functionality
 
 The Homepage is where users can see their daily tasks related to plant care. It displays a personalized greeting with the user’s first name and  a list of plants that need watering each day. Each task can be checked off, marking the plant as "watered" or resetting the task if unchecked. From here the user can navigate to the plant page or profile page.
+![Homepage](./screenshots/homepage_diagram1.jpg)
+
 
 ### Plantpage
 
-![Plantpage](./screenshots/plantpagediagram.jpg)
+![Plantpage](./screenshots/plantpage1.png)
+![Plantpage](./screenshots/plantpage2.png)
+![Plantpage](./screenshots/plantpage3.png)
+![Plantpage](./screenshots/plantpage4.png)
 
 #### Plant page functionality
 
 The PlantPage is where users can manage individual plant details and track their growth and watering days. It displays a list of plants added by the user, each with information like name, species, and watering schedule. Each plant has an option to see more details, where users can view or edit specific attributes such as the plant's age, name, and watering days. Users can also add new plants or delete plants they no longer wish to track. From the PlantPage, users can navigate to the home page or profile page.
+![Plantpage](./screenshots/plantpagediagram.jpg)
+
 
 ### Profilepage
 
-#### Profile page functionality
+The ProfilePage allows users to view and edit their profile details, such as name, username, password, and birthday. It displays the user's full name, age, and profile picture and has input fields for making updates. From the Profile page, users can navigate to the home page or plant page.
+
+![Profilepage](./screenshots/profilepagediagram.jpg)

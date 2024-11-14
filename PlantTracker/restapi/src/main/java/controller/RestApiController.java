@@ -137,8 +137,18 @@ public class RestApiController {
         }
     }
 
+    /**
+     * Retrieves a user profile based on the provided username and password.
+     *
+     * @param username the username of the profile to retrieve
+     * @param password the password of the profile to retrieve
+     * @return a ResponseEntity containing the Profile if found, or an error status:
+     *         - 200 OK if the profile is successfully retrieved
+     *         - 404 NOT_FOUND if the profile does not exist or credentials are invalid
+     *         - 500 INTERNAL_SERVER_ERROR if there is an I/O issue during retrieval
+     */
     @GetMapping("/profile/getProfile")
-    public ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+    public final ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
             return new ResponseEntity<>(profile, HttpStatus.OK);
@@ -149,9 +159,17 @@ public class RestApiController {
         }
     }
 
-
+    /**
+     * Checks if a profile exists based on the provided username.
+     *
+     * @param username the username to check for an existing profile
+     * @return a ResponseEntity containing a Boolean indicating if the profile exists,
+     *         or an error status:
+     *         - 200 OK if the check is successful
+     *         - 500 INTERNAL_SERVER_ERROR if there is an I/O issue during the check
+     */
     @GetMapping("/profileExist/{username}")
-    public ResponseEntity<Boolean> profileExists(@PathVariable String username) {
+    public final ResponseEntity<Boolean> profileExists(@PathVariable String username) {
         try {
             Boolean exists = plantTrackerPersistence.profileExists(username);
             return new ResponseEntity<>(exists, HttpStatus.OK);
