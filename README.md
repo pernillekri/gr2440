@@ -28,10 +28,11 @@ All projects can be tried out by cd-ing into the PlantTracker folder and using `
 
 If you do not want to run the app remotely, skip part 3.
 
-3. Navigate to the restapi folder: `cd restapi`, and run the command `mvn spring-boot:run`, and wait for the server to run. ACCEPTING TRAFFIC will appear.
+1. Navigate to the restapi folder: `cd restapi`, and run the command `mvn spring-boot:run`, and wait for the server to run. ACCEPTING TRAFFIC will appear. [Restapi](gr2440\Docs\Release3\restapi.md) for more information.
 
-4. In another terminal, run the command `mvn javafx:run`
-    Note: if you chose not to run the server, the remote check will not work for remote persistence.
+2. In another terminal, run the command `mvn javafx:run`
+   Note: if you chose to run the server, klick on the check to `enable remote mode` button on the opening page.
+        Note that this button will not work if the server is not running.
 
 ### Testing the code
 

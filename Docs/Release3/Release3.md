@@ -92,11 +92,9 @@ Integration testing was implemented in the restapi tests, as they need both the 
 ![Register and login page](./screenshots/register1.png)
 ![Register and login page](./screenshots/register2.png)
 
-
 The register page manages user registration and login. It guides new users through profile creation by asking for their full name, birthday, username, and password, and also facilitates the login process for returning user through the use of their username and password. Upon successfully logging in, the user is taken to the home page.
 
 ![Register and login page](./screenshots/registerdiagram.jpg)
-
 
 ### Homepage
 
@@ -107,7 +105,6 @@ The register page manages user registration and login. It guides new users throu
 
 The Homepage is where users can see their daily tasks related to plant care. It displays a personalized greeting with the user’s first name and  a list of plants that need watering each day. Each task can be checked off, marking the plant as "watered" or resetting the task if unchecked. From here the user can navigate to the plant page or profile page.
 ![Homepage](./screenshots/homepage_diagram1.jpg)
-
 
 ### Plantpage
 
@@ -120,7 +117,6 @@ The Homepage is where users can see their daily tasks related to plant care. It 
 
 The PlantPage is where users can manage individual plant details and track their growth and watering days. It displays a list of plants added by the user, each with information like name, species, and watering schedule. Each plant has an option to see more details, where users can view or edit specific attributes such as the plant's age, name, and watering days. Users can also add new plants or delete plants they no longer wish to track. From the PlantPage, users can navigate to the home page or profile page.
 ![Plantpage](./screenshots/plantpagediagram.jpg)
-
 
 ### Profilepage
 
