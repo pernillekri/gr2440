@@ -101,18 +101,18 @@ public class RegisterTest extends ApplicationTest {
         verifyThat("#usernameTextField", NodeMatchers.isInvisible());
         verifyThat("#passwordTextField", NodeMatchers.isInvisible());
 
-        verifyThat("#UsernameLabel", NodeMatchers.isInvisible());
-        verifyThat("#PasswordLabel", NodeMatchers.isInvisible());
-        verifyThat("#NextButton", NodeMatchers.isInvisible());
+        verifyThat("#usernameLabel", NodeMatchers.isInvisible());
+        verifyThat("#passwordLabel", NodeMatchers.isInvisible());
+        verifyThat("#nextButton", NodeMatchers.isInvisible());
 
-        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
-        verifyThat("#LogInButton1", NodeMatchers.isVisible());
+        verifyThat("#registerButton1", NodeMatchers.isVisible());
+        verifyThat("#logInButton1", NodeMatchers.isVisible());
 
-        verifyThat("#RegisterButton2", NodeMatchers.isInvisible());
-        verifyThat("#LogInButton2", NodeMatchers.isInvisible());
+        verifyThat("#registerButton2", NodeMatchers.isInvisible());
+        verifyThat("#logInButton2", NodeMatchers.isInvisible());
 
-        verifyThat("#Back", NodeMatchers.isInvisible());
-        verifyThat("#Back2", NodeMatchers.isInvisible());
+        verifyThat("#back", NodeMatchers.isInvisible());
+        verifyThat("#back2", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
         verifyThat("#description", NodeMatchers.isInvisible());
@@ -125,16 +125,16 @@ public class RegisterTest extends ApplicationTest {
     */
     @Test
     public void testRegisterView() {
-        clickOn("#RegisterButton1");
+        clickOn("#registerButton1");
 
-        verifyThat("#RegisterButton1", NodeMatchers.isInvisible());
-        verifyThat("#LogInButton1", NodeMatchers.isInvisible());
+        verifyThat("#registerButton1", NodeMatchers.isInvisible());
+        verifyThat("#logInButton1", NodeMatchers.isInvisible());
 
-        verifyThat("#RegisterButton2", NodeMatchers.isInvisible());
+        verifyThat("#registerButton2", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isVisible());
-        verifyThat("#NextButton", NodeMatchers.isVisible());
+        verifyThat("#nextButton", NodeMatchers.isVisible());
         verifyThat("#nameTextField", NodeMatchers.isVisible());
-        verifyThat("#Back", NodeMatchers.isVisible());
+        verifyThat("#back", NodeMatchers.isVisible());
 
         verifyThat("#nameLabel", NodeMatchers.isVisible());
         verifyThat("#ageLabel", NodeMatchers.isVisible());
@@ -151,21 +151,21 @@ public class RegisterTest extends ApplicationTest {
     */
     @Test
     public void testLoginView() {
-        clickOn("#LogInButton1");
+        clickOn("#logInButton1");
         WaitForAsyncUtils.waitForFxEvents();
 
         verifyThat("#errorMessageLabel", NodeMatchers.isInvisible());
-        verifyThat("#RegisterButton1", NodeMatchers.isInvisible());
-        verifyThat("#LogInButton1", NodeMatchers.isInvisible());
+        verifyThat("#registerButton1", NodeMatchers.isInvisible());
+        verifyThat("#logInButton1", NodeMatchers.isInvisible());
 
-        verifyThat("#LogInButton2", NodeMatchers.isVisible());
+        verifyThat("#logInButton2", NodeMatchers.isVisible());
 
-        verifyThat("#UsernameLabel", NodeMatchers.isVisible());
-        verifyThat("#PasswordLabel", NodeMatchers.isVisible());
+        verifyThat("#usernameLabel", NodeMatchers.isVisible());
+        verifyThat("#passwordLabel", NodeMatchers.isVisible());
         verifyThat("#usernameTextField", NodeMatchers.isVisible());
         verifyThat("#passwordTextField", NodeMatchers.isVisible());
 
-        verifyThat("#Back", NodeMatchers.isVisible());
+        verifyThat("#back", NodeMatchers.isVisible());
 
         verifyThat("#description", (Label label) -> label.getText().equals("Please log in"));
         verifyThat("#description", NodeMatchers.isVisible());
@@ -180,30 +180,30 @@ public class RegisterTest extends ApplicationTest {
     */
     @Test
     public void testHandleRegisterSuccess() {
-        clickOn("#RegisterButton1");
+        clickOn("#registerButton1");
         clickOn("#nameTextField").write("Kari Olsen");
 
         DatePicker birthdayPicker = lookup("#birthdayPicker").query();
         interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
 
-        clickOn("#NextButton");
+        clickOn("#nextButton");
 
         WaitForAsyncUtils.waitForFxEvents();
 
-        verifyThat("#UsernameLabel", NodeMatchers.isVisible());
-        verifyThat("#PasswordLabel", NodeMatchers.isVisible());
-        verifyThat("#RegisterButton2", NodeMatchers.isVisible());
+        verifyThat("#usernameLabel", NodeMatchers.isVisible());
+        verifyThat("#passwordLabel", NodeMatchers.isVisible());
+        verifyThat("#registerButton2", NodeMatchers.isVisible());
 
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
         verifyThat("#nameLabel", NodeMatchers.isInvisible());
         verifyThat("#ageLabel", NodeMatchers.isInvisible());
-        verifyThat("#NextButton", NodeMatchers.isInvisible());
+        verifyThat("#nextButton", NodeMatchers.isInvisible());
 
         clickOn("#usernameTextField").write("KariO");
         clickOn("#passwordTextField").write("hei123");
 
-        clickOn("#RegisterButton2");
+        clickOn("#registerButton2");
 
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#greetingLabel", NodeMatchers.isVisible());
@@ -212,7 +212,7 @@ public class RegisterTest extends ApplicationTest {
 
     /**
      * {@link RegisterController#handleRegisterOption()}
-     * {@link RegisterController#handleNext()}
+     * {@link RegisterController#handleNextButton()}
      * Tests the registration process when it fails.
      * Simulates entering invalid information in the name and birthday fields
      * and verifies that the error message is displayed when the "Next" button is clicked.
@@ -220,12 +220,12 @@ public class RegisterTest extends ApplicationTest {
      */
          @Test
          public void testHandleNextFailure() {
-            clickOn("#RegisterButton1");
+            clickOn("#registerButton1");
 
             clickOn("#nameTextField").write("Kari Olsen");
             clickOn("#birthdayPicker").type(KeyCode.ENTER);
 
-            clickOn("#NextButton");
+            clickOn("#nextButton");
 
             verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("please choose a date"));
 
@@ -233,7 +233,7 @@ public class RegisterTest extends ApplicationTest {
             interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
             clickOn("#nameTextField").doubleClickOn().eraseText(1);
 
-            clickOn("#NextButton");
+            clickOn("#nextButton");
             verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Invalid name"));
     }
 
@@ -249,48 +249,48 @@ public class RegisterTest extends ApplicationTest {
     public void testRegisterFailure() throws IOException {
       testStorageWorker.saveProfile(new Profile("Kim Petterson", 20, "KimP", "hei123"));
 
-      clickOn("#RegisterButton1");
+      clickOn("#registerButton1");
 
       clickOn("#nameTextField").write("Kari Olsen");
       DatePicker birthdayPicker = lookup("#birthdayPicker").query();
       interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
-      clickOn("#NextButton");
+      clickOn("#nextButton");
 
       WaitForAsyncUtils.waitForFxEvents();
 
-      clickOn("#RegisterButton2");
+      clickOn("#registerButton2");
       verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Please enter username and password"));
 
       clickOn("#passwordTextField").doubleClickOn().write("password");
 
       clickOn("#usernameTextField").doubleClickOn().write("!");
-      clickOn("#RegisterButton2");
+      clickOn("#registerButton2");
       verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Username can only contain " + "letters, numbers, '-' and '_'"));
 
 
       clickOn("#usernameTextField").doubleClickOn().eraseText(1);
       clickOn("#usernameTextField").write("KimP");
       clickOn("#passwordTextField").write("123");
-      clickOn("#RegisterButton2");
+      clickOn("#registerButton2");
       verifyThat("#errorMessageLabel", (Label label) -> label.getText().equals("Username is taken"));
     }
 
     /**
      * {@link RegisterController#handleBack}
-     * Tests the behavior of the "Back" button during the registration process.
+     * Tests the behavior of the "back" button during the registration process.
      * Verifies the transition from entering the name and date of birth to the register screen.
      */
     @Test
-    public void testHandleBack() {
-        clickOn("#RegisterButton1");
+    public void testHandleback() {
+        clickOn("#registerButton1");
 
         WaitForAsyncUtils.waitForFxEvents();
 
-        clickOn("#Back");
+        clickOn("#back");
         WaitForAsyncUtils.waitForFxEvents();
 
-        verifyThat("#RegisterButton1", NodeMatchers.isVisible());
-        verifyThat("#LogInButton1", NodeMatchers.isVisible());
+        verifyThat("#registerButton1", NodeMatchers.isVisible());
+        verifyThat("#logInButton1", NodeMatchers.isVisible());
 
         verifyThat("#nameTextField", NodeMatchers.isInvisible());
         verifyThat("#birthdayPicker", NodeMatchers.isInvisible());
@@ -299,23 +299,23 @@ public class RegisterTest extends ApplicationTest {
 
     /**
      * {@link RegisterController#handleBack2}
-     * Tests the behavior of the other "Back" button during the registration process.
+     * Tests the behavior of the other "back2" button during the registration process.
      * Verifies the transition from the username and password to the name and birthdate view.
     */
     @Test
     public void testHandleBack2() {
-        clickOn("#RegisterButton1");
+        clickOn("#registerButton1");
 
         clickOn("#nameTextField").write("Kari Olsen");
         DatePicker birthdayPicker = lookup("#birthdayPicker").query();
         interact(() -> birthdayPicker.setValue(LocalDate.of(2003, 1, 22)));
 
-        clickOn("#NextButton");
+        clickOn("#nextButton");
 
         verifyThat("#usernameTextField", NodeMatchers.isVisible());
         verifyThat("#passwordTextField", NodeMatchers.isVisible());
 
-        clickOn("#Back2");
+        clickOn("#back2");
         verifyThat("#nameTextField", NodeMatchers.isVisible());
         verifyThat("#birthdayPicker", NodeMatchers.isVisible());
     }
@@ -333,11 +333,11 @@ public class RegisterTest extends ApplicationTest {
     public void testLogInSuccess() throws IOException {
         testStorageWorker.saveProfile(new Profile("Kari Olsen", 20, "KariO", "hei123"));
 
-        clickOn("#LogInButton1");
+        clickOn("#logInButton1");
 
         clickOn("#usernameTextField").write("KariO");
         clickOn("#passwordTextField").write("hei123");
-        clickOn("#LogInButton2");
+        clickOn("#logInButton2");
 
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#greetingLabel", NodeMatchers.isVisible());
@@ -355,24 +355,24 @@ public class RegisterTest extends ApplicationTest {
     public void testLogInFailiure() throws IOException {
         testStorageWorker.saveProfile(new Profile("Kari Olsen", 20, "KariO", "123"));
         Platform.runLater(() -> {
-          clickOn("#LogInButton1");
+          clickOn("#logInButton1");
           WaitForAsyncUtils.waitForFxEvents();
         });
         WaitForAsyncUtils.waitForFxEvents();
 
-        clickOn("#LogInButton2");
+        clickOn("#logInButton2");
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#errorMessageLabel", (Label label) ->
           label.getText().equals("Please fill out all fields"));
 
         clickOn("#usernameTextField").write("KariOl");
         clickOn("#passwordTextField").write("hei123");
-        clickOn("#LogInButton2");
+        clickOn("#logInButton2");
         verifyThat("#errorMessageLabel", (Label label) -> label.getText()
           .equals("The provided profile does not exist."));
 
         clickOn("#usernameTextField").doubleClickOn().write("KariO");
-        clickOn("#LogInButton2");
+        clickOn("#logInButton2");
         WaitForAsyncUtils.waitForFxEvents();
         verifyThat("#errorMessageLabel", (Label label) ->
           label.getText().equals("Username and password does not match"));
