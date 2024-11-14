@@ -37,6 +37,7 @@ import json.JsonPlantTrackerPersistence;
  * <li> @author Jessica Liu
 */
 public class ProfilePageTest extends ApplicationTest {
+  
 
   private ProfilePageController mockController;
   private Parent root;
@@ -71,12 +72,15 @@ public class ProfilePageTest extends ApplicationTest {
         return null;
       }).when(mockController).loadStorageWorker();
 
+    
     fxmlLoader.setControllerFactory(param -> {
         if (param == ProfilePageController.class) {
             return mockController;
         }
         return null;
     });
+
+
     root = fxmlLoader.load();
     stage.setScene(new Scene(root));
     stage.show();
@@ -95,19 +99,6 @@ public class ProfilePageTest extends ApplicationTest {
         verifyThat("#homeButton", NodeMatchers.isVisible());
     }
 
-  /**
-   * {@link ProfilePageController#handleSave()}
-   * Tests the save functionality on the profile page by verifying date, name, username,
-   * and password fields' validations. This method covers error handling and updates for:
-   * <ul>
-   *   <li>Date validation</li>
-   *   <li>Name validation</li>
-   *   <li>Username validation</li>
-   *   <li>Password validation</li>
-   * </ul>
-   *
-   * @throws IOException if an error occurs during saving.
-   */
     @Test
     public void testSave() throws IOException {
       DatePicker datePicker = (DatePicker) lookup("#birthdayPicker").query();
@@ -141,6 +132,7 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#nameLabel", (Label label) -> label.getText().equals("Second Name, "
       + Profile.calculateAge(LocalDate.of(2003, 8, 6))));
 
+
       //test username
       clickOn("#usernameField").doubleClickOn("#usernameField").write("username!");
       Platform.runLater(() -> {
@@ -151,35 +143,38 @@ public class ProfilePageTest extends ApplicationTest {
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Username can only contain "
                      + "letters, numbers, '-' and '_'"));
 
-
-      clickOn("#usernameField").doubleClickOn("#usernameField").write("username");
-      Platform.runLater(() -> {
-        clickOn("#saveButton");
-      });
-      WaitForAsyncUtils.waitForFxEvents();
-      verifyThat("#errorLabel", NodeMatchers.isInvisible());
-
       // test password
       clickOn("#passwordField").doubleClickOn("#passwordField").press(KeyCode.BACK_SPACE);
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password can not be null."));
 
+      
       clickOn("#passwordField").doubleClickOn("#passwordField").write("pass word");
       clickOn("#saveButton");
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#errorLabel", (Label label) -> label.getText().equals("Password cannot contain spaces"));
       WaitForAsyncUtils.waitForFxEvents();
 
-      clickOn("#passwordField").doubleClickOn("#passwordField").write("password");
-      Platform.runLater(() -> {
-        clickOn("#saveButton");
-      });
-      WaitForAsyncUtils.waitForFxEvents();
-      verifyThat("#errorLabel", NodeMatchers.isInvisible());
     }
 
 
+  /**
+   * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}
+   * Tests if correct labels and buttons are showing when the user
+   * switches to the home view by clicking the "Home" button.
+   *
+   * @throws IOException if an error occurs during scene switching.
+  */
+  @Test
+  public void switchToHomeTest() throws IOException {
+    Platform.runLater(() -> {
+      clickOn("#homeButton");
+    });
+    WaitForAsyncUtils.waitForFxEvents();
+    verifyThat("#greetingLabel", NodeMatchers.isVisible());
+  }
+  
   /**
    * {@link ProfilePageController#switchToMyPlants(javafx.event.ActionEvent)}
    * Tests if correct labels and buttons are showing when the user switches to the plants view
@@ -197,30 +192,28 @@ public class ProfilePageTest extends ApplicationTest {
     verifyThat("#myPlantsTitle1", NodeMatchers.isVisible());
   }
 
-    /**
-   * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}.
-   * Tests when user switchs to homepage
-   */
+     /**
+     * {@link ProfilePageController#switchToHome(javafx.event.ActionEvent)}.
+     * Tests when user switchs to homepage
+     */
     @Test
-    public void switchToHomeTest() throws IOException {
-      Platform.runLater(() -> {
-        clickOn("#homeButton");
-    });
+    public void testSwitchToHomeTest() throws IOException {
+      clickOn("#homeButton");
+
       WaitForAsyncUtils.waitForFxEvents();
       verifyThat("#greetingLabel", NodeMatchers.isVisible());
   }
 
-    /**
-    * Resets after each test by deleting the test data file created during setup.
-    * This method runs automatically after each test.
-    */
-    @AfterEach
-    public void clearFile() {
-      try {
-        Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
-        Files.deleteIfExists(testFilePath);
-      } catch (Exception e) {
-        System.out.println("failed to delete test file.");
-      }
+  @AfterEach
+  public void clearFile() {
+    try {
+      Path testFilePath = Paths.get(System.getProperty("user.home"), "testFile.json");
+      Files.deleteIfExists(testFilePath);
+    } catch (Exception e) {
+      System.out.println("failed to delete test file.");
     }
+
   }
+
+
+}

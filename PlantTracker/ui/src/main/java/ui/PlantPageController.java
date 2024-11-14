@@ -90,9 +90,11 @@ public class PlantPageController extends SceneController {
                 }
             } catch (IOException ioe) {
                 System.out.println("error loading profile");
+                System.out.println("error loading profile");
             } catch (Exception e) {
                 errorLabel.setText("No user currently logged in.");
                 errorLabel.setVisible(true);
+        moreInfoPane.setVisible(false);
             }
     }
     noPlantsLabel.getProperties().put("plant", false);
@@ -188,7 +190,7 @@ public class PlantPageController extends SceneController {
                 daysLabel.setText(daysLabel.getText().substring(0, daysLabel.getText().length() - 2));
             }
         } catch (IOException ioe) {
-            System.out.println(ioe.getCause());
+            System.out.println("Error loading profile");
         }
     }
 
@@ -221,7 +223,7 @@ public class PlantPageController extends SceneController {
 
         daysLabel.setVisible(false);
         plantAgeLabel.setVisible(false);
-        // scientificNameLabel.setVisible(false);
+        scientificNameLabel.setVisible(false);
         seeLessButton.setVisible(false);
         saveChangesButton.setVisible(false);
         editButton.setVisible(false);

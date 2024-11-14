@@ -113,20 +113,25 @@ public class RemotePlantTrackerPersistence implements PlantTrackerPersistence {
   @SuppressWarnings("exports")
   @Override
   public Profile loadProfile(String username, String password) throws IOException {
-    if (username == null || password == null) {
-      throw new IllegalArgumentException("Input data can not be null");
-    }
-    HttpHeaders headers = new HttpHeaders();
-    headers.setContentType(MediaType.APPLICATION_JSON);
+      if (username == null || password == null) {
+          throw new IllegalArgumentException("Input data cannot be null");
+      }
 
-    HttpEntity<Void> entity = new HttpEntity<>(headers);
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_JSON);
+
+      Map<String, String> requestBody = new HashMap<>();
+      requestBody.put("username", username);
+      requestBody.put("password", password);
 
     String url = BASEURL + "/profile/getProfile?username=" + username + "&password=" + password;
 
-    ResponseEntity<Profile> response = restTemplate.exchange(url, HttpMethod.GET, entity, Profile.class);
+      ResponseEntity<Profile> response = restTemplate.exchange(baseUrl + "/profile/loadProfile",
+                                                                HttpMethod.POST, entity, Profile.class);
 
-    return response.getBody();
+      return response.getBody();
   }
+
 
   /**
    * Checks if a profile exists for the given username by sending a request to the

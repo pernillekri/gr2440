@@ -31,7 +31,7 @@ public class SceneController {
     protected void switchToScene(final ActionEvent event, final String sceneName) throws IOException {
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource(sceneName));
+            FXMLLoader fxmlLoader = new FXMLLoader(SceneController.class.getResource(sceneName));
             Parent parent = fxmlLoader.load();
             stage.setScene(new Scene(parent));
             stage.show();

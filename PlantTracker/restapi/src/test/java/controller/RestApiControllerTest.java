@@ -384,12 +384,14 @@ class RestApiControllerTest {
     public void testGetProfile() throws Exception {
         addProfile(testP1);
 
-        mockMvc.perform(get("/api/profile/getProfile")
-                .param("username", testP1.getUsername())
-                .param("password", testP1.getPassword()))
+        mockMvc.perform(post("/api/profile/loadProfile")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\": \"" + testP1.getUsername() + "\", \"password\": \""
+                            + testP1.getPassword() + "\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value(testP1.getUsername()));
     }
+
 
     /**
      * Tests the {@link RestApiController#getProfile(String,String)} method.
@@ -400,11 +402,12 @@ class RestApiControllerTest {
      */
     @Test
     public void testGetProfileNotFound() throws Exception {
-        mockMvc.perform(get("/api/profile/getProfile")
-                .param("username", "nonexistent")
-                .param("password", "wrongpass"))
+        mockMvc.perform(post("/api/profile/loadProfile")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\": \"nonexistent\", \"password\": \"wrongpass\"}"))
                 .andExpect(status().isNotFound());
     }
+
 
     /**
      * Tests the {@link RestApiController#profileExists(String)} method.
