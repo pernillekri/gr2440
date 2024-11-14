@@ -76,12 +76,16 @@ This testing approach allowed us to identify non-functional code early in the pr
 Integration testing was implemented in the restapi tests, as they need both the core and persistence modules to work correctly together with the restapi module.
 
 ### Test coverage for core module
+![core jacoco report](../resources/images/coretestcoverage.png)
 
 ### Test coverage for persistence module
+![persistence jacoco report](../resources/images/persistencetestcoverage.png)
 
 ### Test coverage for ui module
+![ui jacoco report](../resources/images/uitestcoverage.png)
 
 ### Test coverage for restapi module
+![restapi jacoco report](../resources/images/restapitesstcoverage.png)
 
 ## Functionality / User Interface
 
