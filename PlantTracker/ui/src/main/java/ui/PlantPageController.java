@@ -220,7 +220,7 @@ public class PlantPageController extends SceneController {
 
         daysLabel.setVisible(false);
         plantAgeLabel.setVisible(false);
-        // scientificNameLabel.setVisible(false);
+        scientificNameLabel.setVisible(false);
         seeLessButton.setVisible(false);
         saveChangesButton.setVisible(false);
         editButton.setVisible(false);
