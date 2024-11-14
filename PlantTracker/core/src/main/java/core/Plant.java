@@ -47,7 +47,7 @@ public class Plant implements Comparable<Plant> {
     }
 
     public void setToken(String token) {
-        if(token == null) {
+        if (token == null) {
             throw new IllegalArgumentException("token can not be null");
         }
         this.token = token;

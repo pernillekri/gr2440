@@ -51,7 +51,7 @@ public class PlantPageController extends SceneController {
     @FXML
     private AnchorPane newPlantAnchor, scrollPaneAnchor;
 
-    private int layoutY = 148;
+    private final int layoutY = 148;
     private int currentLayoutY;
     private int plantNumber;
     private String plantToken;
@@ -484,7 +484,7 @@ public class PlantPageController extends SceneController {
         }
         currentPlant = plant;
         Pane listObjectPane = new Pane();
-        listObjectPane.setId(currentPlant.getName()+"listObject");
+        listObjectPane.setId(currentPlant.getName() + "listObject");
         listObjectPane.setUserData(plant.getToken());
         listObjectPane.setLayoutX(24);
         listObjectPane.setLayoutY(yCoordinate);
