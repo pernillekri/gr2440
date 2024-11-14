@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import core.Plant;
@@ -140,15 +139,17 @@ public class RestApiController {
     /**
      * Retrieves a user profile based on the provided username and password.
      *
-     * @param username the username of the profile to retrieve
-     * @param password the password of the profile to retrieve
+     * @param credentials a map with the username and password of the user that is to load profile.
      * @return a ResponseEntity containing the Profile if found, or an error status:
      *         - 200 OK if the profile is successfully retrieved
      *         - 404 NOT_FOUND if the profile does not exist or credentials are invalid
      *         - 500 INTERNAL_SERVER_ERROR if there is an I/O issue during retrieval
      */
-    @GetMapping("/profile/getProfile")
-    public final ResponseEntity<Profile> getProfile(@RequestParam String username, @RequestParam String password) {
+    @PostMapping("/profile/loadProfile")
+    public ResponseEntity<Profile> loadProfile(@RequestBody Map<String, String> credentials) {
+        String username = credentials.get("username");
+        String password = credentials.get("password");
+
         try {
             Profile profile = plantTrackerPersistence.loadProfile(username, password);
             return new ResponseEntity<>(profile, HttpStatus.OK);
