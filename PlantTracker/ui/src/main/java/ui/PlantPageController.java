@@ -198,7 +198,6 @@ public class PlantPageController extends SceneController {
                 .filter(e -> Boolean.TRUE.equals(e.getProperties().get("plant")))
                 .filter(e -> Boolean.TRUE.equals(e.getProperties().get("moved")))
                 .forEach(e -> {
-                    System.out.println("moving up");
                     e.setLayoutY(e.getLayoutY() - 236);
                     e.getProperties().put("moved", false);
             });
@@ -221,7 +220,6 @@ public class PlantPageController extends SceneController {
                 // .filter(e -> ((currentPlant.getName()+"listObject")
                 // .equals(e.getId())))
                 .skip(plantNumber).forEach(e -> {
-                    System.out.println("moving down");
                     e.setLayoutY(e.getLayoutY() + 236);
                     e.getProperties().put("moved", true);
             });
