@@ -21,8 +21,8 @@ I further developed and refined numerous methods in both the Profile.java and Pl
 
 ## Member 3: Jessica Shuyue Liu
 
-- **Main Responsibilities:** Responsible for the user interface modules, it's testing and the setup in the core module.
-- **Contributions:** I collaborated with Pernille Kristenten to set up the initial architecture in the core modules and implemented some of the methods and their validation. 
+- **Main Responsibilities:** Responsible for the user interface and core modules and their testing.
+- **Contributions:** I initially collaborated with Pernille Kristenten to set up the initial architecture in the core modules and implemented some of the methods and their validations. I then worked on the UI controller and core logic classes making sure the application was functional. This also included making the necessary adjustments to all modules in collaboration with the other members when there were changes in the persistence and rest-api modules. I was also responsible for testing the majority of the UI controllers and a large part of the core classes through the utilization of JUnit and Mockito mocking tools.
 
 ---
 
