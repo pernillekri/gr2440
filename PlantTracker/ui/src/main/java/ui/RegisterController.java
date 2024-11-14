@@ -16,9 +16,13 @@ import json.PlantTrackerPersistence;
 /**
  * Controller class for handling user registration and login in the application.
  *
- * <p>This class manages the registration and login process for new and existing users.
- * It allows users to create a profile by providing their name and birthday, and later setting
- * a username and password.</p>
+ * <p>
+ * This class manages the registration and login process for new and existing
+ * users.
+ * It allows users to create a profile by providing their name and birthday, and
+ * later setting
+ * a username and password.
+ * </p>
  */
 public class RegisterController extends SceneController {
 
@@ -32,9 +36,9 @@ public class RegisterController extends SceneController {
     @FXML
     private Label ageLabel;
     @FXML
-    private Label PasswordLabel;
+    private Label passwordLabel;
     @FXML
-    private Label UsernameLabel;
+    private Label usernameLabel;
     @FXML
     private Label errorMessageLabel;
     @FXML
@@ -47,28 +51,30 @@ public class RegisterController extends SceneController {
     @FXML
     private TextField passwordTextField;
     @FXML
-    private Button RegisterButton1;
+    private Button registerButton1;
     @FXML
-    private Button RegisterButton2;
+    private Button registerButton2;
     @FXML
-    private Button LogInButton1;
+    private Button logInButton1;
     @FXML
-    private Button LogInButton2;
+    private Button logInButton2;
     @FXML
-    private Button NextButton;
+    private Button nextButton;
     @FXML
-    private Button Back;
+    private Button back;
     @FXML
-    private Button Back2;
+    private Button back2;
     @FXML
     private RadioButton enableRemote;
 
     /**
      * Initializes the register and login scene components.
      *
-     * <p>This method sets the visibility of various UI elements to present
+     * <p>
+     * This method sets the visibility of various UI elements to present
      * the registration or login options to the user.
-     * It also initializes the PlantTracker and loads stored profiles if available.</p>
+     * It also initializes the PlantTracker and loads stored profiles if available.
+     * </p>
      */
     @FXML
     void initialize() {
@@ -88,24 +94,23 @@ public class RegisterController extends SceneController {
         passwordTextField.setVisible(false);
         passwordTextField.setText("");
 
+        usernameLabel.setVisible(false);
+        passwordLabel.setVisible(false);
+        nextButton.setVisible(false);
 
-        UsernameLabel.setVisible(false);
-        PasswordLabel.setVisible(false);
-        NextButton.setVisible(false);
+        registerButton1.setVisible(true);
+        registerButton1.setLayoutX(169);
+        registerButton1.setLayoutY(200);
 
-        RegisterButton1.setVisible(true);
-        RegisterButton1.setLayoutX(169);
-        RegisterButton1.setLayoutY(200);
+        logInButton1.setVisible(true);
+        logInButton1.setLayoutX(111);
+        logInButton1.setLayoutY(200);
 
-        LogInButton1.setVisible(true);
-        LogInButton1.setLayoutX(111);
-        LogInButton1.setLayoutY(200);
+        registerButton2.setVisible(false);
+        logInButton2.setVisible(false);
 
-        RegisterButton2.setVisible(false);
-        LogInButton2.setVisible(false);
-
-        Back.setVisible(false);
-        Back2.setVisible(false);
+        back.setVisible(false);
+        back2.setVisible(false);
         birthdayPicker.setVisible(false);
         nameTextField.setVisible(false);
 
@@ -114,14 +119,16 @@ public class RegisterController extends SceneController {
     }
 
     /**
-     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from
+     * App.java.
      */
     public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
     /**
-     * Allows the users to decide between entering the app in local or remote mode before logging in.
+     * Allows the users to decide between entering the app in local or remote mode
+     * before logging in.
      */
     @FXML
     public void setLocalMode() {
@@ -131,8 +138,11 @@ public class RegisterController extends SceneController {
     /**
      * Handles the option for the user to register a new account.
      *
-     * <p>This method updates the UI to present the registration form where users can enter
-     * their name, birthday, and to set a username and password.</p>
+     * <p>
+     * This method updates the UI to present the registration form where users can
+     * enter
+     * their name, birthday, and to set a username and password.
+     * </p>
      */
     public void handleRegisterOption() {
         setLocalMode();
@@ -143,18 +153,18 @@ public class RegisterController extends SceneController {
         }
         enableRemote.setVisible(false);
 
-        RegisterButton1.setVisible(false);
-        LogInButton1.setVisible(false);
+        registerButton1.setVisible(false);
+        logInButton1.setVisible(false);
 
-        RegisterButton2.setVisible(false);
+        registerButton2.setVisible(false);
         birthdayPicker.setVisible(true);
         nameTextField.setVisible(true);
-        Back.setVisible(true);
+        back.setVisible(true);
 
         nameLabel.setVisible(true);
         ageLabel.setVisible(true);
 
-        NextButton.setVisible(true);
+        nextButton.setVisible(true);
 
         setDescription("Please make your profile");
         description.setVisible(true);
@@ -163,8 +173,10 @@ public class RegisterController extends SceneController {
     /**
      * Handles the option for the user to log in.
      *
-     * <p>This method updates the UI to display login fields
-     * where users can input their username and password.</p>
+     * <p>
+     * This method updates the UI to display login fields
+     * where users can input their username and password.
+     * </p>
      */
     public void handleLoginOption() {
         setLocalMode();
@@ -177,18 +189,18 @@ public class RegisterController extends SceneController {
         enableRemote.setVisible(false);
 
         errorMessageLabel.setVisible(false);
-        RegisterButton1.setVisible(false);
-        LogInButton1.setVisible(false);
+        registerButton1.setVisible(false);
+        logInButton1.setVisible(false);
 
-        LogInButton2.setVisible(true);
+        logInButton2.setVisible(true);
 
-        UsernameLabel.setVisible(true);
-        PasswordLabel.setVisible(true);
+        usernameLabel.setVisible(true);
+        passwordLabel.setVisible(true);
         usernameTextField.setVisible(true);
         passwordTextField.setVisible(true);
 
-        Back.setVisible(true);
-        Back2.setVisible(false);
+        back.setVisible(true);
+        back2.setVisible(false);
 
         setDescription("Please log in");
         description.setVisible(true);
@@ -197,9 +209,11 @@ public class RegisterController extends SceneController {
     /**
      * Handles the next button click after entering basic profile information.
      *
-     * <p>This method validates the user's name and birthday input,
+     * <p>
+     * This method validates the user's name and birthday input,
      * and if valid, proceeds to the next step
-     * where the user can set their username and password.</p>
+     * where the user can set their username and password.
+     * </p>
      */
     public void handleNextButton() {
         boolean next = true;
@@ -223,24 +237,25 @@ public class RegisterController extends SceneController {
             birthdayPicker.setVisible(false);
             nameTextField.setVisible(false);
 
-            UsernameLabel.setVisible(true);
-            PasswordLabel.setVisible(true);
+            usernameLabel.setVisible(true);
+            passwordLabel.setVisible(true);
             usernameTextField.setVisible(true);
             passwordTextField.setVisible(true);
 
-            Back.setVisible(false);
-            Back2.setVisible(true);
+            back.setVisible(false);
+            back2.setVisible(true);
 
-            NextButton.setVisible(false);
+            nextButton.setVisible(false);
 
-            RegisterButton2.setVisible(true);
+            registerButton2.setVisible(true);
 
         }
 
     }
 
     /**
-     * Handles the registration process after the user has entered their username and password.
+     * Handles the registration process after the user has entered their username
+     * and password.
      *
      * @param event the event triggered by clicking the "Register" button.
      */
@@ -272,8 +287,10 @@ public class RegisterController extends SceneController {
     /**
      * Handles the login process by validating the entered username and password.
      *
-     * <p>If the credentials match an existing profile,
-     * the user is logged in and redirected to the home page.</p>
+     * <p>
+     * If the credentials match an existing profile,
+     * the user is logged in and redirected to the home page.
+     * </p>
      *
      * @param event the event triggered by clicking the "Login" button.
      */
@@ -303,7 +320,6 @@ public class RegisterController extends SceneController {
         }
     }
 
-
     /**
      * Handles the back button action to reset the scene to its initial state.
      */
@@ -311,39 +327,41 @@ public class RegisterController extends SceneController {
         initialize();
     }
 
-
     /**
-     * Handles the back button action when navigating between profile creation steps.
+     * Handles the back button action when navigating between profile creation
+     * steps.
      *
-     * <p>Allows the user to return to the profile creation
-     * step from the username and password entry step.</p>
+     * <p>
+     * Allows the user to return to the profile creation
+     * step from the username and password entry step.
+     * </p>
      */
     public void handleBack2() {
 
-        RegisterButton2.setVisible(false);
+        registerButton2.setVisible(false);
         birthdayPicker.setVisible(true);
         nameTextField.setVisible(true);
 
-        Back2.setVisible(false);
-        Back.setVisible(true);
+        back2.setVisible(false);
+        back.setVisible(true);
 
         nameLabel.setVisible(true);
         ageLabel.setVisible(true);
 
-        NextButton.setVisible(true);
+        nextButton.setVisible(true);
 
         setDescription("Please make your profile");
 
         description.setVisible(true);
 
-        UsernameLabel.setVisible(false);
-        PasswordLabel.setVisible(false);
+        usernameLabel.setVisible(false);
+        passwordLabel.setVisible(false);
         usernameTextField.setVisible(false);
         passwordTextField.setVisible(false);
 
-        NextButton.setVisible(true);
+        nextButton.setVisible(true);
 
-        RegisterButton2.setVisible(false);
+        registerButton2.setVisible(false);
     }
 
     /**

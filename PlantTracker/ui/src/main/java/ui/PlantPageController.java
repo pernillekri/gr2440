@@ -72,7 +72,7 @@ public class PlantPageController extends SceneController {
     @FXML
     private Label waterDaysLabel;
     @FXML
-    private Label NameLabel;
+    private Label nameLabel;
     @FXML
     private Label ageLabel;
     @FXML
