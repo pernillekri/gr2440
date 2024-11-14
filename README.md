@@ -14,7 +14,7 @@ Codequality is ensured by using tools that checks for inconsistent language and 
 
 ## Open in eclipse che
 
-Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2440/gr2440/-/tree/31-impement-shippable-product?ref_type=heads?new
+Follow this link to open the project in eclipse che: https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2440/gr2440/-/tree/31-impement-shippable-product?ref_type=heads
 
 ## Run the project
 
