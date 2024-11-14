@@ -71,13 +71,20 @@ public class AppTest extends ApplicationTest {
         verifyThat("#description", NodeMatchers.isInvisible());
     }
 
+
+    /**
+     * {@link getPlantTrackerPersistence()}
+     * Tests that the correct PlantTrackerPersistence object is returned by the App.java class according
+     * to whether to user is in local or remote mode.
+    */
     @Test
-    public void testGetPlantTrackerPersistence() throws NoSuchFieldException, IllegalArgumentException, IllegalAccessException {
+    public void testGetPlantTrackerPersistence() throws NoSuchFieldException,
+    IllegalArgumentException, IllegalAccessException {
         App actualApp = new App();
         App mockApp = Mockito.spy(actualApp);
         Field field = App.class.getDeclaredField("localMode");
         field.setAccessible(true);
-        field.set(actualApp, false);
+        field.set(mockApp, false);
 
         assertEquals(RemotePlantTrackerPersistence.class, App.getPlantTrackerPersistence().getClass());
 

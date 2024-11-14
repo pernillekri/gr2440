@@ -113,10 +113,16 @@ public class RegisterController extends SceneController {
 
     }
 
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
     public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
 
+    /**
+     * Allows the users to decide between entering the app in local or remote mode before logging in.
+     */
     @FXML
     public void setLocalMode() {
         App.setLocalMode(!enableRemote.isSelected());
@@ -278,14 +284,14 @@ public class RegisterController extends SceneController {
             }
             String username = usernameTextField.getText();
             String password = passwordTextField.getText();
-            
+
             Profile profile = storageWorker.loadProfile(username, password);
 
             if (!password.equals(profile.getPassword())) {
                 throw new IllegalArgumentException("Username and password does not match");
             } else {
                 System.out.println("profile does exist");
-                
+
                 UserToken.setToken(profile.getToken());
             }
             switchToScene(event, "HomePage.fxml");
