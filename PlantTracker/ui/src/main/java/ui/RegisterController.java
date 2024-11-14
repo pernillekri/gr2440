@@ -275,7 +275,7 @@ public class RegisterController extends SceneController {
      * <p>If the credentials match an existing profile,
      * the user is logged in and redirected to the home page.</p>
      *
-     * <li> @param event the event triggered by clicking the "Login" button.
+     * @param event the event triggered by clicking the "Login" button.
      */
     public void handleLogin(ActionEvent event) {
         try {

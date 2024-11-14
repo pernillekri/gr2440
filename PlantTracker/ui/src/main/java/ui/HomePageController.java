@@ -80,7 +80,7 @@ public class HomePageController extends SceneController {
     public void initialize() {
         activateButton();
         loadStorageWorker();
-        if (UserToken.getToken() != null){
+        if (UserToken.getToken() != null) {
             try {
                 currentProfile = storageWorker.loadProfile(UserToken.getToken());
                 String name = currentProfile.getFirstName();
