@@ -31,7 +31,7 @@
       <Label fx:id="errorMessageLabel" alignment="TOP_LEFT" layoutX="62.0" layoutY="470.0" prefHeight="42.0" prefWidth="199.0" text="Feilmelding" textAlignment="CENTER" textFill="RED" wrapText="true" />
       <TextField fx:id="usernameTextField" layoutX="90.0" layoutY="176.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="141.0" promptText="username" />
       <PasswordField fx:id="passwordTextField" layoutX="90.0" layoutY="224.0" prefHeight="25.0" prefWidth="141.0" promptText="password" />
-      <Label fx:id="psernameLabel" layoutX="25.0" layoutY="180.0" text="Username" />
+      <Label fx:id="usernameLabel" layoutX="25.0" layoutY="180.0" text="Username" />
       <Label fx:id="passwordLabel" layoutX="27.0" layoutY="228.0" text="Password" />
       <Button fx:id="nextButton" layoutX="139.0" layoutY="381.0" mnemonicParsing="false" onAction="#handleNextButton" styleClass="whiteButton" text="Next" textAlignment="CENTER" />
       <RadioButton fx:id="enableRemote" layoutX="94.0" layoutY="320.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="141.0" text="enable remote mode" />
