@@ -101,7 +101,9 @@ public class HomePageController extends SceneController {
         greetingLabel.setVisible(true);
     }
 
-    
+    /**
+     * Sets the storage worker field as the PlantTrackerPersistence.java object from App.java.
+     */
     public void loadStorageWorker() {
         storageWorker = App.getPlantTrackerPersistence();
     }
@@ -227,4 +229,3 @@ public class HomePageController extends SceneController {
     }
 
 }
-
