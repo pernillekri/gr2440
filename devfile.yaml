@@ -1,8 +1,8 @@
 schemaVersion: 2.1.0
 metadata:
-  name: PlantTracker
+  name: planttracker
 components:
-  - name: PlantTracker
+  - name: planttracker
     container:
       image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
@@ -31,10 +31,10 @@ components:
           name: 5500-tcp
           protocol: http
           targetPort: 5500
-        volumeMounts:
-        - name: claim-devworkspace
-          mountPath: /projects
 
-volumes:
-  - name: claim-devworkspace
-    mountPath: /projects
+commands:
+  - id: changedir
+    exec:
+      component: planttracker
+      commandLine: cd planttracker
+      label: change directory
