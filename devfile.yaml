@@ -35,6 +35,6 @@ components:
 commands:
   - id: changedir
     exec:
-      component: planttracker
-      commandLine: cd planttracker
+      component: gr2440
+      commandLine: cd gr2440
       label: change directory
