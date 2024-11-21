@@ -31,3 +31,10 @@ components:
           name: 5500-tcp
           protocol: http
           targetPort: 5500
+        volumeMounts:
+        - name: claim-devworkspace
+          mountPath: /projects
+
+volumes:
+  - name: claim-devworkspace
+    mountPath: /projects
