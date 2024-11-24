@@ -31,10 +31,3 @@ components:
           name: 5500-tcp
           protocol: http
           targetPort: 5500
-
-commands:
-  - id: changedir
-    exec:
-      component: gr2440
-      commandLine: cd gr2440
-      label: change directory
